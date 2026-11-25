@@ -104,6 +104,13 @@ public class QuickChatLayersTests
     }
 
     [Fact]
+    public void RadialSlice_DisplayName_PreservesLeadingSpacesWhenUsingMessageFallback()
+    {
+        var slice = new RadialSlice(RadialSliceDirection.North, sliceName: "", messageText: "   Attack target!   ");
+        Assert.Equal("   Attack target!", slice.DisplayName);
+    }
+
+    [Fact]
     public void BabelConfig_RadialDialerResetOnDismiss_DefaultsToTrue()
     {
         var config = new BabelConfig();

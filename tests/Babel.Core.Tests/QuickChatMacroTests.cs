@@ -55,6 +55,16 @@ public class QuickChatMacroTests
     }
 
     [Fact]
+    public void MessageText_WithLeadingSpaces_PreservesLeadingSpaces()
+    {
+        var macro = new QuickChatMacro(1, "NumPad1", "   Tactical Retreat!   ");
+        Assert.Equal("   Tactical Retreat!   ", macro.MessageText);
+
+        macro.MessageText = "   Hold fire!";
+        Assert.Equal("   Hold fire!", macro.MessageText);
+    }
+
+    [Fact]
     public void QuickChatJsonHelper_ImportLongMessage_TruncatesWhenAssignedToMacro()
     {
         var longMessage = new string('X', 450);

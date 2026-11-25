@@ -45,9 +45,10 @@ public class RadialSlice
                 return string.Empty;
             }
 
-            return _messageText.Length > 20
-                ? _messageText[..17] + "..."
-                : _messageText;
+            var text = _messageText.TrimEnd();
+            return text.Length > 20
+                ? text[..17] + "..."
+                : text;
         }
     }
 

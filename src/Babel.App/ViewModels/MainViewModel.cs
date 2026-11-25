@@ -1552,7 +1552,7 @@ public class MainViewModel : INotifyPropertyChanged
         for (int i = 0; i < Macros.Count && i < _config.QuickChatMacros.Count; i++)
         {
             _config.QuickChatMacros[i].Keybinding = Macros[i].Keybinding;
-            _config.QuickChatMacros[i].MessageText = Macros[i].MessageText;
+            _config.QuickChatMacros[i].MessageText = Macros[i].MessageText?.TrimEnd() ?? string.Empty;
             _config.QuickChatMacros[i].IsEnabled = Macros[i].IsEnabled;
         }
 

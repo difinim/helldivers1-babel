@@ -43,12 +43,12 @@ public class QuickChatFormatterTests
     }
 
     [Fact]
-    public void TruncateMessage_WithSurroundingWhitespace_TrimsBeforeTruncating()
+    public void TruncateMessage_WithSurroundingWhitespace_PreservesLeadingAndTrimsTrailing()
     {
         string message = "   Hold position / Stay here!   ";
         string result = QuickChatFormatter.TruncateMessage(message);
 
-        Assert.Equal("Hold position / Stay here!", result);
+        Assert.Equal("   Hold position / Stay here!", result);
     }
 
     [Theory]

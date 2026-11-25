@@ -59,7 +59,7 @@ public partial class SliceEditDialog : Window
     private void OnConfirmClicked(object sender, RoutedEventArgs e)
     {
         SliceName = SliceNameTextBox.Text?.Trim() ?? string.Empty;
-        MessageText = MessageTextBox.Text?.Trim() ?? string.Empty;
+        MessageText = MessageTextBox.Text?.TrimEnd() ?? string.Empty;
         DialogResult = true;
         Close();
     }
