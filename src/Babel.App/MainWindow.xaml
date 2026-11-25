@@ -742,8 +742,14 @@
 
                                 <Grid Grid.Column="0" Margin="0,0,10,0">
                                     <TextBox Text="{Binding WelcomeMessageText, UpdateSourceTrigger=PropertyChanged}"
+                                             FontFamily="{StaticResource QuickChatMessageFont}"
+                                             FontSize="22"
+                                             TextBlock.LineHeight="22"
+                                             TextBlock.LineStackingStrategy="BlockLineHeight"
+                                             VerticalContentAlignment="Center"
                                              MaxLength="300"
-                                             Padding="6,6,58,6"
+                                             Padding="6,4,58,4"
+                                             TextChanged="OnQuickChatMessageTextChanged"
                                              ToolTip="{DynamicResource QC_WelcomeMessage_Tooltip}"/>
                                     <TextBlock Text="{Binding WelcomeMessageCharCountDisplay}"
                                                Foreground="{Binding WelcomeMessageCharCountColor}"
@@ -799,8 +805,14 @@
                                                 
                                                 <Grid Grid.Column="1" Margin="0,0,10,0">
                                                     <TextBox Text="{Binding MessageText, UpdateSourceTrigger=PropertyChanged}"
+                                                             FontFamily="{StaticResource QuickChatMessageFont}"
+                                                             FontSize="22"
+                                                             TextBlock.LineHeight="22"
+                                                             TextBlock.LineStackingStrategy="BlockLineHeight"
+                                                             VerticalContentAlignment="Center"
                                                              MaxLength="300"
                                                              Padding="6,4,58,4"
+                                                             TextChanged="OnQuickChatMessageTextChanged"
                                                              ToolTip="{DynamicResource QC_Message_Tooltip}"/>
                                                     <TextBlock Text="{Binding CharacterCountDisplay}"
                                                                Foreground="{Binding CharacterCountColor}"

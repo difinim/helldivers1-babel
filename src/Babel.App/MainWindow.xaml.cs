@@ -743,6 +743,22 @@ public partial class MainWindow : Window
         }
     }
 
+    private void OnQuickChatMessageTextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (sender is TextBox textBox)
+        {
+            string current = textBox.Text;
+            string sanitized = QuickChatSanitizer.SanitizeInput(current);
+            if (sanitized != current)
+            {
+                int caret = textBox.CaretIndex;
+                int diff = current.Length - sanitized.Length;
+                textBox.Text = sanitized;
+                textBox.CaretIndex = Math.Clamp(caret - diff, 0, sanitized.Length);
+            }
+        }
+    }
+
     private void OnGeminiPasswordChanged(object sender, RoutedEventArgs e)
     {
         if (!_isKeyVisible)

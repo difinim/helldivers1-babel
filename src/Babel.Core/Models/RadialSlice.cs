@@ -25,9 +25,13 @@ public class RadialSlice
     public string MessageText
     {
         get => _messageText;
-        set => _messageText = value != null && value.Length > MaxMessageLength
-            ? value[..MaxMessageLength]
-            : (value ?? string.Empty);
+        set
+        {
+            var sanitized = Utilities.QuickChatSanitizer.SanitizeInput(value);
+            _messageText = sanitized.Length > MaxMessageLength
+                ? sanitized[..MaxMessageLength]
+                : sanitized;
+        }
     }
 
     [JsonIgnore]

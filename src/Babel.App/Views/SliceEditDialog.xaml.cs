@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using Babel.Core.Models;
 using Babel.Core.Services;
+using Babel.Core.Utilities;
 
 namespace Babel.App.Views;
 
@@ -28,6 +29,18 @@ public partial class SliceEditDialog : Window
 
     private void OnMessageTextChanged(object sender, TextChangedEventArgs e)
     {
+        if (sender is TextBox textBox)
+        {
+            string current = textBox.Text;
+            string sanitized = QuickChatSanitizer.SanitizeInput(current);
+            if (sanitized != current)
+            {
+                int caret = textBox.CaretIndex;
+                int diff = current.Length - sanitized.Length;
+                textBox.Text = sanitized;
+                textBox.CaretIndex = Math.Clamp(caret - diff, 0, sanitized.Length);
+            }
+        }
         UpdateCharCount();
     }
 

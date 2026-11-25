@@ -252,9 +252,13 @@ public class BabelConfig
     public string WelcomeMessage
     {
         get => _welcomeMessage;
-        set => _welcomeMessage = value != null && value.Length > QuickChatMacro.MaxMessageLength
-            ? value[..QuickChatMacro.MaxMessageLength]
-            : (value ?? string.Empty);
+        set
+        {
+            var sanitized = Utilities.QuickChatSanitizer.SanitizeInput(value);
+            _welcomeMessage = sanitized.Length > QuickChatMacro.MaxMessageLength
+                ? sanitized[..QuickChatMacro.MaxMessageLength]
+                : sanitized;
+        }
     }
 
     public static List<QuickChatMacro> CreateDefaultMacros()

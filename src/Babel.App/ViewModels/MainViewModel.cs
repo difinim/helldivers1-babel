@@ -35,9 +35,10 @@ public class MacroSlotViewModel : INotifyPropertyChanged
         get => _messageText;
         set
         {
-            var clamped = value != null && value.Length > QuickChatMacro.MaxMessageLength
-                ? value[..QuickChatMacro.MaxMessageLength]
-                : (value ?? string.Empty);
+            var sanitized = QuickChatSanitizer.SanitizeInput(value);
+            var clamped = sanitized.Length > QuickChatMacro.MaxMessageLength
+                ? sanitized[..QuickChatMacro.MaxMessageLength]
+                : sanitized;
 
             if (_messageText != clamped)
             {
@@ -1786,9 +1787,10 @@ public class MainViewModel : INotifyPropertyChanged
         get => _config.WelcomeMessage;
         set
         {
-            var clamped = value != null && value.Length > QuickChatMacro.MaxMessageLength
-                ? value[..QuickChatMacro.MaxMessageLength]
-                : (value ?? string.Empty);
+            var sanitized = QuickChatSanitizer.SanitizeInput(value);
+            var clamped = sanitized.Length > QuickChatMacro.MaxMessageLength
+                ? sanitized[..QuickChatMacro.MaxMessageLength]
+                : sanitized;
 
             if (_config.WelcomeMessage != clamped)
             {
