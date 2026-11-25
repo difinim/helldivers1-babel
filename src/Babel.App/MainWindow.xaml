@@ -885,7 +885,11 @@
                                                                   SliceClicked="OnSliceClicked"
                                                                   HorizontalAlignment="Center"
                                                                   VerticalAlignment="Center"
-                                                                  Width="380" Height="380"/>
+                                                                  Width="380" Height="380">
+                                        <controls:RadialDialerControl.Effect>
+                                            <DropShadowEffect BlurRadius="24" Direction="270" ShadowDepth="4" Opacity="0.8" Color="#000000"/>
+                                        </controls:RadialDialerControl.Effect>
+                                    </controls:RadialDialerControl>
                                 </ScrollViewer>
                             </Border>
                         </Grid>
