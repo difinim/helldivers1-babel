@@ -111,6 +111,19 @@ public class QuickChatLayersTests
     }
 
     [Fact]
+    public void RadialSlice_DisplayName_WithMultiLineMessage_UsesFirstLineWhenSliceNameIsEmpty()
+    {
+        var slice = new RadialSlice(RadialSliceDirection.North, "", "Line 1\r\nLine 2\r\nLine 3");
+        Assert.Equal("Line 1", slice.DisplayName);
+
+        var sliceWithLongFirstLine = new RadialSlice(RadialSliceDirection.North, "", "Very long first line of message\nSecond line");
+        Assert.Equal("Very long first l...", sliceWithLongFirstLine.DisplayName);
+
+        var sliceWithLeadingBlanks = new RadialSlice(RadialSliceDirection.North, "", "\r\n  Follow me  \nSecond line");
+        Assert.Equal("  Follow me", sliceWithLeadingBlanks.DisplayName);
+    }
+
+    [Fact]
     public void BabelConfig_RadialDialerResetOnDismiss_DefaultsToTrue()
     {
         var config = new BabelConfig();

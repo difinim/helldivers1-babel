@@ -45,7 +45,11 @@ public class RadialSlice
                 return string.Empty;
             }
 
-            var text = _messageText.TrimEnd();
+            var firstLine = _messageText
+                .Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.None)
+                .FirstOrDefault(l => !string.IsNullOrWhiteSpace(l)) ?? string.Empty;
+
+            var text = firstLine.TrimEnd();
             return text.Length > 20
                 ? text[..17] + "..."
                 : text;
