@@ -93,8 +93,11 @@ public partial class RadialDialerControl : UserControl
 
         if (Layer == null) return;
 
-        double size = Math.Min(ActualWidth > 0 ? ActualWidth : 380, ActualHeight > 0 ? ActualHeight : 380);
-        if (size <= 0) size = 380;
+        double size = Math.Min(ActualWidth > 0 ? ActualWidth : Width, ActualHeight > 0 ? ActualHeight : Height);
+        if (double.IsNaN(size) || size <= 0) size = 360;
+
+        DialCanvas.Width = size;
+        DialCanvas.Height = size;
 
         double cx = size / 2.0;
         double cy = size / 2.0;
