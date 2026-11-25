@@ -743,8 +743,8 @@
                                 <Grid Grid.Column="0" Margin="0,0,10,0">
                                     <TextBox Text="{Binding WelcomeMessageText, UpdateSourceTrigger=PropertyChanged}"
                                              FontFamily="{StaticResource QuickChatMessageFont}"
-                                             FontSize="20"
-                                             TextBlock.LineHeight="20"
+                                             FontSize="18"
+                                             TextBlock.LineHeight="18"
                                              TextBlock.LineStackingStrategy="BlockLineHeight"
                                              VerticalContentAlignment="Center"
                                              MaxLength="300"
@@ -806,8 +806,8 @@
                                                 <Grid Grid.Column="1" Margin="0,0,10,0">
                                                     <TextBox Text="{Binding MessageText, UpdateSourceTrigger=PropertyChanged}"
                                                              FontFamily="{StaticResource QuickChatMessageFont}"
-                                                             FontSize="20"
-                                                             TextBlock.LineHeight="20"
+                                                             FontSize="18"
+                                                             TextBlock.LineHeight="18"
                                                              TextBlock.LineStackingStrategy="BlockLineHeight"
                                                              VerticalContentAlignment="Center"
                                                              MaxLength="300"
