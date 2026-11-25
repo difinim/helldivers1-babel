@@ -58,10 +58,10 @@
                                           IsInteractive="False"
                                           CenterInstructionText="Tap 5 to cycle&#x0a;Hold 5 to dismiss">
                 <controls:RadialDialerControl.Effect>
-                    <DropShadowEffect BlurRadius="32"
+                    <DropShadowEffect BlurRadius="24"
                                       Direction="270"
-                                      ShadowDepth="6"
-                                      Opacity="0.95"
+                                      ShadowDepth="4"
+                                      Opacity="0.8"
                                       Color="#000000"/>
                 </controls:RadialDialerControl.Effect>
             </controls:RadialDialerControl>
