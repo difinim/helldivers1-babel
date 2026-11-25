@@ -48,10 +48,15 @@
 
 ![Helldivers 1 Babel v akci](screenshots/screenshot.png)
 
+![Rychlý chat](screenshots/quick-chat.png)
+
 - **Taktický Rychlý chat (10 vlastních slotů):** 10 přizpůsobitelných slotů pro předem definované taktické zprávy, přiřazených k uživatelsky konfigurovatelným klávesovým zkratkám (např. Numpad 0–9 nebo vlastní kombinace) pro okamžité vysílání taktických hlášek do multiplayerového herního chatu.
 - **Automatické uvítání v Rychlém chatu:** Automaticky vysílá přizpůsobitelnou uvítací zprávu do herního chatu, když hostujete lobby a připojí se k vám cizí hráč.
 
-![Rychlý chat](screenshots/quick-chat.png)
+![Rychlý chat - Radial Dialer](screenshots/dialer.png)
+
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the overlay, tap again to cycle layers (e.g. 1/5), or hold Numpad 5 to dismiss. Dial any slice with Numpad 1-9 (excluding 5) to broadcast messages.
+
 
 - **Informační překrytí Rychlého chatu na obrazovce:** Zobrazení neaktivujícího plovoucího překrytí na pravé straně obrazovky stisknutím klávesy `Numpad +` (nebo vaší zaznamenané zkratky) pro rychlou kontrolu všech aktivních taktických hlášek a zkratek přímo během hraní. *(Vyžaduje běh hry Helldivers v režimu bezokrajového okna nebo v okně).*
 

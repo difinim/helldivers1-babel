@@ -48,10 +48,15 @@
 
 ![Helldivers 1 Babel en acción](screenshots/screenshot.png)
 
+![Chat Rápido](screenshots/quick-chat.png)
+
 - **Chat Rápido Táctico (10 Ranuras Personalizables):** 10 ranuras de mensajes tácticos predefinidos y configurables, cada una asignada a teclas de acceso rápido (p. ej. teclado numérico 0-9 o combinaciones personalizadas) para transmitir avisos tácticos al instante en el chat multijugador del juego.
+- **Capas de Chat Rápido y Marcador Radial:** Active el sistema de Capas para superar los 10 mensajes clásicos con un marcador radial de 8 sectores. Presione Numpad 5 para abrir, de nuevo para cambiar de capa (ej.: 1/5) o mantenga Numpad 5 para cerrar. Marque cualquier sector con Numpad 1-9 (excepto 5) para transmitir mensajes.
+
+![Chat Rápido - Radial Dialer](screenshots/dialer.png)
+
 - **Mensaje de Bienvenida Automático de Chat Rápido:** Transmite automáticamente un mensaje de bienvenida personalizable al chat del juego cuando eres anfitrión de una sala y se une un jugador invitado.
 
-![Chat Rápido](screenshots/quick-chat.png)
 
 - **Superposición de Referencia de Chat Rápido en Pantalla:** Activa o desactiva una superposición flotante de referencia en el lado derecho de la pantalla con `Numpad +` (o tu atajo configurado) para consultar rápidamente todos los avisos y atajos tácticos activos durante la partida. *(Requiere que Helldivers se ejecute en pantalla completa sin bordes o modo ventana).*
 

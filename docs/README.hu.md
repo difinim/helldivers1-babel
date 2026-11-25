@@ -48,10 +48,15 @@ A **Helldivers 1 Babel** egy nyílt forráskódú, a játékfájlokat nem módos
 
 ![A Helldivers 1 Babel működés közben](screenshots/screenshot.png)
 
+![Gyorscsevegés](screenshots/quick-chat.png)
+
 - **Taktikai gyorscsevegés (10 egyéni hely):** 10 testreszabható, előre definiált taktikai üzenethely, amelyek mindegyike felhasználó által beállítható gyorsbillentyűkhöz van rendelve (pl. Numpad 0-9 vagy egyéni kombinációk), hogy azonnal taktikai parancsokat közvetíthessen a többjátékos csevegésbe.
 - **Automatikus üdvözlő üzenet:** Automatikusan kiküld egy testreszabható üdvözlő üzenetet a játékbeli csevegésbe, amikor szobát hosztol, és egy vendégjátékos csatlakozik.
 
-![Gyorscsevegés](screenshots/quick-chat.png)
+![Gyorscsevegés - Radial Dialer](screenshots/dialer.png)
+
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the overlay, tap again to cycle layers (e.g. 1/5), or hold Numpad 5 to dismiss. Dial any slice with Numpad 1-9 (excluding 5) to broadcast messages.
+
 
 - **Képernyőn megjelenő taktikai gyorscsevegési fedvény:** Kapcsolja be vagy ki az ablakfókuszt el nem vevő lebegő fedvényt a képernyő jobb oldalán a `Numpad +` billentyűvel (vagy az Ön által rögzített billentyűkombinációval), hogy játék közben gyorsan áttekinthesse az összes aktív taktikai hívást és billentyűparancsot. *(Ehhez a Helldiversnek keret nélküli teljes képernyős vagy ablakos módban kell futnia).*
 

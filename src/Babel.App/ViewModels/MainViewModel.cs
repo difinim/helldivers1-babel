@@ -101,6 +101,7 @@ public class MainViewModel : INotifyPropertyChanged
     public string AppVersion => $"v{System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.0.0"}";
 
     public NamedPipeServer PipeServer { get; }
+    public OutgoingMessageQueue OutgoingQueue { get; }
     public TranslationEngine TranslationEngine { get; }
     public MacroService MacroService { get; }
     public WelcomeMessageService WelcomeMessageService { get; }
@@ -113,6 +114,21 @@ public class MainViewModel : INotifyPropertyChanged
     public ObservableCollection<TranslationLogEntry> History { get; } = new();
     public ICollectionView HistoryView { get; }
     public ObservableCollection<MacroSlotViewModel> Macros { get; } = new();
+    public ObservableCollection<QuickChatLayer> QuickChatLayers { get; } = new();
+
+    private QuickChatLayer? _selectedLayer;
+    public QuickChatLayer? SelectedLayer
+    {
+        get => _selectedLayer;
+        set
+        {
+            if (_selectedLayer != value)
+            {
+                _selectedLayer = value;
+                OnPropertyChanged();
+            }
+        }
+    }
     public ObservableCollection<TranslationTone> AvailableTranslationTones { get; } = new([
         TranslationTone.Casual,
         TranslationTone.Normal
@@ -670,6 +686,81 @@ public class MainViewModel : INotifyPropertyChanged
         }
     }
 
+    public bool QuickChatUseLayers
+    {
+        get => _config.QuickChatUseLayers;
+        set
+        {
+            if (_config.QuickChatUseLayers != value)
+            {
+                _config.QuickChatUseLayers = value;
+                OnPropertyChanged();
+                SaveConfig();
+            }
+        }
+    }
+
+    public string RadialDialerShortcut
+    {
+        get => _config.RadialDialerShortcut;
+        set
+        {
+            if (_config.RadialDialerShortcut != value)
+            {
+                _config.RadialDialerShortcut = value;
+                OnPropertyChanged();
+                SaveConfig();
+            }
+        }
+    }
+
+    public int RadialDialerOpacityPercent
+    {
+        get => _config.RadialDialerOpacityPercent;
+        set
+        {
+            int clamped = Math.Clamp(value, 1, 100);
+            if (_config.RadialDialerOpacityPercent != clamped)
+            {
+                _config.RadialDialerOpacityPercent = clamped;
+                RadialDialerOverlayService.BackgroundOpacityPercent = clamped;
+                OnPropertyChanged();
+                SaveConfig();
+            }
+        }
+    }
+
+    public double RadialDialerAutoDismissSeconds
+    {
+        get => _config.RadialDialerAutoDismissSeconds;
+        set
+        {
+            double clamped = Math.Clamp(value, 0.0, 10.0);
+            if (Math.Abs(_config.RadialDialerAutoDismissSeconds - clamped) > 0.01)
+            {
+                _config.RadialDialerAutoDismissSeconds = clamped;
+                RadialDialerOverlayService.AutoDismissSeconds = clamped;
+                OnPropertyChanged();
+                SaveConfig();
+            }
+        }
+    }
+
+    public bool RadialDialerResetOnDismiss
+    {
+        get => _config.RadialDialerResetOnDismiss;
+        set
+        {
+            if (_config.RadialDialerResetOnDismiss != value)
+            {
+                _config.RadialDialerResetOnDismiss = value;
+                RadialDialerOverlayService.ResetOnDismiss = value;
+                OnPropertyChanged();
+                SaveConfig();
+            }
+        }
+    }
+
     public bool DebugLoggingEnabled
     {
         get => _config.DebugLoggingEnabled;
@@ -719,6 +810,7 @@ public class MainViewModel : INotifyPropertyChanged
                 double scale = _config.OverlayScaleFactor;
                 ToastNotificationService.UpdateScale(scale);
                 QuickChatOverlayService.UpdateScale(scale);
+                RadialDialerOverlayService.UpdateScale(scale);
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(OverlayScaleDisplay));
                 SaveConfig();
@@ -856,6 +948,8 @@ public class MainViewModel : INotifyPropertyChanged
                 _config.QuickChatOverlayPosition = value;
                 QuickChatOverlayService.CurrentPosition = value;
                 QuickChatOverlayService.UpdatePosition(value, TargetDisplay);
+                RadialDialerOverlayService.CurrentPosition = value;
+                RadialDialerOverlayService.UpdatePosition(value, TargetDisplay);
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(QuickChatOverlayPositionDisplay));
                 SaveConfig();
@@ -975,6 +1069,14 @@ public class MainViewModel : INotifyPropertyChanged
         QuickChatOverlayService.CurrentPosition = _config.QuickChatOverlayPosition;
         QuickChatOverlayService.TargetDisplay = _config.TargetDisplay;
         QuickChatOverlayService.GetGameWindowHandle = () => _currentGameProcess?.MainWindowHandle;
+
+        RadialDialerOverlayService.ScaleFactor = _config.OverlayScaleFactor;
+        RadialDialerOverlayService.CurrentPosition = _config.QuickChatOverlayPosition;
+        RadialDialerOverlayService.TargetDisplay = _config.TargetDisplay;
+        RadialDialerOverlayService.GetGameWindowHandle = () => _currentGameProcess?.MainWindowHandle;
+        RadialDialerOverlayService.BackgroundOpacityPercent = _config.RadialDialerOpacityPercent;
+        RadialDialerOverlayService.AutoDismissSeconds = _config.RadialDialerAutoDismissSeconds;
+        RadialDialerOverlayService.ResetOnDismiss = _config.RadialDialerResetOnDismiss;
         BabelLog.Info("MainViewModel", "Helldivers 1 Babel initializing...");
 
         Action<string> appLogger = msg =>
@@ -1001,20 +1103,23 @@ public class MainViewModel : INotifyPropertyChanged
             History.Add(entry);
         }
 
-        TranslationEngine = new TranslationEngine(PipeServer, _config, null, id => ProviderFactory.GetProvider(id));
+        OutgoingQueue = new OutgoingMessageQueue(PipeServer);
+        TranslationEngine = new TranslationEngine(PipeServer, _config, null, id => ProviderFactory.GetProvider(id), OutgoingQueue);
         MacroService = new MacroService(
             PipeServer,
             _config,
             () => IsPaused,
             msg => TranslationEngine?.RegisterRecentBroadcast(msg),
-            () => TranslationEngine?.LocalPlayerIndex ?? 1);
+            () => TranslationEngine?.LocalPlayerIndex ?? 1,
+            OutgoingQueue);
         WelcomeMessageService = new WelcomeMessageService(
             PipeServer,
             _config,
             () => IsPaused || IsQuickChatPaused,
             msg => TranslationEngine?.RegisterRecentBroadcast(msg),
             null,
-            () => TranslationEngine?.LocalPlayerIndex ?? 1);
+            () => TranslationEngine?.LocalPlayerIndex ?? 1,
+            OutgoingQueue);
 
         ProcessMonitor = new ProcessMonitorService("helldivers", TimeSpan.FromMilliseconds(1500), appLogger);
         InjectorService = new InjectorService(appLogger);
@@ -1031,6 +1136,19 @@ public class MainViewModel : INotifyPropertyChanged
             });
         }
         UpdateMacroSeparators();
+
+        // Populate quick chat layers
+        if (_config.QuickChatLayers == null || _config.QuickChatLayers.Count == 0)
+        {
+            _config.QuickChatLayers = BabelConfig.CreateDefaultLayers();
+        }
+        foreach (var layer in _config.QuickChatLayers)
+        {
+            layer.EnsureAllSlicesExist();
+            QuickChatLayers.Add(layer);
+        }
+        _selectedLayer = QuickChatLayers.FirstOrDefault();
+        RadialDialerOverlayService.SetLayers(_config.QuickChatLayers);
 
         // Hook engine events
         TranslationEngine.MessageTranslated += OnMessageTranslated;
@@ -1085,6 +1203,12 @@ public class MainViewModel : INotifyPropertyChanged
         try
         {
             ProcessMonitor.Dispose();
+        }
+        catch { }
+
+        try
+        {
+            OutgoingQueue?.Dispose();
         }
         catch { }
 
@@ -1430,6 +1554,12 @@ public class MainViewModel : INotifyPropertyChanged
             _config.QuickChatMacros[i].MessageText = Macros[i].MessageText;
             _config.QuickChatMacros[i].IsEnabled = Macros[i].IsEnabled;
         }
+
+        _config.QuickChatLayers = QuickChatLayers.ToList();
+        RadialDialerOverlayService.SetLayers(_config.QuickChatLayers);
+        RadialDialerOverlayService.BackgroundOpacityPercent = _config.RadialDialerOpacityPercent;
+        RadialDialerOverlayService.AutoDismissSeconds = _config.RadialDialerAutoDismissSeconds;
+        RadialDialerOverlayService.ResetOnDismiss = _config.RadialDialerResetOnDismiss;
     }
 
     public void SaveConfig()
@@ -1442,25 +1572,78 @@ public class MainViewModel : INotifyPropertyChanged
     public string ExportQuickChatMessagesJson()
     {
         SyncMacrosToConfig();
+        if (QuickChatUseLayers)
+        {
+            return QuickChatJsonHelper.ExportLayers(QuickChatLayers);
+        }
         return QuickChatJsonHelper.ExportMessages(Macros.Select(m => m.MessageText));
     }
 
     public int ImportQuickChatMessagesJson(string json)
     {
-        var importedMessages = QuickChatJsonHelper.ParseMessages(json);
-        if (importedMessages.Count == 0)
+        if (QuickChatUseLayers)
         {
-            throw new InvalidOperationException("The JSON file does not contain any valid quick chat messages.");
+            var importedLayers = QuickChatJsonHelper.ParseLayers(json);
+            if (importedLayers.Count == 0)
+            {
+                throw new InvalidOperationException("The JSON file does not contain any valid quick chat layers or messages.");
+            }
+
+            QuickChatLayers.Clear();
+            foreach (var l in importedLayers)
+            {
+                l.EnsureAllSlicesExist();
+                QuickChatLayers.Add(l);
+            }
+            SelectedLayer = QuickChatLayers.FirstOrDefault();
+            SaveConfig();
+            return QuickChatLayers.Count;
+        }
+        else
+        {
+            var importedMessages = QuickChatJsonHelper.ParseMessages(json);
+            if (importedMessages.Count == 0)
+            {
+                throw new InvalidOperationException("The JSON file does not contain any valid quick chat messages.");
+            }
+
+            int count = Math.Min(Macros.Count, importedMessages.Count);
+            for (int i = 0; i < count; i++)
+            {
+                Macros[i].MessageText = importedMessages[i];
+            }
+
+            SaveConfig();
+            return count;
+        }
+    }
+
+    public void ToggleRadialDialerOverlay()
+    {
+        SyncMacrosToConfig();
+        RadialDialerOverlayService.ShowOrNextLayer(_config.QuickChatLayers);
+    }
+
+    public async Task ExecuteRadialSliceAsync(RadialSliceDirection direction)
+    {
+        if (MacroService.IsPaused)
+        {
+            BabelLog.Info("MainViewModel", $"ExecuteRadialSliceAsync({direction}) ignored because MacroService is paused.");
+            return;
         }
 
-        int count = Math.Min(Macros.Count, importedMessages.Count);
-        for (int i = 0; i < count; i++)
+        var activeLayer = RadialDialerOverlayService.CurrentLayer ?? SelectedLayer;
+        if (activeLayer == null) return;
+
+        var slice = activeLayer.GetSlice(direction);
+        if (string.IsNullOrWhiteSpace(slice.MessageText))
         {
-            Macros[i].MessageText = importedMessages[i];
+            BabelLog.Info("MainViewModel", $"ExecuteRadialSliceAsync: Slice {direction} in layer '{activeLayer.Name}' has no message text.");
+            return;
         }
 
-        SaveConfig();
-        return count;
+        await MacroService.ExecuteChatMessageAsync(slice.MessageText);
+        RadialDialerOverlayService.StartAutoDismiss();
     }
 
     public void ResetSettingsToDefaults(bool preserveApiKeys = true)
@@ -1490,6 +1673,7 @@ public class MainViewModel : INotifyPropertyChanged
         ToggleTranslationHotkey = defaults.ToggleTranslationHotkey;
         ToggleQuickChatHotkey = defaults.ToggleQuickChatHotkey;
         QuickChatOverlayHotkey = defaults.QuickChatOverlayHotkey;
+        RadialDialerShortcut = defaults.RadialDialerShortcut;
 
         // Settings > Display
         ShowToastOverlay = defaults.ShowToastOverlay;
@@ -1497,6 +1681,10 @@ public class MainViewModel : INotifyPropertyChanged
         QuickChatOverlayPosition = defaults.QuickChatOverlayPosition;
         OverlayScalePercent = defaults.OverlayScalePercent;
         TargetDisplay = defaults.TargetDisplay;
+        RadialDialerOpacityPercent = defaults.RadialDialerOpacityPercent;
+        RadialDialerAutoDismissSeconds = defaults.RadialDialerAutoDismissSeconds;
+        RadialDialerResetOnDismiss = defaults.RadialDialerResetOnDismiss;
+        QuickChatUseLayers = defaults.QuickChatUseLayers;
 
         // Settings > AI Provider
         GeminiModel = defaults.ProviderModels.GetValueOrDefault("Gemini", "gemini-flash-lite-latest");

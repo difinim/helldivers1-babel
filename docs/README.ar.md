@@ -48,10 +48,15 @@
 
 ![Helldivers 1 Babel أثناء العمل](screenshots/screenshot.png)
 
+![المحادثة السريعة](screenshots/quick-chat.png)
+
 - **محادثة تكتيكية سريعة (10 خانات مخصصة):** 10 خانات لرسائل تكتيكية محددة مسبقاً وقابلة للتخصيص، كل منها مربوط بمفاتيح اختصار قابلة للتعديل (مثل Numpad 0-9 أو اختصارات مخصصة) لبث النداءات التكتيكية فوراً في محادثة اللعب الجماعي.
 - **رسالة ترحيب تلقائية للمحادثة السريعة:** بث رسالة ترحيب مخصصة تلقائياً في محادثة اللعبة عند استضافة غرفة وانضمام لاعب جديد.
 
-![المحادثة السريعة](screenshots/quick-chat.png)
+![المحادثة السريعة - Radial Dialer](screenshots/dialer.png)
+
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the overlay, tap again to cycle layers (e.g. 1/5), or hold Numpad 5 to dismiss. Dial any slice with Numpad 1-9 (excluding 5) to broadcast messages.
+
 
 - **شاشة عرض تكتيكية منبثقة للمحادثة السريعة:** قم بتبديل نافذة مرجعية عائمة غير مفعلة على الجانب الأيمن من الشاشة بالضغط على `Numpad +` (أو اختصارك المسجل) لمعاينة جميع النداءات والاختصارات التكتيكية النشطة أثناء اللعب. *(يتطلب تشغيل Helldivers في وضع ملء الشاشة بدون حواف Borderless Fullscreen أو وضع النافذة Windowed)*.
 

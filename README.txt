@@ -82,6 +82,13 @@ If not already installed on your PC, download and install it before running:
     that broadcast into chat without opening the chat box, with seamless
     in-game key pass-through.
 
+  * QUICK CHAT LAYERS & RADIAL DIALER OVERLAY
+    Opt-in to the Layers system in the Quick Chat tab to access an 8-slice
+    directional dialer overlay, expanding far beyond the classic 10 slots.
+    Tap Numpad 5 to open, tap again to cycle layers (e.g., 1/5), or hold
+    Numpad 5 to dismiss. Dial any slice with Numpad 1-9 (excluding 5) to broadcast
+    messages.
+
   * TACTICAL QUICK CHAT REFERENCE OVERLAY (Numpad +)
     Press Numpad + (or your configured shortcut) anytime to toggle an on-screen
     reference overlay listing active tactical callouts and their bound shortcuts.

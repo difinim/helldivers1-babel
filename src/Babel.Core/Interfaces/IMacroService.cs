@@ -9,6 +9,7 @@ public interface IMacroService
     void TogglePause();
     void UpdateMacros(IEnumerable<QuickChatMacro> macros);
     Task ExecuteMacroAsync(int slotId);
+    Task ExecuteChatMessageAsync(string messageText);
     event Action<int, string>? MacroExecuted;
     event Action<bool>? StateChanged;
 }

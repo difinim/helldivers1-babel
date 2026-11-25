@@ -1,0 +1,1 @@
+Changes in the `README.md` should be always synced with the localized versions in `docs`

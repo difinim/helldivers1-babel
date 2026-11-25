@@ -1,0 +1,92 @@
+<Window x:Class="Babel.App.Views.LayerEditDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Edit Layer"
+        Icon="../Assets/hb.ico"
+        Height="310" Width="420"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="#15171E"
+        Foreground="#ECEFF4"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#222630"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#3B4252"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="16,6"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#383E4C"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#FFE600"/>
+                                <Setter Property="Foreground" Value="#FFE600"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#1A1D24"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#3B4252"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="CaretBrush" Value="#FFE600"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Layer Name -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="{DynamicResource LayerEdit_Name}" Foreground="#A0A5B5" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <TextBox x:Name="LayerNameTextBox" MaxLength="30"/>
+        </StackPanel>
+
+        <!-- Layer Color -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,16">
+            <TextBlock Text="{DynamicResource LayerEdit_Color}" Foreground="#A0A5B5" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <!-- 4 Player Palette Swatches -->
+                <Button x:Name="SwatchGold" Width="36" Height="36" Margin="0,0,8,0" Background="#FFC800" BorderBrush="#FFFFFF" BorderThickness="1" Click="OnSwatchClicked" ToolTip="P1 Gold (#FFC800)"/>
+                <Button x:Name="SwatchBlue" Width="36" Height="36" Margin="0,0,8,0" Background="#50A0FF" BorderBrush="#FFFFFF" BorderThickness="1" Click="OnSwatchClicked" ToolTip="P2 Blue (#50A0FF)"/>
+                <Button x:Name="SwatchPurple" Width="36" Height="36" Margin="0,0,8,0" Background="#B450FF" BorderBrush="#FFFFFF" BorderThickness="1" Click="OnSwatchClicked" ToolTip="P3 Purple (#B450FF)"/>
+                <Button x:Name="SwatchCyan" Width="36" Height="36" Margin="0,0,16,0" Background="#50FFDC" BorderBrush="#FFFFFF" BorderThickness="1" Click="OnSwatchClicked" ToolTip="P4 Cyan (#50FFDC)"/>
+
+                <!-- Custom Hex & Live Preview -->
+                <Border x:Name="ColorPreviewBox" Width="36" Height="36" CornerRadius="4" BorderBrush="#3B4252" BorderThickness="1" Margin="0,0,8,0"/>
+                <TextBox x:Name="ColorHexTextBox" Width="100" VerticalAlignment="Center" TextChanged="OnColorHexChanged" MaxLength="7"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Action Buttons -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="{DynamicResource LayerEdit_Cancel}" Click="OnCancelClicked" Margin="0,0,10,0"/>
+            <Button Content="{DynamicResource LayerEdit_Confirm}" Click="OnConfirmClicked" Background="#283A2E" BorderBrush="#00E676" Foreground="#00E676"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -48,10 +48,15 @@
 
 ![Helldivers 1 Babel beraksi](screenshots/screenshot.png)
 
+![Obrolan Cepat](screenshots/quick-chat.png)
+
 - **Obrolan Cepat Taktis (10 Slot Kustom):** 10 slot pesan taktis pratetap yang dapat disesuaikan, masing-masing terikat ke tombol pintas yang dapat dikonfigurasi pengguna (misalnya Numpad 0-9 atau kombinasi kustom) untuk mengirimkan pesan taktis secara instan ke obrolan multipemain dalam game.
 - **Pesan Obrolan Cepat Sambutan Otomatis:** Secara otomatis menyiarkan pesan sambutan yang dapat disesuaikan ke obrolan dalam game saat Anda menjadi host lobi dan ada pemain tamu yang bergabung.
 
-![Obrolan Cepat](screenshots/quick-chat.png)
+![Obrolan Cepat - Radial Dialer](screenshots/dialer.png)
+
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the overlay, tap again to cycle layers (e.g. 1/5), or hold Numpad 5 to dismiss. Dial any slice with Numpad 1-9 (excluding 5) to broadcast messages.
+
 
 - **Hamparan Referensi Obrolan Cepat di Layar:** Alihkan hamparan referensi mengambang non-intrusif di sisi kanan layar dengan `Numpad +` (atau pintasan yang Anda rekam) untuk memeriksa dengan cepat semua perintah taktis dan pintasan aktif saat bermain game. *(Memerlukan Helldivers berjalan dalam mode Borderless Fullscreen atau Windowed).*
 

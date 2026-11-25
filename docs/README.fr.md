@@ -48,10 +48,15 @@
 
 ![Helldivers 1 Babel en action](screenshots/screenshot.png)
 
+![Chat Rapide](screenshots/quick-chat.png)
+
 - **Chat Rapide tactique (10 emplacements personnalisables) :** 10 emplacements de messages tactiques prédéfinis et configurables, chacun lié à un raccourci clavier (ex. pavé numérique 0-9 ou combinaisons personnalisées) pour transmettre instantanément des signaux tactiques dans le chat multijoueur en jeu.
 - **Message de bienvenue automatique du Chat Rapide :** Diffuse automatiquement un message de bienvenue personnalisable dans le chat du jeu lorsque vous hébergez une partie et qu'un joueur invité la rejoint.
 
-![Chat Rapide](screenshots/quick-chat.png)
+![Chat Rapide - Radial Dialer](screenshots/dialer.png)
+
+- **Calques de Chat Rapide et Sélecteur Radial :** Optez pour le système de Calques afin de dépasser les 10 messages rapides avec un sélecteur radial directionnel à 8 tranches. Appuyez sur Numpad 5 pour ouvrir, appuyez à nouveau pour changer de calque (ex. 1/5), ou maintenez Numpad 5 pour fermer. Composez avec Numpad 1-9 (sauf 5) pour diffuser des messages.
+
 
 - **Overlay de référence du Chat Rapide à l'écran :** Affichez ou masquez un overlay flottant de référence qui ne vole pas le focus sur le côté droit de l'écran avec `Numpad +` (ou votre raccourci enregistré) pour consulter rapidement tous vos raccourcis et signaux tactiques actifs en cours de partie. *(Nécessite que Helldivers soit exécuté en mode Plein écran fenêtré sans bordure ou en mode Fenêtré).*
 

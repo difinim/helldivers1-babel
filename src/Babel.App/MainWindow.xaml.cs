@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using Babel.App.Services;
 using Babel.App.ViewModels;
+using Babel.App.Views;
 using Babel.Core.Models;
 using Babel.Core.Services;
 using Babel.Core.Utilities;
@@ -120,6 +121,32 @@ public partial class MainWindow : Window
             });
         };
 
+        _hotkeyService.UseLayers = _viewModel.QuickChatUseLayers;
+        _hotkeyService.RegisterRadialDialerHotkey(_viewModel.RadialDialerShortcut);
+
+        _hotkeyService.RadialDialerOpenRequested += () =>
+        {
+            Dispatcher.Invoke(() => RadialDialerOverlayService.ShowOrNextLayer(_viewModel.QuickChatLayers));
+        };
+
+        _hotkeyService.RadialDialerCycleRequested += () =>
+        {
+            Dispatcher.Invoke(() => RadialDialerOverlayService.CycleNextLayer());
+        };
+
+        _hotkeyService.RadialDialerDismissRequested += () =>
+        {
+            Dispatcher.Invoke(() => RadialDialerOverlayService.Dismiss());
+        };
+
+        _hotkeyService.RadialSliceTriggered += dir =>
+        {
+            Dispatcher.Invoke(async () =>
+            {
+                await _viewModel.ExecuteRadialSliceAsync(dir);
+            });
+        };
+
         // Track column width changes dynamically
         foreach (var col in HistoryDataGrid.Columns)
         {
@@ -193,6 +220,7 @@ public partial class MainWindow : Window
 
         ToastNotificationService.CloseCurrent();
         QuickChatOverlayService.Hide();
+        RadialDialerOverlayService.Dismiss();
 
         _updateCoordinator?.Dispose();
         _viewModel.StopServices();
@@ -625,15 +653,94 @@ public partial class MainWindow : Window
     private void OnSaveMacrosClicked(object sender, RoutedEventArgs e)
     {
         _viewModel.SaveConfig();
-        _hotkeyService?.RegisterMacroHotkeys(_viewModel.Config.QuickChatMacros);
-        _hotkeyService?.RegisterQuickChatOverlayHotkey(_viewModel.QuickChatOverlayHotkey);
-        _hotkeyService?.RegisterToggleQuickChatHotkey(_viewModel.ToggleQuickChatHotkey);
+        if (_hotkeyService != null)
+        {
+            _hotkeyService.UseLayers = _viewModel.QuickChatUseLayers;
+            _hotkeyService.RegisterMacroHotkeys(_viewModel.Config.QuickChatMacros);
+            _hotkeyService.RegisterQuickChatOverlayHotkey(_viewModel.QuickChatOverlayHotkey);
+            _hotkeyService.RegisterToggleQuickChatHotkey(_viewModel.ToggleQuickChatHotkey);
+            _hotkeyService.RegisterRadialDialerHotkey(_viewModel.RadialDialerShortcut);
+        }
         MessageBox.Show(this, LocalizationService.Instance.GetString("Msg_QcSaved"), "Babel", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private void OnTestQuickChatOverlayClicked(object sender, RoutedEventArgs e)
     {
         _viewModel.ToggleQuickChatOverlay();
+    }
+
+    private void OnTestRadialDialerOverlayClicked(object sender, RoutedEventArgs e)
+    {
+        _viewModel.ToggleRadialDialerOverlay();
+    }
+
+    private void OnEditLayerClicked(object sender, RoutedEventArgs e)
+    {
+        if (_viewModel.SelectedLayer == null) return;
+        var dlg = new LayerEditDialog(_viewModel.SelectedLayer.Name, _viewModel.SelectedLayer.Color, isNew: false)
+        {
+            Owner = this
+        };
+        if (dlg.ShowDialog() == true)
+        {
+            _viewModel.SelectedLayer.Name = dlg.LayerName;
+            _viewModel.SelectedLayer.Color = dlg.LayerColor;
+            _viewModel.SaveConfig();
+            MainRadialDialer?.Redraw();
+        }
+    }
+
+    private void OnAddLayerClicked(object sender, RoutedEventArgs e)
+    {
+        int nextIndex = _viewModel.QuickChatLayers.Count + 1;
+        string suggestedColor = QuickChatLayer.GetPaletteColorForIndex(nextIndex);
+        var dlg = new LayerEditDialog($"Layer {nextIndex}", suggestedColor, isNew: true)
+        {
+            Owner = this
+        };
+        if (dlg.ShowDialog() == true)
+        {
+            var layer = new QuickChatLayer(dlg.LayerName, dlg.LayerColor);
+            _viewModel.QuickChatLayers.Add(layer);
+            _viewModel.SelectedLayer = layer;
+            _viewModel.SaveConfig();
+            MainRadialDialer?.Redraw();
+        }
+    }
+
+    private void OnReorderLayersClicked(object sender, RoutedEventArgs e)
+    {
+        var dlg = new LayerReorderDialog(_viewModel.QuickChatLayers)
+        {
+            Owner = this
+        };
+        if (dlg.ShowDialog() == true)
+        {
+            var reordered = dlg.ResultLayers;
+            _viewModel.QuickChatLayers.Clear();
+            foreach (var l in reordered)
+            {
+                _viewModel.QuickChatLayers.Add(l);
+            }
+            _viewModel.SelectedLayer = _viewModel.QuickChatLayers.FirstOrDefault();
+            _viewModel.SaveConfig();
+            MainRadialDialer?.Redraw();
+        }
+    }
+
+    private void OnSliceClicked(RadialSlice slice)
+    {
+        var dlg = new SliceEditDialog(slice)
+        {
+            Owner = this
+        };
+        if (dlg.ShowDialog() == true)
+        {
+            slice.SliceName = dlg.SliceName;
+            slice.MessageText = dlg.MessageText;
+            _viewModel.SaveConfig();
+            MainRadialDialer?.Redraw();
+        }
     }
 
     private void OnGeminiPasswordChanged(object sender, RoutedEventArgs e)

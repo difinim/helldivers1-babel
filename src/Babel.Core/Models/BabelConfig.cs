@@ -190,6 +190,56 @@ public class BabelConfig
     public List<QuickChatMacro> QuickChatMacros { get; set; } = CreateDefaultMacros();
 
     /// <summary>
+    /// Whether the user has opted in to the radial dialer Layers system instead of classic 10 slots.
+    /// </summary>
+    public bool QuickChatUseLayers { get; set; } = false;
+
+    /// <summary>
+    /// Master toggle/cycle/dismiss shortcut for the radial dialer overlay (default "NumPad5").
+    /// </summary>
+    public string RadialDialerShortcut { get; set; } = "NumPad5";
+
+    private int _radialDialerOpacityPercent = 30;
+
+    /// <summary>
+    /// Background opacity percentage for the radial dialer overlay (1% to 100%). Default is 30%.
+    /// </summary>
+    public int RadialDialerOpacityPercent
+    {
+        get => _radialDialerOpacityPercent;
+        set => _radialDialerOpacityPercent = Math.Clamp(value, 1, 100);
+    }
+
+    private double _radialDialerAutoDismissSeconds = 1.5;
+
+    /// <summary>
+    /// Time window before auto-dismissing the radial dialer overlay after dialing a slice (0.0s to 10.0s). Default is 1.5s.
+    /// </summary>
+    public double RadialDialerAutoDismissSeconds
+    {
+        get => _radialDialerAutoDismissSeconds;
+        set => _radialDialerAutoDismissSeconds = Math.Clamp(value, 0.0, 10.0);
+    }
+
+    /// <summary>
+    /// Whether to reset the active layer back to the first layer when the radial dialer overlay is dismissed. Default is true.
+    /// </summary>
+    public bool RadialDialerResetOnDismiss { get; set; } = true;
+
+    /// <summary>
+    /// Configured quick chat layers.
+    /// </summary>
+    public List<QuickChatLayer> QuickChatLayers { get; set; } = CreateDefaultLayers();
+
+    public static List<QuickChatLayer> CreateDefaultLayers()
+    {
+        return new List<QuickChatLayer>
+        {
+            QuickChatLayer.CreateDefaultLayer(1)
+        };
+    }
+
+    /// <summary>
     /// Whether to automatically send a tactical welcome quick chat message when the user is host and a guest player joins.
     /// </summary>
     public bool WelcomeMessageEnabled { get; set; } = true;

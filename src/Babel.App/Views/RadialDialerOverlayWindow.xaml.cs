@@ -1,0 +1,157 @@
+using System;
+using System.Windows;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
+using Babel.App.Services;
+using Babel.Core.Models;
+
+namespace Babel.App.Views;
+
+public partial class RadialDialerOverlayWindow : Window
+{
+    private bool _isClosing;
+
+    public bool IsShowing => IsVisible && !_isClosing;
+    public OverlayPosition Position { get; set; } = OverlayPosition.MiddleRight;
+    public Rect? TargetWorkArea { get; set; }
+
+    public RadialDialerOverlayWindow(double scale = 1.0, OverlayPosition position = OverlayPosition.MiddleRight, Rect? targetWorkArea = null)
+    {
+        InitializeComponent();
+        Position = position;
+        TargetWorkArea = targetWorkArea;
+        SetScale(scale);
+    }
+
+    public void SetScale(double scale)
+    {
+        if (OverlayScaleTransform != null)
+        {
+            OverlayScaleTransform.ScaleX = scale;
+            OverlayScaleTransform.ScaleY = scale;
+            PositionWindow();
+        }
+    }
+
+    public void SetPosition(OverlayPosition position, Rect? workArea = null)
+    {
+        Position = position;
+        if (workArea.HasValue) TargetWorkArea = workArea.Value;
+        PositionWindow();
+    }
+
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+
+        var hwnd = new WindowInteropHelper(this).Handle;
+        int exStyle = NativeWindowMethods.GetWindowLong(hwnd, NativeWindowMethods.GWL_EXSTYLE);
+        NativeWindowMethods.SetWindowLong(
+            hwnd,
+            NativeWindowMethods.GWL_EXSTYLE,
+            exStyle | NativeWindowMethods.WS_EX_NOACTIVATE | NativeWindowMethods.WS_EX_TOOLWINDOW | NativeWindowMethods.WS_EX_TOPMOST);
+    }
+
+    public void UpdateLayer(QuickChatLayer layer, int currentIndex, int totalCount, int opacityPercent)
+    {
+        LayerNameText.Text = layer.Name;
+        PageCounterText.Text = $"{currentIndex}/{totalCount}";
+
+        Color layerColor = Color.FromRgb(255, 200, 0);
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(layer.Color))
+            {
+                var hex = layer.Color.StartsWith('#') ? layer.Color : "#" + layer.Color;
+                layerColor = (Color)ColorConverter.ConvertFromString(hex);
+            }
+        }
+        catch { }
+
+        LayerColorDot.Background = new SolidColorBrush(layerColor);
+        OverlayBorder.BorderBrush = new SolidColorBrush(Color.FromArgb(140, layerColor.R, layerColor.G, layerColor.B));
+
+        // Background opacity range: 1% to 100%
+        double opacityFactor = Math.Clamp(opacityPercent / 100.0, 0.01, 1.0);
+        byte bgAlpha = (byte)(255 * opacityFactor);
+        OverlayBorder.Background = new SolidColorBrush(Color.FromArgb(bgAlpha, 16, 19, 24));
+
+        DialerControl.BackgroundOpacity = opacityFactor;
+        DialerControl.Layer = layer;
+        DialerControl.Redraw();
+
+        PositionWindow();
+        PlayFadeIn();
+    }
+
+    private void PositionWindow()
+    {
+        UpdateLayout();
+        var workArea = TargetWorkArea ?? SystemParameters.WorkArea;
+        const double marginX = 20;
+        const double marginY = 24;
+
+        double x = Position switch
+        {
+            OverlayPosition.TopLeft or OverlayPosition.MiddleLeft or OverlayPosition.BottomLeft =>
+                workArea.Left + marginX,
+            OverlayPosition.TopCenter or OverlayPosition.Center or OverlayPosition.BottomCenter =>
+                workArea.Left + (workArea.Width - ActualWidth) / 2.0,
+            _ => // TopRight, MiddleRight, BottomRight
+                workArea.Right - ActualWidth - marginX
+        };
+
+        double y = Position switch
+        {
+            OverlayPosition.TopLeft or OverlayPosition.TopCenter or OverlayPosition.TopRight =>
+                workArea.Top + marginY,
+            OverlayPosition.MiddleLeft or OverlayPosition.Center or OverlayPosition.MiddleRight =>
+                workArea.Top + (workArea.Height - ActualHeight) / 2.0,
+            _ => // BottomLeft, BottomCenter, BottomRight
+                workArea.Bottom - ActualHeight - marginY
+        };
+
+        Left = Math.Clamp(x, workArea.Left, Math.Max(workArea.Left, workArea.Right - ActualWidth));
+        Top = Math.Clamp(y, workArea.Top, Math.Max(workArea.Top, workArea.Bottom - ActualHeight));
+    }
+
+    private void PlayFadeIn()
+    {
+        _isClosing = false;
+        if (Resources["FadeInStoryboard"] is Storyboard sb)
+        {
+            sb.Begin(this);
+        }
+        else
+        {
+            Opacity = 1.0;
+        }
+    }
+
+    public void Dismiss(Action? onClosed = null)
+    {
+        if (_isClosing) return;
+        _isClosing = true;
+
+        if (Resources["FadeOutStoryboard"] is Storyboard sb)
+        {
+            EventHandler? handler = null;
+            handler = (s, e) =>
+            {
+                sb.Completed -= handler;
+                Hide();
+                _isClosing = false;
+                onClosed?.Invoke();
+            };
+            sb.Completed += handler;
+            sb.Begin(this);
+        }
+        else
+        {
+            Hide();
+            _isClosing = false;
+            onClosed?.Invoke();
+        }
+    }
+}

@@ -48,10 +48,15 @@
 
 ![Το Helldivers 1 Babel σε δράση](screenshots/screenshot.png)
 
+![Γρήγορη Συνομιλία](screenshots/quick-chat.png)
+
 - **Τακτική Γρήγορη Συνομιλία (10 Προσαρμόσιμες Θέσεις):** 10 προσαρμόσιμες, προκαθορισμένες θέσεις τακτικών μηνυμάτων, καθεμία αντιστοιχισμένη σε διαμορφώσιμες από τον χρήστη συντομεύσεις πληκτρολογίου (π.χ. Numpad 0-9 ή προσαρμοσμένους συνδυασμούς), για άμεση μετάδοση τακτικών αναφορών στη συνομιλία πολλών παικτών του παιχνιδιού.
 - **Μήνυμα Αυτόματου Καλωσορίσματος:** Μεταδίδει αυτόματα ένα προσαρμόσιμο μήνυμα καλωσορίσματος στη συνομιλία του παιχνιδιού όταν φιλοξενείτε ένα lobby και συνδέεται ένας νέος παίκτης.
 
-![Γρήγορη Συνομιλία](screenshots/quick-chat.png)
+![Γρήγορη Συνομιλία - Radial Dialer](screenshots/dialer.png)
+
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the overlay, tap again to cycle layers (e.g. 1/5), or hold Numpad 5 to dismiss. Dial any slice with Numpad 1-9 (excluding 5) to broadcast messages.
+
 
 - **Επικάλυψη Αναφοράς Γρήγορης Συνομιλίας στην Οθόνη:** Ενεργοποιήστε ή απενεργοποιήστε μια αιωρούμενη επικάλυψη αναφοράς (που δεν παίρνει εστίαση) στη δεξιά πλευρά της οθόνης με το `Numpad +` (ή την καταγεγραμμένη συντόμευσή σας), για να ελέγχετε γρήγορα όλες τις ενεργές τακτικές εντολές και συντομεύσεις εντός του παιχνιδιού. *(Απαιτείται η εκτέλεση του Helldivers σε λειτουργία Borderless Fullscreen ή Windowed).*
 

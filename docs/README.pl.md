@@ -48,10 +48,15 @@
 
 ![Helldivers 1 Babel w akcji](screenshots/screenshot.png)
 
+![Szybki czat](screenshots/quick-chat.png)
+
 - **Taktyczny Szybki Czat (10 własnych slotów):** 10 konfigurowalnych, predefiniowanych slotów komunikatów taktycznych, przypisanych do skrótów klawiszowych (np. Numpad 0-9 lub własne kombinacje), pozwalających na natychmiastowe nadawanie meldunków taktycznych na czacie wieloosobowym w grze.
 - **Automatyczne powitanie gospodarza:** Automatycznie wysyła konfigurowalną wiadomość powitalną na czacie gry, gdy prowadzisz poczekalnię (jesteś hostem) i dołącza do niej nowy gracz.
 
-![Szybki czat](screenshots/quick-chat.png)
+![Szybki czat - Radial Dialer](screenshots/dialer.png)
+
+- **Warstwy Szybkiego Czatu i Nakładka Radialna:** Włącz system warstw, aby uzyskać znacznie więcej niż 10 wiadomości dzięki 8-kierunkowemu menu kołowemu. Naciśnij Numpad 5, aby otworzyć, ponownie aby zmienić warstwę (np. 1/5) lub przytrzymaj Numpad 5, aby zamknąć. Wybierz segment klawiszami Numpad 1-9 (oprócz 5).
+
 
 - **Ekranowa nakładka referencyjna Szybkiego Czatu:** Włącz/wyłącz niefokusującą, pływającą nakładkę referencyjną po prawej stronie ekranu za pomocą `Numpad +` (lub przypisanego skrótu), aby szybko podejrzeć w grze wszystkie aktywne meldunki taktyczne i skróty. *(Wymaga uruchomienia Helldivers w trybie okna bez ramek lub w oknie).*
 

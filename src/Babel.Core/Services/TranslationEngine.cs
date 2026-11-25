@@ -9,6 +9,7 @@ namespace Babel.Core.Services;
 public class TranslationEngine : ITranslationEngine, IDisposable
 {
     private readonly IIpcServer _ipcServer;
+    private readonly IOutgoingMessageQueue? _messageQueue;
     private BabelConfig _config;
     private ITranslationProvider? _provider;
     private Func<string, ITranslationProvider>? _providerFactory;
@@ -36,12 +37,14 @@ public class TranslationEngine : ITranslationEngine, IDisposable
         IIpcServer ipcServer,
         BabelConfig config,
         ITranslationProvider? provider = null,
-        Func<string, ITranslationProvider>? providerFactory = null)
+        Func<string, ITranslationProvider>? providerFactory = null,
+        IOutgoingMessageQueue? messageQueue = null)
     {
         _ipcServer = ipcServer ?? throw new ArgumentNullException(nameof(ipcServer));
         _config = config ?? throw new ArgumentNullException(nameof(config));
         _provider = provider;
         _providerFactory = providerFactory;
+        _messageQueue = messageQueue;
 
         _ipcServer.PacketReceived += OnPacketReceived;
         _ipcServer.ClientConnected += OnClientConnected;
@@ -402,8 +405,15 @@ public class TranslationEngine : ITranslationEngine, IDisposable
                     Message = result.TranslatedText
                 };
 
-                var broadcastPacket = IpcPacket.Create(IpcPacketType.ExecuteChatBroadcast, broadcastPayload);
-                await _ipcServer.SendPacketAsync(broadcastPacket, ct).ConfigureAwait(false);
+                if (_messageQueue != null)
+                {
+                    _messageQueue.Enqueue(broadcastPayload);
+                }
+                else
+                {
+                    var broadcastPacket = IpcPacket.Create(IpcPacketType.ExecuteChatBroadcast, broadcastPayload);
+                    await _ipcServer.SendPacketAsync(broadcastPacket, ct).ConfigureAwait(false);
+                }
 
                 var chatMessage = new ChatMessage
                 {

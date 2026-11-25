@@ -108,39 +108,48 @@ public class MacroServiceTests
     }
 
     [Fact]
-    public async Task ExecuteMacroAsync_CalledTwiceRapidly_ExecutesFirstAndSuppressesSecond()
+    public async Task ExecuteMacroAsync_WithQueue_QueuesSuccessiveExecutions()
     {
         var mockIpc = new MockIpcServer();
         var config = new BabelConfig();
-        var service = new MacroService(mockIpc, config);
+        using var queue = new OutgoingMessageQueue(mockIpc, intervalMs: 50);
+        var service = new MacroService(mockIpc, config, messageQueue: queue);
 
         int executionCount = 0;
         service.MacroExecuted += (_, _) => executionCount++;
 
-        // Rapid successive calls (< 1.0s)
+        // Rapid successive calls get queued and flushed sequentially
         await service.ExecuteMacroAsync(1);
         await service.ExecuteMacroAsync(1);
 
-        Assert.Equal(1, executionCount);
-        Assert.Single(mockIpc.SentPackets, p => p.Type == IpcPacketType.ExecuteChatBroadcast);
+        Assert.Equal(2, executionCount);
+
+        await Task.Delay(200);
+        Assert.Equal(2, mockIpc.SentPackets.Count(p => p.Type == IpcPacketType.ExecuteChatBroadcast));
     }
 
     [Fact]
-    public async Task ExecuteMacroAsync_AfterOneSecondCooldown_AllowsSubsequentExecution()
+    public async Task ExecuteMacroAsync_WithQueueFull_DiscardsExcessMessages()
     {
         var mockIpc = new MockIpcServer();
         var config = new BabelConfig();
-        var service = new MacroService(mockIpc, config);
+        // 10s interval keeps items in queue
+        using var queue = new OutgoingMessageQueue(mockIpc, intervalMs: 10000);
+        var service = new MacroService(mockIpc, config, messageQueue: queue);
 
         int executionCount = 0;
         service.MacroExecuted += (_, _) => executionCount++;
 
-        await service.ExecuteMacroAsync(1);
-        await Task.Delay(1050);
-        await service.ExecuteMacroAsync(2);
+        for (int i = 0; i < OutgoingMessageQueue.MaxQueueSize; i++)
+        {
+            await service.ExecuteMacroAsync(1);
+        }
 
-        Assert.Equal(2, executionCount);
-        Assert.Equal(2, mockIpc.SentPackets.Count(p => p.Type == IpcPacketType.ExecuteChatBroadcast));
+        Assert.Equal(OutgoingMessageQueue.MaxQueueSize, executionCount);
+
+        // 6th execution exceeds MaxQueueSize and is discarded
+        await service.ExecuteMacroAsync(1);
+        Assert.Equal(OutgoingMessageQueue.MaxQueueSize, executionCount);
     }
 
     [Fact]

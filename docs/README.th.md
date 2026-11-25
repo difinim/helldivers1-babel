@@ -48,10 +48,15 @@
 
 ![Helldivers 1 Babel ขณะทำงาน](screenshots/screenshot.png)
 
+![แชทด่วน](screenshots/quick-chat.png)
+
 - **แชทด่วนเชิงยุทธวิธี (10 ช่องปรับแต่งได้):** ช่องข้อความเชิงยุทธวิธีที่กำหนดไว้ล่วงหน้า 10 ช่อง แต่ละช่องผูกเข้ากับปุ่มลัดที่ผู้ใช้ปรับแต่งได้ (เช่น Numpad 0-9 หรือการกดปุ่มผสม) เพื่อส่งคำสั่งยุทธวิธีลงในแชทผู้เล่นหลายคนในเกมได้ทันที
 - **ข้อความต้อนรับอัตโนมัติของแชทด่วน:** ถ่ายทอดข้อความต้อนรับที่ปรับแต่งได้ลงในแชทของเกมโดยอัตโนมัติเมื่อเป็นโฮสต์ห้องและมีผู้เล่นอื่นเข้าร่วม
 
-![แชทด่วน](screenshots/quick-chat.png)
+![แชทด่วน - Radial Dialer](screenshots/dialer.png)
+
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the overlay, tap again to cycle layers (e.g. 1/5), or hold Numpad 5 to dismiss. Dial any slice with Numpad 1-9 (excluding 5) to broadcast messages.
+
 
 - **หน้าต่างซ้อนทับอ้างอิงแชทด่วนบนหน้าจอ:** สลับเปิด/ปิดหน้าต่างซ้อนทับลอยตัวอ้างอิงคำสั่งที่ไม่รบกวนหน้าต่างเกมทางด้านขวาของหน้าจอด้วยปุ่ม `Numpad +` (หรือปุ่มลัดที่คุณบันทึกไว้) เพื่อดูคำสั่งยุทธวิธีและปุ่มลัดที่ใช้งานอยู่ทั้งหมดขณะเล่นเกมได้อย่างรวดเร็ว *(ต้องการให้ Helldivers รันในโหมด Borderless Fullscreen หรือ Windowed)*
 

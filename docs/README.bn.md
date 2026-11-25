@@ -48,10 +48,15 @@
 
 ![Helldivers 1 Babel কার্যক্রম](screenshots/screenshot.png)
 
+![দ্রুত চ্যাট](screenshots/quick-chat.png)
+
 - **কৌশলগত দ্রুত চ্যাট (১০টি কাস্টম স্লট):** ১০টি কাস্টমাইজযোগ্য প্রাক-নির্ধারিত কৌশলগত বার্তার স্লট, যার প্রতিটি ব্যবহারকারী-কনফিগারযোগ্য হটকি (যেমন Numpad 0-9 বা কাস্টম সমন্বয়)-তে যুক্ত, যাতে তাত্ক্ষণিকভাবে ইন-গেম মাল্টিপ্লেয়ার চ্যাটে কৌশলগত কলআউট পাঠানো যায়।
 - **স্বয়ংক্রিয় স্বাগত দ্রুত চ্যাট বার্তা:** আপনি যখন কোনো লবি হোস্ট করেন এবং কোনো অতিথি খেলোয়াড় যোগ দেন, তখন স্বয়ংক্রিয়ভাবে ইন-গেম চ্যাটে একটি কাস্টমাইজেবল স্বাগত বার্তা সম্প্রচার করে।
 
-![দ্রুত চ্যাট](screenshots/quick-chat.png)
+![দ্রুত চ্যাট - Radial Dialer](screenshots/dialer.png)
+
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the overlay, tap again to cycle layers (e.g. 1/5), or hold Numpad 5 to dismiss. Dial any slice with Numpad 1-9 (excluding 5) to broadcast messages.
+
 
 - **অন-স্ক্রিন দ্রুত চ্যাট রেফারেন্স ওভারলে:** ইন-গেমে সমস্ত সক্রিয় কৌশলগত কলআউট এবং শর্টকাট দ্রুত দেখতে `Numpad +` (বা আপনার রেকর্ড করা শর্টকাট) দিয়ে স্ক্রিনের ডানদিকে একটি নন-অ্যাক্টিভেটিং ভাসমান রেফারেন্স ওভারলে টগল করুন। *(Helldivers অবশ্যই বর্ডারলেস ফুলস্ক্রিন বা উইন্ডোড মোডে চলতে হবে)*।
 
