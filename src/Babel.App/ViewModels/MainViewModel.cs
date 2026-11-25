@@ -1179,6 +1179,7 @@ public class MainViewModel : INotifyPropertyChanged
             Application.Current?.Dispatcher.Invoke(() =>
             {
                 IsPipeConnected = false;
+                RadialDialerOverlayService.Dismiss();
                 if (IsGameRunning)
                 {
                     SetGameStatus("Status_GameRunningHookDisconnected");
