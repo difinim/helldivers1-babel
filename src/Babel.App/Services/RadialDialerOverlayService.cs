@@ -15,6 +15,8 @@ public static class RadialDialerOverlayService
     private static List<QuickChatLayer> _layers = new();
     private static int _activeLayerIndex = 0;
     private static DispatcherTimer? _autoDismissTimer;
+    private static DispatcherTimer? _idleTimeoutTimer;
+    private const double InactivityTimeoutSeconds = 10.0;
 
     public static double ScaleFactor { get; set; } = 1.0;
     public static OverlayPosition CurrentPosition { get; set; } = OverlayPosition.MiddleRight;
@@ -193,6 +195,7 @@ public static class RadialDialerOverlayService
             var layer = _layers[_activeLayerIndex];
             _currentOverlay.UpdateLayer(layer, _activeLayerIndex + 1, _layers.Count, BackgroundOpacityPercent);
             _currentOverlay.Show();
+            RestartIdleTimeoutTimer();
         }
     }
 
@@ -210,6 +213,7 @@ public static class RadialDialerOverlayService
             if (_currentOverlay != null && _currentOverlay.IsShowing)
             {
                 _currentOverlay.UpdateLayer(layer, _activeLayerIndex + 1, _layers.Count, BackgroundOpacityPercent);
+                RestartIdleTimeoutTimer();
             }
         }
     }
@@ -217,6 +221,7 @@ public static class RadialDialerOverlayService
     private static void StartAutoDismissInternal()
     {
         CancelAutoDismissInternal();
+        CancelIdleTimeoutTimer();
 
         if (AutoDismissSeconds <= 0.0)
         {
@@ -245,11 +250,37 @@ public static class RadialDialerOverlayService
         }
     }
 
+    private static void RestartIdleTimeoutTimer()
+    {
+        CancelIdleTimeoutTimer();
+
+        _idleTimeoutTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromSeconds(InactivityTimeoutSeconds)
+        };
+        _idleTimeoutTimer.Tick += (s, e) =>
+        {
+            CancelIdleTimeoutTimer();
+            DismissInternal();
+        };
+        _idleTimeoutTimer.Start();
+    }
+
+    private static void CancelIdleTimeoutTimer()
+    {
+        if (_idleTimeoutTimer != null)
+        {
+            _idleTimeoutTimer.Stop();
+            _idleTimeoutTimer = null;
+        }
+    }
+
     private static void DismissInternal()
     {
         lock (_lock)
         {
             CancelAutoDismissInternal();
+            CancelIdleTimeoutTimer();
             if (ResetOnDismiss)
             {
                 _activeLayerIndex = 0;
