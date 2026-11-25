@@ -31,6 +31,13 @@ public partial class RadialDialerControl : UserControl
             typeof(RadialDialerControl),
             new PropertyMetadata(1.0, OnRenderPropertyChanged));
 
+    public static readonly DependencyProperty CenterInstructionTextProperty =
+        DependencyProperty.Register(
+            nameof(CenterInstructionText),
+            typeof(string),
+            typeof(RadialDialerControl),
+            new PropertyMetadata(null, OnRenderPropertyChanged));
+
     public QuickChatLayer? Layer
     {
         get => (QuickChatLayer?)GetValue(LayerProperty);
@@ -47,6 +54,12 @@ public partial class RadialDialerControl : UserControl
     {
         get => (double)GetValue(BackgroundOpacityProperty);
         set => SetValue(BackgroundOpacityProperty, value);
+    }
+
+    public string? CenterInstructionText
+    {
+        get => (string?)GetValue(CenterInstructionTextProperty);
+        set => SetValue(CenterInstructionTextProperty, value);
     }
 
     public event Action<RadialSlice>? SliceClicked;
@@ -105,7 +118,7 @@ public partial class RadialDialerControl : UserControl
         {
             Width = innerRadius * 2,
             Height = innerRadius * 2,
-            Fill = new SolidColorBrush(Color.FromArgb(IsInteractive ? (byte)240 : (byte)(255 * Math.Clamp(BackgroundOpacity * 0.5, 0.05, 0.9)), 18, 20, 26)),
+            Fill = new SolidColorBrush(Color.FromArgb(IsInteractive ? (byte)240 : (byte)(255 * Math.Clamp(BackgroundOpacity * 0.7, 0.05, 0.95)), 18, 20, 26)),
             Stroke = new SolidColorBrush(Color.FromArgb(160, layerColor.R, layerColor.G, layerColor.B)),
             StrokeThickness = 1.5
         };
@@ -113,20 +126,28 @@ public partial class RadialDialerControl : UserControl
         Canvas.SetTop(centerHole, cy - innerRadius);
         DialCanvas.Children.Add(centerHole);
 
-        // Center hint badge (Numpad 5)
-        var centerBadge = new TextBlock
+        // Center content: instruction text when specified (overlay mode), or empty
+        if (!string.IsNullOrWhiteSpace(CenterInstructionText))
         {
-            Text = "5",
-            FontWeight = FontWeights.Bold,
-            FontSize = 14,
-            Foreground = new SolidColorBrush(Color.FromArgb(180, layerColor.R, layerColor.G, layerColor.B)),
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center
-        };
-        centerBadge.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        Canvas.SetLeft(centerBadge, cx - centerBadge.DesiredSize.Width / 2.0);
-        Canvas.SetTop(centerBadge, cy - centerBadge.DesiredSize.Height / 2.0);
-        DialCanvas.Children.Add(centerBadge);
+            var centerText = new TextBlock
+            {
+                Text = CenterInstructionText,
+                FontSize = 9.5,
+                FontWeight = FontWeights.Medium,
+                Foreground = new SolidColorBrush(Color.FromArgb(220, 220, 225, 235)),
+                TextAlignment = TextAlignment.Center,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+                TextWrapping = TextWrapping.Wrap,
+                LineHeight = 13,
+                LineStackingStrategy = LineStackingStrategy.BlockLineHeight,
+                MaxWidth = innerRadius * 1.75
+            };
+            centerText.Measure(new Size(innerRadius * 1.75, double.PositiveInfinity));
+            Canvas.SetLeft(centerText, cx - centerText.DesiredSize.Width / 2.0);
+            Canvas.SetTop(centerText, cy - centerText.DesiredSize.Height / 2.0);
+            DialCanvas.Children.Add(centerText);
+        }
 
         // 8 slices mapping
         var directions = new[]

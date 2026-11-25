@@ -55,8 +55,7 @@ public partial class RadialDialerOverlayWindow : Window
 
     public void UpdateLayer(QuickChatLayer layer, int currentIndex, int totalCount, int opacityPercent)
     {
-        LayerNameText.Text = layer.Name;
-        PageCounterText.Text = $"{currentIndex}/{totalCount}";
+        HeaderTitleText.Text = $"{layer.Name}  •  {currentIndex}/{totalCount}";
 
         Color layerColor = Color.FromRgb(255, 200, 0);
         try
@@ -69,20 +68,24 @@ public partial class RadialDialerOverlayWindow : Window
         }
         catch { }
 
-        LayerColorDot.Background = new SolidColorBrush(layerColor);
-        OverlayBorder.BorderBrush = new SolidColorBrush(Color.FromArgb(140, layerColor.R, layerColor.G, layerColor.B));
+        HeaderBorder.BorderBrush = new SolidColorBrush(Color.FromArgb(160, layerColor.R, layerColor.G, layerColor.B));
 
         // Background opacity range: 1% to 100%
         double opacityFactor = Math.Clamp(opacityPercent / 100.0, 0.01, 1.0);
         byte bgAlpha = (byte)(255 * opacityFactor);
-        OverlayBorder.Background = new SolidColorBrush(Color.FromArgb(bgAlpha, 16, 19, 24));
+        HeaderBorder.Background = new SolidColorBrush(Color.FromArgb(bgAlpha, 16, 19, 24));
 
         DialerControl.BackgroundOpacity = opacityFactor;
         DialerControl.Layer = layer;
         DialerControl.Redraw();
 
         PositionWindow();
-        PlayFadeIn();
+
+        // If not already visible, play fade-in to appear cleanly; layer switching while open is instant without replaying fade-in
+        if (!IsVisible)
+        {
+            PlayFadeIn();
+        }
     }
 
     private void PositionWindow()
