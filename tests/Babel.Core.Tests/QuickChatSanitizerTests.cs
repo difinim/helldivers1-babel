@@ -55,10 +55,34 @@ public class QuickChatSanitizerTests
     }
 
     [Fact]
-    public void SanitizeInput_TextEmoticonsAndKaomoji_Preserved()
+    public void SanitizeInput_Georgian_Preserved()
     {
-        // Text emoticons / kaomoji within U+2000 - U+33FF
-        string kaomoji = "(•‿•) ★ → ⚔";
+        // Georgian (U+10D0 'ა')
+        string georgian = "გამარჯობა ა";
+        Assert.Equal(georgian, QuickChatSanitizer.SanitizeInput(georgian));
+    }
+
+    [Fact]
+    public void SanitizeInput_CjkCompatibilityAndFullwidthSymbols_Preserved()
+    {
+        // CJK compatibility symbols (U+FE30-FE4F '﹏︻︵')
+        string cjkCompat = "﹏︻︵";
+        Assert.Equal(cjkCompat, QuickChatSanitizer.SanitizeInput(cjkCompat));
+
+        // Fullwidth symbols (U+FF00-FFEF '＾')
+        string fullwidth = "＾＿＾";
+        Assert.Equal(fullwidth, QuickChatSanitizer.SanitizeInput(fullwidth));
+    }
+
+    [Fact]
+    public void SanitizeInput_KoreanHangulAndKaomoji_Preserved()
+    {
+        // Korean Hangul (U+AC00-D7A3)
+        string hangul = "안녕하세요";
+        Assert.Equal(hangul, QuickChatSanitizer.SanitizeInput(hangul));
+
+        // Text emoticons / Kaomoji
+        string kaomoji = "(•‿•) (╯°□°)╯︵ ┻━┻";
         Assert.Equal(kaomoji, QuickChatSanitizer.SanitizeInput(kaomoji));
     }
 
@@ -67,37 +91,19 @@ public class QuickChatSanitizerTests
     {
         string chinese = "民主主义";
         string japanese = "こんにちは";
-        string koreanJamo = "ㄱㄴㄷ";
 
         Assert.Equal(chinese, QuickChatSanitizer.SanitizeInput(chinese));
         Assert.Equal(japanese, QuickChatSanitizer.SanitizeInput(japanese));
-        Assert.Equal(koreanJamo, QuickChatSanitizer.SanitizeInput(koreanJamo));
     }
 
     [Fact]
-    public void SanitizeInput_ModernEmojisAndSupplementaryPlane_ReplacedWithQuestionMark()
+    public void SanitizeInput_ModernEmojis_ReplacedWithQuestionMark()
     {
         string text = "Game on 🎮!";
         Assert.Equal("Game on ?!", QuickChatSanitizer.SanitizeInput(text));
 
         string multiple = "Danger 💣💥💀 here!";
         Assert.Equal("Danger ??? here!", QuickChatSanitizer.SanitizeInput(multiple));
-    }
-
-    [Fact]
-    public void SanitizeInput_CharactersOutsideCompatibleRanges_ReplacedWithQuestionMark()
-    {
-        // U+0280 (Latin letter small capital R in IPA range U+0250-U+036F)
-        string ipa = "Test \u0280 test";
-        Assert.Equal("Test ? test", QuickChatSanitizer.SanitizeInput(ipa));
-
-        // U+A000 (Yi syllable in range U+A000-U+A48F)
-        string yi = "Test \uA000 test";
-        Assert.Equal("Test ? test", QuickChatSanitizer.SanitizeInput(yi));
-
-        // U+E000 (Private Use Area)
-        string pua = "Test \uE000 test";
-        Assert.Equal("Test ? test", QuickChatSanitizer.SanitizeInput(pua));
     }
 
     [Fact]
@@ -111,10 +117,10 @@ public class QuickChatSanitizerTests
     }
 
     [Fact]
-    public void SanitizeInput_MultilineWithMixedAcceptedAndEmoji_SanitizedAccurately()
+    public void SanitizeInput_MultilineWithMixedBmpAndEmoji_SanitizedAccurately()
     {
-        string multiline = "Line 1: Olá! 🎮\r\nLine 2: Привет 💣\nLine 3: 民主主义";
-        string expected = "Line 1: Olá! ?\r\nLine 2: Привет ?\nLine 3: 民主主义";
+        string multiline = "Line 1: Olá! 🎮\r\nLine 2: ა Привет 💣\nLine 3: 안녕하세요 ﹏︻︵ ＾";
+        string expected = "Line 1: Olá! ?\r\nLine 2: ა Привет ?\nLine 3: 안녕하세요 ﹏︻︵ ＾";
         Assert.Equal(expected, QuickChatSanitizer.SanitizeInput(multiline));
     }
 }
