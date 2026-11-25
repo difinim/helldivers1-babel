@@ -48,9 +48,10 @@ A **Helldivers 1 Babel** egy nyílt forráskódú, a játékfájlokat nem módos
 
 ![A Helldivers 1 Babel működés közben](screenshots/screenshot.png)
 
+- **Taktikai gyorscsevegés (10 egyéni hely):** 10 testreszabható, előre definiált taktikai üzenethely, amelyek mindegyike felhasználó által beállítható gyorsbillentyűkhöz van rendelve (pl. Numpad 0-9 vagy egyéni kombinációk), hogy azonnal taktikai parancsokat közvetíthessen a többjátékos csevegésbe.
+
 ![Gyorscsevegés](screenshots/quick-chat.png)
 
-- **Taktikai gyorscsevegés (10 egyéni hely):** 10 testreszabható, előre definiált taktikai üzenethely, amelyek mindegyike felhasználó által beállítható gyorsbillentyűkhöz van rendelve (pl. Numpad 0-9 vagy egyéni kombinációk), hogy azonnal taktikai parancsokat közvetíthessen a többjátékos csevegésbe.
 - **Automatikus üdvözlő üzenet:** Automatikusan kiküld egy testreszabható üdvözlő üzenetet a játékbeli csevegésbe, amikor szobát hosztol, és egy vendégjátékos csatlakozik.
 
 ![Gyorscsevegés - Radial Dialer](screenshots/dialer.png)

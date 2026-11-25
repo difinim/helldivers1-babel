@@ -48,9 +48,10 @@
 
 ![Helldivers 1 Babel çalışırken](screenshots/screenshot.png)
 
+- **Taktiksel Hızlı Sohbet (10 Özel Yuva):** Taktiksel çağrıları oyun içi çok oyunculu sohbete anında iletmek için her biri kullanıcı tarafından yapılandırılabilen kısayol tuşlarına (ör. Numpad 0-9 veya özel kombinasyonlar) atanmış 10 özelleştirilebilir önceden tanımlanmış taktiksel mesaj yuvası.
+
 ![Hızlı Sohbet](screenshots/quick-chat.png)
 
-- **Taktiksel Hızlı Sohbet (10 Özel Yuva):** Taktiksel çağrıları oyun içi çok oyunculu sohbete anında iletmek için her biri kullanıcı tarafından yapılandırılabilen kısayol tuşlarına (ör. Numpad 0-9 veya özel kombinasyonlar) atanmış 10 özelleştirilebilir önceden tanımlanmış taktiksel mesaj yuvası.
 - **Otomatik Karşılama Hızlı Sohbet Mesajı:** Bir lobiye ev sahipliği yaptığınızda ve konuk bir oyuncu katıldığında oyun içi sohbete otomatik olarak özelleştirilebilir bir karşılama mesajı yayınlar.
 
 ![Hızlı Sohbet - Radial Dialer](screenshots/dialer.png)

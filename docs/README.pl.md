@@ -48,9 +48,10 @@
 
 ![Helldivers 1 Babel w akcji](screenshots/screenshot.png)
 
+- **Taktyczny Szybki Czat (10 własnych slotów):** 10 konfigurowalnych, predefiniowanych slotów komunikatów taktycznych, przypisanych do skrótów klawiszowych (np. Numpad 0-9 lub własne kombinacje), pozwalających na natychmiastowe nadawanie meldunków taktycznych na czacie wieloosobowym w grze.
+
 ![Szybki czat](screenshots/quick-chat.png)
 
-- **Taktyczny Szybki Czat (10 własnych slotów):** 10 konfigurowalnych, predefiniowanych slotów komunikatów taktycznych, przypisanych do skrótów klawiszowych (np. Numpad 0-9 lub własne kombinacje), pozwalających na natychmiastowe nadawanie meldunków taktycznych na czacie wieloosobowym w grze.
 - **Automatyczne powitanie gospodarza:** Automatycznie wysyła konfigurowalną wiadomość powitalną na czacie gry, gdy prowadzisz poczekalnię (jesteś hostem) i dołącza do niej nowy gracz.
 
 ![Szybki czat - Radial Dialer](screenshots/dialer.png)

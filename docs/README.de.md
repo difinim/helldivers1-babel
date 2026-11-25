@@ -48,9 +48,10 @@
 
 ![Helldivers 1 Babel in Aktion](screenshots/screenshot.png)
 
+- **Taktischer Schnell-Chat (10 benutzerdefinierte Slots):** 10 anpassbare, vordefinierte taktische Nachrichten-Slots, die jeweils an benutzerdefinierbare Hotkeys gebunden sind (z. B. Nummernblock 0–9 oder eigene Kombinationen), um taktische Funksprüche sofort im Multiplayer-Spielchat zu senden.
+
 ![Schnell-Chat](screenshots/quick-chat.png)
 
-- **Taktischer Schnell-Chat (10 benutzerdefinierte Slots):** 10 anpassbare, vordefinierte taktische Nachrichten-Slots, die jeweils an benutzerdefinierbare Hotkeys gebunden sind (z. B. Nummernblock 0–9 oder eigene Kombinationen), um taktische Funksprüche sofort im Multiplayer-Spielchat zu senden.
 - **Schnellchat-Ebenen & Radiales Dialer-Overlay:** Aktivieren Sie das Ebenensystem, um weit über 10 Schnellchat-Nachrichten mit einem intuitiven 8-teiligen Richtungsrad zu nutzen. Drücken Sie Numpad 5 zum Öffnen, erneut zum Wechseln der Ebenen (z. B. 1/5) oder halten Sie Numpad 5 gedrückt zum Schließen. Wählen Sie Segmente mit Numpad 1-9 (außer 5).
 
 ![Schnell-Chat - Radial Dialer](screenshots/dialer.png)

@@ -48,9 +48,10 @@
 
 ![Helldivers 1 Babel v akci](screenshots/screenshot.png)
 
+- **Taktický Rychlý chat (10 vlastních slotů):** 10 přizpůsobitelných slotů pro předem definované taktické zprávy, přiřazených k uživatelsky konfigurovatelným klávesovým zkratkám (např. Numpad 0–9 nebo vlastní kombinace) pro okamžité vysílání taktických hlášek do multiplayerového herního chatu.
+
 ![Rychlý chat](screenshots/quick-chat.png)
 
-- **Taktický Rychlý chat (10 vlastních slotů):** 10 přizpůsobitelných slotů pro předem definované taktické zprávy, přiřazených k uživatelsky konfigurovatelným klávesovým zkratkám (např. Numpad 0–9 nebo vlastní kombinace) pro okamžité vysílání taktických hlášek do multiplayerového herního chatu.
 - **Automatické uvítání v Rychlém chatu:** Automaticky vysílá přizpůsobitelnou uvítací zprávu do herního chatu, když hostujete lobby a připojí se k vám cizí hráč.
 
 ![Rychlý chat - Radial Dialer](screenshots/dialer.png)

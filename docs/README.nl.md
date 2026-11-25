@@ -48,9 +48,10 @@
 
 ![Helldivers 1 Babel in actie](screenshots/screenshot.png)
 
+- **Tactische Snelle Chat (10 aangepaste slots):** 10 aanpasbare, vooraf gedefinieerde tactische berichtenslots, elk gekoppeld aan configureerbare sneltoetsen (bijv. Numpad 0-9 of aangepaste combinaties) om direct tactische berichten naar de in-game multiplayer-chat te verzenden.
+
 ![Snelle Chat](screenshots/quick-chat.png)
 
-- **Tactische Snelle Chat (10 aangepaste slots):** 10 aanpasbare, vooraf gedefinieerde tactische berichtenslots, elk gekoppeld aan configureerbare sneltoetsen (bijv. Numpad 0-9 of aangepaste combinaties) om direct tactische berichten naar de in-game multiplayer-chat te verzenden.
 - **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the overlay, tap again to cycle layers (e.g. 1/5), or hold Numpad 5 to dismiss. Dial any slice with Numpad 1-9 (excluding 5) to broadcast messages.
 
 ![Snelle Chat - Radial Dialer](screenshots/dialer.png)

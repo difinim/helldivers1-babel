@@ -48,9 +48,10 @@
 
 ![Helldivers 1 Babel em ação](screenshots/screenshot.png)
 
+- **Chat Rápido Tático (10 Slots Personalizáveis):** 10 atalhos predefinidos e configuráveis para mensagens táticas, vinculados a teclas de atalho (ex.: Teclado Numérico 0-9 ou combinações personalizadas) para transmitir avisos táticos instantaneamente no chat multijogador do jogo.
+
 ![Chat Rápido](screenshots/quick-chat.png)
 
-- **Chat Rápido Tático (10 Slots Personalizáveis):** 10 atalhos predefinidos e configuráveis para mensagens táticas, vinculados a teclas de atalho (ex.: Teclado Numérico 0-9 ou combinações personalizadas) para transmitir avisos táticos instantaneamente no chat multijogador do jogo.
 - **Camadas de Chat Rápido e Overlay de Discador Radial:** Ative o sistema de Camadas para ter muito mais do que 10 mensagens de chat rápido com uma sobreposição radial direcional de 8 fatias. Pressione Numpad 5 para abrir, pressione novamente para alternar camadas (ex.: 1/5) ou segure Numpad 5 para fechar. Disque qualquer fatia com Numpad 1-9 (exceto 5) para enviar mensagens.
 
 ![Chat Rápido - Radial Dialer](screenshots/dialer.png)

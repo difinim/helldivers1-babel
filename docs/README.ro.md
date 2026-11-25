@@ -48,9 +48,10 @@
 
 ![Helldivers 1 Babel în acțiune](screenshots/screenshot.png)
 
+- **Chat Rapid tactic (10 sloturi personalizabile):** 10 sloturi pentru mesaje tactice predefinite, asociate cu taste rapide configurabile de utilizator (de ex. Numpad 0–9 sau combinații personalizate) pentru a transmite instant comenzi tactice în chat-ul multiplayer din joc.
+
 ![Chat Rapid](screenshots/quick-chat.png)
 
-- **Chat Rapid tactic (10 sloturi personalizabile):** 10 sloturi pentru mesaje tactice predefinite, asociate cu taste rapide configurabile de utilizator (de ex. Numpad 0–9 sau combinații personalizate) pentru a transmite instant comenzi tactice în chat-ul multiplayer din joc.
 - **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the overlay, tap again to cycle layers (e.g. 1/5), or hold Numpad 5 to dismiss. Dial any slice with Numpad 1-9 (excluding 5) to broadcast messages.
 
 ![Chat Rapid - Radial Dialer](screenshots/dialer.png)

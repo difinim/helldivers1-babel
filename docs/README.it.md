@@ -48,9 +48,10 @@
 
 ![Helldivers 1 Babel in azione](screenshots/screenshot.png)
 
+- **Chat Rapida Tattica (10 Slot Personalizzabili):** 10 slot di messaggi tattici predefiniti e configurabili, ciascuno associato a tasti di scelta rapida (es. tastierino numerico 0-9 o combinazioni personalizzate) per trasmettere istantaneamente avvisi tattici nella chat multiplayer di gioco.
+
 ![Chat Rapida](screenshots/quick-chat.png)
 
-- **Chat Rapida Tattica (10 Slot Personalizzabili):** 10 slot di messaggi tattici predefiniti e configurabili, ciascuno associato a tasti di scelta rapida (es. tastierino numerico 0-9 o combinazioni personalizzate) per trasmettere istantaneamente avvisi tattici nella chat multiplayer di gioco.
 - **Livelli di Chat Rapida e Dialer Radiale:** Attiva il sistema a Livelli per superare i 10 messaggi con un menu radiale a 8 settori. Premi Numpad 5 per aprire, premi di nuovo per passare al livello successivo (es. 1/5), o tieni premuto Numpad 5 per chiudere. Seleziona qualsiasi settore con Numpad 1-9 (tranne il 5) per inviare messaggi.
 
 ![Chat Rapida - Radial Dialer](screenshots/dialer.png)

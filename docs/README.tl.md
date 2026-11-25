@@ -48,9 +48,10 @@ Ang **Helldivers 1 Babel** ay isang open-source, non-invasive na katulong sa pag
 
 ![Helldivers 1 Babel habang ginagamit](screenshots/screenshot.png)
 
+- **Taktikal na Mabilisang Chat (10 Custom Slots):** 10 napapasadyang mga paunang tinukoy na slot ng mensaheng taktikal, bawat isa ay nakatali sa mga hotkey na maaaring i-configure ng user (hal. Numpad 0-9 o mga pasadyang kumbinasyon) upang agad na magpadala ng mga taktikal na callout sa chat ng multiplayer sa laro.
+
 ![Mabilisang Chat](screenshots/quick-chat.png)
 
-- **Taktikal na Mabilisang Chat (10 Custom Slots):** 10 napapasadyang mga paunang tinukoy na slot ng mensaheng taktikal, bawat isa ay nakatali sa mga hotkey na maaaring i-configure ng user (hal. Numpad 0-9 o mga pasadyang kumbinasyon) upang agad na magpadala ng mga taktikal na callout sa chat ng multiplayer sa laro.
 - **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the overlay, tap again to cycle layers (e.g. 1/5), or hold Numpad 5 to dismiss. Dial any slice with Numpad 1-9 (excluding 5) to broadcast messages.
 
 ![Mabilisang Chat - Radial Dialer](screenshots/dialer.png)
