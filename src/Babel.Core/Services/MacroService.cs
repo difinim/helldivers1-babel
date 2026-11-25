@@ -164,7 +164,7 @@ public class MacroService : IMacroService
 
         return messageText
             .Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.None)
-            .Select(l => l.Trim())
+            .Select(l => l.TrimEnd())
             .Where(l => !string.IsNullOrWhiteSpace(l))
             .ToList();
     }

@@ -297,9 +297,26 @@ public class MacroServiceTests
         await service.ExecuteChatMessageAsync(multiline);
 
         Assert.Equal(2, executedLines.Count);
-        Assert.Equal("First callout", executedLines[0]);
-        Assert.Equal("Second callout", executedLines[1]);
+        Assert.Equal("  First callout", executedLines[0]);
+        Assert.Equal("  Second callout", executedLines[1]);
         Assert.Equal(2, queue.Count);
+    }
+
+    [Fact]
+    public async Task ExecuteChatMessageAsync_WithLeftPadSpaces_PreservesLeadingSpaces()
+    {
+        var mockIpc = new MockIpcServer();
+        var config = new BabelConfig();
+        using var queue = new OutgoingMessageQueue(mockIpc, intervalMs: 10000);
+        var service = new MacroService(mockIpc, config, messageQueue: queue);
+
+        var executedLines = new List<string>();
+        service.MacroExecuted += (_, text) => executedLines.Add(text);
+
+        await service.ExecuteChatMessageAsync("   Padded message with left spaces   ");
+
+        Assert.Single(executedLines);
+        Assert.Equal("   Padded message with left spaces", executedLines[0]);
     }
 
     [Fact]
