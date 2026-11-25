@@ -86,8 +86,8 @@
             </Grid>
             <TextBox x:Name="MessageTextBox"
                      FontFamily="{StaticResource QuickChatMessageFont}"
-                     FontSize="22"
-                     TextBlock.LineHeight="22"
+                     FontSize="20"
+                     TextBlock.LineHeight="20"
                      TextBlock.LineStackingStrategy="BlockLineHeight"
                      MaxLength="300"
                      TextWrapping="Wrap"
