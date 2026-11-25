@@ -73,6 +73,11 @@ public partial class MainWindow : Window
         _hotkeyService.RegisterQuickChatOverlayHotkey(_viewModel.QuickChatOverlayHotkey);
         _hotkeyService.RegisterMacroHotkeys(_viewModel.Config.QuickChatMacros);
 
+        _viewModel.MacroHotkeysChanged += () =>
+        {
+            _hotkeyService?.RegisterMacroHotkeys(_viewModel.Config.QuickChatMacros);
+        };
+
         _viewModel.PropertyChanged += (s, args) =>
         {
             if (args.PropertyName == nameof(MainViewModel.PauseHotkey))
@@ -90,6 +95,17 @@ public partial class MainWindow : Window
             else if (args.PropertyName == nameof(MainViewModel.QuickChatOverlayHotkey))
             {
                 _hotkeyService?.RegisterQuickChatOverlayHotkey(_viewModel.QuickChatOverlayHotkey);
+            }
+            else if (args.PropertyName == nameof(MainViewModel.QuickChatUseLayers))
+            {
+                if (_hotkeyService != null)
+                {
+                    _hotkeyService.UseLayers = _viewModel.QuickChatUseLayers;
+                }
+            }
+            else if (args.PropertyName == nameof(MainViewModel.RadialDialerShortcut))
+            {
+                _hotkeyService?.RegisterRadialDialerHotkey(_viewModel.RadialDialerShortcut);
             }
         };
 
@@ -640,20 +656,6 @@ public partial class MainWindow : Window
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
         }
-    }
-
-    private void OnSaveMacrosClicked(object sender, RoutedEventArgs e)
-    {
-        _viewModel.SaveConfig();
-        if (_hotkeyService != null)
-        {
-            _hotkeyService.UseLayers = _viewModel.QuickChatUseLayers;
-            _hotkeyService.RegisterMacroHotkeys(_viewModel.Config.QuickChatMacros);
-            _hotkeyService.RegisterQuickChatOverlayHotkey(_viewModel.QuickChatOverlayHotkey);
-            _hotkeyService.RegisterToggleQuickChatHotkey(_viewModel.ToggleQuickChatHotkey);
-            _hotkeyService.RegisterRadialDialerHotkey(_viewModel.RadialDialerShortcut);
-        }
-        MessageBox.Show(this, LocalizationService.Instance.GetString("Msg_QcSaved"), "Babel", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private void OnTestQuickChatOverlayClicked(object sender, RoutedEventArgs e)
