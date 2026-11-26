@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Babel.Core.Services;
+using Babel.Core.Utilities;
 
 namespace Babel.App.Views;
 
@@ -17,42 +18,73 @@ public partial class LayerEditDialog : Window
 
         Title = LocalizationService.Instance.GetString(isNew ? "LayerEdit_Title_Add" : "LayerEdit_Title_Edit");
         LayerName = initialName;
-        LayerColor = string.IsNullOrWhiteSpace(initialColor) ? "#FFC800" : initialColor;
+        LayerColor = ColorHelper.NormalizeHex(initialColor);
 
         LayerNameTextBox.Text = LayerName;
-        ColorHexTextBox.Text = LayerColor;
-        UpdateColorPreview(LayerColor);
+        ColorPicker.OriginalColorHex = LayerColor;
+        ColorPicker.SelectedColorHex = LayerColor;
+
+        UpdateDialerPreview(LayerColor);
     }
 
-    private void OnSwatchClicked(object sender, RoutedEventArgs e)
+    private void OnColorPickerColorChanged(object? sender, string hex)
     {
-        if (sender is Button btn && btn.Background is SolidColorBrush brush)
-        {
-            var hex = $"#{brush.Color.R:X2}{brush.Color.G:X2}{brush.Color.B:X2}";
-            ColorHexTextBox.Text = hex;
-        }
+        LayerColor = ColorHelper.NormalizeHex(hex);
+        UpdateDialerPreview(LayerColor);
     }
 
-    private void OnColorHexChanged(object sender, TextChangedEventArgs e)
+    private void OnLayerNameTextChanged(object sender, TextChangedEventArgs e)
     {
-        UpdateColorPreview(ColorHexTextBox.Text);
+        UpdateDialerPreview(LayerColor);
     }
 
-    private void UpdateColorPreview(string hex)
+    private void UpdateDialerPreview(string hex)
     {
         try
         {
-            if (!string.IsNullOrWhiteSpace(hex))
+            if (!ColorHelper.TryParseHex(hex, out byte r, out byte g, out byte b))
             {
-                if (!hex.StartsWith('#')) hex = "#" + hex;
-                var color = (Color)ColorConverter.ConvertFromString(hex);
-                ColorPreviewBox.Background = new SolidColorBrush(color);
-                LayerColor = hex;
+                r = 255;
+                g = 200;
+                b = 0;
             }
+
+            var brush = new SolidColorBrush(Color.FromRgb(r, g, b));
+            var name = string.IsNullOrWhiteSpace(LayerNameTextBox?.Text) ? "Layer" : LayerNameTextBox.Text.Trim();
+
+            if (DialerPreviewRing != null)
+                DialerPreviewRing.BorderBrush = brush;
+
+            if (DialerPreviewGlow != null)
+                DialerPreviewGlow.Color = Color.FromRgb(r, g, b);
+
+            if (DialerPreviewSlicePip != null)
+                DialerPreviewSlicePip.Background = brush;
+
+            if (DialerPreviewCenterBadge != null)
+                DialerPreviewCenterBadge.BorderBrush = brush;
+
+            if (DialerPreviewCenterText != null)
+            {
+                DialerPreviewCenterText.Foreground = brush;
+                DialerPreviewCenterText.Text = name.Length > 8 ? name.Substring(0, 7) + "…" : name;
+            }
+
+            if (DialerPreviewSliceBar != null)
+            {
+                DialerPreviewSliceBar.BorderBrush = new SolidColorBrush(Color.FromArgb(160, r, g, b));
+                DialerPreviewSliceBar.Background = new SolidColorBrush(Color.FromArgb(200, (byte)(r * 0.15 + 20), (byte)(g * 0.15 + 23), (byte)(b * 0.15 + 30)));
+            }
+
+            if (DialerPreviewDirectionText != null)
+                DialerPreviewDirectionText.Foreground = brush;
+
+            if (DialerPreviewLayerNameLabel != null)
+                DialerPreviewLayerNameLabel.Text = $"Active Layer: {name}";
         }
         catch
         {
-            // Invalid hex, keep previous
+            // Defensive fallback
         }
     }
 
@@ -66,6 +98,7 @@ public partial class LayerEditDialog : Window
         }
 
         LayerName = name;
+        LayerColor = ColorHelper.NormalizeHex(ColorPicker.SelectedColorHex);
         DialogResult = true;
         Close();
     }
