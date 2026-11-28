@@ -59,6 +59,7 @@ public partial class SliceEditDialog : Window
             .ToList();
 
         ExistingLayerComboBox.ItemsSource = _availableLayers;
+        ExistingLayerComboBox.SelectionChanged += (s, e) => UpdateOpenInEditorButtonVisibility();
 
         if (_availableLayers.Count == 0)
         {
@@ -121,6 +122,7 @@ public partial class SliceEditDialog : Window
             NewLayerNameTextBox.IsEnabled = isNew;
             if (PalettePanel != null) PalettePanel.IsEnabled = isNew;
         }
+        UpdateOpenInEditorButtonVisibility();
     }
 
     private void UpdateViewVisibility()
@@ -135,6 +137,29 @@ public partial class SliceEditDialog : Window
         {
             OnLayerChoiceModeChanged(null, null);
         }
+        UpdateOpenInEditorButtonVisibility();
+    }
+
+    private void UpdateOpenInEditorButtonVisibility()
+    {
+        if (OpenInEditorBtn == null) return;
+
+        bool isLayer = LayerRadio?.IsChecked == true;
+        bool hasTarget = false;
+
+        if (isLayer)
+        {
+            if (SelectExistingRadio?.IsChecked == true && ExistingLayerComboBox?.SelectedItem is QuickChatLayer)
+            {
+                hasTarget = true;
+            }
+            else if (_slice.SlotType == RadialSlotType.Layer && !string.IsNullOrWhiteSpace(_slice.TargetLayerId))
+            {
+                hasTarget = true;
+            }
+        }
+
+        OpenInEditorBtn.Visibility = hasTarget ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void OnPaletteColorClicked(object sender, RoutedEventArgs e)
@@ -196,6 +221,13 @@ public partial class SliceEditDialog : Window
 
     private void OnOpenLayerInEditorClicked(object sender, RoutedEventArgs e)
     {
+        if (!CommitChanges()) return;
+
+        if (string.IsNullOrWhiteSpace(TargetLayerId))
+        {
+            return;
+        }
+
         RequestNavigateIntoLayer = true;
         DialogResult = true;
         Close();
@@ -215,7 +247,7 @@ public partial class SliceEditDialog : Window
         Close();
     }
 
-    private void OnConfirmClicked(object sender, RoutedEventArgs e)
+    private bool CommitChanges()
     {
         if (MessageRadio.IsChecked == true)
         {
@@ -235,6 +267,7 @@ public partial class SliceEditDialog : Window
             TargetLayerName = null;
             TargetLayerColor = null;
             NewlyCreatedLayer = null;
+            return true;
         }
         else
         {
@@ -250,11 +283,20 @@ public partial class SliceEditDialog : Window
                     TargetLayerName = existing.Name;
                     TargetLayerColor = existing.Color;
                     NewlyCreatedLayer = null;
+                    return true;
+                }
+                else if (!string.IsNullOrWhiteSpace(_slice.TargetLayerId))
+                {
+                    TargetLayerId = _slice.TargetLayerId;
+                    TargetLayerName = _slice.TargetLayerName;
+                    TargetLayerColor = _slice.TargetLayerColor;
+                    NewlyCreatedLayer = null;
+                    return true;
                 }
                 else
                 {
                     MessageBox.Show(this, "Please select an existing layer or choose to create a new layer.", "Babel", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    return;
+                    return false;
                 }
             }
             else
@@ -270,8 +312,14 @@ public partial class SliceEditDialog : Window
                 TargetLayerId = newLayer.Id;
                 TargetLayerName = newLayer.Name;
                 TargetLayerColor = newLayer.Color;
+                return true;
             }
         }
+    }
+
+    private void OnConfirmClicked(object sender, RoutedEventArgs e)
+    {
+        if (!CommitChanges()) return;
 
         DialogResult = true;
         Close();
