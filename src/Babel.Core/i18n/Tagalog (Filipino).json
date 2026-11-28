@@ -248,5 +248,9 @@
   "LayerManagement_Add": "Magdagdag",
   "LayerManagement_Edit": "I-edit",
   "LayerManagement_Delete": "Tanggalin",
-  "ColorPicker_Title": "Pumili ng Kulay"
+  "ColorPicker_Title": "Pumili ng Kulay",
+  "QC_DoNotTranslate": "No Translation",
+  "QC_DoNotTranslate_Tooltip": "Tell other Babel users not to translate this message (e.g. emojis). Adds an invisible watermark (\\u200B\\u200B) when sending.",
+  "SliceEdit_DoNotTranslate": "Tell other Babel users not to translate this message (e.g. emojis)",
+  "SliceEdit_DoNotTranslate_Tooltip": "Adds an invisible watermark (\\u200B\\u200B) dynamically so other players using Babel will not attempt to translate this message."
 }

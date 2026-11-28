@@ -10,6 +10,7 @@ public interface IMacroService
     void UpdateMacros(IEnumerable<QuickChatMacro> macros);
     Task ExecuteMacroAsync(int slotId);
     Task ExecuteChatMessageAsync(string messageText);
+    Task ExecuteChatMessageAsync(string messageText, bool doNotTranslate);
     event Action<int, string>? MacroExecuted;
     event Action<bool>? StateChanged;
 }

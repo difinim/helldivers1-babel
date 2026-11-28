@@ -1231,4 +1231,49 @@ public class TranslationEngineTests
         // Initial neutral message should leave LastIncomingLanguage empty, not Portuguese
         Assert.Equal(string.Empty, engine.LastIncomingLanguage);
     }
+
+    [Fact]
+    public async Task IncomingMessage_WatermarkedDoNotTranslate_BypassesAIAndSuppressesInGameInjection()
+    {
+        var mockIpc = new MockIpcServer();
+        var mockProvider = new MockTranslationProvider();
+        var config = new BabelConfig
+        {
+            IncomingTranslationEnabled = true,
+            TargetLanguage = "Portuguese (PT-BR)",
+            DontTranslateIncomingInTargetLanguage = false // Even if user wanted all messages injected
+        };
+
+        using var engine = new TranslationEngine(mockIpc, config, mockProvider);
+
+        ChatMessage? receivedChat = null;
+        TranslationResult? receivedResult = null;
+        engine.MessageTranslated += (chat, res) =>
+        {
+            receivedChat = chat;
+            receivedResult = res;
+        };
+
+        var watermarkedMsg = Utilities.IncomingTranslationHeuristics.DoNotTranslateWatermark + @"¯\_(ツ)_/¯";
+        var payload = new IncomingChatMessagePayload
+        {
+            PlayerIndex = 3,
+            PlayerName = "Helldiver",
+            Message = watermarkedMsg
+        };
+
+        await engine.HandlePacketAsync(IpcPacket.Create(IpcPacketType.ChatMessageIncoming, payload));
+
+        // 1. Provider must NOT be called
+        Assert.Empty(mockProvider.ReceivedRequests);
+
+        // 2. In-game chat injection must be suppressed
+        Assert.DoesNotContain(mockIpc.SentPackets, p => p.Type == IpcPacketType.InjectChatMessage);
+
+        // 3. UI log must receive clean stripped text
+        Assert.NotNull(receivedChat);
+        Assert.Equal(@"¯\_(ツ)_/¯", receivedChat.MessageText);
+        Assert.NotNull(receivedResult);
+        Assert.Equal("-", receivedResult.DetectedSourceLanguage);
+    }
 }

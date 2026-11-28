@@ -832,7 +832,7 @@ public partial class MainWindow : Window
             }
             else if (dlg.ResultSlotType == RadialSlotType.Message)
             {
-                slice.SetMessage(dlg.MessageText, dlg.SliceName);
+                slice.SetMessage(dlg.MessageText, dlg.SliceName, dlg.DoNotTranslate);
             }
 
             _viewModel.SaveConfig();

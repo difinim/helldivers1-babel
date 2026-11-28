@@ -372,4 +372,50 @@ public class MacroServiceTests
         Assert.False(executed);
         Assert.Empty(mockIpc.SentPackets);
     }
+
+    [Fact]
+    public async Task ExecuteMacroAsync_WhenDoNotTranslateIsTrue_PrependsWatermarkToAllLines()
+    {
+        var mockIpc = new MockIpcServer();
+        var config = new BabelConfig
+        {
+            QuickChatMacros = new List<QuickChatMacro>
+            {
+                new(1, "NumPad1", "Line 1\nLine 2\nLine 3", isEnabled: true, doNotTranslate: true)
+            }
+        };
+        var service = new MacroService(mockIpc, config);
+
+        var executedLines = new List<string>();
+        service.MacroExecuted += (_, text) => executedLines.Add(text);
+
+        await service.ExecuteMacroAsync(1);
+
+        Assert.Equal(3, executedLines.Count);
+        Assert.All(executedLines, line => Assert.StartsWith(Utilities.IncomingTranslationHeuristics.DoNotTranslateWatermark, line));
+
+        var broadcastPackets = mockIpc.SentPackets.Where(p => p.Type == IpcPacketType.ExecuteChatBroadcast).ToList();
+        Assert.Equal(3, broadcastPackets.Count);
+        for (int i = 0; i < 3; i++)
+        {
+            var payload = broadcastPackets[i].DeserializePayload<ExecuteBroadcastPayload>();
+            Assert.NotNull(payload);
+            Assert.Equal($"{Utilities.IncomingTranslationHeuristics.DoNotTranslateWatermark}Line {i + 1}", payload.Message);
+        }
+    }
+
+    [Fact]
+    public async Task ExecuteChatMessageAsync_WhenDoNotTranslateIsTrue_PrependsWatermarkToAllLines()
+    {
+        var mockIpc = new MockIpcServer();
+        var config = new BabelConfig();
+        var service = new MacroService(mockIpc, config);
+
+        await service.ExecuteChatMessageAsync("Top\nBottom", doNotTranslate: true);
+
+        var broadcastPackets = mockIpc.SentPackets.Where(p => p.Type == IpcPacketType.ExecuteChatBroadcast).ToList();
+        Assert.Equal(2, broadcastPackets.Count);
+        Assert.Equal($"{Utilities.IncomingTranslationHeuristics.DoNotTranslateWatermark}Top", broadcastPackets[0].DeserializePayload<ExecuteBroadcastPayload>()?.Message);
+        Assert.Equal($"{Utilities.IncomingTranslationHeuristics.DoNotTranslateWatermark}Bottom", broadcastPackets[1].DeserializePayload<ExecuteBroadcastPayload>()?.Message);
+    }
 }

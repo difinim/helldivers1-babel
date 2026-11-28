@@ -22,14 +22,16 @@ public class QuickChatMacro
     }
 
     public bool IsEnabled { get; set; } = true;
+    public bool DoNotTranslate { get; set; } = false;
 
     public QuickChatMacro() { }
 
-    public QuickChatMacro(int slotId, string keybinding, string messageText, bool isEnabled = true)
+    public QuickChatMacro(int slotId, string keybinding, string messageText, bool isEnabled = true, bool doNotTranslate = false)
     {
         SlotId = slotId;
         Keybinding = keybinding;
         MessageText = messageText;
         IsEnabled = isEnabled;
+        DoNotTranslate = doNotTranslate;
     }
 }

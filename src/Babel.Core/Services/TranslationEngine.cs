@@ -93,7 +93,18 @@ public class TranslationEngine : ITranslationEngine, IDisposable
             return;
         }
 
-        _recentBroadcasts[message.Trim()] = DateTime.UtcNow;
+        string trimmed = message.Trim();
+        _recentBroadcasts[trimmed] = DateTime.UtcNow;
+
+        if (IncomingTranslationHeuristics.HasDoNotTranslateWatermark(trimmed))
+        {
+            string stripped = IncomingTranslationHeuristics.StripWatermark(trimmed).Trim();
+            if (!string.IsNullOrWhiteSpace(stripped))
+            {
+                _recentBroadcasts[stripped] = DateTime.UtcNow;
+            }
+        }
+
         PruneExpiredBroadcasts();
     }
 
@@ -160,13 +171,16 @@ public class TranslationEngine : ITranslationEngine, IDisposable
 
         PruneExpiredBroadcasts();
         string trimmedMsg = payload.Message.Trim();
+        string strippedMsg = IncomingTranslationHeuristics.StripWatermark(trimmedMsg).Trim();
 
-        bool isRecentOutbound = _recentBroadcasts.TryGetValue(trimmedMsg, out var timestamp) &&
+        bool isRecentOutbound = (_recentBroadcasts.TryGetValue(trimmedMsg, out var timestamp) ||
+                                (!string.IsNullOrWhiteSpace(strippedMsg) && _recentBroadcasts.TryGetValue(strippedMsg, out timestamp))) &&
                                 (DateTime.UtcNow - timestamp) <= BroadcastTtl;
 
         bool isQuickChatMacro = (payload.PlayerIndex == LocalPlayerIndex) &&
                                 (_config.QuickChatMacros?.Any(m => m.IsEnabled &&
-                                    string.Equals(m.MessageText?.Trim(), trimmedMsg, StringComparison.OrdinalIgnoreCase)) ?? false);
+                                    (string.Equals(m.MessageText?.Trim(), trimmedMsg, StringComparison.OrdinalIgnoreCase) ||
+                                     string.Equals(m.MessageText?.Trim(), strippedMsg, StringComparison.OrdinalIgnoreCase))) ?? false);
 
         bool isLocalSender = payload.IsLocal || isRecentOutbound || isQuickChatMacro;
 
@@ -226,12 +240,13 @@ public class TranslationEngine : ITranslationEngine, IDisposable
                 BabelLog.Info("TranslationEngine", $"Incoming translation successful ({result.LatencyMs}ms) [{result.DetectedSourceLanguage} -> {_config.TargetLanguage}]: \"{result.TranslatedText}\"");
                 UpdateLastIncomingLanguage(result, payload.Message);
 
+                bool isWatermarked = IncomingTranslationHeuristics.HasDoNotTranslateWatermark(trimmedMsg);
                 bool isSameLanguage = LanguageMatcher.IsSameLanguage(result.DetectedSourceLanguage, _config.TargetLanguage);
                 bool isNeutralLanguage = result.DetectedSourceLanguage == "-";
 
-                if (_config.DontTranslateIncomingInTargetLanguage && (isSameLanguage || isNeutralLanguage))
+                if (isWatermarked || (_config.DontTranslateIncomingInTargetLanguage && (isSameLanguage || isNeutralLanguage)))
                 {
-                    BabelLog.Info("TranslationEngine", $"Incoming message '{payload.Message}' is in target language or neutral. Suppressing in-game translation injection.");
+                    BabelLog.Info("TranslationEngine", $"Incoming message '{payload.Message}' is in target language, neutral, or watermarked with DoNotTranslate. Suppressing in-game translation injection.");
                 }
                 else
                 {
@@ -258,7 +273,7 @@ public class TranslationEngine : ITranslationEngine, IDisposable
                     PlayerIndex = payload.PlayerIndex,
                     PlayerName = payload.PlayerName,
                     PlayerColor = new ColorDto(payload.R, payload.G, payload.B),
-                    MessageText = payload.Message,
+                    MessageText = IncomingTranslationHeuristics.StripWatermark(payload.Message),
                     ShortText = result.TranslatedText,
                     Timestamp = DateTime.UtcNow,
                     IsOutgoing = false

@@ -21,6 +21,7 @@ public partial class SliceEditDialog : Window
     public RadialSlotType ResultSlotType { get; private set; } = RadialSlotType.Empty;
     public string SliceName { get; private set; } = string.Empty;
     public string MessageText { get; private set; } = string.Empty;
+    public bool DoNotTranslate { get; private set; }
     public string? TargetLayerId { get; private set; }
     public string? TargetLayerName { get; private set; }
     public string? TargetLayerColor { get; private set; }
@@ -101,6 +102,7 @@ public partial class SliceEditDialog : Window
 
         SliceNameTextBox.Text = slice.SliceName;
         MessageTextBox.Text = slice.MessageText;
+        DoNotTranslateCheckBox.IsChecked = slice.DoNotTranslate;
         UpdateCharCount();
         UpdateViewVisibility();
     }
@@ -238,6 +240,7 @@ public partial class SliceEditDialog : Window
         ResultSlotType = RadialSlotType.Empty;
         SliceName = string.Empty;
         MessageText = string.Empty;
+        DoNotTranslate = false;
         TargetLayerId = null;
         TargetLayerName = null;
         TargetLayerColor = null;
@@ -253,6 +256,7 @@ public partial class SliceEditDialog : Window
         {
             SliceName = SliceNameTextBox.Text?.Trim() ?? string.Empty;
             MessageText = MessageTextBox.Text?.TrimEnd() ?? string.Empty;
+            DoNotTranslate = DoNotTranslateCheckBox.IsChecked == true;
 
             if (string.IsNullOrWhiteSpace(MessageText) && string.IsNullOrWhiteSpace(SliceName))
             {

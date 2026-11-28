@@ -78,4 +78,14 @@ public class QuickChatMacroTests
         Assert.Equal(300, macro.MessageText.Length);
         Assert.Equal(new string('X', 300), macro.MessageText);
     }
+
+    [Fact]
+    public void Constructor_WithDoNotTranslate_InitializesProperty()
+    {
+        var macro = new QuickChatMacro(1, "NumPad1", "Emoji macro", isEnabled: true, doNotTranslate: true);
+        Assert.True(macro.DoNotTranslate);
+
+        var defaultMacro = new QuickChatMacro();
+        Assert.False(defaultMacro.DoNotTranslate);
+    }
 }

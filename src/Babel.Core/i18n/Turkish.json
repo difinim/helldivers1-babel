@@ -248,5 +248,9 @@
   "LayerManagement_Add": "Ekle",
   "LayerManagement_Edit": "Düzenle",
   "LayerManagement_Delete": "Sil",
-  "ColorPicker_Title": "Renk Seç"
+  "ColorPicker_Title": "Renk Seç",
+  "QC_DoNotTranslate": "No Translation",
+  "QC_DoNotTranslate_Tooltip": "Tell other Babel users not to translate this message (e.g. emojis). Adds an invisible watermark (\\u200B\\u200B) when sending.",
+  "SliceEdit_DoNotTranslate": "Tell other Babel users not to translate this message (e.g. emojis)",
+  "SliceEdit_DoNotTranslate_Tooltip": "Adds an invisible watermark (\\u200B\\u200B) dynamically so other players using Babel will not attempt to translate this message."
 }

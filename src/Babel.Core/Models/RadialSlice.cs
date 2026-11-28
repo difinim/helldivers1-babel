@@ -17,6 +17,8 @@ public class RadialSlice
 
     public string Shortcut { get; set; } = "NumPad8";
 
+    public bool DoNotTranslate { get; set; } = false;
+
     public RadialSlotType SlotType
     {
         get
@@ -110,6 +112,7 @@ public class RadialSlice
         TargetLayerColor = null;
         _sliceName = string.Empty;
         _messageText = string.Empty;
+        DoNotTranslate = false;
     }
 
     public void SetLayer(string targetLayerId, string targetLayerName, string? targetLayerColor = null)
@@ -120,9 +123,10 @@ public class RadialSlice
         TargetLayerColor = targetLayerColor;
         _sliceName = string.Empty;
         _messageText = string.Empty;
+        DoNotTranslate = false;
     }
 
-    public void SetMessage(string messageText, string? sliceName = null)
+    public void SetMessage(string messageText, string? sliceName = null, bool doNotTranslate = false)
     {
         _slotType = RadialSlotType.Message;
         TargetLayerId = null;
@@ -130,6 +134,7 @@ public class RadialSlice
         TargetLayerColor = null;
         SliceName = sliceName ?? string.Empty;
         MessageText = messageText;
+        DoNotTranslate = doNotTranslate;
     }
 
     public RadialSlice() { }

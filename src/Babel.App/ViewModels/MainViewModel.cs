@@ -20,6 +20,7 @@ public class MacroSlotViewModel : INotifyPropertyChanged
     private string _keybinding = string.Empty;
     private string _messageText = string.Empty;
     private bool _isEnabled = true;
+    private bool _doNotTranslate;
     private bool _showBottomBorder = true;
 
     public int SlotId { get; set; }
@@ -28,6 +29,12 @@ public class MacroSlotViewModel : INotifyPropertyChanged
     {
         get => _keybinding;
         set { _keybinding = value; OnPropertyChanged(); }
+    }
+
+    public bool DoNotTranslate
+    {
+        get => _doNotTranslate;
+        set { _doNotTranslate = value; OnPropertyChanged(); }
     }
 
     public string MessageText
@@ -1133,7 +1140,8 @@ public class MainViewModel : INotifyPropertyChanged
                 SlotId = m.SlotId,
                 Keybinding = m.Keybinding,
                 MessageText = m.MessageText,
-                IsEnabled = m.IsEnabled
+                IsEnabled = m.IsEnabled,
+                DoNotTranslate = m.DoNotTranslate
             });
         }
         UpdateMacroSeparators();
@@ -1555,6 +1563,7 @@ public class MainViewModel : INotifyPropertyChanged
             _config.QuickChatMacros[i].Keybinding = Macros[i].Keybinding;
             _config.QuickChatMacros[i].MessageText = Macros[i].MessageText?.TrimEnd() ?? string.Empty;
             _config.QuickChatMacros[i].IsEnabled = Macros[i].IsEnabled;
+            _config.QuickChatMacros[i].DoNotTranslate = Macros[i].DoNotTranslate;
         }
 
         _config.QuickChatLayers = QuickChatLayers.ToList();
@@ -1646,7 +1655,7 @@ public class MainViewModel : INotifyPropertyChanged
 
         if (slice.SlotType == RadialSlotType.Message && !string.IsNullOrWhiteSpace(slice.MessageText))
         {
-            await MacroService.ExecuteChatMessageAsync(slice.MessageText);
+            await MacroService.ExecuteChatMessageAsync(slice.MessageText, slice.DoNotTranslate);
             RadialDialerOverlayService.StartAutoDismiss();
             return;
         }

@@ -134,10 +134,15 @@ public class MacroService : IMacroService
             return;
         }
 
-        await SendBroadcastLinesAsync(slotId, lines, $"Executing Macro Slot {slotId} [{macro.Keybinding}]").ConfigureAwait(false);
+        await SendBroadcastLinesAsync(slotId, lines, $"Executing Macro Slot {slotId} [{macro.Keybinding}]", macro.DoNotTranslate).ConfigureAwait(false);
     }
 
-    public async Task ExecuteChatMessageAsync(string messageText)
+    public Task ExecuteChatMessageAsync(string messageText)
+    {
+        return ExecuteChatMessageAsync(messageText, false);
+    }
+
+    public async Task ExecuteChatMessageAsync(string messageText, bool doNotTranslate)
     {
         if (IsPaused)
         {
@@ -152,7 +157,7 @@ public class MacroService : IMacroService
             return;
         }
 
-        await SendBroadcastLinesAsync(0, lines, "Executing Chat Broadcast").ConfigureAwait(false);
+        await SendBroadcastLinesAsync(0, lines, "Executing Chat Broadcast", doNotTranslate).ConfigureAwait(false);
     }
 
     private static List<string> SplitMessageLines(string? messageText)
@@ -169,13 +174,17 @@ public class MacroService : IMacroService
             .ToList();
     }
 
-    private async Task SendBroadcastLinesAsync(int slotId, IEnumerable<string> lines, string logPrefix)
+    private async Task SendBroadcastLinesAsync(int slotId, IEnumerable<string> lines, string logPrefix, bool doNotTranslate = false)
     {
         int playerIndex = _getPlayerIndexFunc?.Invoke() ?? _translationEngine?.LocalPlayerIndex ?? 1;
 
-        foreach (var line in lines)
+        foreach (var rawLine in lines)
         {
-            BabelLog.Info("MacroService", $"{logPrefix}: \"{line}\" (PipeConnected={_ipcServer.IsClientConnected})");
+            string line = doNotTranslate
+                ? Utilities.IncomingTranslationHeuristics.DoNotTranslateWatermark + rawLine
+                : rawLine;
+
+            BabelLog.Info("MacroService", $"{logPrefix}: \"{line}\" (PipeConnected={_ipcServer.IsClientConnected}, Watermarked={doNotTranslate})");
 
             var broadcastPayload = new ExecuteBroadcastPayload
             {

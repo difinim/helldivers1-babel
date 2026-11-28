@@ -270,4 +270,31 @@ public class IncomingTranslationHeuristicsTests
         var nullResult = IncomingTranslationHeuristics.NormalizeIdenticalTranslation(null!, "test", "English");
         Assert.Null(nullResult);
     }
+
+    [Fact]
+    public void Watermark_DetectionAndStripping_WorksCorrectly()
+    {
+        string text = IncomingTranslationHeuristics.DoNotTranslateWatermark + @"¯\_(ツ)_/¯";
+        Assert.True(IncomingTranslationHeuristics.HasDoNotTranslateWatermark(text));
+        Assert.Equal(@"¯\_(ツ)_/¯", IncomingTranslationHeuristics.StripWatermark(text));
+
+        Assert.False(IncomingTranslationHeuristics.HasDoNotTranslateWatermark("plain text"));
+        Assert.Equal("plain text", IncomingTranslationHeuristics.StripWatermark("plain text"));
+        Assert.False(IncomingTranslationHeuristics.HasDoNotTranslateWatermark(null));
+        Assert.Equal(string.Empty, IncomingTranslationHeuristics.StripWatermark(null));
+    }
+
+    [Fact]
+    public void TryFastPath_WhenWatermarkedMessage_BypassesTranslationAndReturnsStrippedText()
+    {
+        string raw = IncomingTranslationHeuristics.DoNotTranslateWatermark + "( ╥﹏╥)";
+        bool matched = IncomingTranslationHeuristics.TryFastPath(raw, "English", out var result);
+
+        Assert.True(matched);
+        Assert.NotNull(result);
+        Assert.True(result.Success);
+        Assert.Equal("-", result.DetectedSourceLanguage);
+        Assert.Equal("( ╥﹏╥)", result.TranslatedText);
+        Assert.Equal(0, result.LatencyMs);
+    }
 }
