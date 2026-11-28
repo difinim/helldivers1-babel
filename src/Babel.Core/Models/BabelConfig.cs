@@ -235,8 +235,36 @@ public class BabelConfig
     {
         return new List<QuickChatLayer>
         {
-            QuickChatLayer.CreateDefaultLayer(1)
+            QuickChatLayer.CreateRootLayer()
         };
+    }
+
+    public QuickChatLayer GetRootLayer()
+    {
+        return EnsureRootLayerMigrated(QuickChatLayers);
+    }
+
+    public static QuickChatLayer EnsureRootLayerMigrated(List<QuickChatLayer> layers)
+    {
+        var existingRoot = layers.FirstOrDefault(l => l.IsRoot);
+        if (existingRoot != null)
+        {
+            existingRoot.Name = QuickChatLayer.RootLayerName;
+            return existingRoot;
+        }
+
+        var root = QuickChatLayer.CreateRootLayer();
+        var directions = Enum.GetValues<RadialSliceDirection>();
+
+        for (int i = 0; i < directions.Length && i < layers.Count; i++)
+        {
+            var target = layers[i];
+            var slice = root.GetSlice(directions[i]);
+            slice.SetLayer(target.Id, target.Name, target.Color);
+        }
+
+        layers.Insert(0, root);
+        return root;
     }
 
     /// <summary>

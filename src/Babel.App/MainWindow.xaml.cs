@@ -124,19 +124,9 @@ public partial class MainWindow : Window
         _hotkeyService.UseLayers = _viewModel.QuickChatUseLayers;
         _hotkeyService.RegisterRadialDialerHotkey(_viewModel.RadialDialerShortcut);
 
-        _hotkeyService.RadialDialerOpenRequested += () =>
+        _hotkeyService.RadialDialerHotkeyPressed += () =>
         {
-            Dispatcher.Invoke(() => RadialDialerOverlayService.ShowOrNextLayer(_viewModel.QuickChatLayers));
-        };
-
-        _hotkeyService.RadialDialerCycleRequested += () =>
-        {
-            Dispatcher.Invoke(() => RadialDialerOverlayService.CycleNextLayer());
-        };
-
-        _hotkeyService.RadialDialerDismissRequested += () =>
-        {
-            Dispatcher.Invoke(() => RadialDialerOverlayService.Dismiss());
+            Dispatcher.Invoke(() => RadialDialerOverlayService.OpenOrNavigateBack(_viewModel.QuickChatLayers));
         };
 
         _hotkeyService.RadialSliceTriggered += dir =>
@@ -179,6 +169,8 @@ public partial class MainWindow : Window
             _viewModel.ProcessMonitor,
             TriggerSilentRestartAndExit);
         _updateCoordinator.Start();
+
+        Loaded += (_, _) => UpdateEditorLayerDisplay();
     }
 
     private void TriggerSilentRestartAndExit()
@@ -674,72 +666,183 @@ public partial class MainWindow : Window
         _viewModel.ToggleRadialDialerOverlay();
     }
 
-    private void OnEditLayerClicked(object sender, RoutedEventArgs e)
-    {
-        if (_viewModel.SelectedLayer == null) return;
-        var dlg = new LayerEditDialog(_viewModel.SelectedLayer.Name, _viewModel.SelectedLayer.Color, isNew: false)
-        {
-            Owner = this
-        };
-        if (dlg.ShowDialog() == true)
-        {
-            _viewModel.SelectedLayer.Name = dlg.LayerName;
-            _viewModel.SelectedLayer.Color = dlg.LayerColor;
-            _viewModel.SaveConfig();
-            MainRadialDialer?.Redraw();
-        }
-    }
+    private readonly List<string> _editorNavStack = new();
 
-    private void OnAddLayerClicked(object sender, RoutedEventArgs e)
+    private QuickChatLayer CurrentEditorLayer
     {
-        int nextIndex = _viewModel.QuickChatLayers.Count + 1;
-        string suggestedColor = QuickChatLayer.GetPaletteColorForIndex(nextIndex);
-        var dlg = new LayerEditDialog($"Layer {nextIndex}", suggestedColor, isNew: true)
+        get
         {
-            Owner = this
-        };
-        if (dlg.ShowDialog() == true)
-        {
-            var layer = new QuickChatLayer(dlg.LayerName, dlg.LayerColor);
-            _viewModel.QuickChatLayers.Add(layer);
-            _viewModel.SelectedLayer = layer;
-            _viewModel.SaveConfig();
-            MainRadialDialer?.Redraw();
-        }
-    }
-
-    private void OnReorderLayersClicked(object sender, RoutedEventArgs e)
-    {
-        var dlg = new LayerReorderDialog(_viewModel.QuickChatLayers)
-        {
-            Owner = this
-        };
-        if (dlg.ShowDialog() == true)
-        {
-            var reordered = dlg.ResultLayers;
-            _viewModel.QuickChatLayers.Clear();
-            foreach (var l in reordered)
+            if (_editorNavStack.Count == 0)
             {
-                _viewModel.QuickChatLayers.Add(l);
+                var root = _viewModel.QuickChatLayers.FirstOrDefault(l => l.IsRoot) ?? BabelConfig.EnsureRootLayerMigrated(_viewModel.QuickChatLayers.ToList());
+                _editorNavStack.Add(root.Id);
+                return root;
             }
-            _viewModel.SelectedLayer = _viewModel.QuickChatLayers.FirstOrDefault();
+            string currentId = _editorNavStack[^1];
+            return _viewModel.QuickChatLayers.FirstOrDefault(l => l.Id == currentId)
+                ?? _viewModel.QuickChatLayers.FirstOrDefault(l => l.IsRoot)
+                ?? _viewModel.QuickChatLayers.FirstOrDefault()
+                ?? QuickChatLayer.CreateRootLayer();
+        }
+    }
+
+    private void UpdateEditorLayerDisplay()
+    {
+        var current = CurrentEditorLayer;
+
+        if (EditorBackButton != null)
+        {
+            bool showBack = _editorNavStack.Count > 1 && !current.IsRoot;
+            EditorBackButton.Visibility = showBack ? Visibility.Visible : Visibility.Collapsed;
+            EditorBackButton.IsEnabled = showBack;
+        }
+
+        if (EditorBreadcrumbText != null)
+        {
+            var segments = new List<string>();
+            foreach (var id in _editorNavStack)
+            {
+                var layer = _viewModel.QuickChatLayers.FirstOrDefault(l => l.Id == id);
+                if (layer != null)
+                {
+                    segments.Add(layer.Name);
+                }
+            }
+            if (segments.Count == 0) segments.Add(current.Name);
+            EditorBreadcrumbText.Text = string.Join("  ›  ", segments);
+
+            try
+            {
+                if (ColorHelper.TryParseHex(current.Color, out byte r, out byte g, out byte b))
+                {
+                    EditorBreadcrumbText.Foreground = new SolidColorBrush(Color.FromRgb(r, g, b));
+                }
+            }
+            catch { }
+        }
+
+        if (MainRadialDialer != null)
+        {
+            MainRadialDialer.Layer = current;
+            MainRadialDialer.CenterTitleText = current.Name;
+            MainRadialDialer.CenterInstructionText = "Click slice to edit";
+            MainRadialDialer.LayerLookup = id => _viewModel.QuickChatLayers.FirstOrDefault(l => l.Id == id);
+            MainRadialDialer.Redraw();
+        }
+    }
+
+    private void OnEditorBackClicked(object sender, RoutedEventArgs e)
+    {
+        if (_editorNavStack.Count > 1)
+        {
+            _editorNavStack.RemoveAt(_editorNavStack.Count - 1);
+            UpdateEditorLayerDisplay();
+        }
+    }
+
+    private void OnManageLayersClicked(object sender, RoutedEventArgs e)
+    {
+        var dlg = new LayerManagementDialog(_viewModel.QuickChatLayers)
+        {
+            Owner = this
+        };
+        if (dlg.ShowDialog() == true)
+        {
+            var resultLayers = dlg.ResultLayers;
+
+            // Ensure root layer exists
+            BabelConfig.EnsureRootLayerMigrated(resultLayers);
+
+            var deletedLayerIds = _viewModel.QuickChatLayers
+                .Where(oldLayer => resultLayers.All(r => r.Id != oldLayer.Id))
+                .Select(oldLayer => oldLayer.Id)
+                .ToHashSet();
+
+            if (deletedLayerIds.Count > 0)
+            {
+                foreach (var layer in resultLayers)
+                {
+                    foreach (var slice in layer.Slices)
+                    {
+                        if (slice.SlotType == RadialSlotType.Layer && slice.TargetLayerId != null && deletedLayerIds.Contains(slice.TargetLayerId))
+                        {
+                            slice.Clear();
+                        }
+                    }
+                }
+            }
+
+            // Synchronize updated names/colors for all layer slices
+            var layerMap = resultLayers.ToDictionary(l => l.Id);
+            foreach (var layer in resultLayers)
+            {
+                foreach (var slice in layer.Slices)
+                {
+                    if (slice.SlotType == RadialSlotType.Layer && slice.TargetLayerId != null && layerMap.TryGetValue(slice.TargetLayerId, out var targetLayer))
+                    {
+                        slice.TargetLayerName = targetLayer.Name;
+                        slice.TargetLayerColor = targetLayer.Color;
+                    }
+                }
+            }
+
+            _viewModel.QuickChatLayers.Clear();
+            foreach (var layer in resultLayers)
+            {
+                _viewModel.QuickChatLayers.Add(layer);
+            }
+
+            _editorNavStack.RemoveAll(id => deletedLayerIds.Contains(id));
+            if (_editorNavStack.Count == 0 || !_viewModel.QuickChatLayers.Any(l => l.Id == _editorNavStack[0]))
+            {
+                _editorNavStack.Clear();
+                var root = _viewModel.QuickChatLayers.FirstOrDefault(l => l.IsRoot) ?? _viewModel.QuickChatLayers.FirstOrDefault();
+                if (root != null) _editorNavStack.Add(root.Id);
+            }
+
             _viewModel.SaveConfig();
-            MainRadialDialer?.Redraw();
+            UpdateEditorLayerDisplay();
         }
     }
 
     private void OnSliceClicked(RadialSlice slice)
     {
-        var dlg = new SliceEditDialog(slice)
+        var current = CurrentEditorLayer;
+        int depth = _editorNavStack.Count;
+        var ancestorIds = _editorNavStack.Take(_editorNavStack.Count - 1).ToList();
+
+        var dlg = new SliceEditDialog(slice, depth, current, _viewModel.QuickChatLayers, ancestorIds)
         {
             Owner = this
         };
         if (dlg.ShowDialog() == true)
         {
-            slice.SliceName = dlg.SliceName;
-            slice.MessageText = dlg.MessageText;
+            if (dlg.NewlyCreatedLayer != null)
+            {
+                _viewModel.QuickChatLayers.Add(dlg.NewlyCreatedLayer);
+            }
+
+            if (dlg.ResultSlotType == RadialSlotType.Empty)
+            {
+                slice.Clear();
+            }
+            else if (dlg.ResultSlotType == RadialSlotType.Layer)
+            {
+                slice.SetLayer(dlg.TargetLayerId!, dlg.TargetLayerName!, dlg.TargetLayerColor);
+            }
+            else if (dlg.ResultSlotType == RadialSlotType.Message)
+            {
+                slice.SetMessage(dlg.MessageText, dlg.SliceName);
+            }
+
             _viewModel.SaveConfig();
-            MainRadialDialer?.Redraw();
+
+            if (dlg.RequestNavigateIntoLayer && !string.IsNullOrWhiteSpace(slice.TargetLayerId))
+            {
+                _editorNavStack.Add(slice.TargetLayerId);
+            }
+
+            UpdateEditorLayerDisplay();
         }
     }
 

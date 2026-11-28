@@ -52,7 +52,7 @@
 
 ![Chat Rápido](screenshots/quick-chat.png)
 
-- **Capas de Chat Rápido y Marcador Radial:** Active el sistema de Capas para superar los 10 mensajes clásicos con un marcador radial de 8 sectores. Presione Numpad 5 para abrir, de nuevo para cambiar de capa (ej.: 1/5) o mantenga Numpad 5 para cerrar. Marque cualquier sector con Numpad 1-9 (excepto 5) para transmitir mensajes.
+- **Capas de Chat Rápido y Marcador Radial:** Active el sistema de Capas para superar los 10 mensajes clásicos con un marcador radial de 8 sectores. Presione Numpad 5 para abrir, volver un nivel o cerrar si está en la capa raíz. Marque cualquier sector con Numpad 1-9 (excepto 5) para navegar por categorías o transmitir mensajes.
 
 ![Chat Rápido - Radial Dialer](screenshots/dialer.png)
 

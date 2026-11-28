@@ -1,9 +1,9 @@
-<Window x:Class="Babel.App.Views.LayerReorderDialog"
+<Window x:Class="Babel.App.Views.LayerManagementDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="{DynamicResource LayerReorder_Title}"
+        Title="{DynamicResource LayerManagement_Title}"
         Icon="../Assets/hb.ico"
-        Height="380" Width="420"
+        Height="420" Width="460"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"
         ShowInTaskbar="False"
@@ -12,6 +12,8 @@
         FontFamily="Segoe UI">
 
     <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+
         <Style TargetType="Button">
             <Setter Property="Background" Value="#222630"/>
             <Setter Property="Foreground" Value="#FFFFFF"/>
@@ -90,21 +92,24 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <ListBox x:Name="LayersListBox" SelectionChanged="OnSelectionChanged">
+            <ListBox x:Name="LayersListBox" SelectionChanged="OnSelectionChanged" MouseDoubleClick="OnLayersListDoubleClick">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Border Width="16" Height="16" CornerRadius="3" Background="{Binding ColorBrush}" BorderBrush="#FFFFFF" BorderThickness="1" Margin="0,0,10,0"/>
                             <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+                            <Border Visibility="{Binding IsRootVisibility}" Background="#2B3245" CornerRadius="3" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="ROOT" FontSize="10" FontWeight="Bold" Foreground="#FFE600"/>
+                            </Border>
                         </StackPanel>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
 
-            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-                <Button x:Name="UpButton" Content="{DynamicResource LayerReorder_Up}" Click="OnUpClicked" Margin="0,0,0,8"/>
-                <Button x:Name="DownButton" Content="{DynamicResource LayerReorder_Down}" Click="OnDownClicked" Margin="0,0,0,16"/>
-                <Button x:Name="DeleteButton" Content="{DynamicResource LayerReorder_Delete}" Click="OnDeleteClicked" Foreground="#FF6B6B" BorderBrush="#8B0000"/>
+            <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Top" Width="100">
+                <Button x:Name="AddButton" Content="{DynamicResource LayerManagement_Add}" Click="OnAddClicked" Margin="0,0,0,8"/>
+                <Button x:Name="EditButton" Content="{DynamicResource LayerManagement_Edit}" Click="OnEditClicked" Margin="0,0,0,8"/>
+                <Button x:Name="DeleteButton" Content="{DynamicResource LayerManagement_Delete}" Click="OnDeleteClicked" Foreground="#FF6B6B" BorderBrush="#8B0000"/>
             </StackPanel>
         </Grid>
 

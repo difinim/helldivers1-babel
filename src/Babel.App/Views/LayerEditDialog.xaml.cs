@@ -2,6 +2,7 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using Babel.Core.Models;
 using Babel.Core.Services;
 using Babel.Core.Utilities;
 
@@ -11,16 +12,24 @@ public partial class LayerEditDialog : Window
 {
     public string LayerName { get; private set; } = string.Empty;
     public string LayerColor { get; private set; } = "#FFC800";
+    public bool IsRoot { get; }
 
-    public LayerEditDialog(string initialName, string initialColor, bool isNew = false)
+    public LayerEditDialog(string initialName, string initialColor, bool isNew = false, bool isRoot = false)
     {
         InitializeComponent();
 
+        IsRoot = isRoot;
         Title = LocalizationService.Instance.GetString(isNew ? "LayerEdit_Title_Add" : "LayerEdit_Title_Edit");
-        LayerName = initialName;
+        LayerName = isRoot ? QuickChatLayer.RootLayerName : initialName;
         LayerColor = ColorHelper.NormalizeHex(initialColor);
 
         LayerNameTextBox.Text = LayerName;
+        if (isRoot)
+        {
+            LayerNameTextBox.IsEnabled = false;
+            LayerNameTextBox.ToolTip = "The Root layer name is permanent and cannot be changed.";
+        }
+
         ColorPicker.OriginalColorHex = LayerColor;
         ColorPicker.SelectedColorHex = LayerColor;
 
@@ -90,6 +99,15 @@ public partial class LayerEditDialog : Window
 
     private void OnConfirmClicked(object sender, RoutedEventArgs e)
     {
+        if (IsRoot)
+        {
+            LayerName = QuickChatLayer.RootLayerName;
+            LayerColor = ColorHelper.NormalizeHex(ColorPicker.SelectedColorHex);
+            DialogResult = true;
+            Close();
+            return;
+        }
+
         var name = LayerNameTextBox.Text?.Trim();
         if (string.IsNullOrWhiteSpace(name))
         {

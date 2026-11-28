@@ -1,8 +1,10 @@
 <Application x:Class="Babel.App.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Babel.App.Controls"
              xmlns:local="clr-namespace:Babel.App">
     <Application.Resources>
         <FontFamily x:Key="QuickChatMessageFont">pack://application:,,,/Fonts/#Noto Sans, ./Fonts/#Noto Sans, Noto Sans</FontFamily>
+        <controls:ColorHexToBrushConverter x:Key="ColorHexToBrushConverter"/>
     </Application.Resources>
 </Application>

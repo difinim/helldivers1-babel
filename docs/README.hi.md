@@ -56,7 +56,7 @@
 
 ![त्वरित चैट - Radial Dialer](screenshots/dialer.png)
 
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the overlay, tap again to cycle layers (e.g. 1/5), or hold Numpad 5 to dismiss. Dial any slice with Numpad 1-9 (excluding 5) to broadcast messages.
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
 
 
 - **ऑन-स्क्रीन त्वरित चैट संदर्भ ओवरले:** गेम में सभी सक्रिय सामरिक कॉलआउट और शॉर्टकट को तुरंत देखने के लिए `Numpad +` (या आपके रिकॉर्ड किए गए शॉर्टकट) से स्क्रीन के दाईं ओर एक गैर-सक्रिय फ्लोटिंग संदर्भ ओवरले टॉगल करें। *(Helldivers को बॉर्डरलेस फ़ुलस्क्रीन या विन्डोड मोड में चलना आवश्यक है)*।

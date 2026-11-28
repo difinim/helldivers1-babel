@@ -53,9 +53,29 @@ public partial class RadialDialerOverlayWindow : Window
             exStyle | NativeWindowMethods.WS_EX_NOACTIVATE | NativeWindowMethods.WS_EX_TOOLWINDOW | NativeWindowMethods.WS_EX_TOPMOST);
     }
 
-    public void UpdateLayer(QuickChatLayer layer, int currentIndex, int totalCount, int opacityPercent)
+    public void UpdateLayer(QuickChatLayer layer, int currentDepth, string? parentLayerName, int opacityPercent, Func<string, QuickChatLayer?>? layerLookup = null)
     {
-        HeaderTitleText.Text = $"{layer.Name}  •  {currentIndex}/{totalCount}";
+        DialerControl.LayerLookup = layerLookup;
+
+        if (currentDepth <= 1)
+        {
+            HeaderTitleText.Text = $"Quick Chat  •  {layer.Name}";
+            DialerControl.CenterTitleText = layer.Name;
+            DialerControl.CenterInstructionText = "[5] Close";
+        }
+        else if (currentDepth == 2)
+        {
+            HeaderTitleText.Text = $"Quick Chat  •  {layer.Name}";
+            DialerControl.CenterTitleText = layer.Name;
+            DialerControl.CenterInstructionText = $"[5] Back to {QuickChatLayer.RootLayerName}";
+        }
+        else
+        {
+            string breadcrumb = string.IsNullOrWhiteSpace(parentLayerName) ? layer.Name : $"{parentLayerName} › {layer.Name}";
+            HeaderTitleText.Text = $"Quick Chat  •  {breadcrumb}";
+            DialerControl.CenterTitleText = layer.Name;
+            DialerControl.CenterInstructionText = "[5] Back";
+        }
 
         Color layerColor = Color.FromRgb(255, 200, 0);
         try

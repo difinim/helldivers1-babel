@@ -232,7 +232,7 @@
   "SliceEdit_Confirm": "Confirmar",
   "SliceEdit_Cancel": "Cancelar",
   "Settings_RadialDialerShortcut": "Acceso Directo al Marcador Radial:",
-  "Settings_RadialDialerShortcut_Tooltip": "Presione una vez para abrir, otra vez para cambiar capa, mantenga para cerrar.",
+  "Settings_RadialDialerShortcut_Tooltip": "Presione una vez para abrir el marcador, volver un nivel o cerrar si está en la raíz.",
   "Settings_RadialDialerOpacity": "Opacidad de Fondo del Marcador:",
   "Settings_RadialDialerOpacity_Tooltip": "Ajuste la opacidad de fondo del marcador radial (1% a 100%).",
   "Settings_RadialDialerAutoDismiss": "Ventana de Cierre Automático:",
@@ -241,5 +241,11 @@
   "Settings_Btn_TestRadialOverlay_Tooltip": "Previsualizar el marcador radial en pantalla.",
   "Settings_RadialDialerResetOnDismiss": "Restablecer al Cerrar:",
   "Settings_RadialDialerResetOnDismiss_Tooltip": "Cuando está activado (predeterminado), al cerrar el marcador radial se restablece la capa activa a la Capa 1.",
-  "Settings_RadialDialerResetOnDismiss_Label": "Restablecer a la primera capa al cerrar"
+  "Settings_RadialDialerResetOnDismiss_Label": "Restablecer a la primera capa al cerrar",
+  "QC_Btn_ManageLayers": "Administrar",
+  "QC_Btn_ManageLayers_Tooltip": "Administrar capas de chat rápido",
+  "LayerManagement_Title": "Administrar Capas",
+  "LayerManagement_Add": "Agregar",
+  "LayerManagement_Edit": "Editar",
+  "LayerManagement_Delete": "Eliminar"
 }

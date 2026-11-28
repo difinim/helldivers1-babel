@@ -1623,7 +1623,7 @@ public class MainViewModel : INotifyPropertyChanged
     public void ToggleRadialDialerOverlay()
     {
         SyncMacrosToConfig();
-        RadialDialerOverlayService.ShowOrNextLayer(_config.QuickChatLayers);
+        RadialDialerOverlayService.OpenOrNavigateBack(_config.QuickChatLayers);
     }
 
     public async Task ExecuteRadialSliceAsync(RadialSliceDirection direction)
@@ -1634,18 +1634,22 @@ public class MainViewModel : INotifyPropertyChanged
             return;
         }
 
-        var activeLayer = RadialDialerOverlayService.CurrentLayer ?? SelectedLayer;
+        var activeLayer = RadialDialerOverlayService.CurrentLayer;
         if (activeLayer == null) return;
 
         var slice = activeLayer.GetSlice(direction);
-        if (string.IsNullOrWhiteSpace(slice.MessageText))
+        if (slice.SlotType == RadialSlotType.Layer && !string.IsNullOrWhiteSpace(slice.TargetLayerId))
         {
-            BabelLog.Info("MainViewModel", $"ExecuteRadialSliceAsync: Slice {direction} in layer '{activeLayer.Name}' has no message text.");
+            RadialDialerOverlayService.NavigateToLayer(slice.TargetLayerId);
             return;
         }
 
-        await MacroService.ExecuteChatMessageAsync(slice.MessageText);
-        RadialDialerOverlayService.StartAutoDismiss();
+        if (slice.SlotType == RadialSlotType.Message && !string.IsNullOrWhiteSpace(slice.MessageText))
+        {
+            await MacroService.ExecuteChatMessageAsync(slice.MessageText);
+            RadialDialerOverlayService.StartAutoDismiss();
+            return;
+        }
     }
 
     public void ResetSettingsToDefaults(bool preserveApiKeys = true)

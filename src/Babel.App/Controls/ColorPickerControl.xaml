@@ -166,7 +166,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0" Text="HEX" Foreground="#A0A5B5" FontWeight="SemiBold" FontSize="11" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                <TextBox x:Name="HexInputTextBox" Grid.Column="1" Text="#FFC800" MaxLength="7" FontFamily="Consolas, Segoe UI" FontWeight="Bold" FontSize="13" TextAlignment="Center" Height="26" VerticalAlignment="Center" TextChanged="OnHexInputTextChanged"/>
+                <TextBox x:Name="HexInputTextBox" Grid.Column="1" MaxLength="7" FontFamily="Consolas, Segoe UI" FontWeight="Bold" FontSize="13" TextAlignment="Center" Height="26" VerticalAlignment="Center" TextChanged="OnHexInputTextChanged"/>
                 <Button Grid.Column="2" Content="Copy" Click="OnCopyHexClicked" ToolTip="Copy Hex code to clipboard" Margin="6,0,0,0" Padding="10,2" FontSize="11" Height="26" Background="#222630" Foreground="#ECEFF4" BorderBrush="#3B4252" Cursor="Hand"/>
             </Grid>
         </StackPanel>

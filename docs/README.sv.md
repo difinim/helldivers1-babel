@@ -56,7 +56,7 @@
 
 ![Snabbchatt - Radial Dialer](screenshots/dialer.png)
 
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the overlay, tap again to cycle layers (e.g. 1/5), or hold Numpad 5 to dismiss. Dial any slice with Numpad 1-9 (excluding 5) to broadcast messages.
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
 
 
 - **Taktiskt Snabbchatt-overlay på skärmen:** Slå på/av ett flytande referensoverlay till höger på skärmen med `Numpad +` (eller ditt inspelade snabbkommando) för att snabbt se alla aktiva anrop och snabbtangenter i spelet utan att störa spelfokus. *(Kräver att Helldivers körs i ramlöst fönsterläge eller fönsterläge).*

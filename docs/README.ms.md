@@ -56,7 +56,7 @@
 
 ![Sembang Pantas - Radial Dialer](screenshots/dialer.png)
 
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the overlay, tap again to cycle layers (e.g. 1/5), or hold Numpad 5 to dismiss. Dial any slice with Numpad 1-9 (excluding 5) to broadcast messages.
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
 
 
 - **Tindanan Rujukan Sembang Pantas Atas Skrin:** Togol tindanan rujukan terapung yang tidak mengganggu di sebelah kanan skrin dengan `Numpad +` (atau pintasan yang anda rakam) untuk menyemak semua panggilan taktikal dan pintasan aktif dalam permainan dengan pantas. *(Memerlukan Helldivers dijalankan dalam mod Borderless Fullscreen atau Windowed).*

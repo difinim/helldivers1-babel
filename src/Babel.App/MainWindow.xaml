@@ -845,34 +845,25 @@
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
-                            <!-- Layers Management Bar -->
+                            <!-- Layers Management Bar (Hierarchical Breadcrumb Navigation) -->
                             <Grid Grid.Row="0" Margin="0,0,0,12">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
 
-                                <!-- Active Layer Selector -->
-                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,14,0">
-                                    <TextBlock Text="{DynamicResource QC_LayerDropdownLabel}" Foreground="#A0A5B5" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                    <ComboBox ItemsSource="{Binding QuickChatLayers}" SelectedItem="{Binding SelectedLayer}" Width="160" Height="30" VerticalContentAlignment="Center">
-                                        <ComboBox.ItemTemplate>
-                                            <DataTemplate>
-                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="2">
-                                                    <Border Width="14" Height="14" CornerRadius="3" Background="{Binding Color, Converter={StaticResource ColorHexToBrushConverter}}" BorderBrush="#FFFFFF" BorderThickness="0.8" Margin="0,0,8,0"/>
-                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#FFFFFF" VerticalAlignment="Center"/>
-                                                </StackPanel>
-                                            </DataTemplate>
-                                        </ComboBox.ItemTemplate>
-                                    </ComboBox>
+                                <!-- Breadcrumb Navigation & Back Button -->
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="EditorBackButton" Content="← Back" Click="OnEditorBackClicked" ToolTip="Go back one level" Padding="10,5" Margin="0,0,10,0" Visibility="Collapsed"/>
+                                    <Border Background="#121419" BorderBrush="#262B36" BorderThickness="1" CornerRadius="4" Padding="10,5">
+                                        <TextBlock x:Name="EditorBreadcrumbText" Text="Root layer" Foreground="#FFE600" FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
+                                    </Border>
                                 </StackPanel>
 
-                                <!-- Management Buttons (Edit, Add, Reorder) -->
-                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Button Content="{DynamicResource QC_Btn_EditLayer}" Click="OnEditLayerClicked" ToolTip="{DynamicResource QC_Btn_EditLayer_Tooltip}" Padding="12,5" Margin="0,0,8,0"/>
-                                    <Button Content="{DynamicResource QC_Btn_AddLayer}" Click="OnAddLayerClicked" ToolTip="{DynamicResource QC_Btn_AddLayer_Tooltip}" Padding="12,5" Margin="0,0,8,0"/>
-                                    <Button Content="{DynamicResource QC_Btn_ReorderLayers}" Click="OnReorderLayersClicked" ToolTip="{DynamicResource QC_Btn_ReorderLayers_Tooltip}" Padding="12,5"/>
+                                <!-- Management Buttons -->
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="ManageLayersButton" Content="{DynamicResource QC_Btn_ManageLayers}" Click="OnManageLayersClicked" ToolTip="{DynamicResource QC_Btn_ManageLayers_Tooltip}" Padding="12,5"/>
                                 </StackPanel>
                             </Grid>
 

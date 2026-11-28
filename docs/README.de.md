@@ -52,7 +52,7 @@
 
 ![Schnell-Chat](screenshots/quick-chat.png)
 
-- **Schnellchat-Ebenen & Radiales Dialer-Overlay:** Aktivieren Sie das Ebenensystem, um weit über 10 Schnellchat-Nachrichten mit einem intuitiven 8-teiligen Richtungsrad zu nutzen. Drücken Sie Numpad 5 zum Öffnen, erneut zum Wechseln der Ebenen (z. B. 1/5) oder halten Sie Numpad 5 gedrückt zum Schließen. Wählen Sie Segmente mit Numpad 1-9 (außer 5).
+- **Schnellchat-Ebenen & Radiales Dialer-Overlay:** Aktivieren Sie das Ebenensystem, um weit über 10 Schnellchat-Nachrichten mit einem intuitiven 8-teiligen Richtungsrad zu nutzen. Drücken Sie Numpad 5 zum Öffnen, um eine Ebene zurückzugehen oder auf der Root-Ebene zu schließen. Wählen Sie Segmente mit Numpad 1-9 (außer 5) zum Navigieren oder Senden.
 
 ![Schnell-Chat - Radial Dialer](screenshots/dialer.png)
 

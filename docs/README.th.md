@@ -56,7 +56,7 @@
 
 ![แชทด่วน - Radial Dialer](screenshots/dialer.png)
 
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the overlay, tap again to cycle layers (e.g. 1/5), or hold Numpad 5 to dismiss. Dial any slice with Numpad 1-9 (excluding 5) to broadcast messages.
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
 
 
 - **หน้าต่างซ้อนทับอ้างอิงแชทด่วนบนหน้าจอ:** สลับเปิด/ปิดหน้าต่างซ้อนทับลอยตัวอ้างอิงคำสั่งที่ไม่รบกวนหน้าต่างเกมทางด้านขวาของหน้าจอด้วยปุ่ม `Numpad +` (หรือปุ่มลัดที่คุณบันทึกไว้) เพื่อดูคำสั่งยุทธวิธีและปุ่มลัดที่ใช้งานอยู่ทั้งหมดขณะเล่นเกมได้อย่างรวดเร็ว *(ต้องการให้ Helldivers รันในโหมด Borderless Fullscreen หรือ Windowed)*

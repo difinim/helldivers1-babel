@@ -1,10 +1,12 @@
 using System;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
 using Babel.Core.Models;
+using Babel.Core.Utilities;
 
 namespace Babel.App.Controls;
 
@@ -31,6 +33,13 @@ public partial class RadialDialerControl : UserControl
             typeof(RadialDialerControl),
             new PropertyMetadata(1.0, OnRenderPropertyChanged));
 
+    public static readonly DependencyProperty CenterTitleTextProperty =
+        DependencyProperty.Register(
+            nameof(CenterTitleText),
+            typeof(string),
+            typeof(RadialDialerControl),
+            new PropertyMetadata(null, OnRenderPropertyChanged));
+
     public static readonly DependencyProperty CenterInstructionTextProperty =
         DependencyProperty.Register(
             nameof(CenterInstructionText),
@@ -56,11 +65,19 @@ public partial class RadialDialerControl : UserControl
         set => SetValue(BackgroundOpacityProperty, value);
     }
 
+    public string? CenterTitleText
+    {
+        get => (string?)GetValue(CenterTitleTextProperty);
+        set => SetValue(CenterTitleTextProperty, value);
+    }
+
     public string? CenterInstructionText
     {
         get => (string?)GetValue(CenterInstructionTextProperty);
         set => SetValue(CenterInstructionTextProperty, value);
     }
+
+    public Func<string, QuickChatLayer?>? LayerLookup { get; set; }
 
     public event Action<RadialSlice>? SliceClicked;
 
@@ -129,30 +146,59 @@ public partial class RadialDialerControl : UserControl
         Canvas.SetTop(centerHole, cy - innerRadius);
         DialCanvas.Children.Add(centerHole);
 
-        // Center content: instruction text when specified (overlay mode), or empty
-        if (!string.IsNullOrWhiteSpace(CenterInstructionText))
+        // Center content: Title and/or instruction text
+        if (!string.IsNullOrWhiteSpace(CenterTitleText) || !string.IsNullOrWhiteSpace(CenterInstructionText))
         {
-            var centerText = new TextBlock
+            var centerPanel = new StackPanel
             {
-                Text = CenterInstructionText,
-                FontSize = 9.5,
-                FontWeight = FontWeights.Medium,
-                Foreground = new SolidColorBrush(Color.FromArgb(220, 220, 225, 235)),
-                TextAlignment = TextAlignment.Center,
+                Orientation = Orientation.Vertical,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
-                TextWrapping = TextWrapping.Wrap,
-                LineHeight = 13,
-                LineStackingStrategy = LineStackingStrategy.BlockLineHeight,
-                MaxWidth = innerRadius * 1.75
+                MaxWidth = innerRadius * 1.8
             };
-            centerText.Measure(new Size(innerRadius * 1.75, double.PositiveInfinity));
-            Canvas.SetLeft(centerText, cx - centerText.DesiredSize.Width / 2.0);
-            Canvas.SetTop(centerText, cy - centerText.DesiredSize.Height / 2.0);
-            DialCanvas.Children.Add(centerText);
+
+            if (!string.IsNullOrWhiteSpace(CenterTitleText))
+            {
+                var titleBlock = new TextBlock
+                {
+                    Text = CenterTitleText,
+                    FontSize = 11,
+                    FontWeight = FontWeights.Bold,
+                    Foreground = new SolidColorBrush(layerColor),
+                    TextAlignment = TextAlignment.Center,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    TextTrimming = TextTrimming.CharacterEllipsis,
+                    MaxWidth = innerRadius * 1.8,
+                    Margin = new Thickness(0, 0, 0, 2)
+                };
+                centerPanel.Children.Add(titleBlock);
+            }
+
+            if (!string.IsNullOrWhiteSpace(CenterInstructionText))
+            {
+                var instructionBlock = new TextBlock
+                {
+                    Text = CenterInstructionText,
+                    FontSize = 9.0,
+                    FontWeight = FontWeights.Medium,
+                    Foreground = new SolidColorBrush(Color.FromArgb(215, 220, 225, 235)),
+                    TextAlignment = TextAlignment.Center,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    TextWrapping = TextWrapping.Wrap,
+                    LineHeight = 12,
+                    LineStackingStrategy = LineStackingStrategy.BlockLineHeight,
+                    MaxWidth = innerRadius * 1.8
+                };
+                centerPanel.Children.Add(instructionBlock);
+            }
+
+            centerPanel.Measure(new Size(innerRadius * 1.8, double.PositiveInfinity));
+            Canvas.SetLeft(centerPanel, cx - centerPanel.DesiredSize.Width / 2.0);
+            Canvas.SetTop(centerPanel, cy - centerPanel.DesiredSize.Height / 2.0);
+            DialCanvas.Children.Add(centerPanel);
         }
 
-        // 8 slices mapping
+        // 8 slices mapping (clockwise around numpad)
         var directions = new[]
         {
             (RadialSliceDirection.North, -90.0, "8"),
@@ -175,9 +221,54 @@ public partial class RadialDialerControl : UserControl
 
             var slicePath = CreateAnnularSector(cx, cy, innerRadius, outerRadius, startAngle, endAngle);
 
+            bool isEmpty = slice.SlotType == RadialSlotType.Empty;
+            Color sliceColor = layerColor;
+            string displayLabel = slice.DisplayName;
+
+            if (slice.SlotType == RadialSlotType.Layer)
+            {
+                QuickChatLayer? targetLayer = null;
+                if (!string.IsNullOrWhiteSpace(slice.TargetLayerId))
+                {
+                    targetLayer = LayerLookup?.Invoke(slice.TargetLayerId);
+                }
+
+                if (targetLayer != null)
+                {
+                    if (ColorHelper.TryParseHex(targetLayer.Color, out byte tr, out byte tg, out byte tb))
+                    {
+                        sliceColor = Color.FromRgb(tr, tg, tb);
+                    }
+                    displayLabel = $"[+] {targetLayer.Name}";
+                }
+                else if (!string.IsNullOrWhiteSpace(slice.TargetLayerColor) &&
+                         ColorHelper.TryParseHex(slice.TargetLayerColor, out byte tr, out byte tg, out byte tb))
+                {
+                    sliceColor = Color.FromRgb(tr, tg, tb);
+                }
+            }
+
             byte alpha = IsInteractive ? (byte)220 : (byte)(255 * Math.Clamp(BackgroundOpacity, 0.01, 1.0));
-            var fillBrush = new SolidColorBrush(Color.FromArgb(alpha, (byte)(layerColor.R * 0.15 + 20), (byte)(layerColor.G * 0.15 + 23), (byte)(layerColor.B * 0.15 + 30)));
-            var borderBrush = new SolidColorBrush(Color.FromArgb(120, layerColor.R, layerColor.G, layerColor.B));
+
+            SolidColorBrush fillBrush;
+            SolidColorBrush borderBrush;
+            SolidColorBrush hoverBrush;
+            SolidColorBrush hoverBorder;
+
+            if (isEmpty)
+            {
+                fillBrush = new SolidColorBrush(Color.FromArgb(alpha, 20, 22, 28));
+                borderBrush = new SolidColorBrush(Color.FromArgb(50, 90, 95, 110));
+                hoverBrush = new SolidColorBrush(Color.FromArgb(220, 32, 35, 45));
+                hoverBorder = new SolidColorBrush(Color.FromArgb(140, 140, 150, 170));
+            }
+            else
+            {
+                fillBrush = new SolidColorBrush(Color.FromArgb(alpha, (byte)(sliceColor.R * 0.15 + 20), (byte)(sliceColor.G * 0.15 + 23), (byte)(sliceColor.B * 0.15 + 30)));
+                borderBrush = new SolidColorBrush(Color.FromArgb(130, sliceColor.R, sliceColor.G, sliceColor.B));
+                hoverBrush = new SolidColorBrush(Color.FromArgb(240, (byte)(sliceColor.R * 0.35 + 30), (byte)(sliceColor.G * 0.35 + 35), (byte)(sliceColor.B * 0.35 + 45)));
+                hoverBorder = new SolidColorBrush(sliceColor);
+            }
 
             var pathElement = new Path
             {
@@ -192,8 +283,6 @@ public partial class RadialDialerControl : UserControl
             if (IsInteractive)
             {
                 var capturedSlice = slice;
-                var hoverBrush = new SolidColorBrush(Color.FromArgb(240, (byte)(layerColor.R * 0.35 + 30), (byte)(layerColor.G * 0.35 + 35), (byte)(layerColor.B * 0.35 + 45)));
-                var hoverBorder = new SolidColorBrush(layerColor);
 
                 pathElement.MouseEnter += (s, _) =>
                 {
@@ -214,13 +303,24 @@ public partial class RadialDialerControl : UserControl
                     SliceClicked?.Invoke(capturedSlice);
                 };
 
-                var tooltip = new ToolTip
+                string tooltipText;
+                if (slice.SlotType == RadialSlotType.Layer)
                 {
-                    Content = $"{dir} [{capturedSlice.Shortcut}]\n" +
-                              $"Name: {(string.IsNullOrWhiteSpace(capturedSlice.SliceName) ? "(None)" : capturedSlice.SliceName)}\n" +
-                              $"Message: {(string.IsNullOrWhiteSpace(capturedSlice.MessageText) ? "(Empty)" : capturedSlice.MessageText)}"
-                };
-                pathElement.ToolTip = tooltip;
+                    tooltipText = $"{dir} [{capturedSlice.Shortcut}]\n" +
+                                  $"Opens Layer: {(string.IsNullOrWhiteSpace(slice.TargetLayerName) ? "(Layer)" : slice.TargetLayerName)}";
+                }
+                else if (slice.SlotType == RadialSlotType.Message)
+                {
+                    tooltipText = $"{dir} [{capturedSlice.Shortcut}]\n" +
+                                  $"Name: {(string.IsNullOrWhiteSpace(capturedSlice.SliceName) ? "(None)" : capturedSlice.SliceName)}\n" +
+                                  $"Message: {(string.IsNullOrWhiteSpace(capturedSlice.MessageText) ? "(Empty)" : capturedSlice.MessageText)}";
+                }
+                else
+                {
+                    tooltipText = $"{dir} [{capturedSlice.Shortcut}]\n(Empty slot - click to configure)";
+                }
+
+                pathElement.ToolTip = new ToolTip { Content = tooltipText };
             }
 
             DialCanvas.Children.Add(pathElement);
@@ -245,22 +345,25 @@ public partial class RadialDialerControl : UserControl
                 Text = $"[{shortcutKey}]",
                 FontSize = 10,
                 FontWeight = FontWeights.Bold,
-                Foreground = new SolidColorBrush(layerColor),
+                Foreground = isEmpty
+                    ? new SolidColorBrush(Color.FromRgb(0x65, 0x6C, 0x7E))
+                    : new SolidColorBrush(sliceColor),
                 HorizontalAlignment = HorizontalAlignment.Center,
                 Margin = new Thickness(0, 0, 0, 2)
             };
             labelPanel.Children.Add(badgeText);
 
             // Message / Display text
-            string display = slice.DisplayName;
             var textBlock = new TextBlock
             {
-                Text = string.IsNullOrWhiteSpace(display) ? "—" : display,
+                Text = string.IsNullOrWhiteSpace(displayLabel) ? "—" : displayLabel,
                 FontSize = 10,
-                FontWeight = string.IsNullOrWhiteSpace(slice.SliceName) ? FontWeights.Normal : FontWeights.SemiBold,
-                Foreground = string.IsNullOrWhiteSpace(display)
-                    ? new SolidColorBrush(Color.FromRgb(0x65, 0x6C, 0x7E))
-                    : new SolidColorBrush(Colors.White),
+                FontWeight = slice.SlotType == RadialSlotType.Layer ? FontWeights.Bold : (string.IsNullOrWhiteSpace(slice.SliceName) ? FontWeights.Normal : FontWeights.SemiBold),
+                Foreground = isEmpty
+                    ? new SolidColorBrush(Color.FromRgb(0x55, 0x5C, 0x6E))
+                    : (slice.SlotType == RadialSlotType.Layer
+                        ? new SolidColorBrush(sliceColor)
+                        : new SolidColorBrush(Colors.White)),
                 TextTrimming = TextTrimming.CharacterEllipsis,
                 TextAlignment = TextAlignment.Center,
                 HorizontalAlignment = HorizontalAlignment.Center,

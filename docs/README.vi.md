@@ -56,7 +56,7 @@
 
 ![Chat nhanh - Radial Dialer](screenshots/dialer.png)
 
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the overlay, tap again to cycle layers (e.g. 1/5), or hold Numpad 5 to dismiss. Dial any slice with Numpad 1-9 (excluding 5) to broadcast messages.
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
 
 
 - **Lớp phủ tham chiếu Chat nhanh trên màn hình:** Bật/tắt lớp phủ nổi không chiếm tiêu điểm ở bên phải màn hình bằng phím `Numpad +` (hoặc phím tắt đã lưu của bạn) để nhanh chóng xem lại tất cả các khẩu lệnh chiến thuật và phím tắt đang hoạt động khi đang chơi. *(Yêu cầu Helldivers chạy ở chế độ Không viền - Borderless Fullscreen hoặc Cửa sổ - Windowed)*.

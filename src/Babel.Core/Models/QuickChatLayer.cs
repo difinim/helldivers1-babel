@@ -6,6 +6,8 @@ namespace Babel.Core.Models;
 
 public class QuickChatLayer
 {
+    public const string RootLayerName = "Root layer";
+
     public static readonly string[] PlayerColorPalette =
     [
         "#FFC800", // P1 Gold
@@ -14,9 +16,32 @@ public class QuickChatLayer
         "#50FFDC"  // P4 Cyan
     ];
 
+    private string _name = RootLayerName;
+    private bool _isRoot;
+
     public string Id { get; set; } = Guid.NewGuid().ToString("N");
-    public string Name { get; set; } = "Layer 1";
+
+    public string Name
+    {
+        get => IsRoot ? RootLayerName : _name;
+        set => _name = IsRoot ? RootLayerName : (string.IsNullOrWhiteSpace(value) ? "Layer" : value);
+    }
+
     public string Color { get; set; } = PlayerColorPalette[0];
+
+    public bool IsRoot
+    {
+        get => _isRoot;
+        set
+        {
+            _isRoot = value;
+            if (value)
+            {
+                _name = RootLayerName;
+            }
+        }
+    }
+
     public List<RadialSlice> Slices { get; set; } = new();
 
     public QuickChatLayer()
@@ -24,9 +49,10 @@ public class QuickChatLayer
         EnsureAllSlicesExist();
     }
 
-    public QuickChatLayer(string name, string color)
+    public QuickChatLayer(string name, string color, bool isRoot = false)
     {
-        Name = name;
+        IsRoot = isRoot;
+        Name = isRoot ? RootLayerName : name;
         Color = color;
         EnsureAllSlicesExist();
     }
@@ -63,39 +89,51 @@ public class QuickChatLayer
         return PlayerColorPalette[idx];
     }
 
+    public static string GetRandomPaletteColor(string? excludeColor = null)
+    {
+        var candidates = PlayerColorPalette;
+        if (!string.IsNullOrEmpty(excludeColor))
+        {
+            var filtered = candidates.Where(c => !string.Equals(c, excludeColor, StringComparison.OrdinalIgnoreCase)).ToArray();
+            if (filtered.Length > 0) candidates = filtered;
+        }
+        return candidates[Random.Shared.Next(candidates.Length)];
+    }
+
+    public static QuickChatLayer CreateRootLayer(string? name = null, string? color = null)
+    {
+        var layer = new QuickChatLayer
+        {
+            IsRoot = true,
+            Name = RootLayerName,
+            Color = color ?? PlayerColorPalette[0]
+        };
+        foreach (var slice in layer.Slices)
+        {
+            slice.Clear();
+        }
+        return layer;
+    }
+
     public static QuickChatLayer CreateDefaultLayer(int index = 1, string? name = null, string? color = null)
     {
         var layer = new QuickChatLayer
         {
             Name = name ?? $"Layer {index}",
-            Color = color ?? GetPaletteColorForIndex(index)
+            Color = color ?? GetPaletteColorForIndex(index),
+            IsRoot = false
         };
 
         if (index == 1)
         {
-            layer.GetSlice(RadialSliceDirection.North).MessageText = "Moving to objective!";
-            layer.GetSlice(RadialSliceDirection.North).SliceName = "Objective";
-
-            layer.GetSlice(RadialSliceDirection.NorthEast).MessageText = "Clear the area / Incoming stratagem!";
-            layer.GetSlice(RadialSliceDirection.NorthEast).SliceName = "Clear Area";
-
-            layer.GetSlice(RadialSliceDirection.East).MessageText = "Calling in Reinforcements!";
-            layer.GetSlice(RadialSliceDirection.East).SliceName = "Reinforce";
-
-            layer.GetSlice(RadialSliceDirection.SouthEast).MessageText = "Hold position / Stay here!";
-            layer.GetSlice(RadialSliceDirection.SouthEast).SliceName = "Hold";
-
-            layer.GetSlice(RadialSliceDirection.South).MessageText = "Negative / Cancel that!";
-            layer.GetSlice(RadialSliceDirection.South).SliceName = "Negative";
-
-            layer.GetSlice(RadialSliceDirection.SouthWest).MessageText = "Affirmative / Roger that!";
-            layer.GetSlice(RadialSliceDirection.SouthWest).SliceName = "Affirmative";
-
-            layer.GetSlice(RadialSliceDirection.West).MessageText = "Fall back / Retreat now!";
-            layer.GetSlice(RadialSliceDirection.West).SliceName = "Retreat";
-
-            layer.GetSlice(RadialSliceDirection.NorthWest).MessageText = "Watch out! Danger / Heavy enemy!";
-            layer.GetSlice(RadialSliceDirection.NorthWest).SliceName = "Danger";
+            layer.GetSlice(RadialSliceDirection.North).SetMessage("Moving to objective!", "Objective");
+            layer.GetSlice(RadialSliceDirection.NorthEast).SetMessage("Clear the area / Incoming stratagem!", "Clear Area");
+            layer.GetSlice(RadialSliceDirection.East).SetMessage("Calling in Reinforcements!", "Reinforce");
+            layer.GetSlice(RadialSliceDirection.SouthEast).SetMessage("Hold position / Stay here!", "Hold");
+            layer.GetSlice(RadialSliceDirection.South).SetMessage("Negative / Cancel that!", "Negative");
+            layer.GetSlice(RadialSliceDirection.SouthWest).SetMessage("Affirmative / Roger that!", "Affirmative");
+            layer.GetSlice(RadialSliceDirection.West).SetMessage("Fall back / Retreat now!", "Retreat");
+            layer.GetSlice(RadialSliceDirection.NorthWest).SetMessage("Watch out! Danger / Heavy enemy!", "Danger");
         }
 
         return layer;

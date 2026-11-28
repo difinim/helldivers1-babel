@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using System.Text.Json.Serialization;
 
 namespace Babel.Core.Models;
@@ -9,10 +11,37 @@ public class RadialSlice
 
     private string _sliceName = string.Empty;
     private string _messageText = string.Empty;
+    private RadialSlotType _slotType = RadialSlotType.Empty;
 
     public RadialSliceDirection Direction { get; set; } = RadialSliceDirection.North;
 
     public string Shortcut { get; set; } = "NumPad8";
+
+    public RadialSlotType SlotType
+    {
+        get
+        {
+            if (_slotType == RadialSlotType.Empty)
+            {
+                if (!string.IsNullOrWhiteSpace(TargetLayerId))
+                {
+                    return RadialSlotType.Layer;
+                }
+                if (!string.IsNullOrWhiteSpace(_messageText) || !string.IsNullOrWhiteSpace(_sliceName))
+                {
+                    return RadialSlotType.Message;
+                }
+            }
+            return _slotType;
+        }
+        set => _slotType = value;
+    }
+
+    public string? TargetLayerId { get; set; }
+
+    public string? TargetLayerName { get; set; }
+
+    public string? TargetLayerColor { get; set; }
 
     public string SliceName
     {
@@ -39,6 +68,19 @@ public class RadialSlice
     {
         get
         {
+            if (SlotType == RadialSlotType.Layer)
+            {
+                var name = !string.IsNullOrWhiteSpace(TargetLayerName)
+                    ? TargetLayerName
+                    : (!string.IsNullOrWhiteSpace(_sliceName) ? _sliceName : "Layer");
+                return $"[+] {name}";
+            }
+
+            if (SlotType == RadialSlotType.Empty)
+            {
+                return string.Empty;
+            }
+
             if (!string.IsNullOrWhiteSpace(_sliceName))
             {
                 return _sliceName;
@@ -60,6 +102,36 @@ public class RadialSlice
         }
     }
 
+    public void Clear()
+    {
+        _slotType = RadialSlotType.Empty;
+        TargetLayerId = null;
+        TargetLayerName = null;
+        TargetLayerColor = null;
+        _sliceName = string.Empty;
+        _messageText = string.Empty;
+    }
+
+    public void SetLayer(string targetLayerId, string targetLayerName, string? targetLayerColor = null)
+    {
+        _slotType = RadialSlotType.Layer;
+        TargetLayerId = targetLayerId;
+        TargetLayerName = targetLayerName;
+        TargetLayerColor = targetLayerColor;
+        _sliceName = string.Empty;
+        _messageText = string.Empty;
+    }
+
+    public void SetMessage(string messageText, string? sliceName = null)
+    {
+        _slotType = RadialSlotType.Message;
+        TargetLayerId = null;
+        TargetLayerName = null;
+        TargetLayerColor = null;
+        SliceName = sliceName ?? string.Empty;
+        MessageText = messageText;
+    }
+
     public RadialSlice() { }
 
     public RadialSlice(RadialSliceDirection direction, string? sliceName = null, string? messageText = null, string? shortcut = null)
@@ -68,5 +140,14 @@ public class RadialSlice
         Shortcut = shortcut ?? direction.GetDefaultShortcut();
         SliceName = sliceName ?? string.Empty;
         MessageText = messageText ?? string.Empty;
+
+        if (!string.IsNullOrWhiteSpace(sliceName) || !string.IsNullOrWhiteSpace(messageText))
+        {
+            _slotType = RadialSlotType.Message;
+        }
+        else
+        {
+            _slotType = RadialSlotType.Empty;
+        }
     }
 }

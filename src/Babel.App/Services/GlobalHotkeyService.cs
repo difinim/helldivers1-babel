@@ -90,19 +90,14 @@ public class GlobalHotkeyService : IDisposable
     public event Action? QuickChatOverlayHotkeyPressed;
     public event Action<int>? MacroHotkeyPressed;
 
-    public event Action? RadialDialerOpenRequested;
-    public event Action? RadialDialerCycleRequested;
-    public event Action? RadialDialerDismissRequested;
+    public event Action? RadialDialerHotkeyPressed;
     public event Action<RadialSliceDirection>? RadialSliceTriggered;
 
     public bool UseLayers { get; set; } = false;
     private string _currentRadialDialerHotkey = "NumPad5";
     private uint _radialDialerModifiers;
     private uint _radialDialerVk = 0x65; // VK_NUMPAD5
-    private System.Threading.Timer? _dialerHoldTimer;
-    private bool _dialerIsHeldDown;
-    private DateTime _dialerKeyDownTime = DateTime.MinValue;
-    private bool _dialerWasOpenOnKeyDown;
+    private bool _dialerKeyPressed;
 
     private bool _isToggleTranslationRegistered;
     private string _currentToggleTranslationHotkey = "Ctrl+F11";
@@ -432,76 +427,53 @@ public class GlobalHotkeyService : IDisposable
                 };
             }
 
-            if (IsHelldiversOrAppForeground())
+            uint activeModifiers = GetCurrentModifiers();
+
+            if (UseLayers)
             {
-                uint activeModifiers = GetCurrentModifiers();
-
-                if (UseLayers)
+                // Check Radial Dialer master toggle / back / close hotkey (Numpad 5)
+                // Enabled globally so the dialer overlay can be opened and navigated even if the game isn't running
+                if (_radialDialerVk != 0 && _radialDialerVk == vk && (_radialDialerModifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers)
                 {
-                    // Check Radial Dialer master toggle / cycle / dismiss hotkey
-                    if (_radialDialerVk != 0 && _radialDialerVk == vk && (_radialDialerModifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers)
+                    if (isKeyDown)
                     {
-                        if (isKeyDown)
+                        if (!_dialerKeyPressed)
                         {
-                            if (!_dialerIsHeldDown)
-                            {
-                                _dialerIsHeldDown = true;
-                                _dialerKeyDownTime = DateTime.UtcNow;
-                                _dialerWasOpenOnKeyDown = RadialDialerOverlayService.IsVisible;
-                                if (!_dialerWasOpenOnKeyDown)
-                                {
-                                    Task.Run(() => RadialDialerOpenRequested?.Invoke());
-                                }
-
-                                _dialerHoldTimer?.Dispose();
-                                _dialerHoldTimer = new System.Threading.Timer(_ =>
-                                {
-                                    if (_dialerIsHeldDown && RadialDialerOverlayService.IsVisible)
-                                    {
-                                        Task.Run(() => RadialDialerDismissRequested?.Invoke());
-                                    }
-                                }, null, 500, Timeout.Infinite);
-                            }
-                        }
-                        else if (isKeyUp)
-                        {
-                            if (_dialerIsHeldDown)
-                            {
-                                _dialerIsHeldDown = false;
-                                _dialerHoldTimer?.Dispose();
-                                _dialerHoldTimer = null;
-                                var elapsed = DateTime.UtcNow - _dialerKeyDownTime;
-                                if (elapsed.TotalMilliseconds < 500 && _dialerWasOpenOnKeyDown)
-                                {
-                                    Task.Run(() => RadialDialerCycleRequested?.Invoke());
-                                }
-                            }
+                            _dialerKeyPressed = true;
+                            Task.Run(() => RadialDialerHotkeyPressed?.Invoke());
                         }
                     }
-
-                    // Check directional slice hotkeys when dialer is open
-                    if (isKeyDown && RadialDialerOverlayService.IsVisible)
+                    else if (isKeyUp)
                     {
-                        RadialSliceDirection? dir = vk switch
-                        {
-                            0x68 => RadialSliceDirection.North,     // NumPad 8
-                            0x69 => RadialSliceDirection.NorthEast, // NumPad 9
-                            0x66 => RadialSliceDirection.East,      // NumPad 6
-                            0x63 => RadialSliceDirection.SouthEast, // NumPad 3
-                            0x62 => RadialSliceDirection.South,     // NumPad 2
-                            0x61 => RadialSliceDirection.SouthWest, // NumPad 1
-                            0x64 => RadialSliceDirection.West,      // NumPad 4
-                            0x67 => RadialSliceDirection.NorthWest, // NumPad 7
-                            _ => null
-                        };
-
-                        if (dir.HasValue)
-                        {
-                            Task.Run(() => RadialSliceTriggered?.Invoke(dir.Value));
-                        }
+                        _dialerKeyPressed = false;
                     }
                 }
 
+                // Check directional slice hotkeys when dialer is open
+                if (isKeyDown && RadialDialerOverlayService.IsVisible)
+                {
+                    RadialSliceDirection? dir = vk switch
+                    {
+                        0x68 => RadialSliceDirection.North,     // NumPad 8
+                        0x69 => RadialSliceDirection.NorthEast, // NumPad 9
+                        0x66 => RadialSliceDirection.East,      // NumPad 6
+                        0x63 => RadialSliceDirection.SouthEast, // NumPad 3
+                        0x62 => RadialSliceDirection.South,     // NumPad 2
+                        0x61 => RadialSliceDirection.SouthWest, // NumPad 1
+                        0x64 => RadialSliceDirection.West,      // NumPad 4
+                        0x67 => RadialSliceDirection.NorthWest, // NumPad 7
+                        _ => null
+                    };
+
+                    if (dir.HasValue)
+                    {
+                        Task.Run(() => RadialSliceTriggered?.Invoke(dir.Value));
+                    }
+                }
+            }
+
+            if (IsHelldiversOrAppForeground())
+            {
                 if (isKeyDown)
                 {
                     if (!_isQuickChatOverlayRegistered && _quickChatOverlayVk != 0 && _quickChatOverlayVk == vk && (_quickChatOverlayModifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers)

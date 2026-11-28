@@ -76,20 +76,20 @@ public static class QuickChatJsonHelper
                     {
                         l.EnsureAllSlicesExist();
                     }
+                    BabelConfig.EnsureRootLayerMigrated(deserialized);
                     return deserialized;
                 }
             }
             else
             {
-                // Fallback: flat list of messages into a single default layer
+                // Fallback: flat list of messages into a single default root layer
                 var messages = ParseMessages(json);
-                var layer = QuickChatLayer.CreateDefaultLayer(1);
+                var layer = QuickChatLayer.CreateRootLayer();
                 var directions = Enum.GetValues<RadialSliceDirection>();
                 for (int i = 0; i < directions.Length && i < messages.Count; i++)
                 {
                     var slice = layer.GetSlice(directions[i]);
-                    slice.MessageText = messages[i];
-                    slice.SliceName = string.Empty;
+                    slice.SetMessage(messages[i]);
                 }
                 result.Add(layer);
                 return result;
@@ -110,6 +110,7 @@ public static class QuickChatJsonHelper
                             {
                                 l.EnsureAllSlicesExist();
                             }
+                            BabelConfig.EnsureRootLayerMigrated(deserialized);
                             return deserialized;
                         }
                     }
@@ -118,13 +119,12 @@ public static class QuickChatJsonHelper
 
             // Fallback for single object or flat messages inside object
             var messages = ParseMessages(json);
-            var fallbackLayer = QuickChatLayer.CreateDefaultLayer(1);
+            var fallbackLayer = QuickChatLayer.CreateRootLayer();
             var directions = Enum.GetValues<RadialSliceDirection>();
             for (int i = 0; i < directions.Length && i < messages.Count; i++)
             {
                 var slice = fallbackLayer.GetSlice(directions[i]);
-                slice.MessageText = messages[i];
-                slice.SliceName = string.Empty;
+                slice.SetMessage(messages[i]);
             }
             result.Add(fallbackLayer);
             return result;

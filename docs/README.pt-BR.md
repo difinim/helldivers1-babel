@@ -52,7 +52,7 @@
 
 ![Chat Rápido](screenshots/quick-chat.png)
 
-- **Camadas de Chat Rápido e Overlay de Discador Radial:** Ative o sistema de Camadas para ter muito mais do que 10 mensagens de chat rápido com uma sobreposição radial direcional de 8 fatias. Pressione Numpad 5 para abrir, pressione novamente para alternar camadas (ex.: 1/5) ou segure Numpad 5 para fechar. Disque qualquer fatia com Numpad 1-9 (exceto 5) para enviar mensagens.
+- **Camadas de Chat Rápido e Overlay de Discador Radial:** Ative o sistema de Camadas para ter muito mais do que 10 mensagens de chat rápido com uma sobreposição radial direcional de 8 fatias. Pressione Numpad 5 para abrir, voltar um nível ou fechar se estiver na camada raiz. Disque qualquer fatia com Numpad 1-9 (exceto 5) para navegar por categorias ou enviar mensagens.
 
 ![Chat Rápido - Radial Dialer](screenshots/dialer.png)
 

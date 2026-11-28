@@ -232,7 +232,7 @@
   "SliceEdit_Confirm": "Confirm",
   "SliceEdit_Cancel": "Cancel",
   "Settings_RadialDialerShortcut": "Radial Dialer Shortcut:",
-  "Settings_RadialDialerShortcut_Tooltip": "Press once to open overlay, press again to cycle layers, hold to dismiss.",
+  "Settings_RadialDialerShortcut_Tooltip": "Einmal drücken zum Öffnen, eine Ebene zurückgehen oder auf Root-Ebene schließen.",
   "Settings_RadialDialerOpacity": "Dialer Background Opacity:",
   "Settings_RadialDialerOpacity_Tooltip": "Adjust radial overlay background opacity level (1% to 100%).",
   "Settings_RadialDialerAutoDismiss": "Auto-Dismiss Window:",
@@ -241,5 +241,11 @@
   "Settings_Btn_TestRadialOverlay_Tooltip": "Preview the radial dialer overlay on screen.",
   "Settings_RadialDialerResetOnDismiss": "Reset on Dismiss:",
   "Settings_RadialDialerResetOnDismiss_Tooltip": "When enabled (default), dismissing the radial dialer resets the active layer back to Layer 1.",
-  "Settings_RadialDialerResetOnDismiss_Label": "Reset to first layer on dismiss"
+  "Settings_RadialDialerResetOnDismiss_Label": "Reset to first layer on dismiss",
+  "QC_Btn_ManageLayers": "Verwalten",
+  "QC_Btn_ManageLayers_Tooltip": "Quick-Chat-Ebenen verwalten",
+  "LayerManagement_Title": "Ebenen verwalten",
+  "LayerManagement_Add": "Hinzufügen",
+  "LayerManagement_Edit": "Bearbeiten",
+  "LayerManagement_Delete": "Löschen"
 }

@@ -47,7 +47,9 @@ public partial class ColorPickerControl : UserControl
 
     public ColorPickerControl()
     {
+        _isUpdating = true;
         InitializeComponent();
+        _isUpdating = false;
         Loaded += OnLoaded;
     }
 
@@ -78,8 +80,8 @@ public partial class ColorPickerControl : UserControl
     private void UpdateOriginalVisuals(string? hex)
     {
         var norm = ColorHelper.NormalizeHex(hex);
-        OriginalHexText.Text = norm;
-        if (ColorHelper.TryParseHex(norm, out byte r, out byte g, out byte b))
+        if (OriginalHexText != null) OriginalHexText.Text = norm;
+        if (OriginalPreviewBox != null && ColorHelper.TryParseHex(norm, out byte r, out byte g, out byte b))
         {
             OriginalPreviewBox.Background = new SolidColorBrush(Color.FromRgb(r, g, b));
         }
@@ -108,17 +110,17 @@ public partial class ColorPickerControl : UserControl
 
             ColorHelper.RgbToHsv(r, g, b, out _currentHue, out _currentSaturation, out _currentValue);
 
-            RedSlider.Value = r;
-            GreenSlider.Value = g;
-            BlueSlider.Value = b;
+            if (RedSlider != null) RedSlider.Value = r;
+            if (GreenSlider != null) GreenSlider.Value = g;
+            if (BlueSlider != null) BlueSlider.Value = b;
 
-            RedTextBox.Text = r.ToString();
-            GreenTextBox.Text = g.ToString();
-            BlueTextBox.Text = b.ToString();
+            if (RedTextBox != null) RedTextBox.Text = r.ToString();
+            if (GreenTextBox != null) GreenTextBox.Text = g.ToString();
+            if (BlueTextBox != null) BlueTextBox.Text = b.ToString();
 
-            HexInputTextBox.Text = normalized;
-            CurrentHexText.Text = normalized;
-            CurrentPreviewBox.Background = new SolidColorBrush(Color.FromRgb(r, g, b));
+            if (HexInputTextBox != null) HexInputTextBox.Text = normalized;
+            if (CurrentHexText != null) CurrentHexText.Text = normalized;
+            if (CurrentPreviewBox != null) CurrentPreviewBox.Background = new SolidColorBrush(Color.FromRgb(r, g, b));
 
             UpdateHueBarThumbAndSpectrum();
             UpdateSpectrumThumb();
@@ -140,17 +142,17 @@ public partial class ColorPickerControl : UserControl
             ColorHelper.HsvToRgb(_currentHue, _currentSaturation, _currentValue, out byte r, out byte g, out byte b);
             var hex = ColorHelper.RgbToHex(r, g, b);
 
-            RedSlider.Value = r;
-            GreenSlider.Value = g;
-            BlueSlider.Value = b;
+            if (RedSlider != null) RedSlider.Value = r;
+            if (GreenSlider != null) GreenSlider.Value = g;
+            if (BlueSlider != null) BlueSlider.Value = b;
 
-            RedTextBox.Text = r.ToString();
-            GreenTextBox.Text = g.ToString();
-            BlueTextBox.Text = b.ToString();
+            if (RedTextBox != null) RedTextBox.Text = r.ToString();
+            if (GreenTextBox != null) GreenTextBox.Text = g.ToString();
+            if (BlueTextBox != null) BlueTextBox.Text = b.ToString();
 
-            HexInputTextBox.Text = hex;
-            CurrentHexText.Text = hex;
-            CurrentPreviewBox.Background = new SolidColorBrush(Color.FromRgb(r, g, b));
+            if (HexInputTextBox != null) HexInputTextBox.Text = hex;
+            if (CurrentHexText != null) CurrentHexText.Text = hex;
+            if (CurrentPreviewBox != null) CurrentPreviewBox.Background = new SolidColorBrush(Color.FromRgb(r, g, b));
 
             SelectedColorHex = hex;
             ColorChanged?.Invoke(this, hex);
@@ -175,9 +177,17 @@ public partial class ColorPickerControl : UserControl
             ColorHelper.RgbToHsv(r, g, b, out _currentHue, out _currentSaturation, out _currentValue);
             var hex = ColorHelper.RgbToHex(r, g, b);
 
-            HexInputTextBox.Text = hex;
-            CurrentHexText.Text = hex;
-            CurrentPreviewBox.Background = new SolidColorBrush(Color.FromRgb(r, g, b));
+            if (RedSlider != null) RedSlider.Value = r;
+            if (GreenSlider != null) GreenSlider.Value = g;
+            if (BlueSlider != null) BlueSlider.Value = b;
+
+            if (RedTextBox != null) RedTextBox.Text = r.ToString();
+            if (GreenTextBox != null) GreenTextBox.Text = g.ToString();
+            if (BlueTextBox != null) BlueTextBox.Text = b.ToString();
+
+            if (HexInputTextBox != null) HexInputTextBox.Text = hex;
+            if (CurrentHexText != null) CurrentHexText.Text = hex;
+            if (CurrentPreviewBox != null) CurrentPreviewBox.Background = new SolidColorBrush(Color.FromRgb(r, g, b));
 
             SelectedColorHex = hex;
             ColorChanged?.Invoke(this, hex);
@@ -194,26 +204,33 @@ public partial class ColorPickerControl : UserControl
 
     private void UpdateHueBarThumbAndSpectrum()
     {
-        // Update base HueRectangle color
-        ColorHelper.HsvToRgb(_currentHue, 1.0, 1.0, out byte hr, out byte hg, out byte hb);
-        HueRectangle.Fill = new SolidColorBrush(Color.FromRgb(hr, hg, hb));
+        if (HueRectangle != null)
+        {
+            ColorHelper.HsvToRgb(_currentHue, 1.0, 1.0, out byte hr, out byte hg, out byte hb);
+            HueRectangle.Fill = new SolidColorBrush(Color.FromRgb(hr, hg, hb));
+        }
 
-        // Position HueThumb
-        double barHeight = HueBar.ActualHeight > 0 ? HueBar.ActualHeight : 140.0;
-        double y = (_currentHue / 360.0) * barHeight;
-        Canvas.SetTop(HueThumb, Math.Clamp(y, 0, barHeight));
+        if (HueBar != null && HueThumb != null)
+        {
+            double barHeight = HueBar.ActualHeight > 0 ? HueBar.ActualHeight : 140.0;
+            double y = (_currentHue / 360.0) * barHeight;
+            Canvas.SetTop(HueThumb, Math.Clamp(y, 0, barHeight));
+        }
     }
 
     private void UpdateSpectrumThumb()
     {
-        double width = SpectrumGrid.ActualWidth > 0 ? SpectrumGrid.ActualWidth : 170.0;
-        double height = SpectrumGrid.ActualHeight > 0 ? SpectrumGrid.ActualHeight : 140.0;
+        if (SpectrumGrid != null && SpectrumThumb != null)
+        {
+            double width = SpectrumGrid.ActualWidth > 0 ? SpectrumGrid.ActualWidth : 170.0;
+            double height = SpectrumGrid.ActualHeight > 0 ? SpectrumGrid.ActualHeight : 140.0;
 
-        double x = _currentSaturation * width;
-        double y = (1.0 - _currentValue) * height;
+            double x = _currentSaturation * width;
+            double y = (1.0 - _currentValue) * height;
 
-        Canvas.SetLeft(SpectrumThumb, Math.Clamp(x, 0, width));
-        Canvas.SetTop(SpectrumThumb, Math.Clamp(y, 0, height));
+            Canvas.SetLeft(SpectrumThumb, Math.Clamp(x, 0, width));
+            Canvas.SetTop(SpectrumThumb, Math.Clamp(y, 0, height));
+        }
     }
 
     private void UpdateSwatchHighlights(string hex)
@@ -359,7 +376,7 @@ public partial class ColorPickerControl : UserControl
     // Hex Text Input
     private void OnHexInputTextChanged(object sender, TextChangedEventArgs e)
     {
-        if (_isUpdating) return;
+        if (_isUpdating || HexInputTextBox == null) return;
         var text = HexInputTextBox.Text;
         if (ColorHelper.TryParseHex(text, out byte r, out byte g, out byte b))
         {

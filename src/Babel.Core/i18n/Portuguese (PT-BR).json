@@ -232,7 +232,7 @@
   "SliceEdit_Confirm": "Confirmar",
   "SliceEdit_Cancel": "Cancelar",
   "Settings_RadialDialerShortcut": "Atalho do Discador Radial:",
-  "Settings_RadialDialerShortcut_Tooltip": "Pressione uma vez para abrir, pressione novamente para alternar camadas, segure para fechar.",
+  "Settings_RadialDialerShortcut_Tooltip": "Press once to open dialer, go back one level, or close when on root layer.",
   "Settings_RadialDialerOpacity": "Opacidade do Fundo do Discador:",
   "Settings_RadialDialerOpacity_Tooltip": "Ajuste a opacidade do fundo do discador radial (1% a 100%).",
   "Settings_RadialDialerAutoDismiss": "Janela de Fechamento Automático:",
@@ -241,5 +241,11 @@
   "Settings_Btn_TestRadialOverlay_Tooltip": "Pré-visualizar o discador radial na tela.",
   "Settings_RadialDialerResetOnDismiss": "Redefinir ao Fechar:",
   "Settings_RadialDialerResetOnDismiss_Tooltip": "Quando ativado (padrão), fechar o discador radial redefine a camada ativa de volta para a Camada 1.",
-  "Settings_RadialDialerResetOnDismiss_Label": "Redefinir para a primeira camada ao fechar"
+  "Settings_RadialDialerResetOnDismiss_Label": "Redefinir para a primeira camada ao fechar",
+  "QC_Btn_ManageLayers": "Gerenciar",
+  "QC_Btn_ManageLayers_Tooltip": "Gerenciar camadas de mensagens rápidas",
+  "LayerManagement_Title": "Gerenciar Camadas",
+  "LayerManagement_Add": "Adicionar",
+  "LayerManagement_Edit": "Editar",
+  "LayerManagement_Delete": "Excluir"
 }

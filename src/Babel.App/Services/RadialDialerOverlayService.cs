@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Threading;
 using Babel.App.Views;
@@ -13,7 +14,7 @@ public static class RadialDialerOverlayService
     private static readonly object _lock = new();
 
     private static List<QuickChatLayer> _layers = new();
-    private static int _activeLayerIndex = 0;
+    private static readonly List<string> _navStack = new();
     private static DispatcherTimer? _autoDismissTimer;
     private static DispatcherTimer? _idleTimeoutTimer;
     private const double InactivityTimeoutSeconds = 10.0;
@@ -37,6 +38,17 @@ public static class RadialDialerOverlayService
         }
     }
 
+    public static int CurrentDepth
+    {
+        get
+        {
+            lock (_lock)
+            {
+                return _navStack.Count;
+            }
+        }
+    }
+
     public static QuickChatLayer? CurrentLayer
     {
         get
@@ -44,9 +56,34 @@ public static class RadialDialerOverlayService
             lock (_lock)
             {
                 if (_layers.Count == 0) return null;
-                if (_activeLayerIndex < 0 || _activeLayerIndex >= _layers.Count) _activeLayerIndex = 0;
-                return _layers[_activeLayerIndex];
+                if (_navStack.Count == 0)
+                {
+                    return _layers.FirstOrDefault(l => l.IsRoot) ?? _layers[0];
+                }
+                string currentId = _navStack[^1];
+                return _layers.FirstOrDefault(l => l.Id == currentId) ?? _layers.FirstOrDefault(l => l.IsRoot) ?? _layers[0];
             }
+        }
+    }
+
+    public static QuickChatLayer? ParentLayer
+    {
+        get
+        {
+            lock (_lock)
+            {
+                if (_navStack.Count < 2) return null;
+                string parentId = _navStack[^2];
+                return _layers.FirstOrDefault(l => l.Id == parentId);
+            }
+        }
+    }
+
+    public static QuickChatLayer? FindLayer(string id)
+    {
+        lock (_lock)
+        {
+            return _layers.FirstOrDefault(l => l.Id == id);
         }
     }
 
@@ -55,25 +92,22 @@ public static class RadialDialerOverlayService
         lock (_lock)
         {
             _layers = new List<QuickChatLayer>(layers);
-            if (_activeLayerIndex >= _layers.Count)
-            {
-                _activeLayerIndex = 0;
-            }
+            BabelConfig.EnsureRootLayerMigrated(_layers);
         }
     }
 
-    public static void ShowOrNextLayer(IEnumerable<QuickChatLayer> layers)
+    public static void OpenOrNavigateBack(IEnumerable<QuickChatLayer> layers)
     {
         var app = Application.Current;
         if (app == null) return;
 
         if (app.Dispatcher.CheckAccess())
         {
-            ShowOrNextLayerInternal(layers);
+            OpenOrNavigateBackInternal(layers);
         }
         else
         {
-            app.Dispatcher.BeginInvoke(() => ShowOrNextLayerInternal(layers));
+            app.Dispatcher.BeginInvoke(() => OpenOrNavigateBackInternal(layers));
         }
     }
 
@@ -84,26 +118,26 @@ public static class RadialDialerOverlayService
 
         if (app.Dispatcher.CheckAccess())
         {
-            ShowInternal(layers);
+            ShowRootInternal(layers);
         }
         else
         {
-            app.Dispatcher.BeginInvoke(() => ShowInternal(layers));
+            app.Dispatcher.BeginInvoke(() => ShowRootInternal(layers));
         }
     }
 
-    public static void CycleNextLayer()
+    public static void NavigateToLayer(string targetLayerId)
     {
         var app = Application.Current;
         if (app == null) return;
 
         if (app.Dispatcher.CheckAccess())
         {
-            CycleNextLayerInternal();
+            NavigateToLayerInternal(targetLayerId);
         }
         else
         {
-            app.Dispatcher.BeginInvoke(CycleNextLayerInternal);
+            app.Dispatcher.BeginInvoke(() => NavigateToLayerInternal(targetLayerId));
         }
     }
 
@@ -152,7 +186,7 @@ public static class RadialDialerOverlayService
         }
     }
 
-    private static void ShowOrNextLayerInternal(IEnumerable<QuickChatLayer> layers)
+    private static void OpenOrNavigateBackInternal(IEnumerable<QuickChatLayer> layers)
     {
         lock (_lock)
         {
@@ -160,18 +194,28 @@ public static class RadialDialerOverlayService
 
             if (_currentOverlay != null && _currentOverlay.IsShowing)
             {
-                // Already open, cycle to next layer
-                CycleNextLayerInternal();
+                // Already open: Navigate back one level or close if on Root
+                if (_navStack.Count <= 1)
+                {
+                    // Root level -> close
+                    DismissInternal();
+                }
+                else
+                {
+                    // Pop stack one level
+                    _navStack.RemoveAt(_navStack.Count - 1);
+                    RedrawCurrentLayerInternal();
+                }
             }
             else
             {
-                // Open at current active layer
-                ShowInternal(layers);
+                // Closed: Open at Root
+                ShowRootInternal(layers);
             }
         }
     }
 
-    private static void ShowInternal(IEnumerable<QuickChatLayer> layers)
+    private static void ShowRootInternal(IEnumerable<QuickChatLayer> layers)
     {
         lock (_lock)
         {
@@ -180,42 +224,64 @@ public static class RadialDialerOverlayService
 
             CancelAutoDismissInternal();
 
-            if (_currentOverlay == null)
-            {
-                var workArea = DisplayMonitorService.GetTargetWorkArea(TargetDisplay, GetGameWindowHandle?.Invoke());
-                _currentOverlay = new RadialDialerOverlayWindow(ScaleFactor, CurrentPosition, workArea);
-            }
-            else
-            {
-                var workArea = DisplayMonitorService.GetTargetWorkArea(TargetDisplay, GetGameWindowHandle?.Invoke());
-                _currentOverlay.SetPosition(CurrentPosition, workArea);
-                _currentOverlay.SetScale(ScaleFactor);
-            }
+            var rootLayer = _layers.FirstOrDefault(l => l.IsRoot) ?? _layers[0];
+            _navStack.Clear();
+            _navStack.Add(rootLayer.Id);
 
-            var layer = _layers[_activeLayerIndex];
-            _currentOverlay.UpdateLayer(layer, _activeLayerIndex + 1, _layers.Count, BackgroundOpacityPercent);
-            _currentOverlay.Show();
+            EnsureOverlayWindowCreated();
+            RedrawCurrentLayerInternal();
             RestartIdleTimeoutTimer();
         }
     }
 
-    private static void CycleNextLayerInternal()
+    private static void NavigateToLayerInternal(string targetLayerId)
     {
         lock (_lock)
         {
             if (_layers.Count == 0) return;
+            if (_navStack.Count >= 3) return; // Max 3 levels (Root -> Layer -> Sublayer)
+
+            var target = _layers.FirstOrDefault(l => l.Id == targetLayerId);
+            if (target == null) return;
 
             CancelAutoDismissInternal();
 
-            _activeLayerIndex = (_activeLayerIndex + 1) % _layers.Count;
-            var layer = _layers[_activeLayerIndex];
-
-            if (_currentOverlay != null && _currentOverlay.IsShowing)
-            {
-                _currentOverlay.UpdateLayer(layer, _activeLayerIndex + 1, _layers.Count, BackgroundOpacityPercent);
-                RestartIdleTimeoutTimer();
-            }
+            _navStack.Add(target.Id);
+            RedrawCurrentLayerInternal();
+            RestartIdleTimeoutTimer();
         }
+    }
+
+    private static void EnsureOverlayWindowCreated()
+    {
+        if (_currentOverlay == null)
+        {
+            var workArea = DisplayMonitorService.GetTargetWorkArea(TargetDisplay, GetGameWindowHandle?.Invoke());
+            _currentOverlay = new RadialDialerOverlayWindow(ScaleFactor, CurrentPosition, workArea);
+        }
+        else
+        {
+            var workArea = DisplayMonitorService.GetTargetWorkArea(TargetDisplay, GetGameWindowHandle?.Invoke());
+            _currentOverlay.SetPosition(CurrentPosition, workArea);
+            _currentOverlay.SetScale(ScaleFactor);
+        }
+    }
+
+    private static void RedrawCurrentLayerInternal()
+    {
+        if (_currentOverlay == null)
+        {
+            EnsureOverlayWindowCreated();
+        }
+
+        var current = CurrentLayer;
+        if (current == null) return;
+
+        int depth = _navStack.Count;
+        string? parentName = ParentLayer?.Name;
+
+        _currentOverlay!.UpdateLayer(current, depth, parentName, BackgroundOpacityPercent, FindLayer);
+        _currentOverlay.Show();
     }
 
     private static void StartAutoDismissInternal()
@@ -281,10 +347,8 @@ public static class RadialDialerOverlayService
         {
             CancelAutoDismissInternal();
             CancelIdleTimeoutTimer();
-            if (ResetOnDismiss)
-            {
-                _activeLayerIndex = 0;
-            }
+            _navStack.Clear();
+
             if (_currentOverlay != null && _currentOverlay.IsShowing)
             {
                 _currentOverlay.Dismiss();
