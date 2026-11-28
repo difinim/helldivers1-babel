@@ -254,7 +254,8 @@ static std::string format_player_joined_packet(const PlayerJoinedPayload& p) {
     std::string inner = "{";
     inner += "\"peer_id\":\"" + json_escape(p.peer_id) + "\",";
     inner += "\"player_name\":\"" + json_escape(p.player_name) + "\",";
-    inner += "\"is_host\":" + std::string(p.is_host ? "true" : "false");
+    inner += "\"is_host\":" + std::string(p.is_host ? "true" : "false") + ",";
+    inner += "\"is_public\":" + std::string(p.is_public ? "true" : "false");
     inner += "}";
 
     std::string outer = "{\"type\":\"PlayerJoined\",\"payload\":\"" + json_escape(inner) + "\"}\n";

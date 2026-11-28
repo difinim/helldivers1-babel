@@ -145,4 +145,7 @@ public class PlayerJoinedPayload
 
     [JsonPropertyName("is_host")]
     public bool IsHost { get; set; } = false;
+
+    [JsonPropertyName("is_public")]
+    public bool IsPublic { get; set; } = true;
 }

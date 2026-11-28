@@ -182,8 +182,13 @@ static int l_babel_on_player_joined(lua_State* L) {
     } else {
         payload.is_host = true;
     }
+    if (p_lua_gettop && p_lua_toboolean && p_lua_gettop(L) >= 4) {
+        payload.is_public = (p_lua_toboolean(L, 4) != 0);
+    } else {
+        payload.is_public = true;
+    }
 
-    hook_log("l_babel_on_player_joined: peer=%s, name=%s, is_host=%d", payload.peer_id.c_str(), payload.player_name.c_str(), payload.is_host ? 1 : 0);
+    hook_log("l_babel_on_player_joined: peer=%s, name=%s, is_host=%d, is_public=%d", payload.peer_id.c_str(), payload.player_name.c_str(), payload.is_host ? 1 : 0, payload.is_public ? 1 : 0);
     ipc_send_player_joined(payload);
     return 0;
 }

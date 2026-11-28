@@ -22,6 +22,7 @@ struct PlayerJoinedPayload {
     std::string peer_id;
     std::string player_name = "Player";
     bool is_host = false;
+    bool is_public = true;
 };
 
 struct IncomingChatPayload {

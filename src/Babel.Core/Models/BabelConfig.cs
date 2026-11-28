@@ -268,7 +268,7 @@ public class BabelConfig
     }
 
     /// <summary>
-    /// Whether to automatically send a tactical welcome quick chat message when the user is host and a guest player joins.
+    /// Whether to automatically send a tactical welcome quick chat message when the user is host in a public lobby and a guest player joins.
     /// </summary>
     public bool WelcomeMessageEnabled { get; set; } = true;
 

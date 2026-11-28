@@ -52,7 +52,7 @@
 
 ![Chat Rapide](screenshots/quick-chat.png)
 
-- **Message de bienvenue automatique du Chat Rapide :** Diffuse automatiquement un message de bienvenue personnalisable dans le chat du jeu lorsque vous hébergez une partie et qu'un joueur invité la rejoint.
+- **Message de bienvenue automatique du Chat Rapide :** Diffuse automatiquement un message de bienvenue personnalisable dans le chat du jeu lorsque vous hébergez une partie publique et qu'un joueur invité la rejoint.
 
 ![Chat Rapide - Radial Dialer](screenshots/dialer.png)
 

@@ -56,7 +56,7 @@
 
 ![Chat Rápido - Radial Dialer](screenshots/dialer.png)
 
-- **Mensaje de Bienvenida Automático de Chat Rápido:** Transmite automáticamente un mensaje de bienvenida personalizable al chat del juego cuando eres anfitrión de una sala y se une un jugador invitado.
+- **Mensaje de Bienvenida Automático de Chat Rápido:** Transmite automáticamente un mensaje de bienvenida personalizable al chat del juego cuando eres anfitrión de una sala pública y se une un jugador invitado.
 
 
 - **Superposición de Referencia de Chat Rápido en Pantalla:** Activa o desactiva una superposición flotante de referencia en el lado derecho de la pantalla con `Numpad +` (o tu atajo configurado) para consultar rápidamente todos los avisos y atajos tácticos activos durante la partida. *(Requiere que Helldivers se ejecute en pantalla completa sin bordes o modo ventana).*

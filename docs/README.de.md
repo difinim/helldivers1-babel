@@ -56,7 +56,7 @@
 
 ![Schnell-Chat - Radial Dialer](screenshots/dialer.png)
 
-- **Automatische Host-Begrüßung:** Sendet automatisch eine anpassbare Willkommensnachricht im Spielchat, wenn Sie eine Lobby hosten und ein Gastspieler beitritt.
+- **Automatische Host-Begrüßung:** Sendet automatisch eine anpassbare Willkommensnachricht im Spielchat, wenn Sie eine öffentliche Lobby hosten und ein Gastspieler beitritt.
 
 
 - **Taktisches Schnell-Chat-Overlay auf dem Bildschirm:** Schalten Sie mit `Nummernblock +` (oder Ihrem aufgenommenen Tastenkürzel) ein schwebendes, nicht-fokussierendes Referenz-Overlay am rechten Bildschirmrand ein/aus, um alle aktiven taktischen Funksprüche und Tastenkombinationen im Spiel schnell einzusehen. *(Erfordert, dass Helldivers im randlosen Fenstermodus oder Fenstermodus läuft).*

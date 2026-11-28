@@ -10,7 +10,7 @@ namespace Babel.Core.Services;
 
 /// <summary>
 /// Service managing the automated tactical Welcome Quick Chat message broadcast.
-/// Automatically greets guest players when the user is the host, with a 5-second debounce window
+/// Automatically greets guest players when the user is the host in a public lobby, with a 5-second debounce window
 /// that coalesces multiple rapid joins (e.g. 2nd, 3rd, and 4th players) into a single broadcast.
 /// Remembers players in an in-memory sliding cache for 2 hours to avoid duplicate welcomes across
 /// mission results, dropship transitions, and lobby re-entries.
@@ -152,7 +152,7 @@ public class WelcomeMessageService : IDisposable
     }
 
     /// <summary>
-    /// Evaluates a player join event. If the user is host, the feature is enabled, and not paused,
+    /// Evaluates a player join event. If the user is host, the lobby is public, the feature is enabled, and not paused,
     /// checks the 2-hour in-memory cache:
     /// - If the player is already known within 2 hours, renews their expiration and suppresses the welcome.
     /// - If the player is a newcomer, records them and schedules a welcome message at the end of the 5-second debounce window.
@@ -164,6 +164,14 @@ public class WelcomeMessageService : IDisposable
         if (!payload.IsHost)
         {
             string reason = $"User is not host (PeerId={payload.PeerId}, PlayerName='{payload.PlayerName}').";
+            BabelLog.Info("WelcomeMessageService", $"Welcome message suppressed: {reason}");
+            WelcomeMessageSuppressed?.Invoke(reason);
+            return;
+        }
+
+        if (!payload.IsPublic)
+        {
+            string reason = $"Lobby privacy is not public (PeerId={payload.PeerId}, PlayerName='{payload.PlayerName}').";
             BabelLog.Info("WelcomeMessageService", $"Welcome message suppressed: {reason}");
             WelcomeMessageSuppressed?.Invoke(reason);
             return;

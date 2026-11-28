@@ -56,7 +56,7 @@ Ang **Helldivers 1 Babel** ay isang open-source, non-invasive na katulong sa pag
 
 ![Mabilisang Chat - Radial Dialer](screenshots/dialer.png)
 
-- **Awtomatikong Pagbati na Mensahe sa Mabilisang Chat:** Awtomatikong nagbobrodkast ng napapasadyang mensahe ng pagbati sa chat ng laro kapag ikaw ang host ng lobby at may sumaling bisitang manlalaro.
+- **Awtomatikong Pagbati na Mensahe sa Mabilisang Chat:** Awtomatikong nagbobrodkast ng napapasadyang mensahe ng pagbati sa chat ng laro kapag ikaw ang host ng pampublikong lobby at may sumaling bisitang manlalaro.
 
 
 - **On-Screen na Overlay ng Sanggunian ng Mabilisang Chat:** I-toggle ang isang lumulutang na overlay ng sanggunian sa kanang bahagi ng screen gamit ang `Numpad +` (o ang iyong naitalang shortcut) upang mabilis na masuri ang lahat ng aktibong tawag taktikal at shortcut sa laro. *(Kailangan tumakbo ang Helldivers sa Borderless Fullscreen o Windowed mode).*

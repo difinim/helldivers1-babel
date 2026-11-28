@@ -52,7 +52,7 @@
 
 ![Sembang Pantas](screenshots/quick-chat.png)
 
-- **Mesej Sembang Pantas Aluan Automatik:** Menyiarkan mesej aluan yang boleh disesuaikan secara automatik ke dalam sembang permainan apabila menghoskan lobi dan pemain tetamu menyertai.
+- **Mesej Sembang Pantas Aluan Automatik:** Menyiarkan mesej aluan yang boleh disesuaikan secara automatik ke dalam sembang permainan apabila menghoskan lobi awam dan pemain tetamu menyertai.
 
 ![Sembang Pantas - Radial Dialer](screenshots/dialer.png)
 

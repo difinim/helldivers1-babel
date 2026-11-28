@@ -56,7 +56,7 @@
 
 ![Chat Rapida - Radial Dialer](screenshots/dialer.png)
 
-- **Messaggio di Benvenuto Automatico di Chat Rapida:** Trasmette automaticamente un messaggio di benvenuto personalizzabile nella chat di gioco quando ospiti una partita e si unisce un giocatore invitato.
+- **Messaggio di Benvenuto Automatico di Chat Rapida:** Trasmette automaticamente un messaggio di benvenuto personalizzabile nella chat di gioco quando ospiti una lobby pubblica e un giocatore invitato entra nella partita.
 
 
 - **Overlay di Riferimento di Chat Rapida su Schermo:** Mostra o nascondi un overlay mobile di riferimento che non sottrae il focus sul lato destro dello schermo con `Numpad +` (o la scorciatoia registrata) per consultare rapidamente tutti i comandi rapidi e gli avvisi tattici attivi in partita. *(Richiede che Helldivers sia impostato su Finestra senza bordi o Finestra).*

@@ -52,7 +52,7 @@
 
 ![Szybki czat](screenshots/quick-chat.png)
 
-- **Automatyczne powitanie gospodarza:** Automatycznie wysyła konfigurowalną wiadomość powitalną na czacie gry, gdy prowadzisz poczekalnię (jesteś hostem) i dołącza do niej nowy gracz.
+- **Automatyczne powitanie gospodarza:** Automatycznie wysyła konfigurowalną wiadomość powitalną na czacie gry, gdy prowadzisz publiczną poczekalnię (jesteś hostem) i dołącza do niej nowy gracz.
 
 ![Szybki czat - Radial Dialer](screenshots/dialer.png)
 
