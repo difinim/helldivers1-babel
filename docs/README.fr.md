@@ -56,6 +56,9 @@
 
 ![Chat Rapide - Radial Dialer](screenshots/dialer.png)
 
+> [!TIP]
+> Nous mettons volontiers à votre disposition un modèle de départ dans [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json) comprenant des calques catégorisés (émojis, réactions, indications de boussole, ordres et plus encore) pour vous aider à démarrer la configuration de votre sélecteur radial !
+
 - **Calques de Chat Rapide et Sélecteur Radial :** Optez pour le système de Calques afin de dépasser les 10 messages rapides avec un sélecteur radial directionnel à 8 tranches. Appuyez sur Numpad 5 pour ouvrir, appuyez à nouveau pour changer de calque (ex. 1/5), ou maintenez Numpad 5 pour fermer. Composez avec Numpad 1-9 (sauf 5) pour diffuser des messages.
 
 

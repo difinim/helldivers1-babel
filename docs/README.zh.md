@@ -56,6 +56,9 @@
 
 ![快捷聊天 - Radial Dialer](screenshots/dialer.png)
 
+> [!TIP]
+> 我们非常贴心地在 [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json) 中提供了一份起始预设，内置丰富的分类图层（Emoji、互动表情、罗盘方位、战术指令等），助你轻松上手轮盘拨号盘配置！
+
 - **快捷聊天图层与轮盘呼叫器：** 启用图层系统，使用直观的8方向轮盘覆盖层扩展突破10条快捷指令限制。按 Numpad 5 打开覆盖层，再次点击切换图层（如 1/5），长按 Numpad 5 关闭。按 Numpad 1-9（除5外）即可呼叫并发送战术消息。
 
 
