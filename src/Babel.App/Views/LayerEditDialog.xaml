@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Edit Layer"
         Icon="../Assets/hb.ico"
-        Height="310" Width="540"
+        Height="175" Width="440"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"
         ShowInTaskbar="False"
@@ -56,12 +56,12 @@
     <Grid Margin="18">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Layer Name and Color Picker Square Button -->
-        <Grid Grid.Row="0" Margin="0,0,0,14">
+        <Grid Grid.Row="0" Margin="0,0,0,18">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
@@ -70,7 +70,7 @@
             <!-- Name Input -->
             <StackPanel Grid.Column="0" Margin="0,0,14,0">
                 <TextBlock Text="{DynamicResource LayerEdit_Name}" Foreground="#A0A5B5" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                <TextBox x:Name="LayerNameTextBox" MaxLength="30" TextChanged="OnLayerNameTextChanged" VerticalContentAlignment="Center" Height="32"/>
+                <TextBox x:Name="LayerNameTextBox" MaxLength="30" VerticalContentAlignment="Center" Height="32"/>
             </StackPanel>
 
             <!-- Color Square Button -->
@@ -97,50 +97,6 @@
                 </Button>
             </StackPanel>
         </Grid>
-
-        <!-- Radial Dialer Live Preview Card -->
-        <Border Grid.Row="1" Background="#111318" BorderBrush="#2A303C" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,0,0,14">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-
-                <!-- Left: Mini Dial Circle with Glow -->
-                <Border Grid.Column="0" Width="76" Height="76" CornerRadius="38" Background="#181B22"
-                        x:Name="DialerPreviewRing" BorderBrush="#FFC800" BorderThickness="2" Margin="0,0,14,0" VerticalAlignment="Center">
-                    <Border.Effect>
-                        <DropShadowEffect x:Name="DialerPreviewGlow" BlurRadius="12" ShadowDepth="0" Color="#FFC800" Opacity="0.6"/>
-                    </Border.Effect>
-                    <Grid>
-                        <!-- Top slice indicator (North) -->
-                        <Border x:Name="DialerPreviewSlicePip" Width="12" Height="12" CornerRadius="6" Background="#FFC800"
-                                HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,5,0,0"/>
-                        <!-- Center Layer Badge -->
-                        <Border x:Name="DialerPreviewCenterBadge" Background="#181B22" BorderBrush="#FFC800" BorderThickness="1" CornerRadius="3" Padding="4,1" HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <TextBlock x:Name="DialerPreviewCenterText" Text="[1]" FontWeight="Bold" FontSize="10" Foreground="#FFC800"/>
-                        </Border>
-                    </Grid>
-                </Border>
-
-                <!-- Right: Slice & Overlay Preview Details -->
-                <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <TextBlock Text="DIALER OVERLAY PREVIEW" Foreground="#7E8597" FontSize="10" FontWeight="Bold" Margin="0,0,0,4"/>
-                    <!-- Simulated active slice bar -->
-                    <Border x:Name="DialerPreviewSliceBar" Background="#251F232B" BorderBrush="#FFC800" BorderThickness="1" CornerRadius="4" Padding="10,6" Margin="0,0,0,4">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock x:Name="DialerPreviewDirectionText" Text="▲ North" FontWeight="Bold" FontSize="11" Foreground="#FFC800" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                            <TextBlock x:Name="DialerPreviewMessageText" Grid.Column="1" Text="Moving to objective!" Foreground="#FFFFFF" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                        </Grid>
-                    </Border>
-                    <TextBlock x:Name="DialerPreviewLayerNameLabel" Text="Active Layer: Layer 1" Foreground="#A0A5B5" FontSize="11"/>
-                </StackPanel>
-            </Grid>
-        </Border>
 
         <!-- Action Buttons -->
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">

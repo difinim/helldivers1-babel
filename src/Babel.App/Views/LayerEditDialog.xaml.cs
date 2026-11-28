@@ -1,6 +1,5 @@
 using System;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Media;
 using Babel.Core.Models;
 using Babel.Core.Services;
@@ -31,7 +30,6 @@ public partial class LayerEditDialog : Window
         }
 
         UpdateColorSquare(LayerColor);
-        UpdateDialerPreview(LayerColor);
     }
 
     private void UpdateColorSquare(string hex)
@@ -57,62 +55,6 @@ public partial class LayerEditDialog : Window
         {
             LayerColor = dlg.SelectedColorHex;
             UpdateColorSquare(LayerColor);
-            UpdateDialerPreview(LayerColor);
-        }
-    }
-
-    private void OnLayerNameTextChanged(object sender, TextChangedEventArgs e)
-    {
-        UpdateDialerPreview(LayerColor);
-    }
-
-    private void UpdateDialerPreview(string hex)
-    {
-        try
-        {
-            if (!ColorHelper.TryParseHex(hex, out byte r, out byte g, out byte b))
-            {
-                r = 255;
-                g = 200;
-                b = 0;
-            }
-
-            var brush = new SolidColorBrush(Color.FromRgb(r, g, b));
-            var name = string.IsNullOrWhiteSpace(LayerNameTextBox?.Text) ? "Layer" : LayerNameTextBox.Text.Trim();
-
-            if (DialerPreviewRing != null)
-                DialerPreviewRing.BorderBrush = brush;
-
-            if (DialerPreviewGlow != null)
-                DialerPreviewGlow.Color = Color.FromRgb(r, g, b);
-
-            if (DialerPreviewSlicePip != null)
-                DialerPreviewSlicePip.Background = brush;
-
-            if (DialerPreviewCenterBadge != null)
-                DialerPreviewCenterBadge.BorderBrush = brush;
-
-            if (DialerPreviewCenterText != null)
-            {
-                DialerPreviewCenterText.Foreground = brush;
-                DialerPreviewCenterText.Text = name.Length > 8 ? name.Substring(0, 7) + "…" : name;
-            }
-
-            if (DialerPreviewSliceBar != null)
-            {
-                DialerPreviewSliceBar.BorderBrush = new SolidColorBrush(Color.FromArgb(160, r, g, b));
-                DialerPreviewSliceBar.Background = new SolidColorBrush(Color.FromArgb(200, (byte)(r * 0.15 + 20), (byte)(g * 0.15 + 23), (byte)(b * 0.15 + 30)));
-            }
-
-            if (DialerPreviewDirectionText != null)
-                DialerPreviewDirectionText.Foreground = brush;
-
-            if (DialerPreviewLayerNameLabel != null)
-                DialerPreviewLayerNameLabel.Text = $"Active Layer: {name}";
-        }
-        catch
-        {
-            // Defensive fallback
         }
     }
 
