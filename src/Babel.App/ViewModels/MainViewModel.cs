@@ -1344,6 +1344,11 @@ public class MainViewModel : INotifyPropertyChanged
 
     private void AddLogEntry(TranslationLogEntry entry)
     {
+        if (!IsPipeConnected || PipeServer?.IsClientConnected != true)
+        {
+            return;
+        }
+
         void Insert()
         {
             History.Insert(0, entry);
@@ -1426,6 +1431,11 @@ public class MainViewModel : INotifyPropertyChanged
 
     private void OnWelcomeMessageSent(string message)
     {
+        if (!IsPipeConnected || PipeServer?.IsClientConnected != true)
+        {
+            return;
+        }
+
         int pIdx = TranslationEngine?.LocalPlayerIndex ?? 1;
         string pName = TranslationEngine?.LocalPlayerName ?? string.Empty;
 
@@ -1448,6 +1458,11 @@ public class MainViewModel : INotifyPropertyChanged
 
     private void OnMacroExecuted(int slotId, string message)
     {
+        if (!IsPipeConnected || PipeServer?.IsClientConnected != true)
+        {
+            return;
+        }
+
         int pIdx = TranslationEngine?.LocalPlayerIndex ?? 1;
         string pName = TranslationEngine?.LocalPlayerName ?? string.Empty;
 
