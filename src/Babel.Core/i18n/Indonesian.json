@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Kelola Lapisan",
   "LayerManagement_Add": "Tambah",
   "LayerManagement_Edit": "Edit",
-  "LayerManagement_Delete": "Hapus"
+  "LayerManagement_Delete": "Hapus",
+  "ColorPicker_Title": "Pilih Warna"
 }

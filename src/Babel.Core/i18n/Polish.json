@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Zarządzaj Warstwami",
   "LayerManagement_Add": "Dodaj",
   "LayerManagement_Edit": "Edytuj",
-  "LayerManagement_Delete": "Usuń"
+  "LayerManagement_Delete": "Usuń",
+  "ColorPicker_Title": "Wybierz Kolor"
 }

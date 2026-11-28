@@ -247,5 +247,6 @@
   "LayerManagement_Title": "مدیریت لایه‌ها",
   "LayerManagement_Add": "افزودن",
   "LayerManagement_Edit": "ویرایش",
-  "LayerManagement_Delete": "حذف"
+  "LayerManagement_Delete": "حذف",
+  "ColorPicker_Title": "انتخاب رنگ"
 }

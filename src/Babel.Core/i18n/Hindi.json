@@ -247,5 +247,6 @@
   "LayerManagement_Title": "परतें प्रबंधित करें",
   "LayerManagement_Add": "जोड़ें",
   "LayerManagement_Edit": "संपादित करें",
-  "LayerManagement_Delete": "हटाएं"
+  "LayerManagement_Delete": "हटाएं",
+  "ColorPicker_Title": "रंग चुनें"
 }

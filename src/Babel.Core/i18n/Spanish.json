@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Administrar Capas",
   "LayerManagement_Add": "Agregar",
   "LayerManagement_Edit": "Editar",
-  "LayerManagement_Delete": "Eliminar"
+  "LayerManagement_Delete": "Eliminar",
+  "ColorPicker_Title": "Elegir Color"
 }

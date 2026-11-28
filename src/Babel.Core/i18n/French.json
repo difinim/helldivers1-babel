@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Gérer les calques",
   "LayerManagement_Add": "Ajouter",
   "LayerManagement_Edit": "Modifier",
-  "LayerManagement_Delete": "Supprimer"
+  "LayerManagement_Delete": "Supprimer",
+  "ColorPicker_Title": "Choisir une couleur"
 }

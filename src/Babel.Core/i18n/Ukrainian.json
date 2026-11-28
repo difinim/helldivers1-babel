@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Керування шарами",
   "LayerManagement_Add": "Додати",
   "LayerManagement_Edit": "Редагувати",
-  "LayerManagement_Delete": "Видалити"
+  "LayerManagement_Delete": "Видалити",
+  "ColorPicker_Title": "Вибір кольору"
 }

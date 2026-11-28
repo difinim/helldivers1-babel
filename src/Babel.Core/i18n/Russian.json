@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Управление слоями",
   "LayerManagement_Add": "Добавить",
   "LayerManagement_Edit": "Изменить",
-  "LayerManagement_Delete": "Удалить"
+  "LayerManagement_Delete": "Удалить",
+  "ColorPicker_Title": "Выбор цвета"
 }

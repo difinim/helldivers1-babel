@@ -247,5 +247,6 @@
   "LayerManagement_Title": "管理图层",
   "LayerManagement_Add": "添加",
   "LayerManagement_Edit": "编辑",
-  "LayerManagement_Delete": "删除"
+  "LayerManagement_Delete": "删除",
+  "ColorPicker_Title": "选择颜色"
 }

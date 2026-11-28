@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Gerenciar Camadas",
   "LayerManagement_Add": "Adicionar",
   "LayerManagement_Edit": "Editar",
-  "LayerManagement_Delete": "Excluir"
+  "LayerManagement_Delete": "Excluir",
+  "ColorPicker_Title": "Escolher Cor"
 }

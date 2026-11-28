@@ -247,5 +247,6 @@
   "LayerManagement_Title": "레이어 관리",
   "LayerManagement_Add": "추가",
   "LayerManagement_Edit": "편집",
-  "LayerManagement_Delete": "삭제"
+  "LayerManagement_Delete": "삭제",
+  "ColorPicker_Title": "색상 선택"
 }

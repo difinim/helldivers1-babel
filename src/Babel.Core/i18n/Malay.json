@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Urus Lapisan",
   "LayerManagement_Add": "Tambah",
   "LayerManagement_Edit": "Edit",
-  "LayerManagement_Delete": "Padam"
+  "LayerManagement_Delete": "Padam",
+  "ColorPicker_Title": "Pilih Warna"
 }

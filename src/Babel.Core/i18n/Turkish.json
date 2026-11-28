@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Katmanları Yönet",
   "LayerManagement_Add": "Ekle",
   "LayerManagement_Edit": "Düzenle",
-  "LayerManagement_Delete": "Sil"
+  "LayerManagement_Delete": "Sil",
+  "ColorPicker_Title": "Renk Seç"
 }

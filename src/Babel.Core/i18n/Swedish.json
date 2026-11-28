@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Hantera Lager",
   "LayerManagement_Add": "Lägg till",
   "LayerManagement_Edit": "Redigera",
-  "LayerManagement_Delete": "Ta bort"
+  "LayerManagement_Delete": "Ta bort",
+  "ColorPicker_Title": "Välj Färg"
 }

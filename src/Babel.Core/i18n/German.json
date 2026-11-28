@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Ebenen verwalten",
   "LayerManagement_Add": "Hinzufügen",
   "LayerManagement_Edit": "Bearbeiten",
-  "LayerManagement_Delete": "Löschen"
+  "LayerManagement_Delete": "Löschen",
+  "ColorPicker_Title": "Farbe wählen"
 }

@@ -30,16 +30,35 @@ public partial class LayerEditDialog : Window
             LayerNameTextBox.ToolTip = "The Root layer name is permanent and cannot be changed.";
         }
 
-        ColorPicker.OriginalColorHex = LayerColor;
-        ColorPicker.SelectedColorHex = LayerColor;
-
+        UpdateColorSquare(LayerColor);
         UpdateDialerPreview(LayerColor);
     }
 
-    private void OnColorPickerColorChanged(object? sender, string hex)
+    private void UpdateColorSquare(string hex)
     {
-        LayerColor = ColorHelper.NormalizeHex(hex);
-        UpdateDialerPreview(LayerColor);
+        try
+        {
+            var norm = ColorHelper.NormalizeHex(hex);
+            if (ColorHelper.TryParseHex(norm, out byte r, out byte g, out byte b))
+            {
+                ColorSquareButton.Background = new SolidColorBrush(Color.FromRgb(r, g, b));
+            }
+        }
+        catch { }
+    }
+
+    private void OnColorSquareButtonClicked(object sender, RoutedEventArgs e)
+    {
+        var dlg = new ColorPickerDialog(LayerColor)
+        {
+            Owner = this
+        };
+        if (dlg.ShowDialog() == true)
+        {
+            LayerColor = dlg.SelectedColorHex;
+            UpdateColorSquare(LayerColor);
+            UpdateDialerPreview(LayerColor);
+        }
     }
 
     private void OnLayerNameTextChanged(object sender, TextChangedEventArgs e)
@@ -102,7 +121,6 @@ public partial class LayerEditDialog : Window
         if (IsRoot)
         {
             LayerName = QuickChatLayer.RootLayerName;
-            LayerColor = ColorHelper.NormalizeHex(ColorPicker.SelectedColorHex);
             DialogResult = true;
             Close();
             return;
@@ -116,7 +134,6 @@ public partial class LayerEditDialog : Window
         }
 
         LayerName = name;
-        LayerColor = ColorHelper.NormalizeHex(ColorPicker.SelectedColorHex);
         DialogResult = true;
         Close();
     }

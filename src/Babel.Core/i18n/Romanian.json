@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Gestionare Straturi",
   "LayerManagement_Add": "Adăugare",
   "LayerManagement_Edit": "Editare",
-  "LayerManagement_Delete": "Ștergere"
+  "LayerManagement_Delete": "Ștergere",
+  "ColorPicker_Title": "Alege Culoarea"
 }

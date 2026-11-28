@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Rétegek kezelése",
   "LayerManagement_Add": "Hozzáadás",
   "LayerManagement_Edit": "Szerkesztés",
-  "LayerManagement_Delete": "Törlés"
+  "LayerManagement_Delete": "Törlés",
+  "ColorPicker_Title": "Színválasztás"
 }

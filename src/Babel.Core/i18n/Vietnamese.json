@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Quản lý lớp",
   "LayerManagement_Add": "Thêm",
   "LayerManagement_Edit": "Chỉnh sửa",
-  "LayerManagement_Delete": "Xóa"
+  "LayerManagement_Delete": "Xóa",
+  "ColorPicker_Title": "Chọn màu sắc"
 }

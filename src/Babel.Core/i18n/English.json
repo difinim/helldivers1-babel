@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Manage Layers",
   "LayerManagement_Add": "Add",
   "LayerManagement_Edit": "Edit",
-  "LayerManagement_Delete": "Delete"
+  "LayerManagement_Delete": "Delete",
+  "ColorPicker_Title": "Choose Color"
 }

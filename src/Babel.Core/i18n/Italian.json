@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Gestisci Livelli",
   "LayerManagement_Add": "Aggiungi",
   "LayerManagement_Edit": "Modifica",
-  "LayerManagement_Delete": "Elimina"
+  "LayerManagement_Delete": "Elimina",
+  "ColorPicker_Title": "Scegli Colore"
 }

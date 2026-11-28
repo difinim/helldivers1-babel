@@ -247,5 +247,6 @@
   "LayerManagement_Title": "レイヤーの管理",
   "LayerManagement_Add": "追加",
   "LayerManagement_Edit": "編集",
-  "LayerManagement_Delete": "削除"
+  "LayerManagement_Delete": "削除",
+  "ColorPicker_Title": "色を選択"
 }

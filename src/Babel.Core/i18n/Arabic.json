@@ -247,5 +247,6 @@
   "LayerManagement_Title": "إدارة الطبقات",
   "LayerManagement_Add": "إضافة",
   "LayerManagement_Edit": "تعديل",
-  "LayerManagement_Delete": "حذف"
+  "LayerManagement_Delete": "حذف",
+  "ColorPicker_Title": "اختر اللون"
 }

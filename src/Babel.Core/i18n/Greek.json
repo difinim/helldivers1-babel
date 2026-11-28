@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Διαχείριση Επιπέδων",
   "LayerManagement_Add": "Προσθήκη",
   "LayerManagement_Edit": "Επεξεργασία",
-  "LayerManagement_Delete": "Διαγραφή"
+  "LayerManagement_Delete": "Διαγραφή",
+  "ColorPicker_Title": "Επιλογή Χρώματος"
 }

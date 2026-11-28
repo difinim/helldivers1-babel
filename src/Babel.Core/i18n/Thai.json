@@ -247,5 +247,6 @@
   "LayerManagement_Title": "จัดการเลเยอร์",
   "LayerManagement_Add": "เพิ่ม",
   "LayerManagement_Edit": "แก้ไข",
-  "LayerManagement_Delete": "ลบ"
+  "LayerManagement_Delete": "ลบ",
+  "ColorPicker_Title": "เลือกสี"
 }

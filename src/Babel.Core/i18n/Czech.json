@@ -247,5 +247,6 @@
   "LayerManagement_Title": "Spravovat vrstvy",
   "LayerManagement_Add": "Přidat",
   "LayerManagement_Edit": "Upravit",
-  "LayerManagement_Delete": "Smazat"
+  "LayerManagement_Delete": "Smazat",
+  "ColorPicker_Title": "Vybrat barvu"
 }
