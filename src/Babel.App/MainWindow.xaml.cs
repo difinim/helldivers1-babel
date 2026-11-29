@@ -864,7 +864,10 @@ public partial class MainWindow : Window
 
             if (dlg.RequestNavigateIntoLayer && !string.IsNullOrWhiteSpace(slice.TargetLayerId))
             {
-                _editorNavStack.Add(slice.TargetLayerId);
+                if (!_editorNavStack.Contains(slice.TargetLayerId, StringComparer.OrdinalIgnoreCase))
+                {
+                    _editorNavStack.Add(slice.TargetLayerId);
+                }
             }
 
             UpdateEditorLayerDisplay();
@@ -882,7 +885,7 @@ public partial class MainWindow : Window
         if (slice.SlotType == RadialSlotType.Layer && !string.IsNullOrWhiteSpace(slice.TargetLayerId))
         {
             var targetLayer = _viewModel.QuickChatLayers.FirstOrDefault(l => l.Id == slice.TargetLayerId);
-            if (targetLayer != null)
+            if (targetLayer != null && !_editorNavStack.Contains(targetLayer.Id, StringComparer.OrdinalIgnoreCase))
             {
                 _editorNavStack.Add(targetLayer.Id);
                 UpdateEditorLayerDisplay();

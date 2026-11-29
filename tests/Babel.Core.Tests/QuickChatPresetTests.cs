@@ -288,4 +288,49 @@ public class QuickChatPresetTests
         Assert.Single(resultEmpty);
         Assert.True(resultEmpty[0].IsRoot);
     }
+
+    [Fact]
+    public void QuickChatPreset_CloneLayers_DeeplyNestedHierarchy_PreservesAllLevelsAndRemapsTargets()
+    {
+        // Construct a deeply nested layer chain beyond the former 3-level limit:
+        // Root (depth 1) -> L2 (depth 2) -> L3 (depth 3) -> L4 (depth 4) -> L5 (depth 5) -> L6 (depth 6)
+        var root = QuickChatLayer.CreateRootLayer();
+        var l2 = new QuickChatLayer("Layer 2", "#50A0FF");
+        var l3 = new QuickChatLayer("Layer 3", "#B450FF");
+        var l4 = new QuickChatLayer("Layer 4", "#50FFDC");
+        var l5 = new QuickChatLayer("Layer 5", "#FFA000");
+        var l6 = new QuickChatLayer("Layer 6", "#FF4081");
+
+        root.GetSlice(RadialSliceDirection.North).SetLayer(l2.Id, l2.Name, l2.Color);
+        l2.GetSlice(RadialSliceDirection.North).SetLayer(l3.Id, l3.Name, l3.Color);
+        l3.GetSlice(RadialSliceDirection.North).SetLayer(l4.Id, l4.Name, l4.Color);
+        l4.GetSlice(RadialSliceDirection.North).SetLayer(l5.Id, l5.Name, l5.Color);
+        l5.GetSlice(RadialSliceDirection.North).SetLayer(l6.Id, l6.Name, l6.Color);
+        l6.GetSlice(RadialSliceDirection.East).SetMessage("Deep message", "Deep");
+
+        var allLayers = new List<QuickChatLayer> { root, l2, l3, l4, l5, l6 };
+        var cloned = QuickChatPreset.CloneLayers(allLayers);
+
+        Assert.Equal(6, cloned.Count);
+
+        for (int i = 0; i < 5; i++)
+        {
+            var parent = cloned[i];
+            var child = cloned[i + 1];
+
+            // Verify parent north slice points to cloned child
+            var northSlice = parent.GetSlice(RadialSliceDirection.North);
+            Assert.Equal(RadialSlotType.Layer, northSlice.SlotType);
+            Assert.Equal(child.Id, northSlice.TargetLayerId);
+            Assert.Equal(child.Name, northSlice.TargetLayerName);
+            Assert.NotEqual(allLayers[i + 1].Id, child.Id);
+        }
+
+        // Verify deepest leaf layer has the message preserved
+        var leaf = cloned[5];
+        var eastSlice = leaf.GetSlice(RadialSliceDirection.East);
+        Assert.Equal(RadialSlotType.Message, eastSlice.SlotType);
+        Assert.Equal("Deep message", eastSlice.MessageText);
+        Assert.Equal("Deep", eastSlice.SliceName);
+    }
 }

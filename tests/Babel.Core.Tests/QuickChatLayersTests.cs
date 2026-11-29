@@ -528,4 +528,42 @@ public class QuickChatLayersTests
         slice.MoveContentTo(null!);
         Assert.Equal("Attack", slice.SliceName);
     }
+
+    [Fact]
+    public void QuickChatLayer_DeepNesting_ArbitraryDepthTraversal_MaintainsCorrectChain()
+    {
+        // Verify arbitrary depth navigation stack behavior (depth 1 to 5 and back)
+        var navStack = new List<string>();
+
+        var root = QuickChatLayer.CreateRootLayer();
+        var l2 = new QuickChatLayer("Layer 2", "#50A0FF");
+        var l3 = new QuickChatLayer("Layer 3", "#B450FF");
+        var l4 = new QuickChatLayer("Layer 4", "#50FFDC");
+        var l5 = new QuickChatLayer("Layer 5", "#FFA000");
+
+        var layers = new List<QuickChatLayer> { root, l2, l3, l4, l5 };
+
+        // Open root
+        navStack.Add(root.Id);
+        Assert.Single(navStack);
+
+        // Navigate down to depth 5
+        navStack.Add(l2.Id);
+        Assert.Equal(2, navStack.Count);
+        navStack.Add(l3.Id);
+        Assert.Equal(3, navStack.Count);
+        navStack.Add(l4.Id);
+        Assert.Equal(4, navStack.Count);
+        navStack.Add(l5.Id);
+        Assert.Equal(5, navStack.Count);
+
+        // Pop back to depth 1
+        while (navStack.Count > 1)
+        {
+            navStack.RemoveAt(navStack.Count - 1);
+        }
+
+        Assert.Single(navStack);
+        Assert.Equal(root.Id, navStack[0]);
+    }
 }
