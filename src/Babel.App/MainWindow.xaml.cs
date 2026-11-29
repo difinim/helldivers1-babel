@@ -32,6 +32,9 @@ public partial class MainWindow : Window
         _viewModel = new MainViewModel();
         DataContext = _viewModel;
 
+        MainRadialDialer.AllLayersProvider = () => _viewModel.QuickChatLayers;
+        MainRadialDialer.LayerLookup = id => _viewModel.QuickChatLayers.FirstOrDefault(l => l.Id == id);
+
         _layoutSaveDebounceTimer = new DispatcherTimer
         {
             Interval = TimeSpan.FromSeconds(1.5)

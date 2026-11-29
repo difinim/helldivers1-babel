@@ -176,7 +176,7 @@ public class RadialSlice : INotifyPropertyChanged
     {
         if (IsEmpty)
         {
-            return "(Empty)";
+            return "<Empty>";
         }
 
         if (SlotType == RadialSlotType.Layer)
@@ -187,7 +187,7 @@ public class RadialSlice : INotifyPropertyChanged
 
         if (!string.IsNullOrWhiteSpace(_sliceName))
         {
-            if (!string.IsNullOrWhiteSpace(_messageText))
+            if (!string.IsNullOrWhiteSpace(_messageText) && !string.Equals(_sliceName.Trim(), _messageText.Trim(), StringComparison.OrdinalIgnoreCase))
             {
                 var singleLine = _messageText.Replace("\r", " ").Replace("\n", " ").Trim();
                 var combined = $"{_sliceName} ({singleLine})";
@@ -202,7 +202,7 @@ public class RadialSlice : INotifyPropertyChanged
             return TruncatePreview(singleLine, maxLength);
         }
 
-        return "(Empty)";
+        return "<Empty>";
     }
 
     private static string TruncatePreview(string text, int max)

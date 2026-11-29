@@ -464,7 +464,7 @@ public class QuickChatLayersTests
     public void RadialSlice_GetPreview_FormatsEmptyLayerAndMessagesAccurately()
     {
         var emptySlice = new RadialSlice(RadialSliceDirection.North);
-        Assert.Equal("(Empty)", emptySlice.GetPreview());
+        Assert.Equal("<Empty>", emptySlice.GetPreview());
 
         var layerSlice = new RadialSlice(RadialSliceDirection.East);
         layerSlice.SetLayer("id-1", "Stratagems");

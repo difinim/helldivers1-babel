@@ -752,14 +752,14 @@ public partial class RadialDialerControl : UserControl
         var allLayers = AllLayersProvider?.Invoke() ?? (Layer != null ? new[] { Layer } : Array.Empty<QuickChatLayer>());
         var directions = new[]
         {
-            (RadialSliceDirection.North, "8"),
-            (RadialSliceDirection.NorthEast, "9"),
-            (RadialSliceDirection.East, "6"),
-            (RadialSliceDirection.SouthEast, "3"),
-            (RadialSliceDirection.South, "2"),
             (RadialSliceDirection.SouthWest, "1"),
+            (RadialSliceDirection.South, "2"),
+            (RadialSliceDirection.SouthEast, "3"),
             (RadialSliceDirection.West, "4"),
-            (RadialSliceDirection.NorthWest, "7")
+            (RadialSliceDirection.East, "6"),
+            (RadialSliceDirection.NorthWest, "7"),
+            (RadialSliceDirection.North, "8"),
+            (RadialSliceDirection.NorthEast, "9")
         };
 
         foreach (var layer in allLayers)
@@ -781,6 +781,25 @@ public partial class RadialDialerControl : UserControl
                 layerHeaderPanel.Children.Add(colorSquare);
             }
             layerHeaderPanel.Children.Add(new TextBlock { Text = layer.Name, VerticalAlignment = VerticalAlignment.Center });
+            if (layer.IsRoot)
+            {
+                var rootBadge = new Border
+                {
+                    Background = new SolidColorBrush(Color.FromRgb(0x2B, 0x32, 0x45)),
+                    CornerRadius = new CornerRadius(3),
+                    Padding = new Thickness(4, 1, 4, 1),
+                    Margin = new Thickness(6, 0, 0, 0),
+                    VerticalAlignment = VerticalAlignment.Center
+                };
+                rootBadge.Child = new TextBlock
+                {
+                    Text = "ROOT",
+                    FontSize = 9,
+                    FontWeight = FontWeights.Bold,
+                    Foreground = new SolidColorBrush(Color.FromRgb(0xFF, 0xE6, 0x00))
+                };
+                layerHeaderPanel.Children.Add(rootBadge);
+            }
             layerItem.Header = layerHeaderPanel;
 
             foreach (var (dir, shortcutKey) in directions)
@@ -791,7 +810,7 @@ public partial class RadialDialerControl : UserControl
 
                 var slotItem = new MenuItem
                 {
-                    Header = $"[{shortcutKey}] {dir}: {preview}",
+                    Header = $"{shortcutKey}. {preview}",
                     IsEnabled = !isSameSlot,
                     Style = itemStyle
                 };
