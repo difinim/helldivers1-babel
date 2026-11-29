@@ -674,7 +674,7 @@ public partial class RadialDialerControl : UserControl
         }
         if (TryFindResource("SlotMenuItemStyle") is Style itemStyle)
         {
-            menu.ItemContainerStyle = itemStyle;
+            menu.Resources[typeof(MenuItem)] = itemStyle;
         }
         if (TryFindResource("SlotSeparatorStyle") is Style sepStyle)
         {
@@ -698,12 +698,16 @@ public partial class RadialDialerControl : UserControl
     {
         menu.Items.Clear();
 
+        var itemStyle = TryFindResource("SlotMenuItemStyle") as Style;
+        var sepStyle = TryFindResource("SlotSeparatorStyle") as Style;
+
         // Copy
         var copyItem = new MenuItem
         {
             Header = "Copy",
             InputGestureText = "Ctrl+C",
-            IsEnabled = capturedSlice.IsFilled
+            IsEnabled = capturedSlice.IsFilled,
+            Style = itemStyle
         };
         copyItem.Click += (_, _) => CopySliceToClipboard(capturedSlice);
         menu.Items.Add(copyItem);
@@ -713,7 +717,8 @@ public partial class RadialDialerControl : UserControl
         {
             Header = "Paste",
             InputGestureText = "Ctrl+V",
-            IsEnabled = ClipboardSlice != null
+            IsEnabled = ClipboardSlice != null,
+            Style = itemStyle
         };
         pasteItem.Click += (_, _) => PasteSlot(capturedSlice);
         menu.Items.Add(pasteItem);
@@ -723,18 +728,25 @@ public partial class RadialDialerControl : UserControl
         {
             Header = "Reset",
             InputGestureText = "Del",
-            IsEnabled = capturedSlice.IsFilled
+            IsEnabled = capturedSlice.IsFilled,
+            Style = itemStyle
         };
         resetItem.Click += (_, _) => ResetSlot(capturedSlice);
         menu.Items.Add(resetItem);
 
-        menu.Items.Add(new Separator());
+        var separator = new Separator();
+        if (sepStyle != null)
+        {
+            separator.Style = sepStyle;
+        }
+        menu.Items.Add(separator);
 
         // Move
         var moveItem = new MenuItem
         {
             Header = "Move",
-            IsEnabled = capturedSlice.IsFilled
+            IsEnabled = capturedSlice.IsFilled,
+            Style = itemStyle
         };
 
         var allLayers = AllLayersProvider?.Invoke() ?? (Layer != null ? new[] { Layer } : Array.Empty<QuickChatLayer>());
@@ -752,7 +764,7 @@ public partial class RadialDialerControl : UserControl
 
         foreach (var layer in allLayers)
         {
-            var layerItem = new MenuItem();
+            var layerItem = new MenuItem { Style = itemStyle };
             var layerHeaderPanel = new StackPanel { Orientation = Orientation.Horizontal };
             if (ColorHelper.TryParseHex(layer.Color, out byte lr, out byte lg, out byte lb))
             {
@@ -780,7 +792,8 @@ public partial class RadialDialerControl : UserControl
                 var slotItem = new MenuItem
                 {
                     Header = $"[{shortcutKey}] {dir}: {preview}",
-                    IsEnabled = !isSameSlot
+                    IsEnabled = !isSameSlot,
+                    Style = itemStyle
                 };
 
                 slotItem.Click += (_, _) => MoveSlot(capturedSlice, layer, targetSlice);
