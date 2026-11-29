@@ -130,7 +130,22 @@ public partial class MainWindow : Window
 
         _hotkeyService.QuickChatOverlayHotkeyPressed += () =>
         {
-            Dispatcher.Invoke(() => _viewModel.ToggleQuickChatOverlay());
+            Dispatcher.Invoke(() =>
+            {
+                if (_viewModel.QuickChatUseLayers)
+                {
+                    _viewModel.CycleActiveDialerPreset();
+                }
+                else
+                {
+                    _viewModel.ToggleQuickChatOverlay();
+                }
+            });
+        };
+
+        _hotkeyService.CycleDialerPresetHotkeyPressed += () =>
+        {
+            Dispatcher.Invoke(() => _viewModel.CycleActiveDialerPreset());
         };
 
         _hotkeyService.MacroHotkeyPressed += slotId =>
@@ -146,7 +161,7 @@ public partial class MainWindow : Window
 
         _hotkeyService.RadialDialerHotkeyPressed += () =>
         {
-            Dispatcher.Invoke(() => RadialDialerOverlayService.OpenOrNavigateBack(_viewModel.QuickChatLayers));
+            Dispatcher.Invoke(() => RadialDialerOverlayService.OpenOrNavigateBack(_viewModel.GetActiveDialerLayers()));
         };
 
         _hotkeyService.RadialSliceTriggered += dir =>

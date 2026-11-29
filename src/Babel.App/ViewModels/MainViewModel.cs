@@ -1712,7 +1712,7 @@ public class MainViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(SelectedLayer));
 
         _config.QuickChatLayers = QuickChatLayers.ToList();
-        RadialDialerOverlayService.SetLayers(_config.QuickChatLayers);
+        RadialDialerOverlayService.SetLayers(GetActiveDialerLayers());
 
         PresetLoaded?.Invoke(this, EventArgs.Empty);
     }
@@ -1734,6 +1734,11 @@ public class MainViewModel : INotifyPropertyChanged
                      ?? QuickChatPresets.FirstOrDefault();
 
         SelectedPreset = target;
+        if (!QuickChatPresets.Any(p => p.Id == _config.ActiveDialerPresetId))
+        {
+            _config.ActiveDialerPresetId = target?.Id ?? string.Empty;
+        }
+        RadialDialerOverlayService.SetLayers(GetActiveDialerLayers());
         SaveConfig();
     }
 
@@ -1753,7 +1758,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         _config.QuickChatPresets = QuickChatPresets.ToList();
         _config.QuickChatLayers = QuickChatLayers.ToList();
-        RadialDialerOverlayService.SetLayers(_config.QuickChatLayers);
+        RadialDialerOverlayService.SetLayers(GetActiveDialerLayers());
         RadialDialerOverlayService.BackgroundOpacityPercent = _config.RadialDialerOpacityPercent;
         RadialDialerOverlayService.AutoDismissSeconds = _config.RadialDialerAutoDismissSeconds;
         RadialDialerOverlayService.ResetOnDismiss = _config.RadialDialerResetOnDismiss;
@@ -1819,10 +1824,54 @@ public class MainViewModel : INotifyPropertyChanged
         }
     }
 
+    public List<QuickChatLayer> GetActiveDialerLayers()
+    {
+        var activePreset = _config.GetActiveDialerPreset();
+        if (SelectedPreset != null && string.Equals(SelectedPreset.Id, activePreset.Id, StringComparison.OrdinalIgnoreCase))
+        {
+            return QuickChatLayers.ToList();
+        }
+        return activePreset.Layers ?? BabelConfig.CreateDefaultLayers();
+    }
+
+    public void CycleActiveDialerPreset()
+    {
+        if (QuickChatPresets.Count == 0) return;
+
+        var currentActive = _config.GetActiveDialerPreset();
+        int currentIndex = -1;
+        for (int i = 0; i < QuickChatPresets.Count; i++)
+        {
+            if (string.Equals(QuickChatPresets[i].Id, currentActive.Id, StringComparison.OrdinalIgnoreCase))
+            {
+                currentIndex = i;
+                break;
+            }
+        }
+
+        int nextIndex = currentIndex >= 0 ? (currentIndex + 1) % QuickChatPresets.Count : 0;
+        var nextPreset = QuickChatPresets[nextIndex];
+
+        _config.ActiveDialerPresetId = nextPreset.Id;
+        SaveConfig();
+
+        var layersToUse = GetActiveDialerLayers();
+        RadialDialerOverlayService.SetLayers(layersToUse);
+
+        if (RadialDialerOverlayService.IsVisible)
+        {
+            RadialDialerOverlayService.Show(layersToUse);
+        }
+
+        string title = LocalizationService.Instance.GetString("Tab_QuickChat");
+        if (string.IsNullOrWhiteSpace(title)) title = "Quick Chat";
+        ToastNotificationService.Show(title, nextPreset.Name, ToastType.Info);
+    }
+
     public void ToggleRadialDialerOverlay()
     {
         SyncMacrosToConfig();
-        RadialDialerOverlayService.OpenOrNavigateBack(_config.QuickChatLayers);
+        RadialDialerOverlayService.OpenOrNavigateBack(GetActiveDialerLayers());
     }
 
     public async Task ExecuteRadialSliceAsync(RadialSliceDirection direction)

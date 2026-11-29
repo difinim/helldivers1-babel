@@ -232,9 +232,15 @@ public class BabelConfig
     public List<QuickChatPreset> QuickChatPresets { get; set; } = CreateDefaultPresets();
 
     /// <summary>
-    /// Identifier of the currently selected preset.
+    /// Identifier of the currently selected preset in the desktop editor.
     /// </summary>
     public string SelectedPresetId { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Identifier of the preset currently in use by the real in-game radial dialer overlay.
+    /// Decoupled from SelectedPresetId (which tracks the preset displayed/edited in the editor).
+    /// </summary>
+    public string ActiveDialerPresetId { get; set; } = string.Empty;
 
     public static List<QuickChatPreset> CreateDefaultPresets()
     {
@@ -263,6 +269,28 @@ public class BabelConfig
             SelectedPresetId = selected.Id;
         }
         return selected;
+    }
+
+    public QuickChatPreset GetActiveDialerPreset()
+    {
+        QuickChatPresets ??= new();
+        if (QuickChatPresets.Count == 0)
+        {
+            var defaultPreset = new QuickChatPreset(QuickChatPreset.DefaultPresetName, CreateDefaultLayers());
+            QuickChatPresets.Add(defaultPreset);
+            ActiveDialerPresetId = defaultPreset.Id;
+            return defaultPreset;
+        }
+
+        var active = QuickChatPresets.FirstOrDefault(p => string.Equals(p.Id, ActiveDialerPresetId, StringComparison.OrdinalIgnoreCase));
+        if (active == null)
+        {
+            active = QuickChatPresets.FirstOrDefault(p => string.Equals(p.Id, SelectedPresetId, StringComparison.OrdinalIgnoreCase))
+                     ?? QuickChatPresets.FirstOrDefault(p => string.Equals(p.Name, QuickChatPreset.DefaultPresetName, StringComparison.OrdinalIgnoreCase))
+                     ?? QuickChatPresets[0];
+            ActiveDialerPresetId = active.Id;
+        }
+        return active;
     }
 
     /// <summary>

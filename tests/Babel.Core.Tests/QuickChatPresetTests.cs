@@ -333,4 +333,83 @@ public class QuickChatPresetTests
         Assert.Equal("Deep message", eastSlice.MessageText);
         Assert.Equal("Deep", eastSlice.SliceName);
     }
+
+    [Fact]
+    public void BabelConfig_GetActiveDialerPreset_DecoupledFromSelectedPreset()
+    {
+        var config = new BabelConfig();
+        var preset1 = config.GetSelectedPreset(); // "default"
+
+        var preset2 = new QuickChatPreset("Combat", BabelConfig.CreateDefaultLayers());
+        config.QuickChatPresets.Add(preset2);
+
+        // Editor is on preset1, but real dialer overlay is on preset2
+        config.SelectedPresetId = preset1.Id;
+        config.ActiveDialerPresetId = preset2.Id;
+
+        Assert.Equal(preset1.Id, config.GetSelectedPreset().Id);
+        Assert.Equal(preset2.Id, config.GetActiveDialerPreset().Id);
+        Assert.NotEqual(config.GetSelectedPreset().Id, config.GetActiveDialerPreset().Id);
+    }
+
+    [Fact]
+    public void BabelConfig_CyclicDialerPresetSwitching_TraversesAllPresetsCircularity()
+    {
+        var config = new BabelConfig();
+        var p1 = config.GetSelectedPreset(); // default
+        var p2 = new QuickChatPreset("Combat", BabelConfig.CreateDefaultLayers());
+        var p3 = new QuickChatPreset("Emotes", BabelConfig.CreateDefaultLayers());
+        config.QuickChatPresets.Add(p2);
+        config.QuickChatPresets.Add(p3);
+
+        // Keep editor on p1
+        config.SelectedPresetId = p1.Id;
+
+        // Start overlay on p1
+        config.ActiveDialerPresetId = p1.Id;
+
+        // Cycle 1 -> p2
+        var presets = config.QuickChatPresets;
+        int idx1 = presets.FindIndex(p => p.Id == config.GetActiveDialerPreset().Id);
+        config.ActiveDialerPresetId = presets[(idx1 + 1) % presets.Count].Id;
+        Assert.Equal(p2.Id, config.GetActiveDialerPreset().Id);
+        Assert.Equal(p1.Id, config.SelectedPresetId); // Editor untouched
+
+        // Cycle 2 -> p3
+        int idx2 = presets.FindIndex(p => p.Id == config.GetActiveDialerPreset().Id);
+        config.ActiveDialerPresetId = presets[(idx2 + 1) % presets.Count].Id;
+        Assert.Equal(p3.Id, config.GetActiveDialerPreset().Id);
+        Assert.Equal(p1.Id, config.SelectedPresetId); // Editor untouched
+
+        // Cycle 3 -> back to p1
+        int idx3 = presets.FindIndex(p => p.Id == config.GetActiveDialerPreset().Id);
+        config.ActiveDialerPresetId = presets[(idx3 + 1) % presets.Count].Id;
+        Assert.Equal(p1.Id, config.GetActiveDialerPreset().Id);
+        Assert.Equal(p1.Id, config.SelectedPresetId); // Editor untouched
+    }
+
+    [Fact]
+    public void ConfigurationService_ValidateAndNormalize_PreservesOrRestoresActiveDialerPresetId()
+    {
+        var config = new BabelConfig
+        {
+            QuickChatPresets = new List<QuickChatPreset>
+            {
+                new QuickChatPreset("P1", BabelConfig.CreateDefaultLayers()),
+                new QuickChatPreset("P2", BabelConfig.CreateDefaultLayers())
+            },
+            SelectedPresetId = "",
+            ActiveDialerPresetId = "non-existent-id"
+        };
+
+        ConfigurationService.ValidateAndNormalize(config);
+
+        Assert.Equal(config.QuickChatPresets[0].Id, config.SelectedPresetId);
+        Assert.Equal(config.SelectedPresetId, config.ActiveDialerPresetId);
+
+        // Now set valid ActiveDialerPresetId and verify preserved
+        config.ActiveDialerPresetId = config.QuickChatPresets[1].Id;
+        ConfigurationService.ValidateAndNormalize(config);
+        Assert.Equal(config.QuickChatPresets[1].Id, config.ActiveDialerPresetId);
+    }
 }

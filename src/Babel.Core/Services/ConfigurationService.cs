@@ -256,5 +256,10 @@ public class ConfigurationService
                                 ?? config.QuickChatPresets[0];
             config.SelectedPresetId = defaultPreset.Id;
         }
+
+        if (string.IsNullOrWhiteSpace(config.ActiveDialerPresetId) || !config.QuickChatPresets.Any(p => p.Id == config.ActiveDialerPresetId))
+        {
+            config.ActiveDialerPresetId = config.SelectedPresetId;
+        }
     }
 }
