@@ -904,6 +904,7 @@
                                                                       SliceClicked="OnSliceClicked"
                                                                       SlicesSwapped="OnSlicesSwapped"
                                                                       SlotModified="OnSlotModified"
+                                                                      OpenLayerRequested="OnOpenLayerRequested"
                                                                       HorizontalAlignment="Center"
                                                                       VerticalAlignment="Center"
                                                                       Width="380" Height="380">

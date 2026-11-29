@@ -877,6 +877,19 @@ public partial class MainWindow : Window
         UpdateEditorLayerDisplay();
     }
 
+    private void OnOpenLayerRequested(RadialSlice slice)
+    {
+        if (slice.SlotType == RadialSlotType.Layer && !string.IsNullOrWhiteSpace(slice.TargetLayerId))
+        {
+            var targetLayer = _viewModel.QuickChatLayers.FirstOrDefault(l => l.Id == slice.TargetLayerId);
+            if (targetLayer != null)
+            {
+                _editorNavStack.Add(targetLayer.Id);
+                UpdateEditorLayerDisplay();
+            }
+        }
+    }
+
     private void OnSlotModified()
     {
         _viewModel.SaveConfig();
