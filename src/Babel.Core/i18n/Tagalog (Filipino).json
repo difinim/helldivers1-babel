@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "Palitan ang Pangalan ng Preset",
   "PresetName_Label": "Pangalan ng Preset:",
   "PresetManagement_Clone": "I-clone",
+  "PresetManagement_MakeDefault": "Gawing default",
+  "PresetManagement_DefaultBadge": "DEFAULT",
   "PresetName_Title_Clone": "I-clone ang Preset"
 }

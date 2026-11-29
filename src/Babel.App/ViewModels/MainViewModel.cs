@@ -1197,8 +1197,9 @@ public class MainViewModel : INotifyPropertyChanged
         {
             QuickChatPresets.Add(preset);
         }
-        var activePreset = _config.GetSelectedPreset();
-        _selectedPreset = QuickChatPresets.FirstOrDefault(p => p.Id == activePreset.Id) ?? QuickChatPresets.FirstOrDefault();
+        var defaultPreset = _config.GetDefaultPreset();
+        _selectedPreset = QuickChatPresets.FirstOrDefault(p => p.Id == defaultPreset.Id) ?? QuickChatPresets.FirstOrDefault();
+        _config.ActiveDialerPresetId = _selectedPreset?.Id ?? defaultPreset.Id;
         if (_selectedPreset != null)
         {
             LoadPreset(_selectedPreset);
@@ -1717,7 +1718,9 @@ public class MainViewModel : INotifyPropertyChanged
         PresetLoaded?.Invoke(this, EventArgs.Empty);
     }
 
-    public void ApplyPresets(List<QuickChatPreset> newPresets, string? selectedPresetId)
+    public QuickChatPreset DefaultPreset => _config.GetDefaultPreset();
+
+    public void ApplyPresets(List<QuickChatPreset> newPresets, string? selectedPresetId, string? defaultPresetId = null)
     {
         if (newPresets == null || newPresets.Count == 0)
         {
@@ -1730,7 +1733,14 @@ public class MainViewModel : INotifyPropertyChanged
             QuickChatPresets.Add(p);
         }
 
+        if (!string.IsNullOrWhiteSpace(defaultPresetId) && QuickChatPresets.Any(p => p.Id == defaultPresetId))
+        {
+            _config.DefaultPresetId = defaultPresetId;
+        }
+        var defaultPreset = _config.GetDefaultPreset();
+
         var target = QuickChatPresets.FirstOrDefault(p => p.Id == selectedPresetId)
+                     ?? QuickChatPresets.FirstOrDefault(p => p.Id == defaultPreset.Id)
                      ?? QuickChatPresets.FirstOrDefault();
 
         SelectedPreset = target;

@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "Namakan Semula Praset",
   "PresetName_Label": "Nama Praset:",
   "PresetManagement_Clone": "Klon",
+  "PresetManagement_MakeDefault": "Jadikan lalai",
+  "PresetManagement_DefaultBadge": "LALAI",
   "PresetName_Title_Clone": "Klon Praset"
 }

@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "Zmień nazwę presetu",
   "PresetName_Label": "Nazwa presetu:",
   "PresetManagement_Clone": "Klonuj",
+  "PresetManagement_MakeDefault": "Ustaw domyślny",
+  "PresetManagement_DefaultBadge": "DOMYŚLNY",
   "PresetName_Title_Clone": "Klonuj preset"
 }

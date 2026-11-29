@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "Přejmenovat předvolbu",
   "PresetName_Label": "Název předvolby:",
   "PresetManagement_Clone": "Klonovat",
+  "PresetManagement_MakeDefault": "Nastavit výchozí",
+  "PresetManagement_DefaultBadge": "VÝCHOZÍ",
   "PresetName_Title_Clone": "Klonovat předvolbu"
 }

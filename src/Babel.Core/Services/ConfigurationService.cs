@@ -250,16 +250,20 @@ public class ConfigurationService
             }
         }
 
+        var defaultPreset = config.GetDefaultPreset();
+        if (string.IsNullOrWhiteSpace(config.DefaultPresetId))
+        {
+            config.DefaultPresetId = defaultPreset.Id;
+        }
+
         if (string.IsNullOrWhiteSpace(config.SelectedPresetId) || !config.QuickChatPresets.Any(p => p.Id == config.SelectedPresetId))
         {
-            var defaultPreset = config.QuickChatPresets.FirstOrDefault(p => string.Equals(p.Name, QuickChatPreset.DefaultPresetName, StringComparison.OrdinalIgnoreCase))
-                                ?? config.QuickChatPresets[0];
-            config.SelectedPresetId = defaultPreset.Id;
+            config.SelectedPresetId = config.DefaultPresetId;
         }
 
         if (string.IsNullOrWhiteSpace(config.ActiveDialerPresetId) || !config.QuickChatPresets.Any(p => p.Id == config.ActiveDialerPresetId))
         {
-            config.ActiveDialerPresetId = config.SelectedPresetId;
+            config.ActiveDialerPresetId = config.DefaultPresetId;
         }
     }
 }

@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "Renombrar Preajuste",
   "PresetName_Label": "Nombre del Preajuste:",
   "PresetManagement_Clone": "Clonar",
+  "PresetManagement_MakeDefault": "Predeterminar",
+  "PresetManagement_DefaultBadge": "PREDETERMINADO",
   "PresetName_Title_Clone": "Clonar Preajuste"
 }

@@ -242,12 +242,41 @@ public class BabelConfig
     /// </summary>
     public string ActiveDialerPresetId { get; set; } = string.Empty;
 
+    /// <summary>
+    /// Identifier of the default preset loaded when opening the application.
+    /// </summary>
+    public string DefaultPresetId { get; set; } = string.Empty;
+
     public static List<QuickChatPreset> CreateDefaultPresets()
     {
         return new List<QuickChatPreset>
         {
-            new QuickChatPreset(QuickChatPreset.DefaultPresetName, CreateDefaultLayers())
+            new QuickChatPreset(QuickChatPreset.DefaultPresetName, CreateDefaultLayers()) { IsDefault = true }
         };
+    }
+
+    public QuickChatPreset GetDefaultPreset()
+    {
+        QuickChatPresets ??= new();
+        if (QuickChatPresets.Count == 0)
+        {
+            var defaultPreset = new QuickChatPreset(QuickChatPreset.DefaultPresetName, CreateDefaultLayers()) { IsDefault = true };
+            QuickChatPresets.Add(defaultPreset);
+            DefaultPresetId = defaultPreset.Id;
+            return defaultPreset;
+        }
+
+        var match = QuickChatPresets.FirstOrDefault(p => string.Equals(p.Id, DefaultPresetId, StringComparison.OrdinalIgnoreCase))
+                    ?? QuickChatPresets.FirstOrDefault(p => p.IsDefault)
+                    ?? QuickChatPresets.FirstOrDefault(p => string.Equals(p.Name, QuickChatPreset.DefaultPresetName, StringComparison.OrdinalIgnoreCase))
+                    ?? QuickChatPresets[0];
+
+        DefaultPresetId = match.Id;
+        foreach (var p in QuickChatPresets)
+        {
+            p.IsDefault = (p == match);
+        }
+        return match;
     }
 
     public QuickChatPreset GetSelectedPreset()

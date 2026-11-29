@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "Перейменувати пресет",
   "PresetName_Label": "Назва пресету:",
   "PresetManagement_Clone": "Клонувати",
+  "PresetManagement_MakeDefault": "За замовчуванням",
+  "PresetManagement_DefaultBadge": "ЗА ЗАМОВЧ.",
   "PresetName_Title_Clone": "Клонувати пресет"
 }

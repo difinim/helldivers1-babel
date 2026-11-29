@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "Voreinstellung umbenennen",
   "PresetName_Label": "Name der Voreinstellung:",
   "PresetManagement_Clone": "Klonen",
+  "PresetManagement_MakeDefault": "Als Standard",
+  "PresetManagement_DefaultBadge": "STANDARD",
   "PresetName_Title_Clone": "Voreinstellung klonen"
 }

@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "Đổi tên cài đặt sẵn",
   "PresetName_Label": "Tên cài đặt sẵn:",
   "PresetManagement_Clone": "Nhân bản",
+  "PresetManagement_MakeDefault": "Đặt mặc định",
+  "PresetManagement_DefaultBadge": "MẶC ĐỊNH",
   "PresetName_Title_Clone": "Nhân bản cài đặt sẵn"
 }

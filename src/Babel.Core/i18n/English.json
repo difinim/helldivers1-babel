@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "Rename Preset",
   "PresetName_Label": "Preset Name:",
   "PresetManagement_Clone": "Clone",
+  "PresetManagement_MakeDefault": "Make default",
+  "PresetManagement_DefaultBadge": "DEFAULT",
   "PresetName_Title_Clone": "Clone Preset"
 }

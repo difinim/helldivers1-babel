@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "Redenumire presetare",
   "PresetName_Label": "Nume presetare:",
   "PresetManagement_Clone": "Clonare",
+  "PresetManagement_MakeDefault": "Setează implicit",
+  "PresetManagement_DefaultBadge": "IMPLICIT",
   "PresetName_Title_Clone": "Clonare presetare"
 }

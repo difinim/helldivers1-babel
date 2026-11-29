@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "프리셋 이름 변경",
   "PresetName_Label": "프리셋 이름:",
   "PresetManagement_Clone": "복제",
+  "PresetManagement_MakeDefault": "기본값 설정",
+  "PresetManagement_DefaultBadge": "기본",
   "PresetName_Title_Clone": "프리셋 복제"
 }

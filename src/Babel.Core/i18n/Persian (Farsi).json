@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "تغییر نام پیش‌تنظیم",
   "PresetName_Label": "نام پیش‌تنظیم:",
   "PresetManagement_Clone": "همانندسازی",
+  "PresetManagement_MakeDefault": "پیش‌فرض کردن",
+  "PresetManagement_DefaultBadge": "پیش‌فرض",
   "PresetName_Title_Clone": "همانندسازی پیش‌تنظیم"
 }

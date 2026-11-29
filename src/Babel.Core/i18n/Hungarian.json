@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "Előbeállítás átnevezése",
   "PresetName_Label": "Előbeállítás neve:",
   "PresetManagement_Clone": "Klónozás",
+  "PresetManagement_MakeDefault": "Alapértelmezett",
+  "PresetManagement_DefaultBadge": "ALAP",
   "PresetName_Title_Clone": "Előbeállítás klónozása"
 }

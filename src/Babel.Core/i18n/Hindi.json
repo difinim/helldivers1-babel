@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "प्रीसेट का नाम बदलें",
   "PresetName_Label": "प्रीसेट नाम:",
   "PresetManagement_Clone": "क्लोन करें",
+  "PresetManagement_MakeDefault": "डिफ़ॉल्ट बनाएं",
+  "PresetManagement_DefaultBadge": "डिफ़ॉल्ट",
   "PresetName_Title_Clone": "प्रीसेट क्लोन करें"
 }

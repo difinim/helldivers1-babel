@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "إعادة تسمية الإعداد المسبق",
   "PresetName_Label": "اسم الإعداد المسبق:",
   "PresetManagement_Clone": "استنساخ",
+  "PresetManagement_MakeDefault": "تعيين كافتراضي",
+  "PresetManagement_DefaultBadge": "افتراضي",
   "PresetName_Title_Clone": "استنساخ الإعداد المسبق"
 }

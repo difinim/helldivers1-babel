@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "Rinomina Preimpostazione",
   "PresetName_Label": "Nome della Preimpostazione:",
   "PresetManagement_Clone": "Clona",
+  "PresetManagement_MakeDefault": "Predefinito",
+  "PresetManagement_DefaultBadge": "PREDEFINITO",
   "PresetName_Title_Clone": "Clona Preimpostazione"
 }

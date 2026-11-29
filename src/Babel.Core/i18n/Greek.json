@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "Μετονομασία Προεπιλογής",
   "PresetName_Label": "Όνομα Προεπιλογής:",
   "PresetManagement_Clone": "Κλωνοποίηση",
+  "PresetManagement_MakeDefault": "Προεπιλογή",
+  "PresetManagement_DefaultBadge": "ΠΡΟΕΠΙΛΟΓΗ",
   "PresetName_Title_Clone": "Κλωνοποίηση Προεπιλογής"
 }

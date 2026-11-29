@@ -14,6 +14,7 @@ namespace Babel.App.Views;
 public class PresetItemViewModel : INotifyPropertyChanged
 {
     private string _name;
+    private bool _isDefault;
 
     public string Id { get; }
     public QuickChatPreset? OriginalPreset { get; }
@@ -31,6 +32,19 @@ public class PresetItemViewModel : INotifyPropertyChanged
         }
     }
 
+    public bool IsDefault
+    {
+        get => _isDefault;
+        set
+        {
+            if (_isDefault != value)
+            {
+                _isDefault = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+
     public List<QuickChatLayer> Layers { get; set; }
 
     public PresetItemViewModel(QuickChatPreset preset)
@@ -38,6 +52,7 @@ public class PresetItemViewModel : INotifyPropertyChanged
         OriginalPreset = preset;
         Id = preset.Id;
         _name = preset.Name;
+        _isDefault = preset.IsDefault;
 
         // Deep clone layers so modifications/deletions don't affect existing state until confirmed
         string json = QuickChatJsonHelper.ExportLayers(preset.Layers ?? BabelConfig.CreateDefaultLayers());
@@ -45,11 +60,12 @@ public class PresetItemViewModel : INotifyPropertyChanged
         BabelConfig.EnsureRootLayerMigrated(Layers);
     }
 
-    public PresetItemViewModel(string name, List<QuickChatLayer> layers)
+    public PresetItemViewModel(string name, List<QuickChatLayer> layers, bool isDefault = false)
     {
         OriginalPreset = null;
         Id = Guid.NewGuid().ToString("N");
         _name = name;
+        _isDefault = isDefault;
 
         string json = QuickChatJsonHelper.ExportLayers(layers ?? BabelConfig.CreateDefaultLayers());
         Layers = QuickChatJsonHelper.ParseLayers(json);
@@ -66,20 +82,32 @@ public partial class PresetManagementDialog : Window
     public ObservableCollection<PresetItemViewModel> Items { get; } = new();
     public List<QuickChatPreset> ResultPresets { get; private set; } = new();
     public string SelectedPresetId { get; private set; } = string.Empty;
+    public string DefaultPresetId { get; private set; } = string.Empty;
 
-    public PresetManagementDialog(IEnumerable<QuickChatPreset> presets, string? initialSelectedId = null)
+    public PresetManagementDialog(IEnumerable<QuickChatPreset> presets, string? initialSelectedId = null, string? defaultPresetId = null)
     {
         InitializeComponent();
 
         foreach (var p in presets)
         {
-            Items.Add(new PresetItemViewModel(p));
+            var vm = new PresetItemViewModel(p);
+            if (!string.IsNullOrWhiteSpace(defaultPresetId) && string.Equals(p.Id, defaultPresetId, StringComparison.OrdinalIgnoreCase))
+            {
+                vm.IsDefault = true;
+            }
+            Items.Add(vm);
         }
 
         // Defensive: Ensure at least one preset exists
         if (Items.Count == 0)
         {
-            Items.Add(new PresetItemViewModel(new QuickChatPreset(QuickChatPreset.DefaultPresetName, BabelConfig.CreateDefaultLayers())));
+            Items.Add(new PresetItemViewModel(new QuickChatPreset(QuickChatPreset.DefaultPresetName, BabelConfig.CreateDefaultLayers()) { IsDefault = true }));
+        }
+
+        // Ensure at least one preset is marked default
+        if (!Items.Any(i => i.IsDefault))
+        {
+            Items[0].IsDefault = true;
         }
 
         PresetsListBox.ItemsSource = Items;
@@ -100,6 +128,7 @@ public partial class PresetManagementDialog : Window
         CreateButton.IsEnabled = true;
         CloneButton.IsEnabled = selected != null;
         RenameButton.IsEnabled = selected != null;
+        MakeDefaultButton.IsEnabled = selected != null && !selected.IsDefault;
         // The dialer must have at least one preset existing
         DeleteButton.IsEnabled = selected != null && Items.Count > 1;
     }
@@ -172,6 +201,18 @@ public partial class PresetManagementDialog : Window
         }
     }
 
+    private void OnMakeDefaultClicked(object sender, RoutedEventArgs e)
+    {
+        if (PresetsListBox.SelectedItem is not PresetItemViewModel selected) return;
+
+        foreach (var item in Items)
+        {
+            item.IsDefault = (item == selected);
+        }
+
+        UpdateButtons();
+    }
+
     private void OnDeleteClicked(object sender, RoutedEventArgs e)
     {
         if (PresetsListBox.SelectedItem is not PresetItemViewModel vm) return;
@@ -181,10 +222,15 @@ public partial class PresetManagementDialog : Window
             return;
         }
 
+        bool wasDefault = vm.IsDefault;
         int idx = PresetsListBox.SelectedIndex;
         Items.Remove(vm);
         if (Items.Count > 0)
         {
+            if (wasDefault && !Items.Any(i => i.IsDefault))
+            {
+                Items[0].IsDefault = true;
+            }
             PresetsListBox.SelectedIndex = Math.Clamp(idx, 0, Items.Count - 1);
         }
         UpdateButtons();
@@ -195,14 +241,23 @@ public partial class PresetManagementDialog : Window
         // Defensive check: at least one preset must exist
         if (Items.Count == 0)
         {
-            Items.Add(new PresetItemViewModel(new QuickChatPreset(QuickChatPreset.DefaultPresetName, BabelConfig.CreateDefaultLayers())));
+            Items.Add(new PresetItemViewModel(new QuickChatPreset(QuickChatPreset.DefaultPresetName, BabelConfig.CreateDefaultLayers()) { IsDefault = true }));
         }
+
+        if (!Items.Any(i => i.IsDefault))
+        {
+            Items[0].IsDefault = true;
+        }
+
+        var defaultItem = Items.FirstOrDefault(i => i.IsDefault) ?? Items[0];
+        DefaultPresetId = defaultItem.Id;
 
         ResultPresets = Items.Select(vm =>
         {
             var p = vm.OriginalPreset ?? new QuickChatPreset { Id = vm.Id };
             p.Name = vm.Name;
             p.Layers = vm.Layers;
+            p.IsDefault = vm.IsDefault;
             return p;
         }).ToList();
 

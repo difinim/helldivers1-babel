@@ -13,6 +13,7 @@ public class QuickChatPreset : INotifyPropertyChanged
     public const string DefaultPresetName = "default";
 
     private string _name = DefaultPresetName;
+    private bool _isDefault;
 
     public string Id { get; set; } = Guid.NewGuid().ToString("N");
 
@@ -24,6 +25,19 @@ public class QuickChatPreset : INotifyPropertyChanged
             if (_name != value)
             {
                 _name = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+
+    public bool IsDefault
+    {
+        get => _isDefault;
+        set
+        {
+            if (_isDefault != value)
+            {
+                _isDefault = value;
                 OnPropertyChanged();
             }
         }

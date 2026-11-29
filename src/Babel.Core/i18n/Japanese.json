@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "プリセットの名前変更",
   "PresetName_Label": "プリセット名:",
   "PresetManagement_Clone": "複製",
+  "PresetManagement_MakeDefault": "既定にする",
+  "PresetManagement_DefaultBadge": "既定",
   "PresetName_Title_Clone": "プリセットを複製"
 }

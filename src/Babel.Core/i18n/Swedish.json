@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "Byt namn på förinställning",
   "PresetName_Label": "Förinställningens namn:",
   "PresetManagement_Clone": "Klona",
+  "PresetManagement_MakeDefault": "Gör till standard",
+  "PresetManagement_DefaultBadge": "STANDARD",
   "PresetName_Title_Clone": "Klona förinställning"
 }

@@ -412,4 +412,51 @@ public class QuickChatPresetTests
         ConfigurationService.ValidateAndNormalize(config);
         Assert.Equal(config.QuickChatPresets[1].Id, config.ActiveDialerPresetId);
     }
+
+    [Fact]
+    public void BabelConfig_GetDefaultPreset_ReturnsDefaultPresetAndSyncsFlags()
+    {
+        var config = new BabelConfig();
+        var p1 = config.GetDefaultPreset();
+        Assert.True(p1.IsDefault);
+        Assert.Equal(p1.Id, config.DefaultPresetId);
+
+        var p2 = new QuickChatPreset("Tactical", BabelConfig.CreateDefaultLayers());
+        config.QuickChatPresets.Add(p2);
+
+        // Make p2 the default
+        config.DefaultPresetId = p2.Id;
+        var resolved = config.GetDefaultPreset();
+
+        Assert.Equal(p2.Id, resolved.Id);
+        Assert.True(p2.IsDefault);
+        Assert.False(p1.IsDefault);
+    }
+
+    [Fact]
+    public void ConfigurationService_ValidateAndNormalize_PreservesAndSyncsDefaultPresetId()
+    {
+        var p1 = new QuickChatPreset("P1", BabelConfig.CreateDefaultLayers());
+        var p2 = new QuickChatPreset("P2", BabelConfig.CreateDefaultLayers());
+
+        var config = new BabelConfig
+        {
+            QuickChatPresets = new List<QuickChatPreset> { p1, p2 },
+            DefaultPresetId = ""
+        };
+
+        ConfigurationService.ValidateAndNormalize(config);
+
+        Assert.Equal(p1.Id, config.DefaultPresetId);
+        Assert.True(p1.IsDefault);
+        Assert.False(p2.IsDefault);
+
+        // Set p2 as default
+        config.DefaultPresetId = p2.Id;
+        ConfigurationService.ValidateAndNormalize(config);
+
+        Assert.Equal(p2.Id, config.DefaultPresetId);
+        Assert.True(p2.IsDefault);
+        Assert.False(p1.IsDefault);
+    }
 }

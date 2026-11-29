@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "Voorinstelling hernoemen",
   "PresetName_Label": "Naam van voorinstelling:",
   "PresetManagement_Clone": "Klonen",
+  "PresetManagement_MakeDefault": "Als standaard",
+  "PresetManagement_DefaultBadge": "STANDAARD",
   "PresetName_Title_Clone": "Voorinstelling klonen"
 }

@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "প্রিসেটের নাম পরিবর্তন করুন",
   "PresetName_Label": "প্রিসেটের নাম:",
   "PresetManagement_Clone": "ক্লোন করুন",
+  "PresetManagement_MakeDefault": "ডিফল্ট করুন",
+  "PresetManagement_DefaultBadge": "ডিফল্ট",
   "PresetName_Title_Clone": "প্রিসেট ক্লোন করুন"
 }

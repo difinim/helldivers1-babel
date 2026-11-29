@@ -264,5 +264,7 @@
   "PresetName_Title_Rename": "Renommer le préréglage",
   "PresetName_Label": "Nom du préréglage :",
   "PresetManagement_Clone": "Cloner",
+  "PresetManagement_MakeDefault": "Par défaut",
+  "PresetManagement_DefaultBadge": "DÉFAUT",
   "PresetName_Title_Clone": "Cloner le préréglage"
 }

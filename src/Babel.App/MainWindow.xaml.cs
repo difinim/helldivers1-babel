@@ -770,13 +770,13 @@ public partial class MainWindow : Window
 
     private void OnManagePresetsClicked(object sender, RoutedEventArgs e)
     {
-        var dlg = new PresetManagementDialog(_viewModel.QuickChatPresets, _viewModel.SelectedPreset?.Id)
+        var dlg = new PresetManagementDialog(_viewModel.QuickChatPresets, _viewModel.SelectedPreset?.Id, _viewModel.DefaultPreset?.Id)
         {
             Owner = this
         };
         if (dlg.ShowDialog() == true)
         {
-            _viewModel.ApplyPresets(dlg.ResultPresets, dlg.SelectedPresetId);
+            _viewModel.ApplyPresets(dlg.ResultPresets, dlg.SelectedPresetId, dlg.DefaultPresetId);
         }
     }
 
