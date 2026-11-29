@@ -729,6 +729,7 @@ public partial class MainWindow : Window
             MainRadialDialer.CenterTitleText = current.Name;
             MainRadialDialer.CenterInstructionText = "Click slice to edit\nDrag to swap";
             MainRadialDialer.LayerLookup = id => _viewModel.QuickChatLayers.FirstOrDefault(l => l.Id == id);
+            MainRadialDialer.AllLayersProvider = () => _viewModel.QuickChatLayers;
             MainRadialDialer.Redraw();
         }
     }
@@ -849,6 +850,12 @@ public partial class MainWindow : Window
     }
 
     private void OnSlicesSwapped(RadialSlice source, RadialSlice target)
+    {
+        _viewModel.SaveConfig();
+        UpdateEditorLayerDisplay();
+    }
+
+    private void OnSlotModified()
     {
         _viewModel.SaveConfig();
         UpdateEditorLayerDisplay();

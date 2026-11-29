@@ -172,6 +172,45 @@ public class RadialSlice : INotifyPropertyChanged
         }
     }
 
+    public string GetPreview(int maxLength = 24)
+    {
+        if (IsEmpty)
+        {
+            return "(Empty)";
+        }
+
+        if (SlotType == RadialSlotType.Layer)
+        {
+            var targetName = !string.IsNullOrWhiteSpace(TargetLayerName) ? TargetLayerName : "Layer";
+            return TruncatePreview($"[+] {targetName}", maxLength);
+        }
+
+        if (!string.IsNullOrWhiteSpace(_sliceName))
+        {
+            if (!string.IsNullOrWhiteSpace(_messageText))
+            {
+                var singleLine = _messageText.Replace("\r", " ").Replace("\n", " ").Trim();
+                var combined = $"{_sliceName} ({singleLine})";
+                return TruncatePreview(combined, maxLength);
+            }
+            return TruncatePreview(_sliceName, maxLength);
+        }
+
+        if (!string.IsNullOrWhiteSpace(_messageText))
+        {
+            var singleLine = _messageText.Replace("\r", " ").Replace("\n", " ").Trim();
+            return TruncatePreview(singleLine, maxLength);
+        }
+
+        return "(Empty)";
+    }
+
+    private static string TruncatePreview(string text, int max)
+    {
+        if (string.IsNullOrEmpty(text) || text.Length <= max) return text;
+        return max > 3 ? text[..(max - 3)] + "..." : text[..max];
+    }
+
     public void Clear()
     {
         _slotType = RadialSlotType.Empty;
@@ -197,6 +236,13 @@ public class RadialSlice : INotifyPropertyChanged
         _doNotTranslate = source._doNotTranslate;
 
         NotifyContentChanged();
+    }
+
+    public void MoveContentTo(RadialSlice target)
+    {
+        if (target == null || ReferenceEquals(this, target)) return;
+        target.CopyContentFrom(this);
+        Clear();
     }
 
     public void SwapContentWith(RadialSlice other)

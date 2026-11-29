@@ -879,6 +879,7 @@
                                                                   AllowSlotDragDrop="True"
                                                                   SliceClicked="OnSliceClicked"
                                                                   SlicesSwapped="OnSlicesSwapped"
+                                                                  SlotModified="OnSlotModified"
                                                                   HorizontalAlignment="Center"
                                                                   VerticalAlignment="Center"
                                                                   Width="380" Height="380">
