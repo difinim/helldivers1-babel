@@ -326,4 +326,137 @@ public class QuickChatLayersTests
         layer.Color = "#50A0FF";
         Assert.Contains(nameof(QuickChatLayer.Color), changedProperties);
     }
+
+    [Fact]
+    public void RadialSlice_SwapContentWith_TwoFilledMessageSlices_SwapsContentAndPreservesDirectionAndShortcut()
+    {
+        var slice1 = new RadialSlice(RadialSliceDirection.North, "Attack", "Attack objective now!", "NumPad8")
+        {
+            DoNotTranslate = true
+        };
+        var slice2 = new RadialSlice(RadialSliceDirection.South, "Defend", "Defend this point!", "NumPad2")
+        {
+            DoNotTranslate = false
+        };
+
+        slice1.SwapContentWith(slice2);
+
+        // Directions and shortcuts must remain unchanged
+        Assert.Equal(RadialSliceDirection.North, slice1.Direction);
+        Assert.Equal("NumPad8", slice1.Shortcut);
+        Assert.Equal(RadialSliceDirection.South, slice2.Direction);
+        Assert.Equal("NumPad2", slice2.Shortcut);
+
+        // Content must be swapped
+        Assert.Equal("Defend", slice1.SliceName);
+        Assert.Equal("Defend this point!", slice1.MessageText);
+        Assert.False(slice1.DoNotTranslate);
+        Assert.Equal(RadialSlotType.Message, slice1.SlotType);
+
+        Assert.Equal("Attack", slice2.SliceName);
+        Assert.Equal("Attack objective now!", slice2.MessageText);
+        Assert.True(slice2.DoNotTranslate);
+        Assert.Equal(RadialSlotType.Message, slice2.SlotType);
+    }
+
+    [Fact]
+    public void RadialSlice_SwapContentWith_FilledAndEmptySlice_MovesContentAndEmptiesSource()
+    {
+        var source = new RadialSlice(RadialSliceDirection.East, "Affirmative", "Roger that", "NumPad6");
+        var target = new RadialSlice(RadialSliceDirection.West);
+
+        Assert.True(source.IsFilled);
+        Assert.False(source.IsEmpty);
+        Assert.True(target.IsEmpty);
+        Assert.False(target.IsFilled);
+
+        source.SwapContentWith(target);
+
+        // Source is now empty
+        Assert.True(source.IsEmpty);
+        Assert.False(source.IsFilled);
+        Assert.Equal(RadialSlotType.Empty, source.SlotType);
+        Assert.Equal(string.Empty, source.SliceName);
+        Assert.Equal(string.Empty, source.MessageText);
+        Assert.Equal(RadialSliceDirection.East, source.Direction);
+        Assert.Equal("NumPad6", source.Shortcut);
+
+        // Target has source's content
+        Assert.True(target.IsFilled);
+        Assert.False(target.IsEmpty);
+        Assert.Equal(RadialSlotType.Message, target.SlotType);
+        Assert.Equal("Affirmative", target.SliceName);
+        Assert.Equal("Roger that", target.MessageText);
+        Assert.Equal(RadialSliceDirection.West, target.Direction);
+        Assert.Equal("NumPad4", target.Shortcut);
+    }
+
+    [Fact]
+    public void RadialSlice_SwapContentWith_LayerAndMessageSlice_SwapsLayerAndMessage()
+    {
+        var layerSlice = new RadialSlice(RadialSliceDirection.North);
+        layerSlice.SetLayer("layer-1", "Emotes", "#B450FF");
+
+        var messageSlice = new RadialSlice(RadialSliceDirection.South, "Hello", "Hi team", "NumPad2");
+
+        layerSlice.SwapContentWith(messageSlice);
+
+        // layerSlice now holds the message
+        Assert.Equal(RadialSlotType.Message, layerSlice.SlotType);
+        Assert.Equal("Hello", layerSlice.SliceName);
+        Assert.Equal("Hi team", layerSlice.MessageText);
+        Assert.Null(layerSlice.TargetLayerId);
+        Assert.Null(layerSlice.TargetLayerName);
+        Assert.Null(layerSlice.TargetLayerColor);
+
+        // messageSlice now holds the layer
+        Assert.Equal(RadialSlotType.Layer, messageSlice.SlotType);
+        Assert.Equal("layer-1", messageSlice.TargetLayerId);
+        Assert.Equal("Emotes", messageSlice.TargetLayerName);
+        Assert.Equal("#B450FF", messageSlice.TargetLayerColor);
+        Assert.Equal(string.Empty, messageSlice.SliceName);
+        Assert.Equal(string.Empty, messageSlice.MessageText);
+    }
+
+    [Fact]
+    public void RadialSlice_SwapContentWith_SameSliceOrNull_DoesNothing()
+    {
+        var slice = new RadialSlice(RadialSliceDirection.North, "Hold", "Hold position");
+        slice.SwapContentWith(slice);
+        Assert.Equal("Hold", slice.SliceName);
+
+        slice.SwapContentWith(null!);
+        Assert.Equal("Hold", slice.SliceName);
+    }
+
+    [Fact]
+    public void QuickChatLayer_SwapSlices_SwapsSlicesByDirection()
+    {
+        var layer = new QuickChatLayer("Test", "#FFC800");
+        layer.GetSlice(RadialSliceDirection.North).SetMessage("North Message", "N");
+        layer.GetSlice(RadialSliceDirection.South).SetMessage("South Message", "S");
+
+        layer.SwapSlices(RadialSliceDirection.North, RadialSliceDirection.South);
+
+        Assert.Equal("South Message", layer.GetSlice(RadialSliceDirection.North).MessageText);
+        Assert.Equal("North Message", layer.GetSlice(RadialSliceDirection.South).MessageText);
+    }
+
+    [Fact]
+    public void RadialSlice_CopyContentFrom_CopiesAllContentFields()
+    {
+        var source = new RadialSlice(RadialSliceDirection.North, "Source", "Source msg")
+        {
+            DoNotTranslate = true
+        };
+        var dest = new RadialSlice(RadialSliceDirection.East);
+
+        dest.CopyContentFrom(source);
+
+        Assert.Equal(RadialSliceDirection.East, dest.Direction);
+        Assert.Equal("Source", dest.SliceName);
+        Assert.Equal("Source msg", dest.MessageText);
+        Assert.True(dest.DoNotTranslate);
+        Assert.Equal(RadialSlotType.Message, dest.SlotType);
+    }
 }

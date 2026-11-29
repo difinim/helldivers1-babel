@@ -113,6 +113,14 @@ public class QuickChatLayer : INotifyPropertyChanged
         return slice;
     }
 
+    public void SwapSlices(RadialSliceDirection directionA, RadialSliceDirection directionB)
+    {
+        if (directionA == directionB) return;
+        var sliceA = GetSlice(directionA);
+        var sliceB = GetSlice(directionB);
+        sliceA.SwapContentWith(sliceB);
+    }
+
     public static string GetPaletteColorForIndex(int layerIndex)
     {
         int idx = (layerIndex - 1) % PlayerColorPalette.Length;
