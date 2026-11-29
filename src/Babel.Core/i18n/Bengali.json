@@ -252,5 +252,15 @@
   "QC_DoNotTranslate": "No Translation",
   "QC_DoNotTranslate_Tooltip": "Tell other Babel users not to translate this message (e.g. emojis). Adds an invisible watermark (\\u200B\\u200B) when sending.",
   "SliceEdit_DoNotTranslate": "Tell other Babel users not to translate this message (e.g. emojis)",
-  "SliceEdit_DoNotTranslate_Tooltip": "Adds an invisible watermark (\\u200B\\u200B) dynamically so other players using Babel will not attempt to translate this message."
+  "SliceEdit_DoNotTranslate_Tooltip": "Adds an invisible watermark (\\u200B\\u200B) dynamically so other players using Babel will not attempt to translate this message.",
+  "QC_PresetLabel": "প্রিসেট:",
+  "QC_Btn_ManagePresets": "পরিচালনা",
+  "QC_Btn_ManagePresets_Tooltip": "প্রিসেট পরিচালনা করুন (তৈরি, পুনঃনামকরণ, মুছুন)",
+  "PresetManagement_Title": "প্রিসেট পরিচালনা",
+  "PresetManagement_Create": "তৈরি করুন",
+  "PresetManagement_Rename": "পুনঃনামকরণ",
+  "PresetManagement_Delete": "মুছুন",
+  "PresetName_Title_Create": "প্রিসেট তৈরি করুন",
+  "PresetName_Title_Rename": "প্রিসেটের নাম পরিবর্তন করুন",
+  "PresetName_Label": "প্রিসেটের নাম:"
 }

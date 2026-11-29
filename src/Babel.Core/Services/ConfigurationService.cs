@@ -226,5 +226,35 @@ public class ConfigurationService
                 config.QuickChatMacros.Add(new QuickChatMacro(nextId, $"NumPad{nextId % 10}", $"Message #{nextId}"));
             }
         }
+
+        config.QuickChatPresets ??= new();
+        if (config.QuickChatPresets.Count == 0)
+        {
+            config.QuickChatPresets = BabelConfig.CreateDefaultPresets();
+        }
+
+        foreach (var preset in config.QuickChatPresets)
+        {
+            if (string.IsNullOrWhiteSpace(preset.Name))
+            {
+                preset.Name = QuickChatPreset.DefaultPresetName;
+            }
+            if (preset.Layers == null || preset.Layers.Count == 0)
+            {
+                preset.Layers = BabelConfig.CreateDefaultLayers();
+            }
+            BabelConfig.EnsureRootLayerMigrated(preset.Layers);
+            foreach (var layer in preset.Layers)
+            {
+                layer.EnsureAllSlicesExist();
+            }
+        }
+
+        if (string.IsNullOrWhiteSpace(config.SelectedPresetId) || !config.QuickChatPresets.Any(p => p.Id == config.SelectedPresetId))
+        {
+            var defaultPreset = config.QuickChatPresets.FirstOrDefault(p => string.Equals(p.Name, QuickChatPreset.DefaultPresetName, StringComparison.OrdinalIgnoreCase))
+                                ?? config.QuickChatPresets[0];
+            config.SelectedPresetId = defaultPreset.Id;
+        }
     }
 }

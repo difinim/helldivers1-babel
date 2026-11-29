@@ -252,5 +252,15 @@
   "QC_DoNotTranslate": "No Translation",
   "QC_DoNotTranslate_Tooltip": "Tell other Babel users not to translate this message (e.g. emojis). Adds an invisible watermark (\\u200B\\u200B) when sending.",
   "SliceEdit_DoNotTranslate": "Tell other Babel users not to translate this message (e.g. emojis)",
-  "SliceEdit_DoNotTranslate_Tooltip": "Adds an invisible watermark (\\u200B\\u200B) dynamically so other players using Babel will not attempt to translate this message."
+  "SliceEdit_DoNotTranslate_Tooltip": "Adds an invisible watermark (\\u200B\\u200B) dynamically so other players using Babel will not attempt to translate this message.",
+  "QC_PresetLabel": "Praset:",
+  "QC_Btn_ManagePresets": "Urus",
+  "QC_Btn_ManagePresets_Tooltip": "Urus praset (cipta, namakan semula, padam)",
+  "PresetManagement_Title": "Urus Praset",
+  "PresetManagement_Create": "Cipta",
+  "PresetManagement_Rename": "Namakan Semula",
+  "PresetManagement_Delete": "Padam",
+  "PresetName_Title_Create": "Cipta Praset",
+  "PresetName_Title_Rename": "Namakan Semula Praset",
+  "PresetName_Label": "Nama Praset:"
 }

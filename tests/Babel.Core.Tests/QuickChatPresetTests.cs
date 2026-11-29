@@ -1,0 +1,232 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Babel.Core.Models;
+using Babel.Core.Services;
+using Babel.Core.Utilities;
+using Xunit;
+
+namespace Babel.Core.Tests;
+
+public class QuickChatPresetTests
+{
+    [Fact]
+    public void QuickChatPreset_DefaultCreation_HasDefaultNameAndLayers()
+    {
+        var preset = new QuickChatPreset();
+
+        Assert.Equal("default", preset.Name);
+        Assert.NotNull(preset.Id);
+        Assert.NotEmpty(preset.Id);
+        Assert.NotNull(preset.Layers);
+    }
+
+    [Fact]
+    public void QuickChatPreset_CustomNameAndLayers_InitializesProperly()
+    {
+        var customLayers = new List<QuickChatLayer>
+        {
+            QuickChatLayer.CreateRootLayer(),
+            new QuickChatLayer("Combat", "#50A0FF")
+        };
+
+        var preset = new QuickChatPreset("Tactical Callouts", customLayers);
+
+        Assert.Equal("Tactical Callouts", preset.Name);
+        Assert.Equal(2, preset.Layers.Count);
+        Assert.Equal("Combat", preset.Layers[1].Name);
+    }
+
+    [Fact]
+    public void QuickChatPreset_PropertyChanged_FiresWhenNameChanges()
+    {
+        var preset = new QuickChatPreset("Initial");
+        var changedProperties = new List<string>();
+        preset.PropertyChanged += (s, e) =>
+        {
+            if (e.PropertyName != null) changedProperties.Add(e.PropertyName);
+        };
+
+        preset.Name = "Renamed";
+
+        Assert.Contains(nameof(QuickChatPreset.Name), changedProperties);
+        Assert.Equal("Renamed", preset.Name);
+    }
+
+    [Fact]
+    public void BabelConfig_DefaultState_ContainsAtLeastOnePresetNamedDefault()
+    {
+        var config = new BabelConfig();
+
+        Assert.NotNull(config.QuickChatPresets);
+        Assert.NotEmpty(config.QuickChatPresets);
+        Assert.Single(config.QuickChatPresets);
+
+        var firstPreset = config.QuickChatPresets[0];
+        Assert.Equal("default", firstPreset.Name);
+        Assert.NotNull(firstPreset.Layers);
+        Assert.NotEmpty(firstPreset.Layers);
+        Assert.True(firstPreset.Layers[0].IsRoot);
+    }
+
+    [Fact]
+    public void BabelConfig_GetSelectedPreset_ReturnsDefaultWhenNoSelectionOrEmpty()
+    {
+        var config = new BabelConfig();
+        var selected = config.GetSelectedPreset();
+
+        Assert.NotNull(selected);
+        Assert.Equal("default", selected.Name);
+        Assert.Equal(selected.Id, config.SelectedPresetId);
+    }
+
+    [Fact]
+    public void BabelConfig_GetSelectedPreset_ReturnsMatchingPresetWhenIdSet()
+    {
+        var config = new BabelConfig();
+        var secondPreset = new QuickChatPreset("Secondary", BabelConfig.CreateDefaultLayers());
+        config.QuickChatPresets.Add(secondPreset);
+        config.SelectedPresetId = secondPreset.Id;
+
+        var selected = config.GetSelectedPreset();
+
+        Assert.Same(secondPreset, selected);
+        Assert.Equal("Secondary", selected.Name);
+    }
+
+    [Fact]
+    public void BabelConfig_QuickChatLayers_ReflectsCurrentlySelectedPreset()
+    {
+        var config = new BabelConfig();
+        var defaultPreset = config.GetSelectedPreset();
+
+        var customLayer = new QuickChatLayer("CustomLayer", "#50A0FF");
+        var secondPreset = new QuickChatPreset("SecondPreset", new List<QuickChatLayer>
+        {
+            QuickChatLayer.CreateRootLayer(),
+            customLayer
+        });
+        config.QuickChatPresets.Add(secondPreset);
+
+        // Initially on default preset
+        Assert.Single(config.QuickChatLayers);
+
+        // Switch to second preset
+        config.SelectedPresetId = secondPreset.Id;
+        Assert.Equal(2, config.QuickChatLayers.Count);
+        Assert.Equal("CustomLayer", config.QuickChatLayers[1].Name);
+
+        // Modify through QuickChatLayers property
+        config.QuickChatLayers.Add(new QuickChatLayer("ThirdLayer", "#B450FF"));
+        Assert.Equal(3, secondPreset.Layers.Count);
+        Assert.Single(defaultPreset.Layers); // Default preset remains untouched
+    }
+
+    [Fact]
+    public void ConfigurationService_ValidateAndNormalize_EnsuresAtLeastOnePresetNamedDefault()
+    {
+        var config = new BabelConfig
+        {
+            QuickChatPresets = new List<QuickChatPreset>()
+        };
+
+        ConfigurationService.ValidateAndNormalize(config);
+
+        Assert.NotEmpty(config.QuickChatPresets);
+        Assert.Equal("default", config.QuickChatPresets[0].Name);
+        Assert.Equal(config.QuickChatPresets[0].Id, config.SelectedPresetId);
+        Assert.NotEmpty(config.QuickChatPresets[0].Layers);
+    }
+
+    [Fact]
+    public void ConfigurationService_ValidateAndNormalize_EnsuresPresetLayersAndSlicesValid()
+    {
+        var preset = new QuickChatPreset("TestPreset", new List<QuickChatLayer>
+        {
+            new QuickChatLayer("NormalLayer", "#FFC800", isRoot: false)
+        });
+        // Clear slices to test repair
+        preset.Layers[0].Slices.Clear();
+
+        var config = new BabelConfig
+        {
+            QuickChatPresets = new List<QuickChatPreset> { preset }
+        };
+
+        ConfigurationService.ValidateAndNormalize(config);
+
+        // Root layer should have been inserted
+        Assert.Equal(2, preset.Layers.Count);
+        Assert.True(preset.Layers[0].IsRoot);
+
+        // Slices should have been restored to 8
+        Assert.Equal(8, preset.Layers[1].Slices.Count);
+    }
+
+    [Fact]
+    public void ConfigurationService_SaveAndLoad_RoundTripsMultiplePresets()
+    {
+        var tempFile = Path.Combine(Path.GetTempPath(), $"babel_test_presets_{Guid.NewGuid():N}.json");
+        try
+        {
+            var service = new ConfigurationService(tempFile);
+            var original = new BabelConfig();
+
+            var combatPreset = new QuickChatPreset("Combat", new List<QuickChatLayer>
+            {
+                QuickChatLayer.CreateRootLayer(),
+                new QuickChatLayer("Offense", "#FFC800")
+            });
+            original.QuickChatPresets.Add(combatPreset);
+            original.SelectedPresetId = combatPreset.Id;
+
+            service.Save(original);
+            Assert.True(File.Exists(tempFile));
+
+            var loaded = service.Load();
+            Assert.Equal(2, loaded.QuickChatPresets.Count);
+            Assert.Equal("default", loaded.QuickChatPresets[0].Name);
+            Assert.Equal("Combat", loaded.QuickChatPresets[1].Name);
+            Assert.Equal(combatPreset.Id, loaded.SelectedPresetId);
+            Assert.Equal("Combat", loaded.GetSelectedPreset().Name);
+            Assert.Equal(2, loaded.QuickChatLayers.Count);
+        }
+        finally
+        {
+            if (File.Exists(tempFile)) File.Delete(tempFile);
+        }
+    }
+
+    [Fact]
+    public void PresetManagement_ImportExportLayers_AffectsOnlyCurrentSelectedPreset()
+    {
+        var config = new BabelConfig();
+        var preset1 = config.GetSelectedPreset(); // "default"
+
+        var preset2 = new QuickChatPreset("Preset2", BabelConfig.CreateDefaultLayers());
+        config.QuickChatPresets.Add(preset2);
+
+        // Active is preset1
+        config.SelectedPresetId = preset1.Id;
+
+        // Create export json with 2 layers
+        var exportedLayers = new List<QuickChatLayer>
+        {
+            QuickChatLayer.CreateRootLayer(),
+            new QuickChatLayer("ExportedLayer", "#50FFDC")
+        };
+        string json = QuickChatJsonHelper.ExportLayers(exportedLayers);
+
+        // Parse and import into active preset
+        var parsed = QuickChatJsonHelper.ParseLayers(json);
+        config.QuickChatLayers = parsed;
+
+        // Verify preset1 has the imported layers
+        Assert.Equal(2, preset1.Layers.Count);
+        Assert.Equal("ExportedLayer", preset1.Layers[1].Name);
+
+        // Verify preset2 was unaffected
+        Assert.Single(preset2.Layers);
+    }
+}

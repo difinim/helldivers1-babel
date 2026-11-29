@@ -252,5 +252,15 @@
   "LayerManagement_Add": "Add",
   "LayerManagement_Edit": "Edit",
   "LayerManagement_Delete": "Delete",
-  "ColorPicker_Title": "Choose Color"
+  "ColorPicker_Title": "Choose Color",
+  "QC_PresetLabel": "Preset:",
+  "QC_Btn_ManagePresets": "Manage",
+  "QC_Btn_ManagePresets_Tooltip": "Manage presets (create, rename, delete)",
+  "PresetManagement_Title": "Manage Presets",
+  "PresetManagement_Create": "Create",
+  "PresetManagement_Rename": "Rename",
+  "PresetManagement_Delete": "Delete",
+  "PresetName_Title_Create": "Create Preset",
+  "PresetName_Title_Rename": "Rename Preset",
+  "PresetName_Label": "Preset Name:"
 }

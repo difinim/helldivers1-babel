@@ -30,6 +30,7 @@ public partial class MainWindow : Window
         InitializeComponent();
 
         _viewModel = new MainViewModel();
+        _viewModel.PresetLoaded += OnViewModelPresetLoaded;
         DataContext = _viewModel;
 
         MainRadialDialer.AllLayersProvider = () => _viewModel.QuickChatLayers;
@@ -743,6 +744,24 @@ public partial class MainWindow : Window
         {
             _editorNavStack.RemoveAt(_editorNavStack.Count - 1);
             UpdateEditorLayerDisplay();
+        }
+    }
+
+    private void OnViewModelPresetLoaded(object? sender, EventArgs e)
+    {
+        _editorNavStack.Clear();
+        UpdateEditorLayerDisplay();
+    }
+
+    private void OnManagePresetsClicked(object sender, RoutedEventArgs e)
+    {
+        var dlg = new PresetManagementDialog(_viewModel.QuickChatPresets, _viewModel.SelectedPreset?.Id)
+        {
+            Owner = this
+        };
+        if (dlg.ShowDialog() == true)
+        {
+            _viewModel.ApplyPresets(dlg.ResultPresets, dlg.SelectedPresetId);
         }
     }
 

@@ -252,5 +252,15 @@
   "QC_DoNotTranslate": "No Translation",
   "QC_DoNotTranslate_Tooltip": "Tell other Babel users not to translate this message (e.g. emojis). Adds an invisible watermark (\\u200B\\u200B) when sending.",
   "SliceEdit_DoNotTranslate": "Tell other Babel users not to translate this message (e.g. emojis)",
-  "SliceEdit_DoNotTranslate_Tooltip": "Adds an invisible watermark (\\u200B\\u200B) dynamically so other players using Babel will not attempt to translate this message."
+  "SliceEdit_DoNotTranslate_Tooltip": "Adds an invisible watermark (\\u200B\\u200B) dynamically so other players using Babel will not attempt to translate this message.",
+  "QC_PresetLabel": "プリセット:",
+  "QC_Btn_ManagePresets": "管理",
+  "QC_Btn_ManagePresets_Tooltip": "プリセットを管理 (作成、名前変更、削除)",
+  "PresetManagement_Title": "プリセットの管理",
+  "PresetManagement_Create": "作成",
+  "PresetManagement_Rename": "名前変更",
+  "PresetManagement_Delete": "削除",
+  "PresetName_Title_Create": "プリセットの作成",
+  "PresetName_Title_Rename": "プリセットの名前変更",
+  "PresetName_Label": "プリセット名:"
 }

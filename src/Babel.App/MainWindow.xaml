@@ -848,7 +848,7 @@
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
-                            <!-- Layers Management Bar (Hierarchical Breadcrumb Navigation) -->
+                            <!-- Layers Management Bar (Preset Selection, Breadcrumb Navigation & Layer Management) -->
                             <Grid Grid.Row="0" Margin="0,0,0,12">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
@@ -856,8 +856,23 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
 
-                                <!-- Breadcrumb Navigation & Back Button -->
+                                <!-- Preset Selection & Breadcrumb Navigation -->
                                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource QC_PresetLabel}" FontWeight="SemiBold" FontSize="13" Foreground="#FFFFFF" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <ComboBox x:Name="PresetsComboBox"
+                                              ItemsSource="{Binding QuickChatPresets}"
+                                              SelectedItem="{Binding SelectedPreset, Mode=TwoWay}"
+                                              DisplayMemberPath="Name"
+                                              Width="160" Height="28"
+                                              VerticalContentAlignment="Center"
+                                              Margin="0,0,8,0"/>
+                                    <Button x:Name="ManagePresetsButton"
+                                            Content="{DynamicResource QC_Btn_ManagePresets}"
+                                            Click="OnManagePresetsClicked"
+                                            ToolTip="{DynamicResource QC_Btn_ManagePresets_Tooltip}"
+                                            Padding="10,5"
+                                            Margin="0,0,16,0"/>
+
                                     <Button x:Name="EditorBackButton" Content="← Back" Click="OnEditorBackClicked" ToolTip="Go back one level" Padding="10,5" Margin="0,0,10,0" Visibility="Collapsed"/>
                                     <Border Background="#121419" BorderBrush="#262B36" BorderThickness="1" CornerRadius="4" Padding="10,5">
                                         <TextBlock x:Name="EditorBreadcrumbText" Text="Root layer" Foreground="#FFE600" FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>

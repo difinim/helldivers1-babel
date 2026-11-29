@@ -252,5 +252,15 @@
   "QC_DoNotTranslate": "No Translation",
   "QC_DoNotTranslate_Tooltip": "Tell other Babel users not to translate this message (e.g. emojis). Adds an invisible watermark (\\u200B\\u200B) when sending.",
   "SliceEdit_DoNotTranslate": "Tell other Babel users not to translate this message (e.g. emojis)",
-  "SliceEdit_DoNotTranslate_Tooltip": "Adds an invisible watermark (\\u200B\\u200B) dynamically so other players using Babel will not attempt to translate this message."
+  "SliceEdit_DoNotTranslate_Tooltip": "Adds an invisible watermark (\\u200B\\u200B) dynamically so other players using Babel will not attempt to translate this message.",
+  "QC_PresetLabel": "Préréglage :",
+  "QC_Btn_ManagePresets": "Gérer",
+  "QC_Btn_ManagePresets_Tooltip": "Gérer les préréglages (créer, renommer, supprimer)",
+  "PresetManagement_Title": "Gérer les préréglages",
+  "PresetManagement_Create": "Créer",
+  "PresetManagement_Rename": "Renommer",
+  "PresetManagement_Delete": "Supprimer",
+  "PresetName_Title_Create": "Créer un préréglage",
+  "PresetName_Title_Rename": "Renommer le préréglage",
+  "PresetName_Label": "Nom du préréglage :"
 }

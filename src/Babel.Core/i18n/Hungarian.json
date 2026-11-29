@@ -252,5 +252,15 @@
   "QC_DoNotTranslate": "No Translation",
   "QC_DoNotTranslate_Tooltip": "Tell other Babel users not to translate this message (e.g. emojis). Adds an invisible watermark (\\u200B\\u200B) when sending.",
   "SliceEdit_DoNotTranslate": "Tell other Babel users not to translate this message (e.g. emojis)",
-  "SliceEdit_DoNotTranslate_Tooltip": "Adds an invisible watermark (\\u200B\\u200B) dynamically so other players using Babel will not attempt to translate this message."
+  "SliceEdit_DoNotTranslate_Tooltip": "Adds an invisible watermark (\\u200B\\u200B) dynamically so other players using Babel will not attempt to translate this message.",
+  "QC_PresetLabel": "Előbeállítás:",
+  "QC_Btn_ManagePresets": "Kezelés",
+  "QC_Btn_ManagePresets_Tooltip": "Előbeállítások kezelése (létrehozás, átnevezés, törlés)",
+  "PresetManagement_Title": "Előbeállítások kezelése",
+  "PresetManagement_Create": "Létrehozás",
+  "PresetManagement_Rename": "Átnevezés",
+  "PresetManagement_Delete": "Törlés",
+  "PresetName_Title_Create": "Előbeállítás létrehozása",
+  "PresetName_Title_Rename": "Előbeállítás átnevezése",
+  "PresetName_Label": "Előbeállítás neve:"
 }

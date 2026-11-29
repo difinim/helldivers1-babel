@@ -252,5 +252,15 @@
   "QC_DoNotTranslate": "No Translation",
   "QC_DoNotTranslate_Tooltip": "Tell other Babel users not to translate this message (e.g. emojis). Adds an invisible watermark (\\u200B\\u200B) when sending.",
   "SliceEdit_DoNotTranslate": "Tell other Babel users not to translate this message (e.g. emojis)",
-  "SliceEdit_DoNotTranslate_Tooltip": "Adds an invisible watermark (\\u200B\\u200B) dynamically so other players using Babel will not attempt to translate this message."
+  "SliceEdit_DoNotTranslate_Tooltip": "Adds an invisible watermark (\\u200B\\u200B) dynamically so other players using Babel will not attempt to translate this message.",
+  "QC_PresetLabel": "พรีเซ็ต:",
+  "QC_Btn_ManagePresets": "จัดการ",
+  "QC_Btn_ManagePresets_Tooltip": "จัดการพรีเซ็ต (สร้าง, เปลี่ยนชื่อ, ลบ)",
+  "PresetManagement_Title": "จัดการพรีเซ็ต",
+  "PresetManagement_Create": "สร้าง",
+  "PresetManagement_Rename": "เปลี่ยนชื่อ",
+  "PresetManagement_Delete": "ลบ",
+  "PresetName_Title_Create": "สร้างพรีเซ็ต",
+  "PresetName_Title_Rename": "เปลี่ยนชื่อพรีเซ็ต",
+  "PresetName_Label": "ชื่อพรีเซ็ต:"
 }

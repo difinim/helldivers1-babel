@@ -138,7 +138,30 @@ public class MainViewModel : INotifyPropertyChanged
     public ICollectionView HistoryView { get; }
     public ObservableCollection<MacroSlotViewModel> Macros { get; } = new();
     public event Action? MacroHotkeysChanged;
+    public ObservableCollection<QuickChatPreset> QuickChatPresets { get; } = new();
     public ObservableCollection<QuickChatLayer> QuickChatLayers { get; } = new();
+    public event EventHandler? PresetLoaded;
+
+    private QuickChatPreset? _selectedPreset;
+    public QuickChatPreset? SelectedPreset
+    {
+        get => _selectedPreset;
+        set
+        {
+            if (value != null)
+            {
+                bool changed = _selectedPreset != value;
+                _selectedPreset = value;
+                _config.SelectedPresetId = value.Id;
+                LoadPreset(value);
+                if (changed)
+                {
+                    OnPropertyChanged();
+                }
+                SaveConfig();
+            }
+        }
+    }
 
     private QuickChatLayer? _selectedLayer;
     public QuickChatLayer? SelectedLayer
@@ -1164,20 +1187,22 @@ public class MainViewModel : INotifyPropertyChanged
         }
         UpdateMacroSeparators();
 
-        // Populate quick chat layers
-        if (_config.QuickChatLayers == null || _config.QuickChatLayers.Count == 0)
+        // Populate quick chat presets & layers
+        _config.QuickChatPresets ??= new();
+        if (_config.QuickChatPresets.Count == 0)
         {
-            _config.QuickChatLayers = BabelConfig.CreateDefaultLayers();
+            _config.QuickChatPresets = BabelConfig.CreateDefaultPresets();
         }
-        foreach (var layer in _config.QuickChatLayers)
+        foreach (var preset in _config.QuickChatPresets)
         {
-            layer.EnsureAllSlicesExist();
-            AttachLayerHandlers(layer);
-            QuickChatLayers.Add(layer);
+            QuickChatPresets.Add(preset);
         }
-        QuickChatLayers.CollectionChanged += OnQuickChatLayersCollectionChanged;
-        _selectedLayer = QuickChatLayers.FirstOrDefault();
-        RadialDialerOverlayService.SetLayers(_config.QuickChatLayers);
+        var activePreset = _config.GetSelectedPreset();
+        _selectedPreset = QuickChatPresets.FirstOrDefault(p => p.Id == activePreset.Id) ?? QuickChatPresets.FirstOrDefault();
+        if (_selectedPreset != null)
+        {
+            LoadPreset(_selectedPreset);
+        }
 
         // Hook engine events
         TranslationEngine.MessageTranslated += OnMessageTranslated;
@@ -1659,6 +1684,59 @@ public class MainViewModel : INotifyPropertyChanged
         SaveConfig();
     }
 
+    public void LoadPreset(QuickChatPreset preset)
+    {
+        QuickChatLayers.CollectionChanged -= OnQuickChatLayersCollectionChanged;
+        foreach (var oldLayer in QuickChatLayers)
+        {
+            DetachLayerHandlers(oldLayer);
+        }
+
+        preset.Layers ??= BabelConfig.CreateDefaultLayers();
+        if (preset.Layers.Count == 0)
+        {
+            preset.Layers = BabelConfig.CreateDefaultLayers();
+        }
+        BabelConfig.EnsureRootLayerMigrated(preset.Layers);
+
+        QuickChatLayers.Clear();
+        foreach (var layer in preset.Layers)
+        {
+            layer.EnsureAllSlicesExist();
+            AttachLayerHandlers(layer);
+            QuickChatLayers.Add(layer);
+        }
+        QuickChatLayers.CollectionChanged += OnQuickChatLayersCollectionChanged;
+
+        _selectedLayer = QuickChatLayers.FirstOrDefault(l => l.IsRoot) ?? QuickChatLayers.FirstOrDefault();
+        OnPropertyChanged(nameof(SelectedLayer));
+
+        _config.QuickChatLayers = QuickChatLayers.ToList();
+        RadialDialerOverlayService.SetLayers(_config.QuickChatLayers);
+
+        PresetLoaded?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void ApplyPresets(List<QuickChatPreset> newPresets, string? selectedPresetId)
+    {
+        if (newPresets == null || newPresets.Count == 0)
+        {
+            newPresets = BabelConfig.CreateDefaultPresets();
+        }
+
+        QuickChatPresets.Clear();
+        foreach (var p in newPresets)
+        {
+            QuickChatPresets.Add(p);
+        }
+
+        var target = QuickChatPresets.FirstOrDefault(p => p.Id == selectedPresetId)
+                     ?? QuickChatPresets.FirstOrDefault();
+
+        SelectedPreset = target;
+        SaveConfig();
+    }
+
     public void SyncMacrosToConfig()
     {
         for (int i = 0; i < Macros.Count && i < _config.QuickChatMacros.Count; i++)
@@ -1669,6 +1747,11 @@ public class MainViewModel : INotifyPropertyChanged
             _config.QuickChatMacros[i].DoNotTranslate = Macros[i].DoNotTranslate;
         }
 
+        if (SelectedPreset != null)
+        {
+            SelectedPreset.Layers = QuickChatLayers.ToList();
+        }
+        _config.QuickChatPresets = QuickChatPresets.ToList();
         _config.QuickChatLayers = QuickChatLayers.ToList();
         RadialDialerOverlayService.SetLayers(_config.QuickChatLayers);
         RadialDialerOverlayService.BackgroundOpacityPercent = _config.RadialDialerOpacityPercent;
@@ -1710,6 +1793,10 @@ public class MainViewModel : INotifyPropertyChanged
                 QuickChatLayers.Add(l);
             }
             SelectedLayer = QuickChatLayers.FirstOrDefault();
+            if (SelectedPreset != null)
+            {
+                SelectedPreset.Layers = QuickChatLayers.ToList();
+            }
             SaveConfig();
             return QuickChatLayers.Count;
         }

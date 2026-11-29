@@ -227,9 +227,52 @@ public class BabelConfig
     public bool RadialDialerResetOnDismiss { get; set; } = true;
 
     /// <summary>
-    /// Configured quick chat layers.
+    /// Configured quick chat presets for radial dialer.
     /// </summary>
-    public List<QuickChatLayer> QuickChatLayers { get; set; } = CreateDefaultLayers();
+    public List<QuickChatPreset> QuickChatPresets { get; set; } = CreateDefaultPresets();
+
+    /// <summary>
+    /// Identifier of the currently selected preset.
+    /// </summary>
+    public string SelectedPresetId { get; set; } = string.Empty;
+
+    public static List<QuickChatPreset> CreateDefaultPresets()
+    {
+        return new List<QuickChatPreset>
+        {
+            new QuickChatPreset(QuickChatPreset.DefaultPresetName, CreateDefaultLayers())
+        };
+    }
+
+    public QuickChatPreset GetSelectedPreset()
+    {
+        QuickChatPresets ??= new();
+        if (QuickChatPresets.Count == 0)
+        {
+            var defaultPreset = new QuickChatPreset(QuickChatPreset.DefaultPresetName, CreateDefaultLayers());
+            QuickChatPresets.Add(defaultPreset);
+            SelectedPresetId = defaultPreset.Id;
+            return defaultPreset;
+        }
+
+        var selected = QuickChatPresets.FirstOrDefault(p => p.Id == SelectedPresetId);
+        if (selected == null)
+        {
+            selected = QuickChatPresets.FirstOrDefault(p => string.Equals(p.Name, QuickChatPreset.DefaultPresetName, StringComparison.OrdinalIgnoreCase))
+                       ?? QuickChatPresets[0];
+            SelectedPresetId = selected.Id;
+        }
+        return selected;
+    }
+
+    /// <summary>
+    /// Configured quick chat layers for the active preset.
+    /// </summary>
+    public List<QuickChatLayer> QuickChatLayers
+    {
+        get => GetSelectedPreset().Layers;
+        set => GetSelectedPreset().Layers = value ?? CreateDefaultLayers();
+    }
 
     public static List<QuickChatLayer> CreateDefaultLayers()
     {

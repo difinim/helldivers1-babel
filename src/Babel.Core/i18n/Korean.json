@@ -252,5 +252,15 @@
   "QC_DoNotTranslate": "No Translation",
   "QC_DoNotTranslate_Tooltip": "Tell other Babel users not to translate this message (e.g. emojis). Adds an invisible watermark (\\u200B\\u200B) when sending.",
   "SliceEdit_DoNotTranslate": "Tell other Babel users not to translate this message (e.g. emojis)",
-  "SliceEdit_DoNotTranslate_Tooltip": "Adds an invisible watermark (\\u200B\\u200B) dynamically so other players using Babel will not attempt to translate this message."
+  "SliceEdit_DoNotTranslate_Tooltip": "Adds an invisible watermark (\\u200B\\u200B) dynamically so other players using Babel will not attempt to translate this message.",
+  "QC_PresetLabel": "프리셋:",
+  "QC_Btn_ManagePresets": "관리",
+  "QC_Btn_ManagePresets_Tooltip": "프리셋 관리 (생성, 이름 변경, 삭제)",
+  "PresetManagement_Title": "프리셋 관리",
+  "PresetManagement_Create": "생성",
+  "PresetManagement_Rename": "이름 변경",
+  "PresetManagement_Delete": "삭제",
+  "PresetName_Title_Create": "프리셋 생성",
+  "PresetName_Title_Rename": "프리셋 이름 변경",
+  "PresetName_Label": "프리셋 이름:"
 }
