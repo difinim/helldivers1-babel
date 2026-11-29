@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "Eliminar",
   "PresetName_Title_Create": "Crear Preajuste",
   "PresetName_Title_Rename": "Renombrar Preajuste",
-  "PresetName_Label": "Nombre del Preajuste:"
+  "PresetName_Label": "Nombre del Preajuste:",
+  "PresetManagement_Clone": "Clonar",
+  "PresetName_Title_Clone": "Clonar Preajuste"
 }

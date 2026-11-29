@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "Удалить",
   "PresetName_Title_Create": "Создать пресет",
   "PresetName_Title_Rename": "Переименовать пресет",
-  "PresetName_Label": "Имя пресета:"
+  "PresetName_Label": "Имя пресета:",
+  "PresetManagement_Clone": "Клонировать",
+  "PresetName_Title_Clone": "Клонировать пресет"
 }

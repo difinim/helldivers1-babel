@@ -229,4 +229,63 @@ public class QuickChatPresetTests
         // Verify preset2 was unaffected
         Assert.Single(preset2.Layers);
     }
+
+    [Fact]
+    public void QuickChatPreset_CloneLayers_DeepCopiesAndRemapsLayerLinks()
+    {
+        var root = QuickChatLayer.CreateRootLayer();
+        var subLayer = new QuickChatLayer("SubLayer", "#B450FF");
+
+        // Link root slice to subLayer
+        var northSlice = root.GetSlice(RadialSliceDirection.North);
+        northSlice.SetLayer(subLayer.Id, subLayer.Name, subLayer.Color);
+
+        // Put a message slice on subLayer
+        var eastSlice = subLayer.GetSlice(RadialSliceDirection.East);
+        eastSlice.SetMessage("Calling in Hellbomb!", "Hellbomb");
+
+        var originLayers = new List<QuickChatLayer> { root, subLayer };
+
+        var cloned = QuickChatPreset.CloneLayers(originLayers);
+
+        Assert.Equal(2, cloned.Count);
+
+        var clonedRoot = cloned[0];
+        var clonedSub = cloned[1];
+
+        // Ensure new distinct IDs were generated
+        Assert.NotEqual(root.Id, clonedRoot.Id);
+        Assert.NotEqual(subLayer.Id, clonedSub.Id);
+
+        // Ensure layer properties were preserved
+        Assert.True(clonedRoot.IsRoot);
+        Assert.Equal("SubLayer", clonedSub.Name);
+        Assert.Equal("#B450FF", clonedSub.Color);
+
+        // Ensure root slice points to the NEW cloned sublayer ID, not the old one
+        var clonedNorthSlice = clonedRoot.GetSlice(RadialSliceDirection.North);
+        Assert.Equal(RadialSlotType.Layer, clonedNorthSlice.SlotType);
+        Assert.Equal(clonedSub.Id, clonedNorthSlice.TargetLayerId);
+        Assert.Equal("SubLayer", clonedNorthSlice.TargetLayerName);
+        Assert.Equal("#B450FF", clonedNorthSlice.TargetLayerColor);
+
+        // Ensure message on sublayer is preserved
+        var clonedEastSlice = clonedSub.GetSlice(RadialSliceDirection.East);
+        Assert.Equal(RadialSlotType.Message, clonedEastSlice.SlotType);
+        Assert.Equal("Calling in Hellbomb!", clonedEastSlice.MessageText);
+        Assert.Equal("Hellbomb", clonedEastSlice.SliceName);
+        Assert.Equal("NumPad6", clonedEastSlice.Shortcut);
+    }
+
+    [Fact]
+    public void QuickChatPreset_CloneLayers_NullOrEmpty_ReturnsDefaultLayers()
+    {
+        var resultNull = QuickChatPreset.CloneLayers(null!);
+        Assert.Single(resultNull);
+        Assert.True(resultNull[0].IsRoot);
+
+        var resultEmpty = QuickChatPreset.CloneLayers(new List<QuickChatLayer>());
+        Assert.Single(resultEmpty);
+        Assert.True(resultEmpty[0].IsRoot);
+    }
 }

@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "মুছুন",
   "PresetName_Title_Create": "প্রিসেট তৈরি করুন",
   "PresetName_Title_Rename": "প্রিসেটের নাম পরিবর্তন করুন",
-  "PresetName_Label": "প্রিসেটের নাম:"
+  "PresetName_Label": "প্রিসেটের নাম:",
+  "PresetManagement_Clone": "ক্লোন করুন",
+  "PresetName_Title_Clone": "প্রিসেট ক্লোন করুন"
 }

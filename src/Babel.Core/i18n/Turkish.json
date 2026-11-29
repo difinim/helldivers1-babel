@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "Sil",
   "PresetName_Title_Create": "Önayar Oluştur",
   "PresetName_Title_Rename": "Önayarı Yeniden Adlandır",
-  "PresetName_Label": "Önayar Adı:"
+  "PresetName_Label": "Önayar Adı:",
+  "PresetManagement_Clone": "Klonla",
+  "PresetName_Title_Clone": "Önayarı Klonla"
 }

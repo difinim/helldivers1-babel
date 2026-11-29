@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "削除",
   "PresetName_Title_Create": "プリセットの作成",
   "PresetName_Title_Rename": "プリセットの名前変更",
-  "PresetName_Label": "プリセット名:"
+  "PresetName_Label": "プリセット名:",
+  "PresetManagement_Clone": "複製",
+  "PresetName_Title_Clone": "プリセットを複製"
 }

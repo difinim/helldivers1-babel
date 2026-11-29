@@ -98,6 +98,7 @@ public partial class PresetManagementDialog : Window
     {
         var selected = PresetsListBox.SelectedItem as PresetItemViewModel;
         CreateButton.IsEnabled = true;
+        CloneButton.IsEnabled = selected != null;
         RenameButton.IsEnabled = selected != null;
         // The dialer must have at least one preset existing
         DeleteButton.IsEnabled = selected != null && Items.Count > 1;
@@ -113,6 +114,36 @@ public partial class PresetManagementDialog : Window
         if (dlg.ShowDialog() == true)
         {
             var vm = new PresetItemViewModel(dlg.PresetName, BabelConfig.CreateDefaultLayers());
+            Items.Add(vm);
+            PresetsListBox.SelectedItem = vm;
+            UpdateButtons();
+        }
+    }
+
+    private void OnCloneClicked(object sender, RoutedEventArgs e)
+    {
+        if (PresetsListBox.SelectedItem is not PresetItemViewModel origin) return;
+
+        var existingNames = Items.Select(i => i.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        string suggestedName = $"{origin.Name} (Copy)";
+        if (existingNames.Contains(suggestedName))
+        {
+            int counter = 2;
+            while (existingNames.Contains($"{origin.Name} (Copy {counter})"))
+            {
+                counter++;
+            }
+            suggestedName = $"{origin.Name} (Copy {counter})";
+        }
+
+        var dlg = new PresetNameDialog(existingNames, suggestedName, PresetNameDialogMode.Clone)
+        {
+            Owner = this
+        };
+        if (dlg.ShowDialog() == true)
+        {
+            var clonedLayers = QuickChatPreset.CloneLayers(origin.Layers);
+            var vm = new PresetItemViewModel(dlg.PresetName, clonedLayers);
             Items.Add(vm);
             PresetsListBox.SelectedItem = vm;
             UpdateButtons();

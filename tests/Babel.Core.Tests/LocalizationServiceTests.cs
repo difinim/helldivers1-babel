@@ -276,9 +276,11 @@ public class LocalizationServiceTests
             "QC_Btn_ManagePresets_Tooltip",
             "PresetManagement_Title",
             "PresetManagement_Create",
+            "PresetManagement_Clone",
             "PresetManagement_Rename",
             "PresetManagement_Delete",
             "PresetName_Title_Create",
+            "PresetName_Title_Clone",
             "PresetName_Title_Rename",
             "PresetName_Label"
         };

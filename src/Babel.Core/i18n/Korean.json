@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "삭제",
   "PresetName_Title_Create": "프리셋 생성",
   "PresetName_Title_Rename": "프리셋 이름 변경",
-  "PresetName_Label": "프리셋 이름:"
+  "PresetName_Label": "프리셋 이름:",
+  "PresetManagement_Clone": "복제",
+  "PresetName_Title_Clone": "프리셋 복제"
 }

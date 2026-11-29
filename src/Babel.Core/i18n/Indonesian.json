@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "Hapus",
   "PresetName_Title_Create": "Buat Preset",
   "PresetName_Title_Rename": "Ganti Nama Preset",
-  "PresetName_Label": "Nama Preset:"
+  "PresetName_Label": "Nama Preset:",
+  "PresetManagement_Clone": "Klon",
+  "PresetName_Title_Clone": "Klon Preset"
 }

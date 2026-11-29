@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "हटाएं",
   "PresetName_Title_Create": "प्रीसेट बनाएं",
   "PresetName_Title_Rename": "प्रीसेट का नाम बदलें",
-  "PresetName_Label": "प्रीसेट नाम:"
+  "PresetName_Label": "प्रीसेट नाम:",
+  "PresetManagement_Clone": "क्लोन करें",
+  "PresetName_Title_Clone": "प्रीसेट क्लोन करें"
 }

@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "ลบ",
   "PresetName_Title_Create": "สร้างพรีเซ็ต",
   "PresetName_Title_Rename": "เปลี่ยนชื่อพรีเซ็ต",
-  "PresetName_Label": "ชื่อพรีเซ็ต:"
+  "PresetName_Label": "ชื่อพรีเซ็ต:",
+  "PresetManagement_Clone": "โคลน",
+  "PresetName_Title_Clone": "โคลนพรีเซ็ต"
 }

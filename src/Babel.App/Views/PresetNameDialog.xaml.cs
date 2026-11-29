@@ -5,24 +5,47 @@ using System.Windows.Input;
 
 namespace Babel.App.Views;
 
+public enum PresetNameDialogMode
+{
+    Create,
+    Rename,
+    Clone
+}
+
 public partial class PresetNameDialog : Window
 {
     private readonly HashSet<string> _existingNames;
     public string PresetName { get; private set; } = string.Empty;
 
     public PresetNameDialog(HashSet<string> existingNames, string initialName = "", bool isRename = false)
+        : this(existingNames, initialName, isRename ? PresetNameDialogMode.Rename : PresetNameDialogMode.Create)
+    {
+    }
+
+    public PresetNameDialog(HashSet<string> existingNames, string initialName, PresetNameDialogMode mode)
     {
         InitializeComponent();
         _existingNames = existingNames;
 
-        string titleResource = isRename ? "PresetName_Title_Rename" : "PresetName_Title_Create";
+        string titleResource = mode switch
+        {
+            PresetNameDialogMode.Rename => "PresetName_Title_Rename",
+            PresetNameDialogMode.Clone => "PresetName_Title_Clone",
+            _ => "PresetName_Title_Create"
+        };
+
         if (Application.Current?.TryFindResource(titleResource) is string localizedTitle)
         {
             Title = localizedTitle;
         }
         else
         {
-            Title = isRename ? "Rename Preset" : "Create Preset";
+            Title = mode switch
+            {
+                PresetNameDialogMode.Rename => "Rename Preset",
+                PresetNameDialogMode.Clone => "Clone Preset",
+                _ => "Create Preset"
+            };
         }
 
         PresetNameTextBox.Text = initialName;

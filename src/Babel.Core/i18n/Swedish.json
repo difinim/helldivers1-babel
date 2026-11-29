@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "Ta bort",
   "PresetName_Title_Create": "Skapa förinställning",
   "PresetName_Title_Rename": "Byt namn på förinställning",
-  "PresetName_Label": "Förinställningens namn:"
+  "PresetName_Label": "Förinställningens namn:",
+  "PresetManagement_Clone": "Klona",
+  "PresetName_Title_Clone": "Klona förinställning"
 }

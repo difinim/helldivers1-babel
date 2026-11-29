@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "Smazat",
   "PresetName_Title_Create": "Vytvořit předvolbu",
   "PresetName_Title_Rename": "Přejmenovat předvolbu",
-  "PresetName_Label": "Název předvolby:"
+  "PresetName_Label": "Název předvolby:",
+  "PresetManagement_Clone": "Klonovat",
+  "PresetName_Title_Clone": "Klonovat předvolbu"
 }

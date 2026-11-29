@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "Delete",
   "PresetName_Title_Create": "Create Preset",
   "PresetName_Title_Rename": "Rename Preset",
-  "PresetName_Label": "Preset Name:"
+  "PresetName_Label": "Preset Name:",
+  "PresetManagement_Clone": "Clone",
+  "PresetName_Title_Clone": "Clone Preset"
 }

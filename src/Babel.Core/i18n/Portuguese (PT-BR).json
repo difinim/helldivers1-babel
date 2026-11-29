@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "Excluir",
   "PresetName_Title_Create": "Criar Predefinição",
   "PresetName_Title_Rename": "Renomear Predefinição",
-  "PresetName_Label": "Nome da Predefinição:"
+  "PresetName_Label": "Nome da Predefinição:",
+  "PresetManagement_Clone": "Clonar",
+  "PresetName_Title_Clone": "Clonar Predefinição"
 }

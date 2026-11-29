@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "Padam",
   "PresetName_Title_Create": "Cipta Praset",
   "PresetName_Title_Rename": "Namakan Semula Praset",
-  "PresetName_Label": "Nama Praset:"
+  "PresetName_Label": "Nama Praset:",
+  "PresetManagement_Clone": "Klon",
+  "PresetName_Title_Clone": "Klon Praset"
 }

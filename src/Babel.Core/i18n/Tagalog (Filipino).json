@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "Tanggalin",
   "PresetName_Title_Create": "Lumikha ng Preset",
   "PresetName_Title_Rename": "Palitan ang Pangalan ng Preset",
-  "PresetName_Label": "Pangalan ng Preset:"
+  "PresetName_Label": "Pangalan ng Preset:",
+  "PresetManagement_Clone": "I-clone",
+  "PresetName_Title_Clone": "I-clone ang Preset"
 }

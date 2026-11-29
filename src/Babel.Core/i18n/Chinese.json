@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "删除",
   "PresetName_Title_Create": "创建预设",
   "PresetName_Title_Rename": "重命名预设",
-  "PresetName_Label": "预设名称:"
+  "PresetName_Label": "预设名称:",
+  "PresetManagement_Clone": "克隆",
+  "PresetName_Title_Clone": "克隆预设"
 }

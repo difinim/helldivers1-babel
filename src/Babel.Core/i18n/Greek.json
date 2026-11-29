@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "Διαγραφή",
   "PresetName_Title_Create": "Δημιουργία Προεπιλογής",
   "PresetName_Title_Rename": "Μετονομασία Προεπιλογής",
-  "PresetName_Label": "Όνομα Προεπιλογής:"
+  "PresetName_Label": "Όνομα Προεπιλογής:",
+  "PresetManagement_Clone": "Κλωνοποίηση",
+  "PresetName_Title_Clone": "Κλωνοποίηση Προεπιλογής"
 }

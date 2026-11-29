@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "Xóa",
   "PresetName_Title_Create": "Tạo cài đặt sẵn",
   "PresetName_Title_Rename": "Đổi tên cài đặt sẵn",
-  "PresetName_Label": "Tên cài đặt sẵn:"
+  "PresetName_Label": "Tên cài đặt sẵn:",
+  "PresetManagement_Clone": "Nhân bản",
+  "PresetName_Title_Clone": "Nhân bản cài đặt sẵn"
 }

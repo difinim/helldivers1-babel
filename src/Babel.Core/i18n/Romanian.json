@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "Ștergere",
   "PresetName_Title_Create": "Creare presetare",
   "PresetName_Title_Rename": "Redenumire presetare",
-  "PresetName_Label": "Nume presetare:"
+  "PresetName_Label": "Nume presetare:",
+  "PresetManagement_Clone": "Clonare",
+  "PresetName_Title_Clone": "Clonare presetare"
 }

@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "Supprimer",
   "PresetName_Title_Create": "Créer un préréglage",
   "PresetName_Title_Rename": "Renommer le préréglage",
-  "PresetName_Label": "Nom du préréglage :"
+  "PresetName_Label": "Nom du préréglage :",
+  "PresetManagement_Clone": "Cloner",
+  "PresetName_Title_Clone": "Cloner le préréglage"
 }

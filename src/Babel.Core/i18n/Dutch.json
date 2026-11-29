@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "Verwijderen",
   "PresetName_Title_Create": "Voorinstelling maken",
   "PresetName_Title_Rename": "Voorinstelling hernoemen",
-  "PresetName_Label": "Naam van voorinstelling:"
+  "PresetName_Label": "Naam van voorinstelling:",
+  "PresetManagement_Clone": "Klonen",
+  "PresetName_Title_Clone": "Voorinstelling klonen"
 }

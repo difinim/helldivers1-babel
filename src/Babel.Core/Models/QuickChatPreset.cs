@@ -44,4 +44,43 @@ public class QuickChatPreset : INotifyPropertyChanged
         Name = name;
         Layers = layers ?? BabelConfig.CreateDefaultLayers();
     }
+
+    /// <summary>
+    /// Creates a deep copy of layers, preserving all slices, arrangements, messages, and remapping layer IDs and links.
+    /// </summary>
+    public static List<QuickChatLayer> CloneLayers(List<QuickChatLayer> sourceLayers)
+    {
+        if (sourceLayers == null || sourceLayers.Count == 0)
+        {
+            return BabelConfig.CreateDefaultLayers();
+        }
+
+        string json = Utilities.QuickChatJsonHelper.ExportLayers(sourceLayers);
+        var clonedLayers = Utilities.QuickChatJsonHelper.ParseLayers(json);
+        BabelConfig.EnsureRootLayerMigrated(clonedLayers);
+
+        var idMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var layer in clonedLayers)
+        {
+            var newId = Guid.NewGuid().ToString("N");
+            idMap[layer.Id] = newId;
+            layer.Id = newId;
+        }
+
+        foreach (var layer in clonedLayers)
+        {
+            foreach (var slice in layer.Slices)
+            {
+                if (slice.SlotType == RadialSlotType.Layer && !string.IsNullOrEmpty(slice.TargetLayerId))
+                {
+                    if (idMap.TryGetValue(slice.TargetLayerId, out var newTargetId))
+                    {
+                        slice.TargetLayerId = newTargetId;
+                    }
+                }
+            }
+        }
+
+        return clonedLayers;
+    }
 }

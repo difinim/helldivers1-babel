@@ -105,6 +105,7 @@
 
             <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Top" Width="100">
                 <Button x:Name="CreateButton" Content="{DynamicResource PresetManagement_Create}" Click="OnCreateClicked" Margin="0,0,0,8"/>
+                <Button x:Name="CloneButton" Content="{DynamicResource PresetManagement_Clone}" Click="OnCloneClicked" Margin="0,0,0,8"/>
                 <Button x:Name="RenameButton" Content="{DynamicResource PresetManagement_Rename}" Click="OnRenameClicked" Margin="0,0,0,8"/>
                 <Button x:Name="DeleteButton" Content="{DynamicResource PresetManagement_Delete}" Click="OnDeleteClicked" Foreground="#FF6B6B" BorderBrush="#8B0000"/>
             </StackPanel>

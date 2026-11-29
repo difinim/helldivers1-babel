@@ -262,5 +262,7 @@
   "PresetManagement_Delete": "Löschen",
   "PresetName_Title_Create": "Voreinstellung erstellen",
   "PresetName_Title_Rename": "Voreinstellung umbenennen",
-  "PresetName_Label": "Name der Voreinstellung:"
+  "PresetName_Label": "Name der Voreinstellung:",
+  "PresetManagement_Clone": "Klonen",
+  "PresetName_Title_Clone": "Voreinstellung klonen"
 }
