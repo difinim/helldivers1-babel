@@ -14,6 +14,9 @@
     <EmbeddedResource Include="i18n\*.json">
       <LogicalName>Babel.Core.i18n.%(Filename)%(Extension)</LogicalName>
     </EmbeddedResource>
+    <EmbeddedResource Include="Presets\*.json">
+      <LogicalName>Babel.Core.Presets.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
 
 </Project>

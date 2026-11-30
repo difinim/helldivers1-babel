@@ -1005,6 +1005,25 @@ public partial class MainWindow : Window
         _viewModel.TriggerOverlayPreview();
     }
 
+    private void OnResetDialerPresetsClicked(object sender, RoutedEventArgs e)
+    {
+        var result = MessageBox.Show(
+            this,
+            LocalizationService.Instance.GetString("Msg_ResetDialerPresetsConfirm"),
+            LocalizationService.Instance.GetString("Msg_ResetDialerPresetsTitle"),
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Warning);
+
+        if (result == MessageBoxResult.Yes)
+        {
+            _viewModel.ResetDialerPresetsToDefaults();
+            ToastNotificationService.Show(
+                LocalizationService.Instance.GetString("Toast_DialerPresetsResetTitle"),
+                LocalizationService.Instance.GetString("Toast_DialerPresetsResetBody"),
+                ToastType.Info);
+        }
+    }
+
     private void OnResetAllSettingsClicked(object sender, RoutedEventArgs e)
     {
         var result = MessageBox.Show(

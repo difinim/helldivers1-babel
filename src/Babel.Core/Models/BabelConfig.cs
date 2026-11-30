@@ -1,4 +1,7 @@
+using System.IO;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Babel.Core.Services;
 
 namespace Babel.Core.Models;
 
@@ -226,6 +229,17 @@ public class BabelConfig
     /// </summary>
     public bool RadialDialerResetOnDismiss { get; set; } = true;
 
+    public BabelConfig()
+    {
+        var defaultPreset = QuickChatPresets.FirstOrDefault(p => p.IsDefault) ?? QuickChatPresets.FirstOrDefault();
+        if (defaultPreset != null)
+        {
+            DefaultPresetId = defaultPreset.Id;
+            SelectedPresetId = defaultPreset.Id;
+            ActiveDialerPresetId = defaultPreset.Id;
+        }
+    }
+
     /// <summary>
     /// Configured quick chat presets for radial dialer.
     /// </summary>
@@ -249,6 +263,39 @@ public class BabelConfig
 
     public static List<QuickChatPreset> CreateDefaultPresets()
     {
+        try
+        {
+            var assembly = typeof(BabelConfig).Assembly;
+            using var stream = assembly.GetManifestResourceStream("Babel.Core.Presets.default_presets.json");
+            if (stream != null)
+            {
+                using var reader = new StreamReader(stream);
+                var json = reader.ReadToEnd();
+                var presets = JsonSerializer.Deserialize<List<QuickChatPreset>>(json, new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                });
+
+                if (presets != null && presets.Count > 0)
+                {
+                    foreach (var preset in presets)
+                    {
+                        preset.Layers ??= CreateDefaultLayers();
+                        EnsureRootLayerMigrated(preset.Layers);
+                        foreach (var layer in preset.Layers)
+                        {
+                            layer.EnsureAllSlicesExist();
+                        }
+                    }
+                    return presets;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            BabelLog.Warn("BabelConfig", $"Failed to load embedded default presets: {ex.Message}");
+        }
+
         return new List<QuickChatPreset>
         {
             new QuickChatPreset(QuickChatPreset.DefaultPresetName, CreateDefaultLayers()) { IsDefault = true }
@@ -260,10 +307,7 @@ public class BabelConfig
         QuickChatPresets ??= new();
         if (QuickChatPresets.Count == 0)
         {
-            var defaultPreset = new QuickChatPreset(QuickChatPreset.DefaultPresetName, CreateDefaultLayers()) { IsDefault = true };
-            QuickChatPresets.Add(defaultPreset);
-            DefaultPresetId = defaultPreset.Id;
-            return defaultPreset;
+            QuickChatPresets = CreateDefaultPresets();
         }
 
         var match = QuickChatPresets.FirstOrDefault(p => string.Equals(p.Id, DefaultPresetId, StringComparison.OrdinalIgnoreCase))
@@ -284,16 +328,15 @@ public class BabelConfig
         QuickChatPresets ??= new();
         if (QuickChatPresets.Count == 0)
         {
-            var defaultPreset = new QuickChatPreset(QuickChatPreset.DefaultPresetName, CreateDefaultLayers());
-            QuickChatPresets.Add(defaultPreset);
-            SelectedPresetId = defaultPreset.Id;
-            return defaultPreset;
+            QuickChatPresets = CreateDefaultPresets();
         }
 
         var selected = QuickChatPresets.FirstOrDefault(p => p.Id == SelectedPresetId);
         if (selected == null)
         {
-            selected = QuickChatPresets.FirstOrDefault(p => string.Equals(p.Name, QuickChatPreset.DefaultPresetName, StringComparison.OrdinalIgnoreCase))
+            selected = QuickChatPresets.FirstOrDefault(p => string.Equals(p.Id, DefaultPresetId, StringComparison.OrdinalIgnoreCase))
+                       ?? QuickChatPresets.FirstOrDefault(p => p.IsDefault)
+                       ?? QuickChatPresets.FirstOrDefault(p => string.Equals(p.Name, QuickChatPreset.DefaultPresetName, StringComparison.OrdinalIgnoreCase))
                        ?? QuickChatPresets[0];
             SelectedPresetId = selected.Id;
         }
@@ -305,16 +348,15 @@ public class BabelConfig
         QuickChatPresets ??= new();
         if (QuickChatPresets.Count == 0)
         {
-            var defaultPreset = new QuickChatPreset(QuickChatPreset.DefaultPresetName, CreateDefaultLayers());
-            QuickChatPresets.Add(defaultPreset);
-            ActiveDialerPresetId = defaultPreset.Id;
-            return defaultPreset;
+            QuickChatPresets = CreateDefaultPresets();
         }
 
         var active = QuickChatPresets.FirstOrDefault(p => string.Equals(p.Id, ActiveDialerPresetId, StringComparison.OrdinalIgnoreCase));
         if (active == null)
         {
             active = QuickChatPresets.FirstOrDefault(p => string.Equals(p.Id, SelectedPresetId, StringComparison.OrdinalIgnoreCase))
+                     ?? QuickChatPresets.FirstOrDefault(p => string.Equals(p.Id, DefaultPresetId, StringComparison.OrdinalIgnoreCase))
+                     ?? QuickChatPresets.FirstOrDefault(p => p.IsDefault)
                      ?? QuickChatPresets.FirstOrDefault(p => string.Equals(p.Name, QuickChatPreset.DefaultPresetName, StringComparison.OrdinalIgnoreCase))
                      ?? QuickChatPresets[0];
             ActiveDialerPresetId = active.Id;

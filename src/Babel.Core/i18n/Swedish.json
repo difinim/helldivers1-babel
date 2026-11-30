@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "Klona",
   "PresetManagement_MakeDefault": "Gör till standard",
   "PresetManagement_DefaultBadge": "STANDARD",
-  "PresetName_Title_Clone": "Klona förinställning"
+  "PresetName_Title_Clone": "Klona förinställning",
+  "Settings_ResetDialerPresets": "Väljarens förinställningar",
+  "Settings_ResetDialerPresets_Tooltip": "Återställ väljarens förinställningar till standardkonfigurationen. Anpassade förinställningar ersätts permanent.",
+  "Settings_Btn_ResetDialerPresets": "Återställ förinställningar",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "Återställ permanent alla förinställningar till standardkonfigurationen. Denna åtgärd kan inte ångras.",
+  "Msg_ResetDialerPresetsTitle": "Återställ väljarens förinställningar",
+  "Msg_ResetDialerPresetsConfirm": "Är du säker på att du vill återställa alla förinställningar till standardvärdena? Detta kommer permanent att radera dina anpassade förinställningar och lager. Denna åtgärd kan inte ångras.",
+  "Toast_DialerPresetsResetTitle": "Förinställningar återställda",
+  "Toast_DialerPresetsResetBody": "Väljarens förinställningar återställdes till standardkonfigurationen"
 }

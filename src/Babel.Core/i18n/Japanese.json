@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "複製",
   "PresetManagement_MakeDefault": "既定にする",
   "PresetManagement_DefaultBadge": "既定",
-  "PresetName_Title_Clone": "プリセットを複製"
+  "PresetName_Title_Clone": "プリセットを複製",
+  "Settings_ResetDialerPresets": "ダイヤラープリセット",
+  "Settings_ResetDialerPresets_Tooltip": "ダイヤラープリセットをデフォルト設定に復元します。カスタムプリセットは完全に置き換えられます。",
+  "Settings_Btn_ResetDialerPresets": "ダイヤラープリセットをリセット",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "すべてのダイヤラープリセットを完全に初期設定にリセットします。この操作は取り消せません。",
+  "Msg_ResetDialerPresetsTitle": "ダイヤラープリセットのリセット",
+  "Msg_ResetDialerPresetsConfirm": "すべてのダイヤラープリセットを初期値にリセットしてもよろしいですか？カスタムプリセットとレイヤーは完全に削除されます。この操作は取り消せません。",
+  "Toast_DialerPresetsResetTitle": "ダイヤラープリセットをリセットしました",
+  "Toast_DialerPresetsResetBody": "ダイヤラープリセットが初期設定に復元されました"
 }

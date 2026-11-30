@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "Klonuj",
   "PresetManagement_MakeDefault": "Ustaw domyślny",
   "PresetManagement_DefaultBadge": "DOMYŚLNY",
-  "PresetName_Title_Clone": "Klonuj preset"
+  "PresetName_Title_Clone": "Klonuj preset",
+  "Settings_ResetDialerPresets": "Szablony wybieraka",
+  "Settings_ResetDialerPresets_Tooltip": "Przywraca szablony wybieraka do konfiguracji domyślnej. Niestandardowe szablony zostaną trwale zastąpione.",
+  "Settings_Btn_ResetDialerPresets": "Zresetuj szablony wybieraka",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "Trwale zresetuj wszystkie szablony wybieraka do domyślnej konfiguracji. Tej operacji nie można cofnąć.",
+  "Msg_ResetDialerPresetsTitle": "Zresetuj szablony wybieraka",
+  "Msg_ResetDialerPresetsConfirm": "Czy na pewno chcesz zresetować wszystkie szablony wybieraka do ustawień domyślnych? Spowoduje to trwałe usunięcie Twoich własnych szablonów i warstw. Tej operacji nie można cofnąć.",
+  "Toast_DialerPresetsResetTitle": "Zresetowano szablony wybieraka",
+  "Toast_DialerPresetsResetBody": "Szablony wybieraka przywrócone do domyślnej konfiguracji"
 }

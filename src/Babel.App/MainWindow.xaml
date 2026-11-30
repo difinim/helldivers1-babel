@@ -1114,6 +1114,7 @@
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="230"/>
@@ -1217,6 +1218,19 @@
                                     </StackPanel>
                                     <StackPanel Grid.Row="7" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
                                         <CheckBox Content="{DynamicResource Settings_RadialDialerResetOnDismiss_Label}" IsChecked="{Binding RadialDialerResetOnDismiss, Mode=TwoWay}" VerticalAlignment="Center" Foreground="#E0E0E0" FontWeight="SemiBold"/>
+                                    </StackPanel>
+
+                                    <!-- Reset Dialer Presets Configuration -->
+                                    <StackPanel Grid.Row="8" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6">
+                                        <TextBlock Text="{DynamicResource Settings_ResetDialerPresets}" Style="{StaticResource SettingLabelStyle}"/>
+                                        <Border Style="{StaticResource InfoIconStyle}" ToolTip="{DynamicResource Settings_ResetDialerPresets_Tooltip}">
+                                            <TextBlock Style="{StaticResource InfoGlyphStyle}"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="8" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
+                                        <Button Content="{DynamicResource Settings_Btn_ResetDialerPresets}" Click="OnResetDialerPresetsClicked"
+                                                Background="#221C20" BorderBrush="#4A2A2E" Foreground="#FF9999"
+                                                Padding="12,5" ToolTip="{DynamicResource Settings_Btn_ResetDialerPresets_Tooltip}"/>
                                     </StackPanel>
                                 </Grid>
                             </StackPanel>

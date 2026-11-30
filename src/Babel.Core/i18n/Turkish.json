@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "Klonla",
   "PresetManagement_MakeDefault": "Varsayılan yap",
   "PresetManagement_DefaultBadge": "VARSAYILAN",
-  "PresetName_Title_Clone": "Önayarı Klonla"
+  "PresetName_Title_Clone": "Önayarı Klonla",
+  "Settings_ResetDialerPresets": "Arayıcı Şablonları",
+  "Settings_ResetDialerPresets_Tooltip": "Arayıcı şablonlarını varsayılan yapılandırmaya geri yükleyin. Özel şablonlar kalıcı olarak değiştirilecektir.",
+  "Settings_Btn_ResetDialerPresets": "Arayıcı Şablonlarını Sıfırla",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "Tüm arayıcı şablonlarını kalıcı olarak varsayılan yapılandırmaya sıfırlayın. Bu işlem geri alınamaz.",
+  "Msg_ResetDialerPresetsTitle": "Arayıcı Şablonlarını Sıfırla",
+  "Msg_ResetDialerPresetsConfirm": "Tüm arayıcı şablonlarını varsayılana sıfırlamak istediğinizden emin misiniz? Bu işlem özel şablonlarınızı ve katmanlarınızı kalıcı olarak silecektir. Bu işlem geri alınamaz.",
+  "Toast_DialerPresetsResetTitle": "Arayıcı Şablonları Sıfırlandı",
+  "Toast_DialerPresetsResetBody": "Arayıcı şablonları varsayılan yapılandırmaya geri yüklendi"
 }

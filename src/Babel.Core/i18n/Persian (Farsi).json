@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "همانندسازی",
   "PresetManagement_MakeDefault": "پیش‌فرض کردن",
   "PresetManagement_DefaultBadge": "پیش‌فرض",
-  "PresetName_Title_Clone": "همانندسازی پیش‌تنظیم"
+  "PresetName_Title_Clone": "همانندسازی پیش‌تنظیم",
+  "Settings_ResetDialerPresets": "پیش‌تنظیمات شماره‌گیر",
+  "Settings_ResetDialerPresets_Tooltip": "بازیابی پیش‌تنظیمات شماره‌گیر به پیکربندی پیش‌فرض. پیش‌تنظیمات سفارشی برای همیشه جایگزین خواهند شد.",
+  "Settings_Btn_ResetDialerPresets": "بازنشانی پیش‌تنظیمات شماره‌گیر",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "بازنشانی دائمی همه پیش‌تنظیمات شماره‌گیر به پیکربندی پیش‌فرض. این عملیات قابل بازگشت نیست.",
+  "Msg_ResetDialerPresetsTitle": "بازنشانی پیش‌تنظیمات شماره‌گیر",
+  "Msg_ResetDialerPresetsConfirm": "آیا مطمئن هستید که می‌خواهید همه پیش‌تنظیمات شماره‌گیر را به حالت پیش‌فرض بازنشانی کنید؟ این کار پیش‌تنظیمات و لایه‌های سفارشی شما را برای همیشه حذف می‌کند. این اقدام قابل بازگشت نیست.",
+  "Toast_DialerPresetsResetTitle": "پیش‌تنظیمات شماره‌گیر بازنشانی شد",
+  "Toast_DialerPresetsResetBody": "پیش‌تنظیمات شماره‌گیر به پیکربندی پیش‌فرض بازگردانده شد"
 }

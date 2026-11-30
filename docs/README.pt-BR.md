@@ -56,9 +56,6 @@
 
 ![Chat Rápido - Radial Dialer](screenshots/dialer.png)
 
-> [!TIP]
-> Oferecemos com carinho um preset inicial em [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json) repleto de camadas categorizadas (emojis, reações, direções de bússola, comandos e muito mais) para ajudar você a começar a configurar seu discador radial!
-
 - **Mensagem de Boas-Vindas Automática do Chat Rápido:** Transmite automaticamente uma mensagem de boas-vindas personalizável no chat do jogo quando você hospeda uma partida pública e um jogador convidado entra.
 
 

@@ -56,9 +56,6 @@
 
 ![Chat Rapida - Radial Dialer](screenshots/dialer.png)
 
-> [!TIP]
-> Ti offriamo con piacere un preset iniziale in [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json) ricco di livelli suddivisi per categoria (emoji, reazioni, direzioni della bussola, comandi e altro) per aiutarti a iniziare facilmente la configurazione del tuo selettore radiale!
-
 - **Messaggio di Benvenuto Automatico di Chat Rapida:** Trasmette automaticamente un messaggio di benvenuto personalizzabile nella chat di gioco quando ospiti una lobby pubblica e un giocatore invitato entra nella partita.
 
 

@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "Klónozás",
   "PresetManagement_MakeDefault": "Alapértelmezett",
   "PresetManagement_DefaultBadge": "ALAP",
-  "PresetName_Title_Clone": "Előbeállítás klónozása"
+  "PresetName_Title_Clone": "Előbeállítás klónozása",
+  "Settings_ResetDialerPresets": "Tárcsázó sablonok",
+  "Settings_ResetDialerPresets_Tooltip": "A tárcsázó sablonjainak visszaállítása az alapértelmezett konfigurációra. Az egyéni sablonok véglegesen felülírásra kerülnek.",
+  "Settings_Btn_ResetDialerPresets": "Tárcsázó sablonok visszaállítása",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "Az összes tárcsázó sablon végleges visszaállítása az alapértelmezettre. Ez a művelet nem vonható vissza.",
+  "Msg_ResetDialerPresetsTitle": "Tárcsázó sablonok visszaállítása",
+  "Msg_ResetDialerPresetsConfirm": "Biztosan visszaállítja az összes tárcsázó sablont az alapértelmezettre? Ez véglegesen törli az egyéni sablonokat és rétegeket. A művelet nem vonható vissza.",
+  "Toast_DialerPresetsResetTitle": "Tárcsázó sablonok visszaállítva",
+  "Toast_DialerPresetsResetBody": "A tárcsázó sablonjai visszaálltak az alapértelmezett konfigurációra"
 }

@@ -56,9 +56,6 @@
 
 ![Snelle Chat - Radial Dialer](screenshots/dialer.png)
 
-> [!TIP]
-> We bieden u graag een startpreset aan in [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json) vol gecategoriseerde lagen (emoji's, reacties, kompasrichtingen, commando's en meer) om u snel op weg te helpen met de configuratie van uw radiale kiezer!
-
 - **Automatisch host-welkomstbericht:** Verzendt automatisch een aanpasbaar welkomstbericht in de in-game chat wanneer u een openbare lobby host en een gastspeler meedoet.
 
 

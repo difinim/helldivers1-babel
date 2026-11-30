@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "Клонировать",
   "PresetManagement_MakeDefault": "По умолчанию",
   "PresetManagement_DefaultBadge": "ПО УМОЛЧ.",
-  "PresetName_Title_Clone": "Клонировать пресет"
+  "PresetName_Title_Clone": "Клонировать пресет",
+  "Settings_ResetDialerPresets": "Пресеты меню",
+  "Settings_ResetDialerPresets_Tooltip": "Восстановить пресеты меню до конфигурации по умолчанию. Пользовательские пресеты будут безвозвратно заменены.",
+  "Settings_Btn_ResetDialerPresets": "Сбросить пресеты меню",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "Безвозвратно сбросить все пресеты меню к стандартной конфигурации. Это действие нельзя отменить.",
+  "Msg_ResetDialerPresetsTitle": "Сброс пресетов меню",
+  "Msg_ResetDialerPresetsConfirm": "Вы уверены, что хотите сбросить все пресеты кругового меню к значениям по умолчанию? Это безвозвратно удалит ваши пользовательские пресеты и слои. Действие нельзя отменить.",
+  "Toast_DialerPresetsResetTitle": "Пресеты меню сброшены",
+  "Toast_DialerPresetsResetBody": "Пресеты меню восстановлены к конфигурации по умолчанию"
 }

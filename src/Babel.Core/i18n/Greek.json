@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "Κλωνοποίηση",
   "PresetManagement_MakeDefault": "Προεπιλογή",
   "PresetManagement_DefaultBadge": "ΠΡΟΕΠΙΛΟΓΗ",
-  "PresetName_Title_Clone": "Κλωνοποίηση Προεπιλογής"
+  "PresetName_Title_Clone": "Κλωνοποίηση Προεπιλογής",
+  "Settings_ResetDialerPresets": "Προεπιλογές επιλογέα",
+  "Settings_ResetDialerPresets_Tooltip": "Επαναφορά προεπιλογών επιλογέα στην προεπιλεγμένη διαμόρφωση. Οι προσαρμοσμένες προεπιλογές θα αντικατασταθούν οριστικά.",
+  "Settings_Btn_ResetDialerPresets": "Επαναφορά προεπιλογών επιλογέα",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "Οριστική επαναφορά όλων των προεπιλογών του επιλογέα στην προεπιλεγμένη διαμόρφωση. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.",
+  "Msg_ResetDialerPresetsTitle": "Επαναφορά προεπιλογών επιλογέα",
+  "Msg_ResetDialerPresetsConfirm": "Είστε βέβαιοι ότι θέλετε να επαναφέρετε όλες τις προεπιλογές του επιλογέα στις προεπιλογές; Αυτό θα διαγράψει οριστικά τις προσαρμοσμένες προεπιλογές και τα επίπεδά σας. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.",
+  "Toast_DialerPresetsResetTitle": "Επαναφορά προεπιλογών επιλογέα",
+  "Toast_DialerPresetsResetBody": "Οι προεπιλογές του επιλογέα αποκαταστάθηκαν στην προεπιλεγμένη διαμόρφωση"
 }

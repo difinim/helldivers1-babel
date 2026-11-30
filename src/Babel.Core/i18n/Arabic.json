@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "استنساخ",
   "PresetManagement_MakeDefault": "تعيين كافتراضي",
   "PresetManagement_DefaultBadge": "افتراضي",
-  "PresetName_Title_Clone": "استنساخ الإعداد المسبق"
+  "PresetName_Title_Clone": "استنساخ الإعداد المسبق",
+  "Settings_ResetDialerPresets": "الإعدادات المسبقة للقرص",
+  "Settings_ResetDialerPresets_Tooltip": "استعادة الإعدادات المسبقة للقرص إلى التكوين الافتراضي. سيتم استبدال الإعدادات المخصصة نهائياً.",
+  "Settings_Btn_ResetDialerPresets": "إعادة ضبط إعدادات القرص",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "إعادة ضبط جميع الإعدادات المسبقة للقرص إلى الإعداد الافتراضي بشكل دائم. لا يمكن التراجع عن هذا الإجراء.",
+  "Msg_ResetDialerPresetsTitle": "إعادة ضبط إعدادات القرص",
+  "Msg_ResetDialerPresetsConfirm": "هل أنت متأكد من رغبتك في إعادة ضبط جميع الإعدادات المسبقة للقرص إلى الوضع الافتراضي؟ سيؤدي ذلك إلى حذف الإعدادات المسبقة والطبقات المخصصة بشكل دائم. لا يمكن التراجع عن هذا الإجراء.",
+  "Toast_DialerPresetsResetTitle": "تمت إعادة ضبط إعدادات القرص",
+  "Toast_DialerPresetsResetBody": "تمت استعادة الإعدادات المسبقة للقرص إلى التكوين الافتراضي"
 }

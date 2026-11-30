@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "Klonen",
   "PresetManagement_MakeDefault": "Als standaard",
   "PresetManagement_DefaultBadge": "STANDAARD",
-  "PresetName_Title_Clone": "Voorinstelling klonen"
+  "PresetName_Title_Clone": "Voorinstelling klonen",
+  "Settings_ResetDialerPresets": "Kiezer-presets",
+  "Settings_ResetDialerPresets_Tooltip": "Herstel kiezer-presets naar de standaardconfiguratie. Aangepaste presets worden permanent vervangen.",
+  "Settings_Btn_ResetDialerPresets": "Kiezer-presets resetten",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "Reset alle kiezer-presets permanent naar de standaardconfiguratie. Deze actie kan niet ongedaan worden gemaakt.",
+  "Msg_ResetDialerPresetsTitle": "Kiezer-presets resetten",
+  "Msg_ResetDialerPresetsConfirm": "Weet u zeker dat u alle kiezer-presets wilt resetten naar de standaardwaarden? Hiermee worden uw aangepaste presets en lagen permanent verwijderd. Deze actie kan niet ongedaan worden gemaakt.",
+  "Toast_DialerPresetsResetTitle": "Kiezer-presets gereset",
+  "Toast_DialerPresetsResetBody": "Kiezer-presets hersteld naar standaardconfiguratie"
 }

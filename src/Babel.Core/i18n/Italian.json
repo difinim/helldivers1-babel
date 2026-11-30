@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "Clona",
   "PresetManagement_MakeDefault": "Predefinito",
   "PresetManagement_DefaultBadge": "PREDEFINITO",
-  "PresetName_Title_Clone": "Clona Preimpostazione"
+  "PresetName_Title_Clone": "Clona Preimpostazione",
+  "Settings_ResetDialerPresets": "Preset selettore",
+  "Settings_ResetDialerPresets_Tooltip": "Ripristina i preset del selettore alla configurazione predefinita. I preset personalizzati verranno sostituiti in modo permanente.",
+  "Settings_Btn_ResetDialerPresets": "Ripristina preset selettore",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "Ripristina in modo permanente tutti i preset del selettore alla configurazione predefinita. Questa azione non può essere annullata.",
+  "Msg_ResetDialerPresetsTitle": "Ripristina preset selettore",
+  "Msg_ResetDialerPresetsConfirm": "Sei sicuro di voler ripristinare tutti i preset del selettore ai valori predefiniti? Ciò eliminerà definitivamente i preset e i livelli personalizzati. Questa azione non può essere annullata.",
+  "Toast_DialerPresetsResetTitle": "Preset selettore ripristinati",
+  "Toast_DialerPresetsResetBody": "Preset del selettore ripristinati alla configurazione predefinita"
 }

@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "Klonen",
   "PresetManagement_MakeDefault": "Als Standard",
   "PresetManagement_DefaultBadge": "STANDARD",
-  "PresetName_Title_Clone": "Voreinstellung klonen"
+  "PresetName_Title_Clone": "Voreinstellung klonen",
+  "Settings_ResetDialerPresets": "Wähler-Presets",
+  "Settings_ResetDialerPresets_Tooltip": "Wähler-Presets auf die Standardkonfiguration zurücksetzen. Benutzerdefinierte Presets werden dauerhaft ersetzt.",
+  "Settings_Btn_ResetDialerPresets": "Wähler-Presets zurücksetzen",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "Alle Wähler-Presets dauerhaft auf die Standardkonfiguration zurücksetzen. Diese Aktion kann nicht rückgängig gemacht werden.",
+  "Msg_ResetDialerPresetsTitle": "Wähler-Presets zurücksetzen",
+  "Msg_ResetDialerPresetsConfirm": "Möchten Sie wirklich alle Wähler-Presets auf die Standardwerte zurücksetzen? Dadurch werden Ihre benutzerdefinierten Presets und Ebenen dauerhaft gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.",
+  "Toast_DialerPresetsResetTitle": "Wähler-Presets zurückgesetzt",
+  "Toast_DialerPresetsResetBody": "Wähler-Presets auf Standardkonfiguration zurückgesetzt"
 }

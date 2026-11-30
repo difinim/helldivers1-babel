@@ -56,9 +56,6 @@
 
 ![Szybki czat - Radial Dialer](screenshots/dialer.png)
 
-> [!TIP]
-> Z przyjemnością udostępniamy gotowy szablon w [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json) zawierający skategoryzowane warstwy (emotikony, reakcje, kierunki kompasu, polecenia i inne), aby ułatwić Ci rozpoczęcie konfiguracji menu kołowego!
-
 - **Warstwy Szybkiego Czatu i Nakładka Radialna:** Włącz system warstw, aby uzyskać znacznie więcej niż 10 wiadomości dzięki 8-kierunkowemu menu kołowemu. Naciśnij Numpad 5, aby otworzyć, ponownie aby zmienić warstwę (np. 1/5) lub przytrzymaj Numpad 5, aby zamknąć. Wybierz segment klawiszami Numpad 1-9 (oprócz 5).
 
 

@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "Cloner",
   "PresetManagement_MakeDefault": "Par défaut",
   "PresetManagement_DefaultBadge": "DÉFAUT",
-  "PresetName_Title_Clone": "Cloner le préréglage"
+  "PresetName_Title_Clone": "Cloner le préréglage",
+  "Settings_ResetDialerPresets": "Préréglages du sélecteur",
+  "Settings_ResetDialerPresets_Tooltip": "Restaurer les préréglages du sélecteur à la configuration par défaut. Les préréglages personnalisés seront définitivement remplacés.",
+  "Settings_Btn_ResetDialerPresets": "Réinitialiser les préréglages",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "Réinitialiser définitivement tous les préréglages du sélecteur à la configuration par défaut. Cette action est irréversible.",
+  "Msg_ResetDialerPresetsTitle": "Réinitialiser les préréglages",
+  "Msg_ResetDialerPresetsConfirm": "Voulez-vous vraiment réinitialiser tous les préréglages du sélecteur par défaut ? Cela supprimera définitivement vos préréglages et calques personnalisés. Cette action ne peut pas être annulée.",
+  "Toast_DialerPresetsResetTitle": "Préréglages réinitialisés",
+  "Toast_DialerPresetsResetBody": "Préréglages du sélecteur restaurés à la configuration par défaut"
 }

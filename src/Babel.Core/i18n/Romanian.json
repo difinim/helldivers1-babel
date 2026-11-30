@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "Clonare",
   "PresetManagement_MakeDefault": "Setează implicit",
   "PresetManagement_DefaultBadge": "IMPLICIT",
-  "PresetName_Title_Clone": "Clonare presetare"
+  "PresetName_Title_Clone": "Clonare presetare",
+  "Settings_ResetDialerPresets": "Șabloane selector",
+  "Settings_ResetDialerPresets_Tooltip": "Restaurați șabloanele selectorului la configurația implicită. Șabloanele personalizate vor fi înlocuite permanent.",
+  "Settings_Btn_ResetDialerPresets": "Resetează șabloanele selectorului",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "Resetează permanent toate șabloanele selectorului la configurația implicită. Această acțiune nu poate fi anulată.",
+  "Msg_ResetDialerPresetsTitle": "Resetează șabloanele selectorului",
+  "Msg_ResetDialerPresetsConfirm": "Sigur doriți să resetați toate șabloanele selectorului la valorile implicite? Aceasta va șterge definitiv șabloanele și straturile personalizate. Această acțiune nu poate fi anulată.",
+  "Toast_DialerPresetsResetTitle": "Șabloane selector resetate",
+  "Toast_DialerPresetsResetBody": "Șabloanele selectorului au fost restaurate la configurația implicită"
 }

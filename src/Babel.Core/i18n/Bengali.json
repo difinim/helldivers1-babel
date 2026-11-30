@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "ক্লোন করুন",
   "PresetManagement_MakeDefault": "ডিফল্ট করুন",
   "PresetManagement_DefaultBadge": "ডিফল্ট",
-  "PresetName_Title_Clone": "প্রিসেট ক্লোন করুন"
+  "PresetName_Title_Clone": "প্রিসেট ক্লোন করুন",
+  "Settings_ResetDialerPresets": "ডায়ালার প্রিসেট",
+  "Settings_ResetDialerPresets_Tooltip": "ডায়ালার প্রিসেটগুলি ডিফল্ট কনফিগারেশনে পুনরুদ্ধার করুন। কাস্টম প্রিসেটগুলি স্থায়ীভাবে প্রতিস্থাপিত হবে।",
+  "Settings_Btn_ResetDialerPresets": "ডায়ালার প্রিসেট রিসেট করুন",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "সমস্ত ডায়ালার প্রিসেট স্থায়ীভাবে ডিফল্ট কনফিগারেশনে রিসেট করুন। এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।",
+  "Msg_ResetDialerPresetsTitle": "ডায়ালার প্রিসেট রিসেট করুন",
+  "Msg_ResetDialerPresetsConfirm": "আপনি কি নিশ্চিত যে আপনি সমস্ত ডায়ালার প্রিসেট ডিফল্টে রিসেট করতে চান? এটি আপনার কাস্টম প্রিসেট এবং লেয়ারগুলি স্থায়ীভাবে মুছে ফেলবে। এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।",
+  "Toast_DialerPresetsResetTitle": "ডায়ালার প্রিসেট রিসেট হয়েছে",
+  "Toast_DialerPresetsResetBody": "ডায়ালার প্রিসেট ডিফল্ট কনফিগারেশনে পুনরুদ্ধার করা হয়েছে"
 }

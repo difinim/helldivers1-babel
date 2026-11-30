@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "Klon",
   "PresetManagement_MakeDefault": "Jadikan lalai",
   "PresetManagement_DefaultBadge": "LALAI",
-  "PresetName_Title_Clone": "Klon Praset"
+  "PresetName_Title_Clone": "Klon Praset",
+  "Settings_ResetDialerPresets": "Pratetap Dialer",
+  "Settings_ResetDialerPresets_Tooltip": "Pulihkan pratetap dialer ke konfigurasi lalai. Pratetap tersuai akan diganti secara kekal.",
+  "Settings_Btn_ResetDialerPresets": "Set Semula Pratetap Dialer",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "Tetapkan semula semua pratetap dialer secara kekal ke konfigurasi lalai. Tindakan ini tidak boleh dibuat asal.",
+  "Msg_ResetDialerPresetsTitle": "Set Semula Pratetap Dialer",
+  "Msg_ResetDialerPresetsConfirm": "Adakah anda pasti mahu menetapkan semula semua pratetap dialer kepada lalai? Ini akan memadamkan pratetap dan lapisan tersuai anda secara kekal. Tindakan ini tidak boleh dibuat asal.",
+  "Toast_DialerPresetsResetTitle": "Pratetap Dialer Diset Semula",
+  "Toast_DialerPresetsResetBody": "Pratetap dialer dipulihkan ke konfigurasi lalai"
 }

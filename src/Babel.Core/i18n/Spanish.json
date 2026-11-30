@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "Clonar",
   "PresetManagement_MakeDefault": "Predeterminar",
   "PresetManagement_DefaultBadge": "PREDETERMINADO",
-  "PresetName_Title_Clone": "Clonar Preajuste"
+  "PresetName_Title_Clone": "Clonar Preajuste",
+  "Settings_ResetDialerPresets": "Plantillas del marcador",
+  "Settings_ResetDialerPresets_Tooltip": "Restaura las plantillas del marcador a la configuración predeterminada. Las plantillas personalizadas se reemplazarán de forma permanente.",
+  "Settings_Btn_ResetDialerPresets": "Restablecer plantillas del marcador",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "Restablece permanentemente todas las plantillas del marcador a la configuración predeterminada. Esta acción no se puede deshacer.",
+  "Msg_ResetDialerPresetsTitle": "Restablecer plantillas del marcador",
+  "Msg_ResetDialerPresetsConfirm": "¿Estás seguro de que deseas restablecer todas las plantillas del marcador a los valores predeterminados? Esto eliminará permanentemente tus plantillas y capas personalizadas. Esta acción no se puede deshacer.",
+  "Toast_DialerPresetsResetTitle": "Plantillas del marcador restablecidas",
+  "Toast_DialerPresetsResetBody": "Plantillas del marcador restauradas a la configuración predeterminada"
 }

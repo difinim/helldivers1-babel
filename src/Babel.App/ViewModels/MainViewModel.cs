@@ -1720,6 +1720,19 @@ public class MainViewModel : INotifyPropertyChanged
 
     public QuickChatPreset DefaultPreset => _config.GetDefaultPreset();
 
+    /// <summary>
+    /// Resets dialer presets to the application's embedded default presets.
+    /// This permanently replaces all current dialer presets and layers with the defaults.
+    /// </summary>
+    public void ResetDialerPresetsToDefaults()
+    {
+        var defaults = BabelConfig.CreateDefaultPresets();
+        var defaultPreset = defaults.FirstOrDefault(p => p.IsDefault) ?? defaults.FirstOrDefault();
+        var defaultId = defaultPreset?.Id ?? string.Empty;
+        _config.ActiveDialerPresetId = defaultId;
+        ApplyPresets(defaults, defaultId, defaultId);
+    }
+
     public void ApplyPresets(List<QuickChatPreset> newPresets, string? selectedPresetId, string? defaultPresetId = null)
     {
         if (newPresets == null || newPresets.Count == 0)

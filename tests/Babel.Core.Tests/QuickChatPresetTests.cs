@@ -55,19 +55,23 @@ public class QuickChatPresetTests
     }
 
     [Fact]
-    public void BabelConfig_DefaultState_ContainsAtLeastOnePresetNamedDefault()
+    public void BabelConfig_DefaultState_ContainsEmbeddedPresetsWithDefaultRS()
     {
         var config = new BabelConfig();
 
         Assert.NotNull(config.QuickChatPresets);
-        Assert.NotEmpty(config.QuickChatPresets);
-        Assert.Single(config.QuickChatPresets);
+        Assert.Equal(3, config.QuickChatPresets.Count);
 
-        var firstPreset = config.QuickChatPresets[0];
-        Assert.Equal("default", firstPreset.Name);
-        Assert.NotNull(firstPreset.Layers);
-        Assert.NotEmpty(firstPreset.Layers);
-        Assert.True(firstPreset.Layers[0].IsRoot);
+        var names = config.QuickChatPresets.Select(p => p.Name).ToList();
+        Assert.Contains("Shortest path", names);
+        Assert.Contains("Logical path", names);
+        Assert.Contains("RS", names);
+
+        var defaultPreset = config.GetDefaultPreset();
+        Assert.Equal("RS", defaultPreset.Name);
+        Assert.True(defaultPreset.IsDefault);
+        Assert.NotEmpty(defaultPreset.Layers);
+        Assert.True(defaultPreset.Layers[0].IsRoot);
     }
 
     [Fact]
@@ -77,7 +81,7 @@ public class QuickChatPresetTests
         var selected = config.GetSelectedPreset();
 
         Assert.NotNull(selected);
-        Assert.Equal("default", selected.Name);
+        Assert.Equal("RS", selected.Name);
         Assert.Equal(selected.Id, config.SelectedPresetId);
     }
 
@@ -100,6 +104,7 @@ public class QuickChatPresetTests
     {
         var config = new BabelConfig();
         var defaultPreset = config.GetSelectedPreset();
+        int defaultPresetLayerCount = defaultPreset.Layers.Count;
 
         var customLayer = new QuickChatLayer("CustomLayer", "#50A0FF");
         var secondPreset = new QuickChatPreset("SecondPreset", new List<QuickChatLayer>
@@ -110,7 +115,7 @@ public class QuickChatPresetTests
         config.QuickChatPresets.Add(secondPreset);
 
         // Initially on default preset
-        Assert.Single(config.QuickChatLayers);
+        Assert.Equal(defaultPresetLayerCount, config.QuickChatLayers.Count);
 
         // Switch to second preset
         config.SelectedPresetId = secondPreset.Id;
@@ -120,11 +125,11 @@ public class QuickChatPresetTests
         // Modify through QuickChatLayers property
         config.QuickChatLayers.Add(new QuickChatLayer("ThirdLayer", "#B450FF"));
         Assert.Equal(3, secondPreset.Layers.Count);
-        Assert.Single(defaultPreset.Layers); // Default preset remains untouched
+        Assert.Equal(defaultPresetLayerCount, defaultPreset.Layers.Count); // Default preset remains untouched
     }
 
     [Fact]
-    public void ConfigurationService_ValidateAndNormalize_EnsuresAtLeastOnePresetNamedDefault()
+    public void ConfigurationService_ValidateAndNormalize_EnsuresDefaultPresetsRestoredWhenEmpty()
     {
         var config = new BabelConfig
         {
@@ -133,10 +138,9 @@ public class QuickChatPresetTests
 
         ConfigurationService.ValidateAndNormalize(config);
 
-        Assert.NotEmpty(config.QuickChatPresets);
-        Assert.Equal("default", config.QuickChatPresets[0].Name);
-        Assert.Equal(config.QuickChatPresets[0].Id, config.SelectedPresetId);
-        Assert.NotEmpty(config.QuickChatPresets[0].Layers);
+        Assert.Equal(3, config.QuickChatPresets.Count);
+        Assert.Equal("RS", config.GetDefaultPreset().Name);
+        Assert.Equal(config.GetDefaultPreset().Id, config.SelectedPresetId);
     }
 
     [Fact]
@@ -185,9 +189,8 @@ public class QuickChatPresetTests
             Assert.True(File.Exists(tempFile));
 
             var loaded = service.Load();
-            Assert.Equal(2, loaded.QuickChatPresets.Count);
-            Assert.Equal("default", loaded.QuickChatPresets[0].Name);
-            Assert.Equal("Combat", loaded.QuickChatPresets[1].Name);
+            Assert.Equal(4, loaded.QuickChatPresets.Count);
+            Assert.Contains(loaded.QuickChatPresets, p => p.Name == "Combat");
             Assert.Equal(combatPreset.Id, loaded.SelectedPresetId);
             Assert.Equal("Combat", loaded.GetSelectedPreset().Name);
             Assert.Equal(2, loaded.QuickChatLayers.Count);
@@ -356,11 +359,10 @@ public class QuickChatPresetTests
     public void BabelConfig_CyclicDialerPresetSwitching_TraversesAllPresetsCircularity()
     {
         var config = new BabelConfig();
-        var p1 = config.GetSelectedPreset(); // default
+        var p1 = new QuickChatPreset("P1", BabelConfig.CreateDefaultLayers());
         var p2 = new QuickChatPreset("Combat", BabelConfig.CreateDefaultLayers());
         var p3 = new QuickChatPreset("Emotes", BabelConfig.CreateDefaultLayers());
-        config.QuickChatPresets.Add(p2);
-        config.QuickChatPresets.Add(p3);
+        config.QuickChatPresets = new List<QuickChatPreset> { p1, p2, p3 };
 
         // Keep editor on p1
         config.SelectedPresetId = p1.Id;
@@ -458,5 +460,75 @@ public class QuickChatPresetTests
         Assert.Equal(p2.Id, config.DefaultPresetId);
         Assert.True(p2.IsDefault);
         Assert.False(p1.IsDefault);
+    }
+
+    [Fact]
+    public void BabelConfig_CreateDefaultPresets_Loads3EmbeddedPresetsWithRSDefault()
+    {
+        var presets1 = BabelConfig.CreateDefaultPresets();
+        var presets2 = BabelConfig.CreateDefaultPresets();
+
+        Assert.Equal(3, presets1.Count);
+        Assert.Equal(3, presets2.Count);
+
+        var names = presets1.Select(p => p.Name).ToList();
+        Assert.Contains("Shortest path", names);
+        Assert.Contains("Logical path", names);
+        Assert.Contains("RS", names);
+
+        var rs = presets1.First(p => p.Name == "RS");
+        Assert.True(rs.IsDefault);
+        Assert.Equal(14, rs.Layers.Count);
+
+        // Verify independent instances
+        presets1.Clear();
+        Assert.Equal(3, presets2.Count);
+    }
+
+    [Fact]
+    public void ConfigurationService_UpdateDoesNotOverwriteCustomUserPresets()
+    {
+        var tempFile = Path.Combine(Path.GetTempPath(), $"babel_test_custom_user_{Guid.NewGuid():N}.json");
+        try
+        {
+            var service = new ConfigurationService(tempFile);
+
+            // User has their own custom preset setup
+            var customConfig = new BabelConfig();
+            var myCustomPreset = new QuickChatPreset("My Custom Squad", new List<QuickChatLayer>
+            {
+                QuickChatLayer.CreateRootLayer(),
+                new QuickChatLayer("Tactics", "#FF5050")
+            });
+            var mySlice = myCustomPreset.Layers[1].GetSlice(RadialSliceDirection.North);
+            mySlice.SetMessage("Cover me while I reload!", "Cover");
+
+            customConfig.QuickChatPresets = new List<QuickChatPreset> { myCustomPreset };
+            customConfig.DefaultPresetId = myCustomPreset.Id;
+            customConfig.SelectedPresetId = myCustomPreset.Id;
+            customConfig.ActiveDialerPresetId = myCustomPreset.Id;
+
+            service.Save(customConfig);
+
+            // Simulate application update restart: Load config from disk with new app code
+            var loadedConfig = service.Load();
+
+            // Custom setup must NOT have been overwritten with default presets (Shortest path, Logical path, RS)
+            Assert.Single(loadedConfig.QuickChatPresets);
+            Assert.Equal("My Custom Squad", loadedConfig.QuickChatPresets[0].Name);
+            Assert.Equal(myCustomPreset.Id, loadedConfig.QuickChatPresets[0].Id);
+            Assert.Equal(myCustomPreset.Id, loadedConfig.DefaultPresetId);
+            Assert.Equal(myCustomPreset.Id, loadedConfig.SelectedPresetId);
+            Assert.Equal(myCustomPreset.Id, loadedConfig.ActiveDialerPresetId);
+
+            var tacticLayer = loadedConfig.QuickChatPresets[0].Layers.FirstOrDefault(l => l.Name == "Tactics");
+            Assert.NotNull(tacticLayer);
+            var northSlice = tacticLayer.GetSlice(RadialSliceDirection.North);
+            Assert.Equal("Cover me while I reload!", northSlice.MessageText);
+        }
+        finally
+        {
+            if (File.Exists(tempFile)) File.Delete(tempFile);
+        }
     }
 }

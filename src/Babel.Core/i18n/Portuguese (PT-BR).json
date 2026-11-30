@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "Clonar",
   "PresetManagement_MakeDefault": "Tornar padrão",
   "PresetManagement_DefaultBadge": "PADRÃO",
-  "PresetName_Title_Clone": "Clonar Predefinição"
+  "PresetName_Title_Clone": "Clonar Predefinição",
+  "Settings_ResetDialerPresets": "Presets do Discador",
+  "Settings_ResetDialerPresets_Tooltip": "Restaura os presets do discador para a configuração padrão. Presets personalizados serão substituídos permanentemente.",
+  "Settings_Btn_ResetDialerPresets": "Redefinir Presets do Discador",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "Redefine permanentemente todos os presets do discador para a configuração padrão. Esta ação não pode ser desfeita.",
+  "Msg_ResetDialerPresetsTitle": "Redefinir Presets do Discador",
+  "Msg_ResetDialerPresetsConfirm": "Tem certeza de que deseja redefinir todos os presets do discador para o padrão? Isso excluirá permanentemente seus presets e camadas personalizados. Esta ação não pode ser desfeita.",
+  "Toast_DialerPresetsResetTitle": "Presets do Discador Redefinidos",
+  "Toast_DialerPresetsResetBody": "Presets do discador restaurados para a configuração padrão"
 }

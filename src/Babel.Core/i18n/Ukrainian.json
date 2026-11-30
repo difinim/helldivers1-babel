@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "Клонувати",
   "PresetManagement_MakeDefault": "За замовчуванням",
   "PresetManagement_DefaultBadge": "ЗА ЗАМОВЧ.",
-  "PresetName_Title_Clone": "Клонувати пресет"
+  "PresetName_Title_Clone": "Клонувати пресет",
+  "Settings_ResetDialerPresets": "Пресетів меню",
+  "Settings_ResetDialerPresets_Tooltip": "Відновити пресети кругового меню до типової конфігурації. Користувацькі пресети буде остаточно замінено.",
+  "Settings_Btn_ResetDialerPresets": "Скинути пресети меню",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "Остаточно скинути всі пресети меню до типової конфігурації. Цю дію неможливо скасувати.",
+  "Msg_ResetDialerPresetsTitle": "Скинути пресети меню",
+  "Msg_ResetDialerPresetsConfirm": "Ви впевнені, що хочете скинути всі пресети кругового меню до типових? Це остаточно видалить ваші власні пресети та шари. Цю дію неможливо скасувати.",
+  "Toast_DialerPresetsResetTitle": "Пресети меню скинуто",
+  "Toast_DialerPresetsResetBody": "Пресети кругового меню відновлено до типової конфігурації"
 }

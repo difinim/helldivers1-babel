@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "Klon",
   "PresetManagement_MakeDefault": "Jadikan default",
   "PresetManagement_DefaultBadge": "DEFAULT",
-  "PresetName_Title_Clone": "Klon Preset"
+  "PresetName_Title_Clone": "Klon Preset",
+  "Settings_ResetDialerPresets": "Preset Dialer",
+  "Settings_ResetDialerPresets_Tooltip": "Pulihkan preset dialer ke konfigurasi default. Preset kustom akan diganti secara permanen.",
+  "Settings_Btn_ResetDialerPresets": "Reset Preset Dialer",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "Reset semua preset dialer secara permanen ke konfigurasi default. Tindakan ini tidak dapat dibatalkan.",
+  "Msg_ResetDialerPresetsTitle": "Reset Preset Dialer",
+  "Msg_ResetDialerPresetsConfirm": "Apakah Anda yakin ingin mereset semua preset dialer ke default? Tindakan ini akan menghapus preset dan layer kustom Anda secara permanen. Tindakan ini tidak dapat dibatalkan.",
+  "Toast_DialerPresetsResetTitle": "Preset Dialer Direset",
+  "Toast_DialerPresetsResetBody": "Preset dialer dipulihkan ke konfigurasi default"
 }

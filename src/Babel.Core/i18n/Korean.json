@@ -266,5 +266,13 @@
   "PresetManagement_Clone": "복제",
   "PresetManagement_MakeDefault": "기본값 설정",
   "PresetManagement_DefaultBadge": "기본",
-  "PresetName_Title_Clone": "프리셋 복제"
+  "PresetName_Title_Clone": "프리셋 복제",
+  "Settings_ResetDialerPresets": "다이얼러 프리셋",
+  "Settings_ResetDialerPresets_Tooltip": "다이얼러 프리셋을 기본 구성으로 복원합니다. 사용자 지정 프리셋이 영구적으로 교체됩니다.",
+  "Settings_Btn_ResetDialerPresets": "다이얼러 프리셋 초기화",
+  "Settings_Btn_ResetDialerPresets_Tooltip": "모든 다이얼러 프리셋을 기본 구성으로 영구 재설정합니다. 이 작업은 되돌릴 수 없습니다.",
+  "Msg_ResetDialerPresetsTitle": "다이얼러 프리셋 초기화",
+  "Msg_ResetDialerPresetsConfirm": "모든 다이얼러 프리셋을 기본값으로 재설정하시겠습니까? 사용자 지정 프리셋과 레이어가 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+  "Toast_DialerPresetsResetTitle": "다이얼러 프리셋 초기화됨",
+  "Toast_DialerPresetsResetBody": "다이얼러 프리셋이 기본 구성으로 복원되었습니다"
 }

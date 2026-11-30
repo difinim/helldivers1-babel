@@ -56,9 +56,6 @@
 
 ![দ্রুত চ্যাট - Radial Dialer](screenshots/dialer.png)
 
-> [!TIP]
-> আপনার ডায়ালারের কনফিগারেশন সহজে শুরু করতে সহায়তা করার জন্য আমরা সানন্দে [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json)-এ শ্রেণিবদ্ধ লেয়ারযুক্ত (ইমোজি, প্রতিক্রিয়া, কম্পাস কলআউট, কমান্ড ইত্যাদি) একটি স্টার্টার প্রিসেট প্রদান করছি!
-
 - **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
 
 
