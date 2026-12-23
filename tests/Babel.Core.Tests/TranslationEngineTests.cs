@@ -172,7 +172,7 @@ public class TranslationEngineTests
         var mockIpc = new MockIpcServer();
         var mockProvider = new MockTranslationProvider
         {
-            TranslateFunc = (req, cfg) => TranslationResult.Ok($"[RU]: {req.Text}", req.TargetLanguage, 90)
+            TranslateFunc = (req, cfg) => TranslationResult.Ok("Нужна помощь на эвакуации", req.TargetLanguage, 90)
         };
         var config = new BabelConfig { OutgoingTranslationEnabled = true, OutgoingPrefix = ">>" };
 
@@ -207,7 +207,7 @@ public class TranslationEngineTests
         Assert.NotNull(broadcastPacket);
         var broadcastPayload = broadcastPacket.DeserializePayload<ExecuteBroadcastPayload>();
         Assert.NotNull(broadcastPayload);
-        Assert.Equal("[RU]: Need help at extraction", broadcastPayload.Message);
+        Assert.Equal("Нужна помощь на эвакуации", broadcastPayload.Message);
         Assert.Equal(1, broadcastPayload.PlayerIndex);
     }
 
@@ -246,6 +246,78 @@ public class TranslationEngineTests
         var broadcastPayload = broadcastPacket.DeserializePayload<ExecuteBroadcastPayload>();
         Assert.NotNull(broadcastPayload);
         Assert.Equal("[FR]: Good game everyone!", broadcastPayload.Message);
+    }
+
+    [Fact]
+    public async Task OutgoingMessage_WhenNoIncomingMessagesYet_UsesConfiguredDefaultOutgoingLanguage()
+    {
+        var mockIpc = new MockIpcServer();
+        var mockProvider = new MockTranslationProvider
+        {
+            TranslateFunc = (req, cfg) => TranslationResult.Ok($"[EN]: {req.Text}", req.TargetLanguage, 45)
+        };
+        var config = new BabelConfig
+        {
+            OutgoingTranslationEnabled = true,
+            OutgoingPrefix = ">>",
+            TargetLanguage = "Portuguese (PT-BR)",
+            DefaultOutgoingLanguage = "Spanish"
+        };
+
+        using var engine = new TranslationEngine(mockIpc, config, mockProvider);
+        Assert.Equal(string.Empty, engine.LastIncomingLanguage);
+
+        var outgoingPayload = new OutgoingChatMessagePayload
+        {
+            PlayerIndex = 1,
+            PlayerName = "Helldiver",
+            Message = ">>olá"
+        };
+        var packet = IpcPacket.Create(IpcPacketType.ChatMessageOutgoing, outgoingPayload);
+
+        await engine.HandlePacketAsync(packet);
+
+        Assert.Single(mockProvider.ReceivedRequests);
+        var req = mockProvider.ReceivedRequests[0];
+        Assert.Equal("olá", req.Text);
+        Assert.Equal("Spanish", req.TargetLanguage);
+        Assert.True(req.IsOutgoing);
+    }
+
+    [Fact]
+    public async Task OutgoingMessage_WhenLastIncomingLanguageExists_PrioritizesLastIncomingOverDefaultOutgoingLanguage()
+    {
+        var mockIpc = new MockIpcServer();
+        var mockProvider = new MockTranslationProvider
+        {
+            TranslateFunc = (req, cfg) => TranslationResult.Ok("こんにちは", req.TargetLanguage, 45)
+        };
+        var config = new BabelConfig
+        {
+            OutgoingTranslationEnabled = true,
+            OutgoingPrefix = ">>",
+            DefaultOutgoingLanguage = "English"
+        };
+
+        using var engine = new TranslationEngine(mockIpc, config, mockProvider)
+        {
+            LastIncomingLanguage = "Japanese"
+        };
+
+        var outgoingPayload = new OutgoingChatMessagePayload
+        {
+            PlayerIndex = 1,
+            PlayerName = "Helldiver",
+            Message = ">>olá"
+        };
+        var packet = IpcPacket.Create(IpcPacketType.ChatMessageOutgoing, outgoingPayload);
+
+        await engine.HandlePacketAsync(packet);
+
+        Assert.Single(mockProvider.ReceivedRequests);
+        var req = mockProvider.ReceivedRequests[0];
+        Assert.Equal("olá", req.Text);
+        Assert.Equal("Japanese", req.TargetLanguage);
     }
 
     [Fact]
@@ -289,12 +361,61 @@ public class TranslationEngineTests
         Assert.Equal(expectedColor.G, injectPayload.G);
         Assert.Equal(expectedColor.B, injectPayload.B);
 
-        // 2. Verify ExecuteChatBroadcast was also sent for the translated text
+        // 2. Verify ExecuteChatBroadcast was also sent for the translated text with RecordInHistory = true
         var broadcastPacket = mockIpc.SentPackets.FirstOrDefault(p => p.Type == IpcPacketType.ExecuteChatBroadcast);
         Assert.NotNull(broadcastPacket);
         var broadcastPayload = broadcastPacket.DeserializePayload<ExecuteBroadcastPayload>();
         Assert.NotNull(broadcastPayload);
         Assert.Equal("[ES]: Follow me to the objective!", broadcastPayload.Message);
+        Assert.True(broadcastPayload.RecordInHistory);
+    }
+
+    [Fact]
+    public async Task OutgoingMessage_WhenLeaveOriginalMessageInChatEnabled_UsesNativeColorWhenProvided()
+    {
+        var mockIpc = new MockIpcServer();
+        var mockProvider = new MockTranslationProvider
+        {
+            TranslateFunc = (req, cfg) => TranslationResult.Ok("I don't know", "English", 50)
+        };
+        var config = new BabelConfig
+        {
+            OutgoingTranslationEnabled = true,
+            OutgoingPrefix = ">>",
+            LeaveOriginalMessageInChat = true
+        };
+
+        using var engine = new TranslationEngine(mockIpc, config, mockProvider);
+
+        var outgoingPayload = new OutgoingChatMessagePayload
+        {
+            PlayerIndex = 1,
+            PlayerName = "Helldiver",
+            Message = ">>eu não sei",
+            R = 255,
+            G = 219,
+            B = 93
+        };
+        var packet = IpcPacket.Create(IpcPacketType.ChatMessageOutgoing, outgoingPayload);
+
+        await engine.HandlePacketAsync(packet);
+
+        var injectPacket = mockIpc.SentPackets.FirstOrDefault(p => p.Type == IpcPacketType.InjectChatMessage);
+        Assert.NotNull(injectPacket);
+        var injectPayload = injectPacket.DeserializePayload<InjectChatMessagePayload>();
+        Assert.NotNull(injectPayload);
+        Assert.Equal((byte)255, injectPayload.R);
+        Assert.Equal((byte)219, injectPayload.G);
+        Assert.Equal((byte)93, injectPayload.B);
+        Assert.Equal(">>eu não sei", injectPayload.Message);
+        Assert.False(injectPayload.PlaySound);
+
+        var broadcastPacket = mockIpc.SentPackets.FirstOrDefault(p => p.Type == IpcPacketType.ExecuteChatBroadcast);
+        Assert.NotNull(broadcastPacket);
+        var broadcastPayload = broadcastPacket.DeserializePayload<ExecuteBroadcastPayload>();
+        Assert.NotNull(broadcastPayload);
+        Assert.Equal("I don't know", broadcastPayload.Message);
+        Assert.True(broadcastPayload.RecordInHistory);
     }
 
     [Fact]
@@ -806,9 +927,9 @@ public class TranslationEngineTests
 
         await engine.HandlePacketAsync(IpcPacket.Create(IpcPacketType.ChatMessageIncoming, incomingPayload));
 
-        // 1. Provider was called and LastIncomingLanguage was updated
+        // 1. Provider was called and LastIncomingLanguage was NOT polluted by TargetLanguage
         Assert.Single(mockProvider.ReceivedRequests);
-        Assert.Equal("English", engine.LastIncomingLanguage);
+        Assert.Equal(string.Empty, engine.LastIncomingLanguage);
 
         // 2. In-game injection was suppressed
         Assert.DoesNotContain(mockIpc.SentPackets, p => p.Type == IpcPacketType.InjectChatMessage);
@@ -1125,12 +1246,12 @@ public class TranslationEngineTests
         // Suppressed from in-game chat injection because normalized to English!
         Assert.DoesNotContain(mockIpc.SentPackets, p => p.Type == IpcPacketType.InjectChatMessage);
 
-        // Result normalized
+        // Result normalized; LastIncomingLanguage must NOT be polluted by TargetLanguage
         Assert.NotNull(receivedChat);
         Assert.NotNull(receivedResult);
         Assert.Equal("English", receivedResult.DetectedSourceLanguage);
         Assert.Equal("watch top left", receivedResult.TranslatedText);
-        Assert.Equal("English", engine.LastIncomingLanguage);
+        Assert.Equal(string.Empty, engine.LastIncomingLanguage);
     }
 
     [Fact]
@@ -1275,5 +1396,180 @@ public class TranslationEngineTests
         Assert.Equal(@"¯\_(ツ)_/¯", receivedChat.MessageText);
         Assert.NotNull(receivedResult);
         Assert.Equal("-", receivedResult.DetectedSourceLanguage);
+    }
+
+    [Fact]
+    public async Task IncomingMessage_NormalizedToTargetLanguage_PreservesPreviousForeignLastIncomingLanguage()
+    {
+        var mockIpc = new MockIpcServer();
+        var mockProvider = new MockTranslationProvider
+        {
+            TranslateFunc = (req, cfg) =>
+            {
+                if (req.IsOutgoing)
+                {
+                    return TranslationResult.Ok("my translator messed up", req.TargetLanguage, 60);
+                }
+                if (req.Text == "favela?")
+                {
+                    // Identical translation normalized to user's TargetLanguage (Portuguese)
+                    return TranslationResult.Ok("(Portuguese (PT-BR)): favela?", "Portuguese (PT-BR)", 80);
+                }
+                return TranslationResult.Ok("(English): vamos nessa", "English", 80);
+            }
+        };
+
+        var config = new BabelConfig
+        {
+            IncomingTranslationEnabled = true,
+            OutgoingTranslationEnabled = true,
+            TargetLanguage = "Portuguese (PT-BR)",
+            DefaultOutgoingLanguage = "English"
+        };
+
+        using var engine = new TranslationEngine(mockIpc, config, mockProvider);
+
+        // 1. English teammate speaks English -> LastIncomingLanguage becomes English
+        await engine.HandlePacketAsync(IpcPacket.Create(IpcPacketType.ChatMessageIncoming, new IncomingChatMessagePayload
+        {
+            PlayerIndex = 2,
+            PlayerName = "scn049",
+            Message = "let's go"
+        }));
+        Assert.Equal("English", engine.LastIncomingLanguage);
+
+        // 2. Same teammate types "favela?" -> detected/normalized as Portuguese (user's TargetLanguage)
+        await engine.HandlePacketAsync(IpcPacket.Create(IpcPacketType.ChatMessageIncoming, new IncomingChatMessagePayload
+        {
+            PlayerIndex = 2,
+            PlayerName = "scn049",
+            Message = "favela?"
+        }));
+
+        // LastIncomingLanguage must remain English, NOT overwritten by Portuguese (PT-BR)
+        Assert.Equal("English", engine.LastIncomingLanguage);
+
+        // 3. User replies with >> -> must target English
+        await engine.HandlePacketAsync(IpcPacket.Create(IpcPacketType.ChatMessageOutgoing, new OutgoingChatMessagePayload
+        {
+            PlayerIndex = 1,
+            PlayerName = "difinim",
+            Message = ">>mas a culpa foi do meu tradutor"
+        }));
+
+        var outgoingReq = mockProvider.ReceivedRequests.Last(r => r.IsOutgoing);
+        Assert.Equal("English", outgoingReq.TargetLanguage);
+    }
+
+    [Fact]
+    public async Task OutgoingMessage_ChineseMissingCjk_RetriesWithStrictPromptAndBroadcastsRecoveredTranslation()
+    {
+        var mockIpc = new MockIpcServer();
+        int attempt = 0;
+        var mockProvider = new MockTranslationProvider
+        {
+            TranslateFunc = (req, cfg) =>
+            {
+                attempt++;
+                if (attempt == 1)
+                {
+                    // First attempt fails by rephrasing in Portuguese
+                    return TranslationResult.Ok("hellbox tá bombando dms mano", "", 800);
+                }
+                // Strict retry succeeds with actual Chinese
+                return TranslationResult.Ok("hellbox现在超火的", "", 650);
+            }
+        };
+
+        var config = new BabelConfig
+        {
+            OutgoingTranslationEnabled = true,
+            TargetLanguage = "Portuguese (PT-BR)"
+        };
+
+        using var engine = new TranslationEngine(mockIpc, config, mockProvider);
+
+        await engine.HandlePacketAsync(IpcPacket.Create(IpcPacketType.ChatMessageOutgoing, new OutgoingChatMessagePayload
+        {
+            PlayerIndex = 3,
+            PlayerName = "difinim",
+            Message = "chinese>>o hellbox está fazendo o maior sucesso ein"
+        }));
+
+        Assert.Equal(2, mockProvider.ReceivedRequests.Count);
+        Assert.False(mockProvider.ReceivedRequests[0].StrictRetry);
+        Assert.True(mockProvider.ReceivedRequests[1].StrictRetry);
+
+        var broadcast = mockIpc.SentPackets.Single(p => p.Type == IpcPacketType.ExecuteChatBroadcast);
+        var payload = broadcast.DeserializePayload<ExecuteBroadcastPayload>();
+        Assert.Equal("hellbox现在超火的", payload?.Message);
+    }
+
+    [Fact]
+    public async Task OutgoingMessage_ChineseStillMissingCjkAfterRetry_AbortsBroadcastAndFiresTranslationFailed()
+    {
+        var mockIpc = new MockIpcServer();
+        var mockProvider = new MockTranslationProvider
+        {
+            TranslateFunc = (req, cfg) => TranslationResult.Ok("o problema não foram as minas", "", 700)
+        };
+
+        var config = new BabelConfig
+        {
+            OutgoingTranslationEnabled = true,
+            TargetLanguage = "Portuguese (PT-BR)"
+        };
+
+        using var engine = new TranslationEngine(mockIpc, config, mockProvider);
+
+        string? failedMessage = null;
+        engine.TranslationFailed += err => failedMessage = err;
+
+        await engine.HandlePacketAsync(IpcPacket.Create(IpcPacketType.ChatMessageOutgoing, new OutgoingChatMessagePayload
+        {
+            PlayerIndex = 3,
+            PlayerName = "difinim",
+            Message = "chinese>>o problema não foram as minas"
+        }));
+
+        Assert.Equal(2, mockProvider.ReceivedRequests.Count);
+        Assert.True(mockProvider.ReceivedRequests[1].StrictRetry);
+        Assert.DoesNotContain(mockIpc.SentPackets, p => p.Type == IpcPacketType.ExecuteChatBroadcast);
+        Assert.NotNull(failedMessage);
+        Assert.Contains("MissingExpectedScript:Cjk", failedMessage);
+    }
+
+    [Fact]
+    public async Task OutgoingMessage_SoftVerbatimEchoAlreadyInTargetLanguage_RetriesOnceThenBroadcasts()
+    {
+        var mockIpc = new MockIpcServer();
+        var mockProvider = new MockTranslationProvider
+        {
+            TranslateFunc = (req, cfg) => TranslationResult.Ok("hard spawn tho", "", 500)
+        };
+
+        var config = new BabelConfig
+        {
+            OutgoingTranslationEnabled = true,
+            TargetLanguage = "Portuguese (PT-BR)",
+            DefaultOutgoingLanguage = "English"
+        };
+
+        using var engine = new TranslationEngine(mockIpc, config, mockProvider);
+
+        await engine.HandlePacketAsync(IpcPacket.Create(IpcPacketType.ChatMessageOutgoing, new OutgoingChatMessagePayload
+        {
+            PlayerIndex = 1,
+            PlayerName = "difinim",
+            Message = ">>hard spawn tho"
+        }));
+
+        Assert.Equal(2, mockProvider.ReceivedRequests.Count);
+        Assert.True(mockProvider.ReceivedRequests[1].StrictRetry);
+
+        // Soft failure after retry is accepted and broadcast
+        var broadcast = mockIpc.SentPackets.Single(p => p.Type == IpcPacketType.ExecuteChatBroadcast);
+        var payload = broadcast.DeserializePayload<ExecuteBroadcastPayload>();
+        Assert.Equal("hard spawn tho", payload?.Message);
     }
 }
