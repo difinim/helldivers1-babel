@@ -51,6 +51,7 @@
 - **Gerçek Zamanlı Çift Yönlü Sohbet Çevirisi:**
   - **Gelen Mesajlar:** Takım arkadaşlarınızın dilini otomatik olarak algılar, mesajları seçtiğiniz hedef dile çevirir (Portekizce PT-BR, İngilizce, İspanyolca, Rusça, Çince, Japonca, Fransızca, Almanca ve daha fazlası dahil 28 hedef dili destekler) ve **orijinal takım arkadaşının oyuncu adını ve renk kodunu** (O1 Altın, O2 Mavi, O3 Mor, O4 Camgöbeği) **birebir koruyarak** oyun içi sohbete **yerel** olarak aktarır.
   - **Giden Mesajlar:** Son gelen takım arkadaşı mesajının dilinde otomatik yanıt vermek için `[hedef_dil]>>mesaj` veya yalnızca `>>mesaj` yazın. Çevrilen metin çok oyunculu RPC üzerinden yayınlanır, böylece yabancı takım arkadaşları bunu kendi dillerinde okur.
+- **Oyun İçi Metin Sohbeti Kullanılabilirlik İyileştirmeleri:** Standart sohbet giriş kutusunu **Yukarı / Aşağı ok tuşlarıyla mesaj geçmişi** (taslak korumalı son 20 giden mesaj), **yatay giriş kaydırma** (uzun mesajlarda `HOME` / `END` / `Left` / `Right` ve Windows IME imleç takibi) ve uzun ASCII dışı metinler için **UTF-8 çok baytlı çökme koruması** ile geliştirir.
 - **Kalıcı Sohbet Günlükleri ve Dosyaya Aktarma:** Zaman damgaları, oyuncu adları, renkler, algılanan kaynak diller ve çeviri gecikmesiyle tam oturum sohbet geçmişi takibi. Günlükler, hafif asenkron toplu disk yazımları (yapılandırılabilir) aracılığıyla uygulama yeniden başlatılsa bile tabloda korunur; tek tıklamayla bir `.txt` dosyasına aktarılabilir.
 - **Aranabilir Sohbet Günlükleri:** Tüm sütunlara göre filtreleme yapabilen, tamamen aranabilir sohbet geçmişi.
 

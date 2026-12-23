@@ -51,6 +51,7 @@
 - **Realtids dubbelriktad chattöversättning:**
   - **Inkommande meddelanden:** Upptäcker automatiskt lagkamraternas språk, översätter meddelanden till ditt valda målspråk (stöder upp till 28 målspråk, inklusive portugisiska PT-BR, engelska, spanska, ryska, kinesiska, japanska, franska, tyska med flera) och visar dem **lokalt** i spelchatten med **fullt bevarande av lagkamratens ursprungliga namn och färgkod** (P1 Guld, P2 Blå, P3 Lila, P4 Cyan).
   - **Utgående meddelanden:** Skriv `[målspråk]>>meddelande` eller bara `>>meddelande` för att automatiskt svara på språket från det senast inkomna meddelandet från en lagkamrat. Översatt text sänds via multiplayer-RPC så att internationella medspelare kan läsa det direkt på sitt eget språk.
+- **Användbarhetsförbättringar för textchatten i spelet:** Förbättrar spelets vanliga chattinmatning med **meddelandehistorik via Upp / Ned-pilarna** (senaste 20 skickade meddelandena med utkastbevarande), **horisontell rullning i inmatningsfältet** (markörspårning för `HOME` / `END` / `Left` / `Right` och Windows IME i långa meddelanden) samt **kraschskydd för flerbytes-UTF-8** vid lång icke-ASCII-text.
 - **Persistenta chattloggar & filexport:** Fullständig historikspårning över spelsessionen med tidsstämplar, spelarnamn, färger, upptäckta källspråk och översättningslatens. Loggarna sparas i tabellen mellan appstarter via lättviktig asynkron batchskrivning till disk (konfigurerbar), med ett-klicks-export till en `.txt`-fil.
 - **Sökbara chattloggar:** Fullt sökbar chatthistorik som kan filtreras över alla kolumner.
 
