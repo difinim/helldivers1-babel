@@ -56,6 +56,9 @@
 
 ![Γρήγορη Συνομιλία - Radial Dialer](screenshots/dialer.png)
 
+> [!TIP]
+> Σας προσφέρουμε ευχαρίστως μια προεπιλογή εκκίνησης στο [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json) γεμάτη με κατηγοριοποιημένα επίπεδα (emojis, αντιδράσεις, κατευθύνσεις πυξίδας, εντολές και άλλα) για να ξεκινήσετε εύκολα τη διαμόρφωση του ακτινικού επιλογέα σας!
+
 - **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
 
 

@@ -56,6 +56,9 @@
 
 ![แชทด่วน - Radial Dialer](screenshots/dialer.png)
 
+> [!TIP]
+> เรายินดีมอบพรีเซ็ตเริ่มต้นใน [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json) ที่รวมเลเยอร์ตามหมวดหมู่ (อิโมจิ, รีแอ็กชัน, ทิศทางเข็มทิศ, คำสั่ง และอื่นๆ) เพื่อช่วยให้คุณเริ่มต้นตั้งค่าวงล้อได้อย่างง่ายดาย!
+
 - **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
 
 

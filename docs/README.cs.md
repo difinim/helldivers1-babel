@@ -56,6 +56,9 @@
 
 ![Rychlý chat - Radial Dialer](screenshots/dialer.png)
 
+> [!TIP]
+> Rádi vám nabízíme výchozí předvolbu v [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json) plnou kategorizovaných vrstev (emodži, reakce, směrové povely, příkazy a další), která vám pomůže snadno začít s konfigurací otočného voliče!
+
 - **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
 
 

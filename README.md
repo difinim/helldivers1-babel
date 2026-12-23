@@ -56,6 +56,9 @@
 
 ![Radial Dialer Overlay](docs/screenshots/dialer.png)
 
+> [!TIP]
+> **Need inspiration or a ready-to-use setup?** We kindly provide a starter preset in [`assets/QuickChat_Messages_suggestion.json`](assets/QuickChat_Messages_suggestion.json) packed with categorized layers (emojis, reactions, compass callouts, commands, and more) to help you bootstrap your dialer configuration!
+
 - **Auto-Welcome Quick Chat Message:** Automatically broadcasts a customizable welcome message to in-game chat when hosting a public lobby and a guest player joins.
 
 - **On-Screen Quick Chat Reference Overlay:** Toggle a non-activating floating reference overlay on the right side of the screen with `Numpad +` (or your recorded shortcut) to quickly inspect all active tactical callouts and shortcuts in-game. *(Requires Helldivers to run in Borderless Fullscreen or Windowed mode).*

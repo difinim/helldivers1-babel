@@ -56,6 +56,9 @@
 
 ![クイックチャット - Radial Dialer](screenshots/dialer.png)
 
+> [!TIP]
+> ラジアルダイヤルの初期設定に役立つよう、分類されたレイヤー（絵文字、リアクション、コンパス方位、コマンドなど）を含むスタータープリセットを [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json) にご用意しました。ぜひご活用ください！
+
 - **クイックチャットレイヤー＆ラジアルダイヤラー：** レイヤーシステムを有効化することで、8方向のラジアルダイヤラーを通じて10個以上の戦術メッセージを利用可能。Numpad 5 で開き、再押しでレイヤー切替（例: 1/5）、長押しで閉じます。Numpad 1-9（5を除く）でメッセージを送信でき。
 
 

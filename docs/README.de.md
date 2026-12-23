@@ -56,6 +56,9 @@
 
 ![Schnell-Chat - Radial Dialer](screenshots/dialer.png)
 
+> [!TIP]
+> Wir stellen Ihnen gerne ein Starter-Preset in [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json) zur Verfügung, das vollgepackt ist mit kategorisierten Ebenen (Emojis, Reaktionen, Kompassangaben, Befehle und mehr), um Ihnen den Einstieg in die Konfiguration Ihres Radialwählers zu erleichtern!
+
 - **Automatische Host-Begrüßung:** Sendet automatisch eine anpassbare Willkommensnachricht im Spielchat, wenn Sie eine öffentliche Lobby hosten und ein Gastspieler beitritt.
 
 
