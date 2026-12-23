@@ -40,30 +40,32 @@
 
 ## 1. 概述与核心特性
 
+![通讯轮盘演示](screenshots/comm-wheel.gif)
+
+[![通讯轮盘实战效果](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![通讯轮盘编辑器](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![扇区消息编辑](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![图层选择器](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **通讯轮盘（径向轮盘与图层）：** 通过直观的径向覆盖层，在激战中快速发送战术呼叫、表情和自定义消息。支持使用 **手柄（Gamepad）、鼠标或键盘** 无缝操控，随心适配你的操作习惯。通过 **层级化图层** 管理无限条消息，灵活自定义并重新排列每个扇区，同时借助 **多行消息支持** 将生动的 **颜文字（Kaomoji）** 和结构化战术呼叫直接发送到游戏内聊天。
+
+[![Helldivers 1 Babel 实战效果](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![聊天记录](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **实时双向聊天翻译:**
   - **接收翻译:** 自动检测队友所用语言，即时翻译为您选择的目标语言（支持多达 28 种语言，包括简体中文、英语、葡萄牙语 (PT-BR)、西班牙语、俄语、日语、法语、德语等），并在游戏内聊天频道**本地渲染**，同时**忠实保留队友原名和玩家颜色代码**（P1 金色、P2 蓝色、P3 紫色、P4 青色）。
   - **发送翻译:** 输入 `[target_language]>>消息内容` 或直接输入 `>>消息内容`，即可自动翻译为上一条收到的队友消息所使用的语言。翻译后的文本将通过多人联机 RPC 广播，以便外国队友以母语阅读。
 - **持久化聊天日志与文件导出:** 完整跟踪会话聊天历史，记录时间戳、玩家名称、颜色、识别语言以及翻译延迟。通过轻量级异步批量磁盘写入（大小限制可配置），在软件重启后依然完整保留表格日志，并支持一键导出为 `.txt` 文件。
 - **可搜索的聊天日志:** 支持按任意列条件过滤的完整聊天记录搜索功能。
 
-![Helldivers 1 Babel 运行效果](screenshots/screenshot.png)
-
 - **战术快捷聊天 (10 个自定义槽位):** 包含 10 个可自由配置的预设战术指令槽位，每个槽位均可绑定自定义快捷键（如小键盘 0-9 或组合键），无需打开输入框即可一键向多人联机聊天频道广播战术呼叫。
 
-![快捷聊天](screenshots/quick-chat.png)
+[![快捷聊天](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![快捷聊天悬浮层](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **房主自动欢迎消息:** 当您担任公开房间的主机且有客队玩家加入房间时，自动向聊天频道广播一条自定义欢迎消息。
 
-![快捷聊天 - Radial Dialer](screenshots/dialer.png)
-
-- **快捷聊天图层与轮盘呼叫器：** 启用图层系统，使用直观的8方向轮盘覆盖层扩展突破10条快捷指令限制。按 Numpad 5 打开覆盖层，再次点击切换图层（如 1/5），长按 Numpad 5 关闭。按 Numpad 1-9（除5外）即可呼叫并发送战术消息。
-
-
 - **屏幕战术快捷指令浮层:** 按下 `Numpad +`（或您设置的快捷键）可随时在屏幕右侧切换非抢占焦点的悬浮参考浮层，在游戏战斗中快速查看当前所有可用的快捷战术指令。*（需要《Helldivers》运行在无边框窗口或窗口化模式下）*。
 
-![快捷聊天浮层](screenshots/overlay.png)
-
 - **多语言 UI 支持:** 支持 28 种界面语言。
+
+[![设置 - 常规](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![设置 - 翻译](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![设置 - 快捷键](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![设置 - 高级](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **提供商适配器架构:** 采用模块化 AI 架构设计。内置针对 **Google Gemini**（`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`）深度优化的零思考延迟适配器，并具备支持 OpenAI、Claude、DeepSeek 的可扩展接口契约（即将推出）。
 - **翻译风格设置:** 休闲模式（采用游戏行话与玩家战术黑话）/ 标准模式（自然对话语气，无游戏行话）。
 - **全局暂停 / 恢复快捷键:** 随时按下 `Ctrl + F10`（或自定义快捷键）即可在**活动中**与**已暂停**状态间切换。暂停时将干净利落地挂起聊天翻译拦截与快捷聊天广播。
@@ -71,11 +73,12 @@
   - **开关翻译快捷键:** 按下 `Ctrl + F11`（或自定义快捷键）可仅暂停或恢复聊天翻译（不影响快捷聊天，并伴随屏幕弹窗提示）。
   - **开关快捷聊天快捷键:** 按下 `Ctrl + F12`（或自定义快捷键）可仅暂停或恢复快捷聊天广播（不影响翻译，并伴随屏幕弹窗提示）。
 
-![设置](screenshots/settings.png)
-
 - **安全凭据存储 (DPAPI):** AI 提供商 API 密钥等敏感信息均使用 Windows 数据保护 API（DPAPI，`CurrentUser` 范围）加密存储于本地磁盘。凭据绝不会以明文形式出现在配置文件中，且只能在您本地电脑上由您的 Windows 账户解密。
 - **零遥测与完全隐私保护:** 本工具绝不收集、记录或发送任何用户数据或遥测数据。所有翻译请求仅使用您的个人 API 凭据直接且专属地与您所配置的 AI 提供商终结点通信。
 - **100% 非侵入式（绝不修改游戏文件）:** 不解包、不修改任何游戏资源或二进制文件，您的游戏客户端保持 100% 官方原版完整性。
+
+
+
 
 ## 2. 安装与配置
 

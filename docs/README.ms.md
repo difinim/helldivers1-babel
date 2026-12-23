@@ -40,30 +40,32 @@
 
 ## 1. Gambaran Keseluruhan & Ciri-Ciri Utama
 
+![Demo Roda Komunikasi](screenshots/comm-wheel.gif)
+
+[![Roda Komunikasi beraksi](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Editor Roda Komunikasi](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Penyuntingan mesej hirisan](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Pemilih lapisan](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Roda Komunikasi (Pendail Jejari & Lapisan):** Hantar panggilan taktikal, ekspresi dan mesej tersuai di tengah pertempuran dengan tindanan jejari yang intuitif. Kawalnya dengan lancar menggunakan **gamepad, tetikus atau papan kekunci**—mengikut gaya permainan anda. Susun mesej tanpa had merentasi **lapisan hierarki**, ubah suai dan susun semula setiap hirisan secara fleksibel, serta gunakan **sokongan mesej berbilang baris** untuk menghantar **kaomoji** ekspresif dan panggilan berstruktur terus ke sembang dalam permainan.
+
+[![Helldivers 1 Babel beraksi](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Log Sembang](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Terjemahan Sembang Dwiarah Masa Nyata:**
   - **Mesej Masuk:** Mengesan bahasa rakan sepasukan secara automatik, menterjemah mesej ke bahasa sasaran pilihan anda (menyokong sehingga 28 bahasa sasaran, termasuk Portugis PT-BR, Bahasa Inggeris, Sepanyol, Rusia, Cina, Jepun, Perancis, Jerman, dan lain-lain), serta memaparkannya secara **setempat (locally)** ke dalam sembang permainan sambil **mengekalkan nama pemain dan kod warna asal rakan sepasukan dengan tepat** (P1 Emas, P2 Biru, P3 Ungu, P4 Sian).
   - **Mesej Keluar:** Taip `[bahasa_sasaran]>>mesej` atau taip `>>mesej` sahaja untuk membalas secara automatik dalam bahasa mesej terakhir yang diterima daripada rakan sepasukan. Teks yang diterjemahkan disiarkan melalui RPC berbilang pemain supaya rakan sepasukan antarabangsa dapat membacanya secara langsung.
 - **Log Sembang Berterusan & Eksport Fail:** Penjejakan sejarah sembang sesi penuh dengan cap masa, nama pemain, warna, bahasa sumber yang dikesan, dan kependaman terjemahan. Log kekal dalam jadual merentasi permulaan semula aplikasi melalui penulisan cakera kelompok tak segerak yang ringan (boleh dikonfigurasi), dengan eksport satu klik ke fail `.txt`.
 - **Log Sembang Boleh Dicari:** Sejarah sembang yang boleh dicari sepenuhnya dengan menapis mana-mana lajur.
 
-![Helldivers 1 Babel beraksi](screenshots/screenshot.png)
-
 - **Sembang Pantas Taktikal (10 Slot Tersuai):** 10 slot mesej taktikal pratakrif yang boleh disesuaikan, setiap satunya diikat pada kekunci pintas boleh dikonfigurasikan pengguna (cth. Numpad 0-9 atau kombinasi tersuai) untuk menghantar panggilan taktikal serta-merta ke dalam sembang berbilang pemain dalam permainan.
 
-![Sembang Pantas](screenshots/quick-chat.png)
+[![Sembang Pantas](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Tindanan Sembang Pantas](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Mesej Sembang Pantas Aluan Automatik:** Menyiarkan mesej aluan yang boleh disesuaikan secara automatik ke dalam sembang permainan apabila menghoskan lobi awam dan pemain tetamu menyertai.
 
-![Sembang Pantas - Radial Dialer](screenshots/dialer.png)
-
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
-
-
 - **Tindanan Rujukan Sembang Pantas Atas Skrin:** Togol tindanan rujukan terapung yang tidak mengganggu di sebelah kanan skrin dengan `Numpad +` (atau pintasan yang anda rakam) untuk menyemak semua panggilan taktikal dan pintasan aktif dalam permainan dengan pantas. *(Memerlukan Helldivers dijalankan dalam mod Borderless Fullscreen atau Windowed).*
 
-![Tindanan Sembang Pantas](screenshots/overlay.png)
-
 - **Sokongan UI Pelbagai Bahasa:** Menyokong 28 Bahasa.
+
+[![Tetapan - Umum](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Tetapan - Terjemahan](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Tetapan - Pintasan](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Tetapan - Lanjutan](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Seni Bina Penyesuai Penyedia:** Dibina dengan antara muka penyedia AI modular. Dilengkapi penyesuai sifar-pemikiran (zero-thinking) yang dioptimumkan untuk **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), dengan kontrak penyedia yang boleh diperluas untuk OpenAI, Claude, dan DeepSeek (akan datang).
 - **Tetapan Nada Terjemahan:** Kasual: slanga permainan tidak formal dan lingo taktikal pemain / Normal: nada perbualan semula jadi tanpa slanga permainan.
 - **Pintasan Global Jeda / Sambung:** Tekan `Ctrl + F10` (atau pintasan yang dikonfigurasikan) pada bila-bila masa untuk menogol pembantu antara status **Aktif** dan **Dijeda**. Menjeda akan menggantung kedua-dua pemintasan terjemahan sembang dalam permainan dan penyiaran mesej Sembang Pantas secara kemas.
@@ -71,11 +73,12 @@
   - **Togol Terjemahan Sahaja:** Tekan `Ctrl + F11` (atau pintasan yang direkodkan) untuk menjeda atau menyambung terjemahan sembang serta-merta tanpa menjejaskan Sembang Pantas (dengan maklum balas pemberitahuan toast pada skrin).
   - **Togol Sembang Pantas Sahaja:** Tekan `Ctrl + F12` (atau pintasan yang direkodkan) untuk menjeda atau menyambung panggilan Sembang Pantas serta-merta tanpa menjejaskan terjemahan (dengan maklum balas pemberitahuan toast pada skrin).
 
-![Tetapan](screenshots/settings.png)
-
 - **Penyimpanan Kredensial Selamat (DPAPI):** Keutamaan sensitif seperti token API penyedia AI disulitkan semasa disimpan menggunakan Windows Data Protection API (DPAPI, skop `CurrentUser`). Kredensial tidak pernah disimpan dalam teks biasa dalam fail konfigurasi dan hanya boleh dinyahsulit pada mesin tempatan anda oleh akaun Windows anda.
 - **Sifar Telemetri & Privasi Lengkap:** Alat ini tidak mengumpul, melog, atau menghantar sebarang data pengguna atau data telemetri. Semua permintaan terjemahan berkomunikasi secara langsung dan eksklusif dengan titik akhir penyedia AI yang dikonfigurasikan menggunakan kredensial API peribadi anda.
 - **100% Tidak Invasif (Sifar Pengubahsuaian Fail Permainan):** Tiada arkib permainan yang diekstrak atau diubah suai. Fail permainan anda kekal 100% tulen (vanilla) tanpa sebarang usikan.
+
+
+
 
 ## 2. Persediaan
 

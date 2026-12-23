@@ -40,38 +40,38 @@
 
 ## 1. Overview & Key Features
 
+![Communication Wheel Demo](screenshots/comm-wheel.gif)
+
+[![Communication Wheel in action](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Communication Wheel Editor](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Slice Message Editing](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Layer Selector](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Communication Wheel (Radial Dialer & Layers):** Send tactical callouts, expressions, and custom messages in the heat of battle with an intuitive radial overlay. Control it seamlessly with a **gamepad, mouse, or keyboard**—whichever fits your playstyle. Organize unlimited messages across **hierarchical layers**, freely customize and rearrange every slice to suit your workflow, and use **multi-line message support** to broadcast expressive **kaomojis** and structured callouts directly into in-game chat.
+
+[![Helldivers 1 Babel in action](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Chat Logs](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Real-Time Bidirectional Chat Translation:**
   - **Incoming Messages:** Automatically detects teammates' language, translates messages into your chosen target language (supports up to 28 target languages, including Portuguese PT-BR, English, Spanish, Russian, Chinese, Japanese, French, German, and more), and renders them **locally** into the in-game chat while **faithfully preserving the original teammate's player name and color code** (P1 Gold, P2 Blue, P3 Purple, P4 Cyan).
   - **Outgoing Messages:** Type `[target_language]>>message` or simply `>>message` to auto-reply in the language of the last incoming teammate message. Translated text is broadcasted over multiplayer RPC so international teammates read it natively.
 - **Persistent Chat Logs & File Export:** Full session chat history tracking with timestamps, player names, colors, detected source languages, and translation latency. Logs persist in the table across application restarts via lightweight asynchronous batch disk writes (configurable), with one-click export to a `.txt` file.
 - **Searchable Chat Logs:** Fully searchable chat history that filters any columns
 
-![Helldivers 1 Babel in action](screenshots/screenshot.png)
-
 - **Tactical Quick Chat (10 Custom Slots):** 10 customizable pre-defined tactical message slots, each bound to user-configurable hotkeys (e.g. Numpad 0-9 or custom combinations) to instantly transmit tactical callouts into in-game multiplayer chat.
 
-![Quick Chat](screenshots/quick-chat.png)
-
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the hierarchical Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap `Numpad 5` to open the dialer, go back one level, or close it when on the root layer. Dial any slice with `Numpad 1-9` (excluding 5) to navigate categories/sublayers or broadcast messages.
-
-![Quick Chat Dialer](screenshots/dialer.png)
+[![Quick Chat](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Quick Chat Overlay](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Auto-Welcome Quick Chat Message:** Automatically broadcasts a customizable welcome message to in-game chat when hosting a public lobby and a guest player joins.
 
-
 - **On-Screen Quick Chat Reference Overlay:** Toggle a non-activating floating reference overlay on the right side of the screen with `Numpad +` (or your recorded shortcut) to quickly inspect all active tactical callouts and shortcuts in-game. *(Requires Helldivers to run in Borderless Fullscreen or Windowed mode).*
 
-![Quick Chat overlay](screenshots/overlay.png)
-
 - **Multi-Language UI Support:** Supports 28 Languages.
+
+[![Settings - General](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Settings - Translation](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Settings - Shortcuts](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Settings - Advanced](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Provider Adapter Architecture:** Built with a modular AI provider interface. Comes with an optimized, zero-thinking adapter for **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), with extensible provider contracts for OpenAI, Claude, and DeepSeek (not implemented yet).
 - **Translation Tone Setting:** Casual: informal gaming slang and tactical gamer lingo / Normal: natural conversational tone without gaming slang.
 - **Global Pause / Resume Hotkey:** Press `Ctrl + F10` (or your configured shortcut) anytime to toggle the assistant between **Active** and **Paused**. Pausing cleanly suspends both in-game chat translation and Quick Chat message broadcasts.
 - **Dedicated Feature Hotkeys:**
   - **Toggle Translation Only:** Press `Ctrl + F11` (or your recorded shortcut) to instantly pause or resume chat translation without affecting Quick Chat (with on-screen toast feedback).
   - **Toggle Quick Chat Only:** Press `Ctrl + F12` (or your recorded shortcut) to instantly pause or resume Quick Chat callouts without affecting translation (with on-screen toast feedback).
-
-![Settings](screenshots/settings.png)
 
 - **Secure Credential Storage (DPAPI):** Sensitive preferences like AI provider API tokens are encrypted at rest using the Windows Data Protection API (DPAPI, `CurrentUser` scope). Credentials are never stored in plaintext in configuration files and can only be decrypted on your local machine by your Windows account.
 - **Zero Telemetry & Complete Privacy:** This tool does not collect, log, or send any user data or telemetry data. All translation requests communicate directly and exclusively with your configured AI provider endpoint using your personal API credentials.

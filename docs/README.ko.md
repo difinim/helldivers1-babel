@@ -40,30 +40,32 @@
 
 ## 1. 개요 및 주요 기능
 
+![커뮤니케이션 휠 데모](screenshots/comm-wheel.gif)
+
+[![커뮤니케이션 휠 실행 화면](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![커뮤니케이션 휠 편집기](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![슬라이스 메시지 편집](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![레이어 선택기](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **커뮤니케이션 휠 (방사형 다이얼러 및 레이어):** 직관적인 방사형 오버레이로 전투 중에도 전술 콜아웃, 감정 표현, 사용자 지정 메시지를 빠르게 전송하세요. 플레이 스타일에 맞게 **게임패드, 마우스 또는 키보드**로 자유롭게 조작할 수 있습니다. **계층형 레이어**로 무제한 메시지를 정리하고 각 슬라이스를 유연하게 배치·편집할 수 있으며, **여러 줄 메시지 지원**으로 개성 있는 **카오모지(kaomoji)**와 구조화된 콜아웃을 게임 내 채팅으로 바로 보낼 수 있습니다.
+
+[![Helldivers 1 Babel 실행 화면](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![채팅 로그](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **실시간 양방향 채팅 번역:**
   - **수신 메시지:** 팀원의 언어를 자동 감지하여 선택한 대상 언어(한국어, 영어, 포르투갈어(PT-BR), 스페인어, 러시아어, 중국어, 일본어, 프랑스어, 독일어 등 최대 28개 언어 지원)로 실시간 번역하며, 원래 팀원의 플레이어 이름과 색상 코드(P1 골드, P2 블루, P3 퍼플, P4 시안)를 **그대로 유지**한 채 인게임 채팅에 **로컬로 렌더링**합니다.
   - **발신 메시지:** `[target_language]>>메시지` 또는 단순히 `>>메시지`를 입력하면 마지막으로 수신된 팀원 메시지의 언어로 자동 번역하여 전송합니다. 번역된 텍스트는 멀티플레이어 RPC를 통해 브로드캐스트되므로 외국인 팀원도 모국어로 읽을 수 있습니다.
 - **영구 채팅 로그 및 파일 내보내기:** 타임스탬프, 플레이어 이름, 색상, 감지된 언어, 번역 지연 시간을 포함한 세션 전체 채팅 기록을 추적합니다. 경량 비동기 배치 디스크 쓰기(용량 설정 가능)를 통해 앱을 재시작해도 테이블 로그가 유지되며, 클릭 한 번으로 `.txt` 파일로 내보낼 수 있습니다.
 - **검색 가능한 채팅 로그:** 모든 열을 필터링할 수 있는 완벽한 검색 기능 지원.
 
-![Helldivers 1 Babel 실행 화면](screenshots/screenshot.png)
-
 - **전술 퀵챗 (10개 커스텀 슬롯):** 사용자가 설정 가능한 단축키(예: 숫자 패드 0~9 또는 커스텀 조합)에 10개의 사용자 정의 전술 메시지 슬롯을 지정하여, 인게임 멀티플레이어 채팅창에 즉시 전술 신호를 브로드캐스트할 수 있습니다.
 
-![퀵챗](screenshots/quick-chat.png)
+[![빠른 채팅](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![빠른 채팅 오버레이](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **자동 환영 퀵챗 메시지:** 공개 로비 호스트 시 게스트 플레이어가 입장하면 사용자 지정 환영 메시지를 인게임 채팅창에 자동으로 전송합니다.
 
-![퀵챗 - Radial Dialer](screenshots/dialer.png)
-
-- **빠른 채팅 레이어 및 방사형 다이얼러 오버레이:** 레이어 시스템을 활성화하여 8방향 방사형 다이얼러로 10개 이상의 전술 메시지를 전송하세요. Numpad 5로 열고, 다시 눌러 레이어 전환(1/5), 길게 눌러 닫습니다. Numpad 1-9(5 제외)로 메시지를 전송하며 플레이어 색상, 슬라이스 이름 설정, 자동 닫힘 시간을 지원합니다.
-
-
 - **화면 전술 퀵챗 오버레이:** `Numpad +`(또는 지정한 단축키)를 눌러 화면 우측에 게임 포커스를 빼앗지 않는 플로팅 오버레이를 켜고 끌 수 있어 게임 내에서 활성화된 모든 전술 단축키와 메시지를 즉시 확인할 수 있습니다. *(Helldivers가 테두리 없는 창 모드 또는 창 모드로 실행 중이어야 합니다)*.
 
-![퀵챗 오버레이](screenshots/overlay.png)
-
 - **다국어 UI 지원:** 28개 언어 지원.
+
+[![설정 - 일반](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![설정 - 번역](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![설정 - 단축키](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![설정 - 고급](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **제공자 어댑터 아키텍처:** 모듈식 AI 제공자 인터페이스 설계. **Google Gemini**(`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`)에 최적화된 씽킹 지연 없는 어댑터가 기본 내장되어 있으며, OpenAI, Claude, DeepSeek 확장이 가능하도록 설계되었습니다(추후 지원 예정).
 - **번역 스타일(톤) 설정:** 캐주얼(비공식 게임 은어 및 전술 게이머 용어 사용) / 노멀(은어 없는 자연스러운 일상 대화체).
 - **글로벌 일시중지 / 다시 시작 단축키:** 언제든지 `Ctrl + F10`(또는 설정한 단축키)을 눌러 어시스턴트를 **활성**과 **일시중지** 상태로 전환할 수 있습니다. 일시중지 시 인게임 채팅 번역과 퀵챗 메시지 전송이 모두 안전하게 중단됩니다.
@@ -71,11 +73,12 @@
   - **번역만 전환:** `Ctrl + F11`(또는 설정한 단축키)을 눌러 퀵챗 기능에 영향 없이 채팅 번역만 즉시 일시중지/재개(화면 토스트 알림 제공).
   - **퀵챗만 전환:** `Ctrl + F12`(또는 설정한 단축키)을 눌러 번역 기능에 영향 없이 퀵챗 전송만 즉시 일시중지/재개(화면 토스트 알림 제공).
 
-![설정](screenshots/settings.png)
-
 - **안전한 자격 증명 저장소 (DPAPI):** AI API 키와 같은 민감한 설정은 Windows 데이터 보호 API(DPAPI, `CurrentUser` 범위)를 통해 암호화되어 저장됩니다. 설정 파일에 일반 텍스트로 저장되지 않으며, 사용자 본인의 Windows 계정으로만 해당 PC에서 복호화할 수 있습니다.
 - **원격 측정 제로 & 완전한 개인정보 보호:** 본 도구는 어떠한 사용자 데이터나 원격 측정 데이터도 수집, 기록, 전송하지 않습니다. 모든 번역 요청은 본인의 개인 API 키를 사용하여 구성된 AI 제공자 엔드포인트와 직접 통신합니다.
 - **100% 비침습적 (게임 파일 변조 제로):** 게임 아카이브를 추출하거나 수정하지 않습니다. 게임 파일은 100% 바닐라 상태로 온전하게 유지됩니다.
+
+
+
 
 ## 2. 설치 및 설정
 

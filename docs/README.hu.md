@@ -40,38 +40,38 @@ A **Helldivers 1 Babel** egy nyílt forráskódú, a játékfájlokat nem módos
 
 ## 1. Áttekintés és főbb funkciók
 
+![Kommunikációs kerék demó](screenshots/comm-wheel.gif)
+
+[![Kommunikációs kerék működés közben](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Kommunikációs kerék szerkesztő](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Cikkely üzenet szerkesztése](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Rétegválasztó](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Kommunikációs kerék (Radiális tárcsa és rétegek):** Küldj taktikai jelzéseket, kifejezéseket és egyedi üzeneteket a csata hevében egy intuitív radiális átfedéssel. Irányítsd zökkenőmentesen **gamepaddel, egérrel vagy billentyűzettel** – ahogy neked kényelmesebb. Rendezz korlátlan számú üzenetet **hierarchikus rétegekbe**, szabd testre és rendezd át szabadon az egyes cikkelyeket, és használd a **többsoros üzenetek támogatását** kifejező **kaomojik** és tagolt jelzések közvetlen játékbeli elküldéséhez.
+
+[![Helldivers 1 Babel működés közben](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Chat naplók](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Valós idejű, kétirányú csevegésfordítás:**
   - **Bejövő üzenetek:** Automatikusan észleli a csapattársak nyelvét, lefordítja az üzeneteket a választott célnyelvre (akár 28 nyelvet támogat, köztük a brazíliai portugált, angolt, spanyolt, oroszt, kínait, japánt, franciát, németet és sok mást), majd **helyileg** jeleníti meg a játékbeli csevegésben úgy, hogy **hűen megőrzi a csapattárs eredeti nevét és színkódját** (P1 arany, P2 kék, P3 lila, P4 ciánkék).
   - **Kimenő üzenetek:** Írja be, hogy `[célnyelv]>>üzenet` vagy egyszerűen `>>üzenet`, ha automatikusan az utolsó bejövő üzenet nyelvén szeretne válaszolni. A lefordított szöveg hálózati többjátékos RPC-n keresztül kerül kiküldésre, így a külföldi csapattársak anyanyelvükön olvashatják.
 - **Tartós csevegési naplók és fájlba exportálás:** Teljes játékmenet-csevegési előzmények rögzítése időbélyegekkel, játékosnevekkel, színekkel, észlelt forrásnyelvekkel és fordítási késleltetéssel. A naplók az alkalmazás újraindításakor is megmaradnak a táblázatban a pehelysúlyú, aszinkron lemezre írásoknak köszönhetően (konfigurálható), és egyetlen kattintással `.txt` fájlba exportálhatók.
 - **Kereshető csevegési naplók:** Teljesen kereshető csevegési előzmények bármely oszlop szűrésének támogatásával.
 
-![A Helldivers 1 Babel működés közben](screenshots/screenshot.png)
-
 - **Taktikai gyorscsevegés (10 egyéni hely):** 10 testreszabható, előre definiált taktikai üzenethely, amelyek mindegyike felhasználó által beállítható gyorsbillentyűkhöz van rendelve (pl. Numpad 0-9 vagy egyéni kombinációk), hogy azonnal taktikai parancsokat közvetíthessen a többjátékos csevegésbe.
 
-![Gyorscsevegés](screenshots/quick-chat.png)
+[![Gyors chat](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Gyors chat átfedés](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Automatikus üdvözlő üzenet:** Automatikusan kiküld egy testreszabható üdvözlő üzenetet a játékbeli csevegésbe, amikor nyilvános szobát hosztol, és egy vendégjátékos csatlakozik.
 
-![Gyorscsevegés - Radial Dialer](screenshots/dialer.png)
-
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
-
-
 - **Képernyőn megjelenő taktikai gyorscsevegési fedvény:** Kapcsolja be vagy ki az ablakfókuszt el nem vevő lebegő fedvényt a képernyő jobb oldalán a `Numpad +` billentyűvel (vagy az Ön által rögzített billentyűkombinációval), hogy játék közben gyorsan áttekinthesse az összes aktív taktikai hívást és billentyűparancsot. *(Ehhez a Helldiversnek keret nélküli teljes képernyős vagy ablakos módban kell futnia).*
 
-![Gyorscsevegés fedvény](screenshots/overlay.png)
-
 - **Többnyelvű felhasználói felület:** 28 nyelvet támogat.
+
+[![Beállítások - Általános](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Beállítások - Fordítás](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Beállítások - Gyorsbillentyűk](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Beállítások - Haladó](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Szolgáltatói adapter architektúra:** Moduláris MI-szolgáltatói felülettel készült. Tartalmaz egy optimalizált, gondolkodási késleltetés nélküli adaptert a **Google Gemini**-hez (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), valamint bővíthető szerződéseket az OpenAI, Claude és DeepSeek integrációkhoz (hamarosan).
 - **Fordítási stílus beállítása:** Laza: kötetlen játékszleng és taktikai gamer kifejezések / Normál: természetes társalgási stílus játékszleng nélkül.
 - **Globális Szünet / Folytatás gyorsbillentyű:** Nyomja meg a `Ctrl + F10` billentyűkombinációt (vagy az Ön által beállított parancsikont) bármikor az asszisztens **Aktív** és **Szüneteltetve** állapotok közötti váltásához. A szüneteltetés tisztán felfüggeszti a játékbeli fordítást és a Gyorscsevegés üzenetküldését is.
 - **Dedikált funkcióbillentyűk:**
   - **Csak a fordítás ki/be kapcsolása:** Nyomja meg a `Ctrl + F11` billentyűkombinációt (vagy a rögzített parancsikont) a csevegésfordítás azonnali szüneteltetéséhez vagy folytatásához a Gyorscsevegés befolyásolása nélkül (képernyőértesítési visszajelzéssel).
   - **Csak a Gyorscsevegés ki/be kapcsolása:** Nyomja meg a `Ctrl + F12` billentyűkombinációt (vagy a rögzített parancsikont) a Gyorscsevegési üzenetek azonnali szüneteltetéséhez vagy folytatásához a fordítás befolyásolása nélkül (képernyőértesítési visszajelzéssel).
-
-![Beállítások](screenshots/settings.png)
 
 - **Biztonságos hitelesítőadat-tárolás (DPAPI):** Az érzékeny beállítások, mint például az MI-szolgáltató API-kulcsa, a Windows Data Protection API (DPAPI, `CurrentUser` hatókör) használatával titkosítva tárolódnak a lemezen. A hitelesítő adatok soha nem jelennek meg egyszerű szövegként a konfigurációs fájlokban, és kizárólag a helyi gépen, az Ön Windows-fiókjával oldhatók fel.
 - **Zéró telemetria és teljes adatvédelem:** Ez az eszköz semmilyen felhasználói adatot vagy telemetriát nem gyűjt, nem naplóz és nem továbbít. Minden fordítási kérelem közvetlenül és kizárólag a konfigurált MI-szolgáltató végpontjával kommunikál a saját személyes API-kulcsával.

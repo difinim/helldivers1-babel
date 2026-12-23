@@ -40,38 +40,38 @@
 
 ## 1. Visão Geral e Principais Recursos
 
+![Demonstração da Roda de Comunicação](screenshots/comm-wheel.gif)
+
+[![Roda de Comunicação em ação](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Editor da Roda de Comunicação](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Edição de mensagens da fatia](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Seletor de camadas](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Roda de Comunicação (Discador Radial e Camadas):** Envie avisos táticos, expressões e mensagens personalizadas no calor da batalha com uma sobreposição radial intuitiva. Controle-a com total fluidez usando **controle (gamepad), mouse ou teclado** — como preferir jogar. Organize mensagens ilimitadas em **camadas hierárquicas**, personalize e reorganize cada fatia com flexibilidade e aproveite o **suporte a mensagens em múltiplas linhas** para enviar **kaomojis** expressivos e avisos estruturados diretamente no chat do jogo.
+
+[![Helldivers 1 Babel em ação](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Registros de Chat](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Tradução Bidirecional de Chat em Tempo Real:**
   - **Mensagens de Entrada:** Detecta automaticamente o idioma dos colegas de equipe, traduz as mensagens para o seu idioma de destino escolhido (suporta até 28 idiomas de destino, incluindo Português PT-BR, Inglês, Espanhol, Russo, Chinês, Japonês, Francês, Alemão e outros) e as renderiza **localmente** no chat do jogo, **preservando com fidelidade o nome original do jogador e sua cor** (J1 Dourado, J2 Azul, J3 Roxo, J4 Ciano).
   - **Mensagens de Saída:** Digite `[idioma_destino]>>mensagem` ou simplesmente `>>mensagem` para responder automaticamente no idioma da última mensagem recebida de um colega. O texto traduzido é transmitido via RPC multijogador para que os colegas internacionais o leiam nativamente.
 - **Registros de Chat Persistentes e Exportação em Arquivo:** Histórico completo de chat da sessão com carimbos de data/hora, nomes de jogadores, cores, idiomas de origem detectados e latência de tradução. Os registros persistem na tabela entre reinicializações do aplicativo por meio de gravações assíncronas leves em lote no disco (configurável), com exportação para arquivo `.txt` em um clique.
 - **Registros de Chat Pesquisáveis:** Histórico de chat totalmente pesquisável com filtragem em todas as colunas.
 
-![Helldivers 1 Babel em ação](screenshots/screenshot.png)
-
 - **Chat Rápido Tático (10 Slots Personalizáveis):** 10 atalhos predefinidos e configuráveis para mensagens táticas, vinculados a teclas de atalho (ex.: Teclado Numérico 0-9 ou combinações personalizadas) para transmitir avisos táticos instantaneamente no chat multijogador do jogo.
 
-![Chat Rápido](screenshots/quick-chat.png)
-
-- **Camadas de Chat Rápido e Overlay de Discador Radial:** Ative o sistema de Camadas para ter muito mais do que 10 mensagens de chat rápido com uma sobreposição radial direcional de 8 fatias. Pressione Numpad 5 para abrir, voltar um nível ou fechar se estiver na camada raiz. Disque qualquer fatia com Numpad 1-9 (exceto 5) para navegar por categorias ou enviar mensagens.
-
-![Chat Rápido - Radial Dialer](screenshots/dialer.png)
+[![Chat Rápido](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Overlay de Chat Rápido](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Mensagem de Boas-Vindas Automática do Chat Rápido:** Transmite automaticamente uma mensagem de boas-vindas personalizável no chat do jogo quando você hospeda uma partida pública e um jogador convidado entra.
 
-
 - **Overlay de Referência do Chat Rápido na Tela:** Ative ou desative uma sobreposição flutuante de referência que não rouba o foco no lado direito da tela pressionando `Numpad +` (ou seu atalho configurado) para conferir rapidamente todos os atalhos e avisos táticos ativos dentro do jogo. *(Requer que o Helldivers seja executado em modo Janela Sem Bordas ou Modo Janela).*
 
-![Overlay de Chat Rápido](screenshots/overlay.png)
-
 - **Suporte a Interface em Múltiplos Idiomas:** Suporte a 28 idiomas.
+
+[![Configurações - Geral](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Configurações - Tradução](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Configurações - Atalhos](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Configurações - Avançado](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Arquitetura de Adaptador de Provedores:** Construído com uma interface modular para provedores de IA. Inclui um adaptador otimizado com zero-thinking para o **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), com contratos extensíveis para OpenAI, Claude e DeepSeek (ainda não implementados).
 - **Ajuste de Tom da Tradução:** Casual: gírias informais de jogos e jargão tático de gamers / Normal: tom coloquial natural sem gírias de jogos.
 - **Atalho Global de Pausa / Retomada:** Pressione `Ctrl + F10` (ou seu atalho configurado) a qualquer momento para alternar o assistente entre **Ativo** e **Pausado**. Pausar suspende de forma limpa a tradução de chat do jogo e os envios do Chat Rápido.
 - **Atalhos Dedicados para Recursos Específicos:**
   - **Alternar Apenas Tradução:** Pressione `Ctrl + F11` (ou seu atalho configurado) para pausar ou retomar instantaneamente a tradução do chat sem afetar o Chat Rápido (com feedback toast na tela).
   - **Alternar Apenas Chat Rápido:** Pressione `Ctrl + F12` (ou seu atalho configurado) para pausar ou retomar instantaneamente os avisos do Chat Rápido sem afetar a tradução (com feedback toast na tela).
-
-![Configurações](screenshots/settings.png)
 
 - **Armazenamento Seguro de Credenciais (DPAPI):** Preferências confidenciais, como tokens de API de provedores de IA, são criptografadas em repouso usando a API de Proteção de Dados do Windows (DPAPI, escopo `CurrentUser`). As credenciais nunca são armazenadas em texto simples nos arquivos de configuração e só podem ser descriptografadas na sua máquina local pela sua conta do Windows.
 - **Zero Telemetria e Privacidade Total:** Esta ferramenta não coleta, registra nem envia nenhum dado de usuário ou telemetria. Todas as requisições de tradução se comunicam de forma direta e exclusiva com o endpoint do provedor de IA configurado, utilizando suas credenciais pessoais de API.

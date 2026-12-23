@@ -40,38 +40,38 @@
 
 ## 1. Présentation et fonctionnalités clés
 
+![Démo de la Roue de Communication](screenshots/comm-wheel.gif)
+
+[![Roue de Communication en action](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Éditeur de la Roue de Communication](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Édition des messages de quartier](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Sélecteur de calques](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Roue de Communication (Sélecteur Radial & Calques) :** Envoyez des appels tactiques, des expressions et des messages personnalisés en plein combat grâce à un overlay radial intuitif. Contrôlez-la librement à la **manette (gamepad), à la souris ou au clavier**, selon votre style de jeu. Organisez un nombre illimité de messages dans des **calques hiérarchiques**, personnalisez et réagencez librement chaque quartier, et profitez du **support des messages multilignes** pour envoyer des **kaomojis** expressifs et des annonces structurées directement dans le chat du jeu.
+
+[![Helldivers 1 Babel en action](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Journaux de chat](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Traduction bidirectionnelle du chat en temps réel :**
   - **Messages entrants :** Détecte automatiquement la langue de vos coéquipiers, traduit les messages dans votre langue cible choisie (prend en charge jusqu'à 28 langues cibles, dont le français, l'anglais, l'espagnol, le portugais PT-BR, le russe, le chinois, le japonais, l'allemand, etc.) et les affiche **localement** dans le chat en jeu tout en **préservant fidèlement le nom et le code couleur d'origine du coéquipier** (J1 Or, J2 Bleu, J3 Violet, J4 Cyan).
   - **Messages sortants :** Tapez `[langue_cible]>>message` ou simplement `>>message` pour répondre automatiquement dans la langue du dernier message reçu d'un coéquipier. Le texte traduit est diffusé via le RPC multijoueur afin que vos coéquipiers internationaux le lisent dans leur langue maternelle.
 - **Journaux de chat persistants et export de fichiers :** Suivi complet de l'historique du chat de session avec horodatage, noms des joueurs, couleurs, langues sources détectées et latence de traduction. Les journaux sont conservés dans le tableau lors des redémarrages de l'application grâce à des écritures légères et asynchrones par lots sur le disque (configurables), avec un export en fichier `.txt` en un clic.
 - **Recherche dans les journaux de chat :** Historique de chat entièrement consultable avec filtrage sur n'importe quelle colonne.
 
-![Helldivers 1 Babel en action](screenshots/screenshot.png)
-
 - **Chat Rapide tactique (10 emplacements personnalisables) :** 10 emplacements de messages tactiques prédéfinis et configurables, chacun lié à un raccourci clavier (ex. pavé numérique 0-9 ou combinaisons personnalisées) pour transmettre instantanément des signaux tactiques dans le chat multijoueur en jeu.
 
-![Chat Rapide](screenshots/quick-chat.png)
+[![Chat rapide](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Overlay de chat rapide](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Message de bienvenue automatique du Chat Rapide :** Diffuse automatiquement un message de bienvenue personnalisable dans le chat du jeu lorsque vous hébergez une partie publique et qu'un joueur invité la rejoint.
 
-![Chat Rapide - Radial Dialer](screenshots/dialer.png)
-
-- **Calques de Chat Rapide et Sélecteur Radial :** Optez pour le système de Calques afin de dépasser les 10 messages rapides avec un sélecteur radial directionnel à 8 tranches. Appuyez sur Numpad 5 pour ouvrir, appuyez à nouveau pour changer de calque (ex. 1/5), ou maintenez Numpad 5 pour fermer. Composez avec Numpad 1-9 (sauf 5) pour diffuser des messages.
-
-
 - **Overlay de référence du Chat Rapide à l'écran :** Affichez ou masquez un overlay flottant de référence qui ne vole pas le focus sur le côté droit de l'écran avec `Numpad +` (ou votre raccourci enregistré) pour consulter rapidement tous vos raccourcis et signaux tactiques actifs en cours de partie. *(Nécessite que Helldivers soit exécuté en mode Plein écran fenêtré sans bordure ou en mode Fenêtré).*
 
-![Overlay de Chat Rapide](screenshots/overlay.png)
-
 - **Interface utilisateur multilingue :** Prise en charge de 28 langues.
+
+[![Paramètres - Général](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Paramètres - Traduction](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Paramètres - Raccourcis](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Paramètres - Avancé](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Architecture d'adaptateurs de fournisseurs :** Conçu avec une interface modulaire de fournisseurs d'IA. Comprend un adaptateur optimisé sans délai de réflexion (zero-thinking) pour **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), avec des contrats extensibles pour OpenAI, Claude et DeepSeek (pas encore implémentés).
 - **Réglage du ton de la traduction :** Décontracté : argot informel de jeu et expressions tactiques de gamers / Normal : ton conversationnel naturel sans jargon vidéoludique.
 - **Raccourci global Pause / Reprise :** Appuyez à tout moment sur `Ctrl + F10` (ou votre raccourci configuré) pour basculer l'assistant entre **Actif** et **En pause**. La pause suspend proprement l'interception de la traduction et la diffusion des messages du Chat Rapide.
 - **Raccourcis dédiés par fonctionnalité :**
   - **Basculer uniquement la traduction :** Appuyez sur `Ctrl + F11` (ou votre raccourci enregistré) pour suspendre ou reprendre instantanément la traduction du chat sans affecter le Chat Rapide (avec notification toast à l'écran).
   - **Basculer uniquement le Chat Rapide :** Appuyez sur `Ctrl + F12` (ou votre raccourci enregistré) pour suspendre ou reprendre instantanément les messages du Chat Rapide sans affecter la traduction (avec notification toast à l'écran).
-
-![Paramètres](screenshots/settings.png)
 
 - **Stockage sécurisé des identifiants (DPAPI) :** Les préférences sensibles, telles que les jetons d'API des fournisseurs d'IA, sont chiffrées au repos à l'aide de l'API de protection des données de Windows (DPAPI, portée `CurrentUser`). Les identifiants ne sont jamais stockés en clair dans les fichiers de configuration et ne peuvent être déchiffrés que sur votre ordinateur local par votre compte Windows.
 - **Zéro télémétrie et respect total de la vie privée :** Cet outil ne collecte, n'enregistre ni n'envoie aucune donnée utilisateur ou de télémétrie. Toutes les requêtes de traduction communiquent directement et exclusivement avec le point de terminaison de votre fournisseur d'IA configuré à l'aide de vos identifiants d'API personnels.

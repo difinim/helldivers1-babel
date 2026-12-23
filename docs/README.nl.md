@@ -40,38 +40,38 @@
 
 ## 1. Overzicht & Belangrijkste Functies
 
+![Communicatiewiel demo](screenshots/comm-wheel.gif)
+
+[![Communicatiewiel in actie](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Communicatiewiel-editor](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Segmentbericht bewerken](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Laagkiezer](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Communicatiewiel (Radiale Kiezer & Lagen):** Verstuur tactische meldingen, uitdrukkingen en aangepaste berichten midden in het gevecht met een intuïtieve radiale overlay. Bedien het moeiteloos met **gamepad, muis of toetsenbord**—net wat bij jouw speelstijl past. Organiseer onbeperkt veel berichten in **hiërarchische lagen**, pas elk segment flexibel aan en herschik ze vrijuit, en gebruik **ondersteuning voor meerdere regels** om expressieve **kaomoji's** en gestructureerde meldingen direct in de in-game chat te sturen.
+
+[![Helldivers 1 Babel in actie](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Chatlogboeken](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Realtime bidirectionele chatvertaling:**
   - **Inkomende berichten:** Detecteert automatisch de taal van teamgenoten, vertaalt berichten naar uw gekozen doeltaal (ondersteunt tot 28 doeltalen, waaronder Portugees PT-BR, Engels, Spaans, Russisch, Chinees, Japans, Frans, Duits en meer) en geeft ze **lokaal** weer in de in-game chat met **behoud van de originele spelersnaam en kleurcode van de teamgenoot** (P1 Goud, P2 Blauw, P3 Paars, P4 Cyaan).
   - **Uitgaande berichten:** Typ `[doeltaal]>>bericht` of simpelweg `>>bericht` om automatisch te antwoorden in de taal van het laatste inkomende bericht van een teamgenoot. Vertaalde tekst wordt verzonden via multiplayer-RPC zodat internationale teamgenoten het direct in hun eigen taal lezen.
 - **Persistente chatlogboeken & bestandsexport:** Volledige registratie van chatsessies met tijdstempels, spelersnamen, kleuren, gedetecteerde brontalen en vertaallatentie. Logboeken blijven bewaard na het herstarten van de applicatie via lichtgewicht asynchrone batchgewijze schijfopslag (configureerbaar), met een 1-klik export naar een `.txt`-bestand.
 - **Doorzoekbare chatlogboeken:** Volledig doorzoekbare chatgeschiedenis met filtering op alle kolommen.
 
-![Helldivers 1 Babel in actie](screenshots/screenshot.png)
-
 - **Tactische Snelle Chat (10 aangepaste slots):** 10 aanpasbare, vooraf gedefinieerde tactische berichtenslots, elk gekoppeld aan configureerbare sneltoetsen (bijv. Numpad 0-9 of aangepaste combinaties) om direct tactische berichten naar de in-game multiplayer-chat te verzenden.
 
-![Snelle Chat](screenshots/quick-chat.png)
-
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
-
-![Snelle Chat - Radial Dialer](screenshots/dialer.png)
+[![Snelchat](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Snelchat-overlay](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Automatisch host-welkomstbericht:** Verzendt automatisch een aanpasbaar welkomstbericht in de in-game chat wanneer u een openbare lobby host en een gastspeler meedoet.
 
-
 - **Tactische Snelle Chat-overlay op het scherm:** Schakel een niet-focusserende zwevende referentie-overlay aan de rechterkant van het scherm in/uit met `Numpad +` (of uw opgenomen sneltoets) om snel alle actieve tactische berichten en sneltoetsen in de game te bekijken. *(Vereist dat Helldivers draait in randloos venster of venstermodus).*
 
-![Snelle Chat-overlay](screenshots/overlay.png)
-
 - **Meertalige interface:** Ondersteunt 28 talen.
+
+[![Instellingen - Algemeen](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Instellingen - Vertaling](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Instellingen - Sneltoetsen](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Instellingen - Geavanceerd](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Provider-adapterarchitectuur:** Gebouwd met een modulaire AI-providerinterface. Voorzien van een geoptimaliseerde, zero-thinking adapter voor **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), met uitbreidbare provider-interfaces voor OpenAI, Claude en DeepSeek (nog niet geïmplementeerd).
 - **Instelling van vertaaltoon:** Informeel: informeel gaming-jargon en tactische gaming-slang / Normaal: natuurlijke conversatietoon zonder gaming-slang.
 - **Globale Pauzeren / Hervatten-sneltoets:** Druk op elk gewenst moment op `Ctrl + F10` (of uw geconfigureerde sneltoets) om de assistent te schakelen tussen **Actief** en **Gepauzeerd**. Pauzeren onderbreekt zowel de in-game chatvertaling als het verzenden van Snelle Chat-berichten netjes.
 - **Toegewijde sneltoetsen voor functies:**
   - **Alleen Vertaling schakelen:** Druk op `Ctrl + F11` (of uw opgenomen sneltoets) om direct alleen chatvertaling te pauzeren of te hervatten zonder Snelle Chat te beïnvloeden (met schermmelding/toast-bevestiging).
   - **Alleen Snelle Chat schakelen:** Druk op `Ctrl + F12` (of uw opgenomen sneltoets) om direct alleen Snelle Chat-berichten te pauzeren of te hervatten zonder vertaling te beïnvloeden (met schermmelding/toast-bevestiging).
-
-![Instellingen](screenshots/settings.png)
 
 - **Beveiligde opslag van inloggegevens (DPAPI):** Gevoelige instellingen zoals API-tokens van AI-providers worden lokaal versleuteld opgeslagen met de Windows Data Protection API (DPAPI, `CurrentUser`-bereik). Inloggegevens worden nooit in platte tekst opgeslagen in configuratiebestanden en kunnen alleen worden ontsleuteld op uw lokale computer door uw Windows-account.
 - **Nul telemetrie & volledige privacy:** Deze tool verzamelt, registreert of verzendt geen enkele vorm van gebruikers- of telemetriedata. Alle vertaalverzoeken communiceren rechtstreeks en uitsluitend met het eindpunt van uw geconfigureerde AI-provider via uw persoonlijke API-inloggegevens.

@@ -40,30 +40,32 @@
 
 ## 1. Ikhtisar & Fitur Utama
 
+![Demo Roda Komunikasi](screenshots/comm-wheel.gif)
+
+[![Roda Komunikasi beraksi](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Editor Roda Komunikasi](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Pengeditan pesan segmen](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Pemilih lapisan](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Roda Komunikasi (Dialer Radial & Lapisan):** Kirim panggilan taktis, ekspresi, dan pesan kustom di tengah pertempuran dengan overlay radial yang intuitif. Kendalikan dengan mudah menggunakan **gamepad, mouse, atau keyboard**—sesuai gaya bermain Anda. Atur pesan tanpa batas dalam **lapisan hierarkis**, sesuaikan dan susun ulang setiap segmen secara fleksibel, serta manfaatkan **dukungan pesan multi-baris** untuk mengirim **kaomoji** ekspresif dan panggilan terstruktur langsung ke chat dalam game.
+
+[![Helldivers 1 Babel beraksi](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Log Obrolan](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Terjemahan Obrolan Dua Arah Waktu-Nyata (Real-Time):**
   - **Pesan Masuk:** Mendeteksi bahasa rekan tim secara otomatis, menerjemahkan pesan ke dalam bahasa target pilihan Anda (mendukung hingga 28 bahasa target, termasuk Portugis PT-BR, Inggris, Spanyol, Rusia, Mandarin, Jepang, Prancis, Jerman, dan lainnya), dan merendernya secara **lokal** ke dalam obrolan dalam game dengan **tetap mempertahankan nama pemain asli serta kode warna aslinya** (P1 Emas, P2 Biru, P3 Ungu, P4 Sian).
   - **Pesan Keluar:** Ketik `[bahasa_target]>>pesan` atau cukup ketik `>>pesan` untuk membalas otomatis dalam bahasa pesan terakhir dari rekan tim yang diterima. Teks yang diterjemahkan disiarkan melalui RPC multipemain sehingga rekan tim internasional membacanya dalam bahasa asli mereka.
 - **Log Obrolan Persisten & Ekspor Berkas:** Pelacakan riwayat obrolan sesi lengkap dengan stempel waktu, nama pemain, warna, bahasa sumber yang terdeteksi, dan latensi terjemahan. Log tersimpan di tabel melintasi restart aplikasi melalui penulisan berkas disk secara batch asinkron yang ringan (dapat dikonfigurasi), dengan ekspor sekali klik ke berkas `.txt`.
 - **Log Obrolan yang Dapat Dicari:** Riwayat obrolan yang dapat dicari sepenuhnya dengan memfilter kolom apa pun.
 
-![Helldivers 1 Babel beraksi](screenshots/screenshot.png)
-
 - **Obrolan Cepat Taktis (10 Slot Kustom):** 10 slot pesan taktis pratetap yang dapat disesuaikan, masing-masing terikat ke tombol pintas yang dapat dikonfigurasi pengguna (misalnya Numpad 0-9 atau kombinasi kustom) untuk mengirimkan pesan taktis secara instan ke obrolan multipemain dalam game.
 
-![Obrolan Cepat](screenshots/quick-chat.png)
+[![Obrolan Cepat](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Overlay Obrolan Cepat](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Pesan Obrolan Cepat Sambutan Otomatis:** Secara otomatis menyiarkan pesan sambutan yang dapat disesuaikan ke obrolan dalam game saat Anda menjadi host lobi publik dan ada pemain tamu yang bergabung.
 
-![Obrolan Cepat - Radial Dialer](screenshots/dialer.png)
-
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
-
-
 - **Hamparan Referensi Obrolan Cepat di Layar:** Alihkan hamparan referensi mengambang non-intrusif di sisi kanan layar dengan `Numpad +` (atau pintasan yang Anda rekam) untuk memeriksa dengan cepat semua perintah taktis dan pintasan aktif saat bermain game. *(Memerlukan Helldivers berjalan dalam mode Borderless Fullscreen atau Windowed).*
 
-![Hamparan Obrolan Cepat](screenshots/overlay.png)
-
 - **Dukungan UI Multi-Bahasa:** Mendukung 28 Bahasa.
+
+[![Pengaturan - Umum](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Pengaturan - Terjemahan](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Pengaturan - Pintasan](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Pengaturan - Lanjutan](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Arsitektur Adaptor Penyedia:** Dibangun dengan antarmuka penyedia AI yang modular. Dilengkapi adaptor teroptimasi zero-thinking untuk **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), dengan kontrak penyedia yang dapat diperluas untuk OpenAI, Claude, dan DeepSeek (segera hadir).
 - **Pengaturan Nada Terjemahan:** Kasual: bahasa gaul game informal dan istilah taktis gamer / Normal: nada percakapan alami tanpa bahasa gaul game.
 - **Pintasan Global Jeda / Lanjutkan:** Tekan `Ctrl + F10` (atau pintasan yang Anda konfigurasi) kapan saja untuk beralih antara status **Aktif** dan **Dijeda**. Menjeda akan menangguhkan intersepsi terjemahan obrolan dalam game dan penyiaran pesan Obrolan Cepat secara bersih.
@@ -71,11 +73,12 @@
   - **Alihkan Terjemahan Saja:** Tekan `Ctrl + F11` (atau pintasan terekam Anda) untuk menjeda atau melanjutkan terjemahan obrolan secara instan tanpa memengaruhi Obrolan Cepat (dengan notifikasi layar toast).
   - **Alihkan Obrolan Cepat Saja:** Tekan `Ctrl + F12` (atau pintasan terekam Anda) untuk menjeda atau melanjutkan Obrolan Cepat secara instan tanpa memengaruhi terjemahan (dengan notifikasi layar toast).
 
-![Pengaturan](screenshots/settings.png)
-
 - **Penyimpanan Kredensial yang Aman (DPAPI):** Preferensi sensitif seperti token API penyedia AI dienkripsi saat disimpan menggunakan Windows Data Protection API (DPAPI, cakupan `CurrentUser`). Kredensial tidak pernah disimpan dalam bentuk teks biasa di berkas konfigurasi dan hanya dapat didekripsi di komputer lokal oleh akun Windows Anda.
 - **Nol Telemetri & Privasi Penuh:** Alat ini tidak mengumpulkan, mencatat, atau mengirim data pengguna atau data telemetri apa pun. Semua permintaan terjemahan berkomunikasi secara langsung dan eksklusif dengan endpoint penyedia AI yang Anda konfigurasi menggunakan kredensial API pribadi Anda.
 - **100% Non-Invasif (Nol Modifikasi Berkas Game):** Tidak ada arsip game yang diekstrak atau dimodifikasi. Berkas game Anda tetap 100% orisinal (vanilla) dan tidak tersentuh.
+
+
+
 
 ## 2. Pengaturan & Pemasangan
 

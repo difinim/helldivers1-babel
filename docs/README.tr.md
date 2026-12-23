@@ -40,38 +40,38 @@
 
 ## 1. Genel Bakış ve Temel Özellikler
 
+![İletişim Çarkı Demosu](screenshots/comm-wheel.gif)
+
+[![İletişim Çarkı kullanımdayken](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![İletişim Çarkı Düzenleyicisi](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Dilim mesajı düzenleme](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Katman seçici](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **İletişim Çarkı (Dairesel Seçici ve Katmanlar):** Sezgisel dairesel kaplama ile savaşın ortasında taktiksel çağrılar, ifadeler ve özel mesajlar gönderin. Oyun tarzınıza göre **oyun kolu (gamepad), fare veya klavye** ile sorunsuzca kontrol edin. **Hiyerarşik katmanlar** ile sınırsız mesaj düzenleyin, her dilimi dilediğiniz gibi özelleştirip yeniden sıralayın ve **çok satırlı mesaj desteği** ile etkileyici **kaomoji**'leri ve düzenli çağrıları doğrudan oyun içi sohbete gönderin.
+
+[![Helldivers 1 Babel kullanımdayken](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Sohbet Günlükleri](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Gerçek Zamanlı Çift Yönlü Sohbet Çevirisi:**
   - **Gelen Mesajlar:** Takım arkadaşlarınızın dilini otomatik olarak algılar, mesajları seçtiğiniz hedef dile çevirir (Portekizce PT-BR, İngilizce, İspanyolca, Rusça, Çince, Japonca, Fransızca, Almanca ve daha fazlası dahil 28 hedef dili destekler) ve **orijinal takım arkadaşının oyuncu adını ve renk kodunu** (O1 Altın, O2 Mavi, O3 Mor, O4 Camgöbeği) **birebir koruyarak** oyun içi sohbete **yerel** olarak aktarır.
   - **Giden Mesajlar:** Son gelen takım arkadaşı mesajının dilinde otomatik yanıt vermek için `[hedef_dil]>>mesaj` veya yalnızca `>>mesaj` yazın. Çevrilen metin çok oyunculu RPC üzerinden yayınlanır, böylece yabancı takım arkadaşları bunu kendi dillerinde okur.
 - **Kalıcı Sohbet Günlükleri ve Dosyaya Aktarma:** Zaman damgaları, oyuncu adları, renkler, algılanan kaynak diller ve çeviri gecikmesiyle tam oturum sohbet geçmişi takibi. Günlükler, hafif asenkron toplu disk yazımları (yapılandırılabilir) aracılığıyla uygulama yeniden başlatılsa bile tabloda korunur; tek tıklamayla bir `.txt` dosyasına aktarılabilir.
 - **Aranabilir Sohbet Günlükleri:** Tüm sütunlara göre filtreleme yapabilen, tamamen aranabilir sohbet geçmişi.
 
-![Helldivers 1 Babel çalışırken](screenshots/screenshot.png)
-
 - **Taktiksel Hızlı Sohbet (10 Özel Yuva):** Taktiksel çağrıları oyun içi çok oyunculu sohbete anında iletmek için her biri kullanıcı tarafından yapılandırılabilen kısayol tuşlarına (ör. Numpad 0-9 veya özel kombinasyonlar) atanmış 10 özelleştirilebilir önceden tanımlanmış taktiksel mesaj yuvası.
 
-![Hızlı Sohbet](screenshots/quick-chat.png)
+[![Hızlı Sohbet](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Hızlı Sohbet Kaplaması](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Otomatik Karşılama Hızlı Sohbet Mesajı:** Herkese açık bir lobiye ev sahipliği yaptığınızda ve konuk bir oyuncu katıldığında oyun içi sohbete otomatik olarak özelleştirilebilir bir karşılama mesajı yayınlar.
 
-![Hızlı Sohbet - Radial Dialer](screenshots/dialer.png)
-
-- **Hızlı Sohbet Katmanları ve Dairesel Arayüz:** 10 mesaj sınırını aşmak için 8 dilimli dairesel arayüz içeren Katmanlar sistemini kullanın. Numpad 5 tuşuna basarak açın, katmanlar arasında geçiş yapmak için tekrar basın (ör. 1/5) veya kapatmak için basılı tutun. Mesaj göndermek için Numpad 1-9 (5 hariç) tuşlayın.
-
-
 - **Ekran Üzerinde Hızlı Sohbet Referans Arayüzü:** Oyun içindeki tüm aktif taktiksel çağrıları ve kısayolları hızlıca incelemek için `Numpad +` (veya kaydettiğiniz kısayol) ile ekranın sağ tarafında odak almayan kayan bir referans arayüzünü açıp kapatın. *(Helldivers'ın Çerçevesiz Pencereli veya Pencereli modda çalışmasını gerektirir).*
 
-![Hızlı Sohbet arayüzü](screenshots/overlay.png)
-
 - **Çoklu Dil Arayüz Desteği:** 28 Dili destekler.
+
+[![Ayarlar - Genel](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Ayarlar - Çeviri](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Ayarlar - Kısayollar](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Ayarlar - Gelişmiş](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Sağlayıcı Adaptör Mimarisi:** Modüler bir yapay zeka sağlayıcı arayüzü ile inşa edilmiştir. **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`) için optimize edilmiş, düşünme gecikmesi olmayan bir adaptörle gelir; OpenAI, Claude ve DeepSeek için genişletilebilir sağlayıcı sözleşmelerine sahiptir (henüz uygulanmamıştır).
 - **Çeviri Tonu Ayarı:** Günlük: resmi olmayan oyun argosu ve taktiksel oyuncu jargonu / Normal: oyun argosu içermeyen doğal konuşma dili.
 - **Genel Duraklat / Sürdür Kısayolu:** Asistanı **Aktif** ve **Duraklatıldı** arasında değiştirmek için istediğiniz zaman `Ctrl + F10` (veya yapılandırdığınız kısayola) basın. Duraklatma, hem oyun içi sohbet çevirisini hem de Hızlı Sohbet mesajı gönderimini temiz bir şekilde askıya alır.
 - **Özel İşlev Kısayolları:**
   - **Yalnızca Çeviriyi Aç/Kapat:** Hızlı Sohbeti etkilemeden yalnızca sohbet çevirisini anında duraklatmak veya sürdürmek için `Ctrl + F11` (veya kaydettiğiniz kısayola) basın (ekran bildirimi geri bildirimi ile).
   - **Yalnızca Hızlı Sohbeti Aç/Kapat:** Çeviriyi etkilemeden yalnızca Hızlı Sohbet çağrılarını anında duraklatmak veya sürdürmek için `Ctrl + F12` (veya kaydettiğiniz kısayola) basın (ekran bildirimi geri bildirimi ile).
-
-![Ayarlar](screenshots/settings.png)
 
 - **Güvenli Kimlik Bilgisi Depolama (DPAPI):** Yapay zeka sağlayıcısı API belirteçleri gibi hassas tercihler, Windows Veri Koruma API'si (DPAPI, `CurrentUser` kapsamı) kullanılarak bekleme durumunda şifrelenir. Kimlik bilgileri yapılandırma dosyalarında hiçbir zaman düz metin olarak saklanmaz ve yalnızca yerel makinenizde Windows hesabınız tarafından çözülebilir.
 - **Sıfır Telemetri ve Tam Gizlilik:** Bu araç hiçbir kullanıcı verisi veya telemetri verisi toplamaz, günlüğe kaydetmez veya göndermez. Tüm çeviri istekleri, kişisel API kimlik bilgileriniz kullanılarak doğrudan ve yalnızca yapılandırılmış yapay zeka sağlayıcısı uç noktanızla iletişim kurar.

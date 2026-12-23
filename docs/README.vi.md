@@ -40,30 +40,32 @@
 
 ## 1. Tổng quan & Các tính năng chính
 
+![Demo Vòng Xoay Giao Tiếp](screenshots/comm-wheel.gif)
+
+[![Vòng Xoay Giao Tiếp thực tế](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Trình chỉnh sửa Vòng Xoay Giao Tiếp](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Chỉnh sửa tin nhắn từng ô](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Bộ chọn lớp](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Vòng Xoay Giao Tiếp (Radial Dialer & Các Lớp):** Gửi nhanh các câu lệnh chiến thuật, biểu cảm và tin nhắn tùy chỉnh ngay giữa trận chiến với lớp phủ vòng xoay trực quan. Điều khiển mượt mà bằng **tay cầm (gamepad), chuột hoặc bàn phím**—tùy theo phong cách chơi của bạn. Tổ chức không giới hạn tin nhắn theo **các lớp phân cấp**, tự do tùy chỉnh và sắp xếp lại từng ô, đồng thời tận dụng **hỗ trợ tin nhắn nhiều dòng** để gửi **kaomoji** sinh động và lời gọi chiến thuật rõ ràng trực tiếp vào khung chat trong game.
+
+[![Helldivers 1 Babel thực tế](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Nhật ký trò chuyện](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Dịch thuật trò chuyện hai chiều theo thời gian thực:**
   - **Dịch tin nhắn đến:** Tự động phát hiện ngôn ngữ của đồng đội, dịch tin nhắn sang ngôn ngữ đích bạn đã chọn (hỗ trợ tới 28 ngôn ngữ, bao gồm Tiếng Việt, Tiếng Anh, Tiếng Bồ Đào Nha PT-BR, Tiếng Tây Ban Nha, Tiếng Nga, Tiếng Trung, Tiếng Nhật, Tiếng Pháp, Tiếng Đức,...), và kết xuất nội bộ vào khung chat trong trò chơi trong khi **giữ nguyên vẹn tên người chơi và mã màu gốc của đồng đội** (P1 Vàng, P2 Xanh lam, P3 Tím, P4 Xanh lơ).
   - **Dịch tin nhắn đi:** Gõ `[ngôn_ngữ_đích]>>tin_nhắn` hoặc đơn giản là `>>tin_nhắn` để tự động trả lời bằng ngôn ngữ của tin nhắn gần nhất từ đồng đội. Văn bản đã dịch sẽ được phát qua RPC nhiều người chơi để các đồng đội quốc tế đọc trực tiếp bằng ngôn ngữ của họ.
 - **Nhật ký trò chuyện bền vững & Xuất tệp:** Theo dõi toàn bộ lịch sử chat trong phiên chơi với dấu thời gian, tên người chơi, màu sắc, ngôn ngữ nguồn được phát hiện và độ trễ dịch thuật. Nhật ký được duy trì trong bảng qua các lần khởi động lại ứng dụng nhờ cơ chế ghi đĩa theo lô bất đồng bộ nhẹ nhàng (có thể điều chỉnh dung lượng), cùng tính năng xuất ra tệp `.txt` chỉ với một cú nhấp chuột.
 - **Nhật ký trò chuyện có thể tìm kiếm:** Lịch sử chat có thể tìm kiếm đầy đủ và lọc theo bất kỳ cột nào.
 
-![Helldivers 1 Babel đang hoạt động](screenshots/screenshot.png)
-
 - **Chat nhanh chiến thuật (10 ô tùy chỉnh):** 10 ô tin nhắn chiến thuật được định sẵn và có thể tùy chỉnh, mỗi ô được gắn với một phím tắt do người dùng cấu hình (ví dụ: Numpad 0-9 hoặc các tổ hợp phím tùy ý) để truyền ngay các khẩu lệnh chiến thuật vào chat nhiều người chơi.
 
-![Chat nhanh](screenshots/quick-chat.png)
+[![Chat nhanh](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Lớp phủ Chat nhanh](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Tin nhắn Chat nhanh chào mừng tự động:** Tự động gửi một tin nhắn chào mừng tùy chỉnh vào chat trong game khi bạn làm chủ phòng công khai và có người chơi mới tham gia.
 
-![Chat nhanh - Radial Dialer](screenshots/dialer.png)
-
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
-
-
 - **Lớp phủ tham chiếu Chat nhanh trên màn hình:** Bật/tắt lớp phủ nổi không chiếm tiêu điểm ở bên phải màn hình bằng phím `Numpad +` (hoặc phím tắt đã lưu của bạn) để nhanh chóng xem lại tất cả các khẩu lệnh chiến thuật và phím tắt đang hoạt động khi đang chơi. *(Yêu cầu Helldivers chạy ở chế độ Không viền - Borderless Fullscreen hoặc Cửa sổ - Windowed)*.
 
-![Lớp phủ Chat nhanh](screenshots/overlay.png)
-
 - **Hỗ trợ giao diện đa ngôn ngữ:** Hỗ trợ 28 ngôn ngữ.
+
+[![Cài đặt - Chung](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Cài đặt - Dịch thuật](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Cài đặt - Phím tắt](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Cài đặt - Nâng cao](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Kiến trúc bộ điều hợp nhà cung cấp:** Được xây dựng với giao diện nhà cung cấp AI dạng mô-đun. Đi kèm với bộ điều hợp tối ưu hóa độ trễ suy nghĩ dành cho **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), cùng hợp đồng mở rộng sẵn sàng cho OpenAI, Claude và DeepSeek (sắp ra mắt).
 - **Cài đặt giọng điệu dịch thuật:** Thoải mái (tiếng lóng game thủ và thuật ngữ chiến thuật) / Thông thường (giọng điệu trò chuyện tự nhiên, không dùng tiếng lóng).
 - **Phím tắt Tạm dừng / Tiếp tục toàn cục:** Nhấn `Ctrl + F10` (hoặc phím tắt tùy chỉnh) bất cứ lúc nào để chuyển đổi trợ lý giữa trạng thái **Hoạt động** và **Tạm dừng**. Khi tạm dừng, cả việc dịch chat và gửi tin nhắn Chat nhanh đều được hoãn lại một cách an toàn.
@@ -71,11 +73,12 @@
   - **Bật/tắt riêng dịch thuật:** Nhấn `Ctrl + F11` (hoặc phím tắt đã lưu) để tạm dừng hoặc tiếp tục riêng tính năng dịch chat mà không ảnh hưởng đến Chat nhanh (có thông báo nổi trên màn hình).
   - **Bật/tắt riêng Chat nhanh:** Nhấn `Ctrl + F12` (hoặc phím tắt đã lưu) để tạm dừng hoặc tiếp tục riêng tính năng Chat nhanh mà không ảnh hưởng đến dịch thuật (có thông báo nổi trên màn hình).
 
-![Cài đặt](screenshots/settings.png)
-
 - **Lưu trữ thông tin xác thực an toàn (DPAPI):** Các tùy chọn nhạy cảm như token API AI được mã hóa an toàn trên đĩa bằng Windows Data Protection API (DPAPI, phạm vi `CurrentUser`). Thông tin xác thực không bao giờ được lưu dưới dạng văn bản thuần trong tệp cấu hình và chỉ có thể được giải mã trên máy tính của bạn bởi tài khoản Windows của bạn.
 - **Không thu thập dữ liệu đo từ xa & Hoàn toàn riêng tư:** Công cụ này không thu thập, ghi lại hoặc gửi bất kỳ dữ liệu người dùng hay dữ liệu đo từ xa nào. Mọi yêu cầu dịch thuật đều giao tiếp trực tiếp và duy nhất với điểm cuối nhà cung cấp AI mà bạn đã cấu hình bằng khóa API cá nhân của bạn.
 - **100% Không can thiệp sâu (Không sửa đổi tệp trò chơi):** Không có kho lưu trữ game nào bị giải nén hoặc sửa đổi. Các tệp trò chơi của bạn được giữ nguyên bản 100%.
+
+
+
 
 ## 2. Cài đặt & Thiết lập
 

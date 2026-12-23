@@ -53,6 +53,14 @@ If not already installed on your PC, download and install it before running:
 | 2. CORE FEATURES                                                             |
 +------------------------------------------------------------------------------+
 
+  * COMMUNICATION WHEEL (RADIAL DIALER & LAYERS)
+    Send tactical callouts, expressions, and custom messages in the heat of
+    battle with an intuitive radial overlay. Control it seamlessly with a
+    gamepad, mouse, or keyboard—whichever fits your playstyle. Organize
+    unlimited messages across hierarchical layers, freely customize and
+    rearrange every slice, and use multi-line message support to broadcast
+    expressive kaomojis and structured callouts directly into in-game chat.
+
   * BIDIRECTIONAL REAL-TIME CHAT TRANSLATION
     Supports up to 28 target languages in alphabetical order:
     Arabic, Bengali, Chinese, Czech, Dutch, English, French, German, Greek,
@@ -81,13 +89,6 @@ If not already installed on your PC, download and install it before running:
     10 customizable preset tactical callouts bound to hotkeys (e.g., NumPad 0-9)
     that broadcast into chat without opening the chat box, with seamless
     in-game key pass-through.
-
-  * QUICK CHAT LAYERS & RADIAL DIALER OVERLAY
-    Opt-in to the Layers system in the Quick Chat tab to access an 8-slice
-    directional dialer overlay, expanding far beyond the classic 10 slots.
-    Tap Numpad 5 to open, go back one level, or close when on the root layer.
-    Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers
-    or broadcast messages.
 
   * TACTICAL QUICK CHAT REFERENCE OVERLAY (Numpad +)
     Press Numpad + (or your configured shortcut) anytime to toggle an on-screen
