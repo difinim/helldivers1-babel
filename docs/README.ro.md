@@ -56,7 +56,7 @@
 
 ![Chat Rapid - Radial Dialer](screenshots/dialer.png)
 
-- **Mesaj de bun venit automat în Chat Rapid:** Transmite automat un mesaj de întâmpinare personalizat în chat-ul din joc atunci când găzduiești un lobby și un jucător oaspete se alătură echipei.
+- **Mesaj de bun venit automat în Chat Rapid:** Transmite automat un mesaj de întâmpinare personalizat în chat-ul din joc atunci când găzduiești un lobby public și un jucător oaspete se alătură echipei.
 
 
 - **Overlay de referință pentru Chat Rapid pe ecran:** Comută un overlay plutitor neobstructiv în partea dreaptă a ecranului apăsând `Numpad +` (sau scurtătura configurată) pentru a consulta rapid toate comenzile tactice active și tastele rapide în timpul jocului. *(Necesită ca Helldivers să ruleze în mod Fereastră fără margini sau Fereastră).*

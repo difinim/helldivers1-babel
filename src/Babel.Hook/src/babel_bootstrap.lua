@@ -223,13 +223,31 @@ if not _G.__babel_bootstrap_done then
                     local is_host = (NetworkGlobal and NetworkGlobal.lobby and NetworkGlobal.lobby.is_host and NetworkGlobal.lobby:is_host()) or false
                     local is_remote = (tostring(peer_id) ~= tostring(my_peer))
 
+                    local is_public = true
+                    if NetworkGlobal and NetworkGlobal.lobby and NetworkGlobal.lobby.get_data then
+                        local priv = NetworkGlobal.lobby:get_data("privacy")
+                        if priv ~= nil then
+                            is_public = (priv == 1 or priv == "1" or (GameSettings and GameSettings.room_privacy_settings and priv == GameSettings.room_privacy_settings.public))
+                        elseif SaveManager and SaveManager.get then
+                            local saved_priv = SaveManager:get("privacy_setting")
+                            if saved_priv ~= nil then
+                                is_public = (saved_priv == 1 or saved_priv == "1" or (GameSettings and GameSettings.room_privacy_settings and saved_priv == GameSettings.room_privacy_settings.public))
+                            end
+                        end
+                    elseif SaveManager and SaveManager.get then
+                        local saved_priv = SaveManager:get("privacy_setting")
+                        if saved_priv ~= nil then
+                            is_public = (saved_priv == 1 or saved_priv == "1" or (GameSettings and GameSettings.room_privacy_settings and saved_priv == GameSettings.room_privacy_settings.public))
+                        end
+                    end
+
                     if is_host and is_remote then
                         local p_name = (_G.__babel_pending_join_names and _G.__babel_pending_join_names[tostring(peer_id)]) or "Player"
                         if _G._babel_log then
-                            _G._babel_log("Guest player joined session as host: peer=" .. tostring(peer_id) .. ", name=" .. tostring(p_name))
+                            _G._babel_log("Guest player joined session as host: peer=" .. tostring(peer_id) .. ", name=" .. tostring(p_name) .. ", public=" .. tostring(is_public))
                         end
                         if _babel_on_player_joined then
-                            _babel_on_player_joined(tostring(peer_id), tostring(p_name), true)
+                            _babel_on_player_joined(tostring(peer_id), tostring(p_name), is_host, is_public)
                         end
                     end
                 end

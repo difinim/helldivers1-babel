@@ -28,7 +28,8 @@ public class WelcomeMessageServiceTests
         {
             PeerId = "guest_123",
             PlayerName = "Cadet",
-            IsHost = false
+            IsHost = false,
+            IsPublic = true
         };
 
         await service.HandlePlayerJoinedAsync(payload);
@@ -37,6 +38,64 @@ public class WelcomeMessageServiceTests
         Assert.NotNull(suppressedReason);
         Assert.Contains("not host", suppressedReason, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain(mockIpc.SentPackets, p => p.Type == IpcPacketType.ExecuteChatBroadcast);
+    }
+
+    [Fact]
+    public async Task HandlePlayerJoinedAsync_WhenNotPublicLobby_ShouldSuppressAndNotBroadcast()
+    {
+        var mockIpc = new MockIpcServer();
+        var config = new BabelConfig { WelcomeMessageEnabled = true, WelcomeMessage = "Welcome, Helldiver!" };
+        using var service = new WelcomeMessageService(mockIpc, config)
+        {
+            DebounceDelay = TimeSpan.FromMilliseconds(40)
+        };
+
+        string? suppressedReason = null;
+        service.WelcomeMessageSuppressed += reason => suppressedReason = reason;
+
+        var payload = new PlayerJoinedPayload
+        {
+            PeerId = "guest_123",
+            PlayerName = "Cadet",
+            IsHost = true,
+            IsPublic = false
+        };
+
+        await service.HandlePlayerJoinedAsync(payload);
+        await Task.Delay(80);
+
+        Assert.NotNull(suppressedReason);
+        Assert.Contains("not public", suppressedReason, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain(mockIpc.SentPackets, p => p.Type == IpcPacketType.ExecuteChatBroadcast);
+    }
+
+    [Fact]
+    public async Task HandlePlayerJoinedAsync_WhenHostAndPublicLobby_ShouldBroadcastWelcomeMessage()
+    {
+        var mockIpc = new MockIpcServer();
+        var config = new BabelConfig { WelcomeMessageEnabled = true, WelcomeMessage = "Welcome to Public Lobby!" };
+        using var service = new WelcomeMessageService(mockIpc, config)
+        {
+            DebounceDelay = TimeSpan.FromMilliseconds(40)
+        };
+
+        string? broadcasted = null;
+        service.WelcomeMessageSent += msg => broadcasted = msg;
+
+        var payload = new PlayerJoinedPayload
+        {
+            PeerId = "guest_public",
+            PlayerName = "PublicCadet",
+            IsHost = true,
+            IsPublic = true
+        };
+
+        await service.HandlePlayerJoinedAsync(payload);
+        await Task.Delay(100);
+
+        Assert.Equal("Welcome to Public Lobby!", broadcasted);
+        var broadcast = mockIpc.SentPackets.FirstOrDefault(p => p.Type == IpcPacketType.ExecuteChatBroadcast);
+        Assert.NotNull(broadcast);
     }
 
     [Fact]

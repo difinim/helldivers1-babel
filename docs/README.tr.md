@@ -52,7 +52,7 @@
 
 ![Hızlı Sohbet](screenshots/quick-chat.png)
 
-- **Otomatik Karşılama Hızlı Sohbet Mesajı:** Bir lobiye ev sahipliği yaptığınızda ve konuk bir oyuncu katıldığında oyun içi sohbete otomatik olarak özelleştirilebilir bir karşılama mesajı yayınlar.
+- **Otomatik Karşılama Hızlı Sohbet Mesajı:** Herkese açık bir lobiye ev sahipliği yaptığınızda ve konuk bir oyuncu katıldığında oyun içi sohbete otomatik olarak özelleştirilebilir bir karşılama mesajı yayınlar.
 
 ![Hızlı Sohbet - Radial Dialer](screenshots/dialer.png)
 

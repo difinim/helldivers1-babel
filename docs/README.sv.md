@@ -52,7 +52,7 @@
 
 ![Snabbchatt](screenshots/quick-chat.png)
 
-- **Automatiskt välkomstmeddelande:** Skickar automatiskt ett anpassningsbart välkomstmeddelande i spelchatten när du är värd för en lobby och en gästspelare ansluter.
+- **Automatiskt välkomstmeddelande:** Skickar automatiskt ett anpassningsbart välkomstmeddelande i spelchatten när du är värd för en offentlig lobby och en gästspelare ansluter.
 
 ![Snabbchatt - Radial Dialer](screenshots/dialer.png)
 

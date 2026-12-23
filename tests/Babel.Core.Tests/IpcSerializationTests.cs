@@ -82,7 +82,8 @@ public class IpcSerializationTests
         {
             PeerId = "steam_11000010abc1234",
             PlayerName = "HelldiverGuest",
-            IsHost = true
+            IsHost = true,
+            IsPublic = true
         };
         var packet = IpcPacket.Create(IpcPacketType.PlayerJoined, joined);
         var restored = IpcPacket.FromJsonLine(packet.ToJsonLine());
@@ -94,5 +95,20 @@ public class IpcSerializationTests
         Assert.Equal("steam_11000010abc1234", payload.PeerId);
         Assert.Equal("HelldiverGuest", payload.PlayerName);
         Assert.True(payload.IsHost);
+        Assert.True(payload.IsPublic);
+
+        var privateLobbyPayload = new PlayerJoinedPayload
+        {
+            PeerId = "steam_private",
+            PlayerName = "FriendGuest",
+            IsHost = true,
+            IsPublic = false
+        };
+        var privatePacket = IpcPacket.Create(IpcPacketType.PlayerJoined, privateLobbyPayload);
+        var restoredPrivate = IpcPacket.FromJsonLine(privatePacket.ToJsonLine());
+        Assert.NotNull(restoredPrivate);
+        var payloadPrivate = restoredPrivate.DeserializePayload<PlayerJoinedPayload>();
+        Assert.NotNull(payloadPrivate);
+        Assert.False(payloadPrivate.IsPublic);
     }
 }

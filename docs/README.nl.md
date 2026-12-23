@@ -56,7 +56,7 @@
 
 ![Snelle Chat - Radial Dialer](screenshots/dialer.png)
 
-- **Automatisch host-welkomstbericht:** Verzendt automatisch een aanpasbaar welkomstbericht in de in-game chat wanneer u een lobby host en een gastspeler meedoet.
+- **Automatisch host-welkomstbericht:** Verzendt automatisch een aanpasbaar welkomstbericht in de in-game chat wanneer u een openbare lobby host en een gastspeler meedoet.
 
 
 - **Tactische Snelle Chat-overlay op het scherm:** Schakel een niet-focusserende zwevende referentie-overlay aan de rechterkant van het scherm in/uit met `Numpad +` (of uw opgenomen sneltoets) om snel alle actieve tactische berichten en sneltoetsen in de game te bekijken. *(Vereist dat Helldivers draait in randloos venster of venstermodus).*

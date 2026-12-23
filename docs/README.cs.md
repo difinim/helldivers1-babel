@@ -52,7 +52,7 @@
 
 ![Rychlý chat](screenshots/quick-chat.png)
 
-- **Automatické uvítání v Rychlém chatu:** Automaticky vysílá přizpůsobitelnou uvítací zprávu do herního chatu, když hostujete lobby a připojí se k vám cizí hráč.
+- **Automatické uvítání v Rychlém chatu:** Automaticky vysílá přizpůsobitelnou uvítací zprávu do herního chatu, když hostujete veřejnou lobby a připojí se k vám cizí hráč.
 
 ![Rychlý chat - Radial Dialer](screenshots/dialer.png)
 

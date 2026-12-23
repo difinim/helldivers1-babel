@@ -52,7 +52,7 @@
 
 ![Chat nhanh](screenshots/quick-chat.png)
 
-- **Tin nhắn Chat nhanh chào mừng tự động:** Tự động gửi một tin nhắn chào mừng tùy chỉnh vào chat trong game khi bạn làm chủ phòng và có người chơi mới tham gia.
+- **Tin nhắn Chat nhanh chào mừng tự động:** Tự động gửi một tin nhắn chào mừng tùy chỉnh vào chat trong game khi bạn làm chủ phòng công khai và có người chơi mới tham gia.
 
 ![Chat nhanh - Radial Dialer](screenshots/dialer.png)
 

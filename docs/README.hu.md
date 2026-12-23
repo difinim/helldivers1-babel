@@ -52,7 +52,7 @@ A **Helldivers 1 Babel** egy nyílt forráskódú, a játékfájlokat nem módos
 
 ![Gyorscsevegés](screenshots/quick-chat.png)
 
-- **Automatikus üdvözlő üzenet:** Automatikusan kiküld egy testreszabható üdvözlő üzenetet a játékbeli csevegésbe, amikor szobát hosztol, és egy vendégjátékos csatlakozik.
+- **Automatikus üdvözlő üzenet:** Automatikusan kiküld egy testreszabható üdvözlő üzenetet a játékbeli csevegésbe, amikor nyilvános szobát hosztol, és egy vendégjátékos csatlakozik.
 
 ![Gyorscsevegés - Radial Dialer](screenshots/dialer.png)
 

@@ -52,7 +52,7 @@
 
 ![Obrolan Cepat](screenshots/quick-chat.png)
 
-- **Pesan Obrolan Cepat Sambutan Otomatis:** Secara otomatis menyiarkan pesan sambutan yang dapat disesuaikan ke obrolan dalam game saat Anda menjadi host lobi dan ada pemain tamu yang bergabung.
+- **Pesan Obrolan Cepat Sambutan Otomatis:** Secara otomatis menyiarkan pesan sambutan yang dapat disesuaikan ke obrolan dalam game saat Anda menjadi host lobi publik dan ada pemain tamu yang bergabung.
 
 ![Obrolan Cepat - Radial Dialer](screenshots/dialer.png)
 
