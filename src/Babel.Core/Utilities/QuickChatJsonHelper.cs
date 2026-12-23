@@ -38,6 +38,121 @@ public static class QuickChatJsonHelper
     ];
 
     /// <summary>
+    /// Exports layers (names, colors, slices with names and messages) to an indented JSON string.
+    /// </summary>
+    public static string ExportLayers(IEnumerable<QuickChatLayer> layers)
+    {
+        ArgumentNullException.ThrowIfNull(layers);
+        var list = layers.ToList();
+        return JsonSerializer.Serialize(list, ExportOptions);
+    }
+
+    /// <summary>
+    /// Parses quick chat layers from a JSON string.
+    /// Handles:
+    /// - Array of layer objects
+    /// - Object with "Layers" or "layers" array
+    /// - Fallback: flat array of message strings/objects (populates Layer 1 slices)
+    /// </summary>
+    public static List<QuickChatLayer> ParseLayers(string json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            throw new ArgumentException("JSON content cannot be empty or whitespace.", nameof(json));
+        }
+
+        using var doc = JsonDocument.Parse(json, DocumentOptions);
+        var root = doc.RootElement;
+        var result = new List<QuickChatLayer>();
+
+        if (root.ValueKind == JsonValueKind.Array)
+        {
+            if (IsLayerArray(root))
+            {
+                var deserialized = JsonSerializer.Deserialize<List<QuickChatLayer>>(json, ExportOptions);
+                if (deserialized != null && deserialized.Count > 0)
+                {
+                    foreach (var l in deserialized)
+                    {
+                        l.EnsureAllSlicesExist();
+                    }
+                    BabelConfig.EnsureRootLayerMigrated(deserialized);
+                    return deserialized;
+                }
+            }
+            else
+            {
+                // Fallback: flat list of messages into a single default root layer
+                var messages = ParseMessages(json);
+                var layer = QuickChatLayer.CreateRootLayer();
+                var directions = Enum.GetValues<RadialSliceDirection>();
+                for (int i = 0; i < directions.Length && i < messages.Count; i++)
+                {
+                    var slice = layer.GetSlice(directions[i]);
+                    slice.SetMessage(messages[i]);
+                }
+                result.Add(layer);
+                return result;
+            }
+        }
+        else if (root.ValueKind == JsonValueKind.Object)
+        {
+            foreach (var prop in root.EnumerateObject())
+            {
+                if (prop.NameEquals("layers") || prop.NameEquals("Layers"))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Array)
+                    {
+                        var deserialized = JsonSerializer.Deserialize<List<QuickChatLayer>>(prop.Value.GetRawText(), ExportOptions);
+                        if (deserialized != null && deserialized.Count > 0)
+                        {
+                            foreach (var l in deserialized)
+                            {
+                                l.EnsureAllSlicesExist();
+                            }
+                            BabelConfig.EnsureRootLayerMigrated(deserialized);
+                            return deserialized;
+                        }
+                    }
+                }
+            }
+
+            // Fallback for single object or flat messages inside object
+            var messages = ParseMessages(json);
+            var fallbackLayer = QuickChatLayer.CreateRootLayer();
+            var directions = Enum.GetValues<RadialSliceDirection>();
+            for (int i = 0; i < directions.Length && i < messages.Count; i++)
+            {
+                var slice = fallbackLayer.GetSlice(directions[i]);
+                slice.SetMessage(messages[i]);
+            }
+            result.Add(fallbackLayer);
+            return result;
+        }
+
+        return result;
+    }
+
+    private static bool IsLayerArray(JsonElement arrayElement)
+    {
+        foreach (var item in arrayElement.EnumerateArray())
+        {
+            if (item.ValueKind == JsonValueKind.Object)
+            {
+                if (item.TryGetProperty("Slices", out _) ||
+                    item.TryGetProperty("slices", out _) ||
+                    item.TryGetProperty("Name", out _) ||
+                    item.TryGetProperty("name", out _))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return false;
+    }
+
+    /// <summary>
     /// Exports a collection of message strings to an indented JSON array of strings.
     /// Only the message texts are exported.
     /// </summary>
@@ -120,7 +235,15 @@ public static class QuickChatJsonHelper
             }
             else if (element.ValueKind == JsonValueKind.Object)
             {
-                if (TryExtractMessageString(element, out var msg))
+                if (element.TryGetProperty("Slices", out var slicesProp) && slicesProp.ValueKind == JsonValueKind.Array)
+                {
+                    ExtractFromArray(slicesProp, result);
+                }
+                else if (element.TryGetProperty("slices", out var slicesPropLower) && slicesPropLower.ValueKind == JsonValueKind.Array)
+                {
+                    ExtractFromArray(slicesPropLower, result);
+                }
+                else if (TryExtractMessageString(element, out var msg))
                 {
                     result.Add(msg);
                 }

@@ -1,0 +1,70 @@
+<Window x:Class="Babel.App.Views.RadialDialerOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Babel.App.Controls"
+        Title="Helldivers 1 Babel Radial Dialer"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Focusable="False"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="Manual">
+
+    <Window.Resources>
+        <Storyboard x:Key="FadeInStoryboard">
+            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                             From="0.0" To="1.0" Duration="0:0:0.15"/>
+        </Storyboard>
+        <Storyboard x:Key="FadeOutStoryboard">
+            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                             From="1.0" To="0.0" Duration="0:0:0.18"/>
+        </Storyboard>
+    </Window.Resources>
+
+    <Grid Margin="12">
+        <Grid.LayoutTransform>
+            <ScaleTransform x:Name="OverlayScaleTransform" ScaleX="1.0" ScaleY="1.0"/>
+        </Grid.LayoutTransform>
+
+        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+            <!-- Header: Layer Name and Page Counter directly above dialer -->
+            <Border x:Name="HeaderBorder"
+                    Background="#B0101318"
+                    BorderBrush="#90FFE600"
+                    BorderThickness="1"
+                    CornerRadius="14"
+                    Padding="14,4"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,6">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="16" Direction="270" ShadowDepth="3" Opacity="0.8" Color="#000000"/>
+                </Border.Effect>
+                <TextBlock x:Name="HeaderTitleText"
+                           Text="Layer 1 • 1/1"
+                           FontWeight="Bold"
+                           FontSize="13"
+                           Foreground="#FFFFFF"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Border>
+
+            <!-- Radial Wheel (No outer container frame) -->
+            <controls:RadialDialerControl x:Name="DialerControl"
+                                          Width="360"
+                                          Height="360"
+                                          IsInteractive="False"
+                                          CenterInstructionText="Tap 5 to cycle&#x0a;Hold 5 to dismiss">
+                <controls:RadialDialerControl.Effect>
+                    <DropShadowEffect BlurRadius="24"
+                                      Direction="270"
+                                      ShadowDepth="4"
+                                      Opacity="0.8"
+                                      Color="#000000"/>
+                </controls:RadialDialerControl.Effect>
+            </controls:RadialDialerControl>
+        </StackPanel>
+    </Grid>
+</Window>

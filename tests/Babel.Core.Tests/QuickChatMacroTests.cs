@@ -55,6 +55,16 @@ public class QuickChatMacroTests
     }
 
     [Fact]
+    public void MessageText_WithLeadingSpaces_PreservesLeadingSpaces()
+    {
+        var macro = new QuickChatMacro(1, "NumPad1", "   Tactical Retreat!   ");
+        Assert.Equal("   Tactical Retreat!   ", macro.MessageText);
+
+        macro.MessageText = "   Hold fire!";
+        Assert.Equal("   Hold fire!", macro.MessageText);
+    }
+
+    [Fact]
     public void QuickChatJsonHelper_ImportLongMessage_TruncatesWhenAssignedToMacro()
     {
         var longMessage = new string('X', 450);
@@ -67,5 +77,15 @@ public class QuickChatMacroTests
         var macro = new QuickChatMacro { MessageText = parsed[0] };
         Assert.Equal(300, macro.MessageText.Length);
         Assert.Equal(new string('X', 300), macro.MessageText);
+    }
+
+    [Fact]
+    public void Constructor_WithDoNotTranslate_InitializesProperty()
+    {
+        var macro = new QuickChatMacro(1, "NumPad1", "Emoji macro", isEnabled: true, doNotTranslate: true);
+        Assert.True(macro.DoNotTranslate);
+
+        var defaultMacro = new QuickChatMacro();
+        Assert.False(defaultMacro.DoNotTranslate);
     }
 }

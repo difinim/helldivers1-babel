@@ -49,9 +49,15 @@
 ![Helldivers 1 Babel în acțiune](screenshots/screenshot.png)
 
 - **Chat Rapid tactic (10 sloturi personalizabile):** 10 sloturi pentru mesaje tactice predefinite, asociate cu taste rapide configurabile de utilizator (de ex. Numpad 0–9 sau combinații personalizate) pentru a transmite instant comenzi tactice în chat-ul multiplayer din joc.
-- **Mesaj de bun venit automat în Chat Rapid:** Transmite automat un mesaj de întâmpinare personalizat în chat-ul din joc atunci când găzduiești un lobby și un jucător oaspete se alătură echipei.
 
 ![Chat Rapid](screenshots/quick-chat.png)
+
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
+
+![Chat Rapid - Radial Dialer](screenshots/dialer.png)
+
+- **Mesaj de bun venit automat în Chat Rapid:** Transmite automat un mesaj de întâmpinare personalizat în chat-ul din joc atunci când găzduiești un lobby și un jucător oaspete se alătură echipei.
+
 
 - **Overlay de referință pentru Chat Rapid pe ecran:** Comută un overlay plutitor neobstructiv în partea dreaptă a ecranului apăsând `Numpad +` (sau scurtătura configurată) pentru a consulta rapid toate comenzile tactice active și tastele rapide în timpul jocului. *(Necesită ca Helldivers să ruleze în mod Fereastră fără margini sau Fereastră).*
 

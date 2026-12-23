@@ -49,9 +49,14 @@
 ![Helldivers 1 Babel in action](docs/screenshots/screenshot.png)
 
 - **Tactical Quick Chat (10 Custom Slots):** 10 customizable pre-defined tactical message slots, each bound to user-configurable hotkeys (e.g. Numpad 0-9 or custom combinations) to instantly transmit tactical callouts into in-game multiplayer chat.
-- **Auto-Welcome Quick Chat Message:** Automatically broadcasts a customizable welcome message to in-game chat when hosting a lobby and a guest player joins.
 
 ![Quick Chat](docs/screenshots/quick-chat.png)
+
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the hierarchical Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap `Numpad 5` to open the dialer, go back one level, or close it when on the root layer. Dial any slice with `Numpad 1-9` (excluding 5) to navigate categories/sublayers or broadcast messages.
+
+![Radial Dialer Overlay](docs/screenshots/dialer.png)
+
+- **Auto-Welcome Quick Chat Message:** Automatically broadcasts a customizable welcome message to in-game chat when hosting a lobby and a guest player joins.
 
 - **On-Screen Quick Chat Reference Overlay:** Toggle a non-activating floating reference overlay on the right side of the screen with `Numpad +` (or your recorded shortcut) to quickly inspect all active tactical callouts and shortcuts in-game. *(Requires Helldivers to run in Borderless Fullscreen or Windowed mode).*
 

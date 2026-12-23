@@ -19,6 +19,8 @@
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <controls:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter"/>
+        <controls:ColorHexToBrushConverter x:Key="ColorHexToBrushConverter"/>
 
         <!-- TabItem Style with Medium Gray Selected State -->
         <Style TargetType="TabItem">
@@ -697,6 +699,7 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
@@ -705,7 +708,7 @@
                                Foreground="#A0A5B5" FontSize="12" Margin="0,0,0,10"/>
 
                     <!-- Host Welcome Message Card -->
-                    <Border Grid.Row="1" Background="#181B22" BorderBrush="#262B36" BorderThickness="1" CornerRadius="4" Padding="12" Margin="0,0,0,12">
+                    <Border Grid.Row="1" Background="#181B22" BorderBrush="#262B36" BorderThickness="1" CornerRadius="4" Padding="12" Margin="0,0,0,10">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -739,8 +742,14 @@
 
                                 <Grid Grid.Column="0" Margin="0,0,10,0">
                                     <TextBox Text="{Binding WelcomeMessageText, UpdateSourceTrigger=PropertyChanged}"
+                                             FontFamily="{StaticResource QuickChatMessageFont}"
+                                             FontSize="16"
+                                             TextBlock.LineHeight="16"
+                                             TextBlock.LineStackingStrategy="BlockLineHeight"
+                                             VerticalContentAlignment="Center"
                                              MaxLength="300"
-                                             Padding="6,6,58,6"
+                                             Padding="6,4,58,4"
+                                             TextChanged="OnQuickChatMessageTextChanged"
                                              ToolTip="{DynamicResource QC_WelcomeMessage_Tooltip}"/>
                                     <TextBlock Text="{Binding WelcomeMessageCharCountDisplay}"
                                                Foreground="{Binding WelcomeMessageCharCountColor}"
@@ -757,8 +766,18 @@
                         </Grid>
                     </Border>
 
-                    <!-- Quick Chat List -->
-                    <Border Grid.Row="2" Background="#181B22" BorderBrush="#262B36" BorderThickness="1" CornerRadius="4" Padding="12">
+                    <!-- Opt-in Layers Mode Toggle -->
+                    <Border Grid.Row="2" Background="#181B22" BorderBrush="#262B36" BorderThickness="1" CornerRadius="4" Padding="12,8" Margin="0,0,0,10">
+                        <CheckBox Content="{DynamicResource QC_UseLayersToggle}"
+                                  IsChecked="{Binding QuickChatUseLayers}"
+                                  ToolTip="{DynamicResource QC_UseLayersToggle_Tooltip}"
+                                  FontWeight="SemiBold" FontSize="13" Foreground="#FFFFFF" VerticalAlignment="Center"/>
+                    </Border>
+
+                    <!-- Quick Chat List (Classic Mode) -->
+                    <Border Grid.Row="3"
+                            Visibility="{Binding QuickChatUseLayers, Converter={StaticResource InverseBooleanToVisibilityConverter}}"
+                            Background="#181B22" BorderBrush="#262B36" BorderThickness="1" CornerRadius="4" Padding="12">
                         <ScrollViewer VerticalScrollBarVisibility="Auto">
                             <ItemsControl ItemsSource="{Binding Macros}">
                                 <ItemsControl.ItemTemplate>
@@ -778,7 +797,8 @@
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="140"/>
                                                     <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="80"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="75"/>
                                                     <ColumnDefinition Width="90"/>
                                                 </Grid.ColumnDefinitions>
 
@@ -786,8 +806,14 @@
                                                 
                                                 <Grid Grid.Column="1" Margin="0,0,10,0">
                                                     <TextBox Text="{Binding MessageText, UpdateSourceTrigger=PropertyChanged}"
+                                                             FontFamily="{StaticResource QuickChatMessageFont}"
+                                                             FontSize="16"
+                                                             TextBlock.LineHeight="16"
+                                                             TextBlock.LineStackingStrategy="BlockLineHeight"
+                                                             VerticalContentAlignment="Center"
                                                              MaxLength="300"
                                                              Padding="6,4,58,4"
+                                                             TextChanged="OnQuickChatMessageTextChanged"
                                                              ToolTip="{DynamicResource QC_Message_Tooltip}"/>
                                                     <TextBlock Text="{Binding CharacterCountDisplay}"
                                                                Foreground="{Binding CharacterCountColor}"
@@ -799,9 +825,11 @@
                                                                IsHitTestVisible="False"/>
                                                 </Grid>
 
-                                                <CheckBox Grid.Column="2" Content="{DynamicResource QC_SlotActive}" IsChecked="{Binding IsEnabled}" VerticalAlignment="Center"/>
+                                                <CheckBox Grid.Column="2" Content="{DynamicResource QC_DoNotTranslate}" IsChecked="{Binding DoNotTranslate}" ToolTip="{DynamicResource QC_DoNotTranslate_Tooltip}" VerticalAlignment="Center" Margin="0,0,12,0"/>
 
-                                                <Button Grid.Column="3" Content="{DynamicResource QC_Btn_TestSend}" Tag="{Binding SlotId}" Click="OnTestSendMacroClicked"/>
+                                                <CheckBox Grid.Column="3" Content="{DynamicResource QC_SlotActive}" IsChecked="{Binding IsEnabled}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+
+                                                <Button Grid.Column="4" Content="{DynamicResource QC_Btn_TestSend}" Tag="{Binding SlotId}" Click="OnTestSendMacroClicked"/>
                                             </Grid>
                                         </Border>
                                     </DataTemplate>
@@ -810,7 +838,58 @@
                         </ScrollViewer>
                     </Border>
 
-                    <Grid Grid.Row="3" Margin="0,12,0,0">
+                    <!-- Layers System Panel (Opt-In Mode) -->
+                    <Border Grid.Row="3"
+                            Visibility="{Binding QuickChatUseLayers, Converter={StaticResource BooleanToVisibilityConverter}}"
+                            Background="#181B22" BorderBrush="#262B36" BorderThickness="1" CornerRadius="4" Padding="14">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Layers Management Bar (Hierarchical Breadcrumb Navigation) -->
+                            <Grid Grid.Row="0" Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Breadcrumb Navigation & Back Button -->
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="EditorBackButton" Content="← Back" Click="OnEditorBackClicked" ToolTip="Go back one level" Padding="10,5" Margin="0,0,10,0" Visibility="Collapsed"/>
+                                    <Border Background="#121419" BorderBrush="#262B36" BorderThickness="1" CornerRadius="4" Padding="10,5">
+                                        <TextBlock x:Name="EditorBreadcrumbText" Text="Root layer" Foreground="#FFE600" FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- Management Buttons -->
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="ManageLayersButton" Content="{DynamicResource QC_Btn_ManageLayers}" Click="OnManageLayersClicked" ToolTip="{DynamicResource QC_Btn_ManageLayers_Tooltip}" Padding="12,5"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Radial Dialer Preview -->
+                            <Border Grid.Row="1" Background="#121419" BorderBrush="#262B36" BorderThickness="1" CornerRadius="6" Padding="10">
+                                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                    <controls:RadialDialerControl x:Name="MainRadialDialer"
+                                                                  Layer="{Binding SelectedLayer}"
+                                                                  IsInteractive="True"
+                                                                  SliceClicked="OnSliceClicked"
+                                                                  HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center"
+                                                                  Width="380" Height="380">
+                                        <controls:RadialDialerControl.Effect>
+                                            <DropShadowEffect BlurRadius="24" Direction="270" ShadowDepth="4" Opacity="0.8" Color="#000000"/>
+                                        </controls:RadialDialerControl.Effect>
+                                    </controls:RadialDialerControl>
+                                </ScrollViewer>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Row="4" Margin="0,12,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
@@ -932,6 +1011,7 @@
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="230"/>
@@ -982,6 +1062,18 @@
                                         <controls:ShortcutRecorder Hotkey="{Binding QuickChatOverlayHotkey, Mode=TwoWay}" Width="160" FlowDirection="LeftToRight"/>
                                         <Button Content="{DynamicResource Settings_Btn_TestOverlay}" Click="OnTestQuickChatOverlayClicked" Margin="12,0,0,0" Padding="10,4"/>
                                     </StackPanel>
+
+                                    <!-- Radial Dialer Shortcut -->
+                                    <StackPanel Grid.Row="4" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6">
+                                        <TextBlock Text="{DynamicResource Settings_RadialDialerShortcut}" Style="{StaticResource SettingLabelStyle}"/>
+                                        <Border Style="{StaticResource InfoIconStyle}" ToolTip="{DynamicResource Settings_RadialDialerShortcut_Tooltip}">
+                                            <TextBlock Style="{StaticResource InfoGlyphStyle}"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
+                                        <controls:ShortcutRecorder Hotkey="{Binding RadialDialerShortcut, Mode=TwoWay}" Width="160" FlowDirection="LeftToRight"/>
+                                        <Button Content="{DynamicResource Settings_Btn_TestRadialOverlay}" Click="OnTestRadialDialerOverlayClicked" Margin="12,0,0,0" Padding="10,4" ToolTip="{DynamicResource Settings_Btn_TestRadialOverlay_Tooltip}"/>
+                                    </StackPanel>
                                 </Grid>
                             </StackPanel>
                         </Border>
@@ -993,6 +1085,9 @@
 
                                 <Grid>
                                     <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
@@ -1062,6 +1157,45 @@
                                     </StackPanel>
                                     <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
                                         <ComboBox ItemsSource="{Binding AvailableDisplays}" SelectedItem="{Binding TargetDisplay, Mode=TwoWay}" Width="260" VerticalAlignment="Center"/>
+                                    </StackPanel>
+
+                                    <!-- Radial Dialer Background Opacity (1% to 100%) -->
+                                    <StackPanel Grid.Row="5" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6">
+                                        <TextBlock Text="{DynamicResource Settings_RadialDialerOpacity}" Style="{StaticResource SettingLabelStyle}"/>
+                                        <Border Style="{StaticResource InfoIconStyle}" ToolTip="{DynamicResource Settings_RadialDialerOpacity_Tooltip}">
+                                            <TextBlock Style="{StaticResource InfoGlyphStyle}"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
+                                        <Slider Width="180" Minimum="1" Maximum="100" SmallChange="5" LargeChange="10"
+                                                Value="{Binding RadialDialerOpacityPercent, Mode=TwoWay}"
+                                                VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding RadialDialerOpacityPercent, StringFormat='{}{0}%'}" Width="60" Margin="12,0,0,0" VerticalAlignment="Center" FontWeight="Bold" Foreground="#FFE600" FlowDirection="LeftToRight"/>
+                                    </StackPanel>
+
+                                    <!-- Radial Dialer Auto-Dismiss Window (0.0s to 10.0s) -->
+                                    <StackPanel Grid.Row="6" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6">
+                                        <TextBlock Text="{DynamicResource Settings_RadialDialerAutoDismiss}" Style="{StaticResource SettingLabelStyle}"/>
+                                        <Border Style="{StaticResource InfoIconStyle}" ToolTip="{DynamicResource Settings_RadialDialerAutoDismiss_Tooltip}">
+                                            <TextBlock Style="{StaticResource InfoGlyphStyle}"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
+                                        <Slider Width="180" Minimum="0" Maximum="10" SmallChange="0.5" LargeChange="1.0"
+                                                Value="{Binding RadialDialerAutoDismissSeconds, Mode=TwoWay}"
+                                                VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding RadialDialerAutoDismissSeconds, StringFormat='{}{0:F1}s'}" Width="60" Margin="12,0,0,0" VerticalAlignment="Center" FontWeight="Bold" Foreground="#FFE600" FlowDirection="LeftToRight"/>
+                                    </StackPanel>
+
+                                    <!-- Radial Dialer Reset on Dismiss -->
+                                    <StackPanel Grid.Row="7" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6">
+                                        <TextBlock Text="{DynamicResource Settings_RadialDialerResetOnDismiss}" Style="{StaticResource SettingLabelStyle}"/>
+                                        <Border Style="{StaticResource InfoIconStyle}" ToolTip="{DynamicResource Settings_RadialDialerResetOnDismiss_Tooltip}">
+                                            <TextBlock Style="{StaticResource InfoGlyphStyle}"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="7" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
+                                        <CheckBox Content="{DynamicResource Settings_RadialDialerResetOnDismiss_Label}" IsChecked="{Binding RadialDialerResetOnDismiss, Mode=TwoWay}" VerticalAlignment="Center" Foreground="#E0E0E0" FontWeight="SemiBold"/>
                                     </StackPanel>
                                 </Grid>
                             </StackPanel>

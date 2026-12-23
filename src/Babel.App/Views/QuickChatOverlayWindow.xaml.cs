@@ -23,6 +23,9 @@ public partial class QuickChatOverlayWindow : Window
         Position = position;
         TargetWorkArea = targetWorkArea;
         SetScale(scale);
+
+        Loaded += (_, _) => PositionWindow();
+        SizeChanged += (_, _) => PositionWindow();
     }
 
     public void SetScale(double scale)
@@ -80,19 +83,35 @@ public partial class QuickChatOverlayWindow : Window
 
     private void PositionWindow()
     {
-        UpdateLayout();
         var workArea = TargetWorkArea ?? SystemParameters.WorkArea;
         const double marginX = 20;
         const double marginY = 24;
+
+        double currentWidth = ActualWidth;
+        double currentHeight = ActualHeight;
+
+        if (currentWidth <= 0 || currentHeight <= 0)
+        {
+            if (Content is UIElement root)
+            {
+                root.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                if (currentWidth <= 0) currentWidth = root.DesiredSize.Width;
+                if (currentHeight <= 0) currentHeight = root.DesiredSize.Height;
+            }
+        }
+
+        double scale = OverlayScaleTransform?.ScaleX ?? 1.0;
+        if (currentWidth <= 0) currentWidth = 320 * scale;
+        if (currentHeight <= 0) currentHeight = 240 * scale;
 
         double x = Position switch
         {
             OverlayPosition.TopLeft or OverlayPosition.MiddleLeft or OverlayPosition.BottomLeft =>
                 workArea.Left + marginX,
             OverlayPosition.TopCenter or OverlayPosition.Center or OverlayPosition.BottomCenter =>
-                workArea.Left + (workArea.Width - ActualWidth) / 2.0,
+                workArea.Left + (workArea.Width - currentWidth) / 2.0,
             _ => // TopRight, MiddleRight, BottomRight
-                workArea.Right - ActualWidth - marginX
+                workArea.Right - currentWidth - marginX
         };
 
         double y = Position switch
@@ -100,9 +119,9 @@ public partial class QuickChatOverlayWindow : Window
             OverlayPosition.TopLeft or OverlayPosition.TopCenter or OverlayPosition.TopRight =>
                 workArea.Top + marginY,
             OverlayPosition.MiddleLeft or OverlayPosition.Center or OverlayPosition.MiddleRight =>
-                workArea.Top + (workArea.Height - ActualHeight) / 2.0,
+                workArea.Top + (workArea.Height - currentHeight) / 2.0,
             _ => // BottomLeft, BottomCenter, BottomRight
-                workArea.Bottom - ActualHeight - marginY
+                workArea.Bottom - currentHeight - marginY
         };
 
         // Collision avoidance with active toast on the same monitor
@@ -129,8 +148,8 @@ public partial class QuickChatOverlayWindow : Window
             }
         }
 
-        Left = Math.Max(workArea.Left, Math.Min(x, workArea.Right - ActualWidth));
-        Top = Math.Max(workArea.Top, Math.Min(y, workArea.Bottom - ActualHeight));
+        Left = Math.Max(workArea.Left, Math.Min(x, workArea.Right - currentWidth));
+        Top = Math.Max(workArea.Top, Math.Min(y, workArea.Bottom - currentHeight));
     }
 
     private void PlayFadeIn()

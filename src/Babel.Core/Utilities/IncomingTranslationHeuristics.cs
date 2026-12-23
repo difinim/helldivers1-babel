@@ -62,8 +62,32 @@ public static class IncomingTranslationHeuristics
         ".", "..", "...", "+", "++", "+++"
     };
 
+    public const string DoNotTranslateWatermark = "\u200B\u200B";
+
     /// <summary>
-    /// Returns true if the message is an acronym, abbreviation, text emoticon, or emoji/symbol.
+    /// Checks whether the message starts with the invisible zero-width watermark (\u200B\u200B),
+    /// which signals that other Babel clients should not attempt to translate this message.
+    /// </summary>
+    public static bool HasDoNotTranslateWatermark(string? message)
+    {
+        if (string.IsNullOrEmpty(message)) return false;
+        return message.StartsWith(DoNotTranslateWatermark, StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// Strips the leading zero-width watermark (\u200B\u200B) from the message if present.
+    /// </summary>
+    public static string StripWatermark(string? message)
+    {
+        if (string.IsNullOrEmpty(message)) return string.Empty;
+        return message.StartsWith(DoNotTranslateWatermark, StringComparison.Ordinal)
+            ? message[DoNotTranslateWatermark.Length..]
+            : message;
+    }
+
+    /// <summary>
+    /// Returns true if the message is an acronym, abbreviation, text emoticon, or emoji/symbol,
+    /// or if it contains the Babel DoNotTranslate watermark.
     /// These messages are language-neutral and must not be attributed to the user's target language,
     /// preserving the last genuine conversational language for outgoing auto-replies.
     /// </summary>
@@ -72,6 +96,12 @@ public static class IncomingTranslationHeuristics
         if (string.IsNullOrWhiteSpace(message)) return false;
 
         string rawTrimmed = message.Trim();
+
+        // 0. Watermarked messages
+        if (HasDoNotTranslateWatermark(rawTrimmed))
+        {
+            return true;
+        }
 
         // 1. Check if the message contains NO letters at all (e.g. "👍", "😂😂", "❤️", ":)", ":D", "???", "!!", "+1")
         if (!ContainsLetters(rawTrimmed))
@@ -143,6 +173,14 @@ public static class IncomingTranslationHeuristics
         if (string.IsNullOrWhiteSpace(message)) return false;
 
         string rawTrimmed = message.Trim();
+
+        // 0. Watermarked untranslatable messages (e.g. multi-line emojis or macros tagged with \u200B\u200B)
+        if (HasDoNotTranslateWatermark(rawTrimmed))
+        {
+            string cleanText = StripWatermark(rawTrimmed);
+            result = TranslationResult.Ok(cleanText, "-", 0);
+            return true;
+        }
 
         // 1. Language-neutral acronyms, abbreviations, emoticons, and emojis (resolved as "-" neutral across all target languages)
         if (IsAcronymAbbreviationOrEmoji(rawTrimmed))

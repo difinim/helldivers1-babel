@@ -190,6 +190,84 @@ public class BabelConfig
     public List<QuickChatMacro> QuickChatMacros { get; set; } = CreateDefaultMacros();
 
     /// <summary>
+    /// Whether the user has opted in to the radial dialer Layers system instead of classic 10 slots.
+    /// </summary>
+    public bool QuickChatUseLayers { get; set; } = false;
+
+    /// <summary>
+    /// Master toggle/cycle/dismiss shortcut for the radial dialer overlay (default "NumPad5").
+    /// </summary>
+    public string RadialDialerShortcut { get; set; } = "NumPad5";
+
+    private int _radialDialerOpacityPercent = 30;
+
+    /// <summary>
+    /// Background opacity percentage for the radial dialer overlay (1% to 100%). Default is 30%.
+    /// </summary>
+    public int RadialDialerOpacityPercent
+    {
+        get => _radialDialerOpacityPercent;
+        set => _radialDialerOpacityPercent = Math.Clamp(value, 1, 100);
+    }
+
+    private double _radialDialerAutoDismissSeconds = 1.5;
+
+    /// <summary>
+    /// Time window before auto-dismissing the radial dialer overlay after dialing a slice (0.0s to 10.0s). Default is 1.5s.
+    /// </summary>
+    public double RadialDialerAutoDismissSeconds
+    {
+        get => _radialDialerAutoDismissSeconds;
+        set => _radialDialerAutoDismissSeconds = Math.Clamp(value, 0.0, 10.0);
+    }
+
+    /// <summary>
+    /// Whether to reset the active layer back to the first layer when the radial dialer overlay is dismissed. Default is true.
+    /// </summary>
+    public bool RadialDialerResetOnDismiss { get; set; } = true;
+
+    /// <summary>
+    /// Configured quick chat layers.
+    /// </summary>
+    public List<QuickChatLayer> QuickChatLayers { get; set; } = CreateDefaultLayers();
+
+    public static List<QuickChatLayer> CreateDefaultLayers()
+    {
+        return new List<QuickChatLayer>
+        {
+            QuickChatLayer.CreateRootLayer()
+        };
+    }
+
+    public QuickChatLayer GetRootLayer()
+    {
+        return EnsureRootLayerMigrated(QuickChatLayers);
+    }
+
+    public static QuickChatLayer EnsureRootLayerMigrated(List<QuickChatLayer> layers)
+    {
+        var existingRoot = layers.FirstOrDefault(l => l.IsRoot);
+        if (existingRoot != null)
+        {
+            existingRoot.Name = QuickChatLayer.RootLayerName;
+            return existingRoot;
+        }
+
+        var root = QuickChatLayer.CreateRootLayer();
+        var directions = Enum.GetValues<RadialSliceDirection>();
+
+        for (int i = 0; i < directions.Length && i < layers.Count; i++)
+        {
+            var target = layers[i];
+            var slice = root.GetSlice(directions[i]);
+            slice.SetLayer(target.Id, target.Name, target.Color);
+        }
+
+        layers.Insert(0, root);
+        return root;
+    }
+
+    /// <summary>
     /// Whether to automatically send a tactical welcome quick chat message when the user is host and a guest player joins.
     /// </summary>
     public bool WelcomeMessageEnabled { get; set; } = true;
@@ -202,9 +280,13 @@ public class BabelConfig
     public string WelcomeMessage
     {
         get => _welcomeMessage;
-        set => _welcomeMessage = value != null && value.Length > QuickChatMacro.MaxMessageLength
-            ? value[..QuickChatMacro.MaxMessageLength]
-            : (value ?? string.Empty);
+        set
+        {
+            var sanitized = Utilities.QuickChatSanitizer.SanitizeInput(value);
+            _welcomeMessage = sanitized.Length > QuickChatMacro.MaxMessageLength
+                ? sanitized[..QuickChatMacro.MaxMessageLength]
+                : sanitized;
+        }
     }
 
     public static List<QuickChatMacro> CreateDefaultMacros()

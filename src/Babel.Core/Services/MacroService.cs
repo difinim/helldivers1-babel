@@ -8,14 +8,13 @@ public class MacroService : IMacroService
 {
     private readonly IIpcServer _ipcServer;
     private readonly BabelConfig _config;
+    private readonly IOutgoingMessageQueue? _messageQueue;
     private readonly Func<bool>? _isPausedFunc;
     private readonly ITranslationEngine? _translationEngine;
     private readonly Action<string>? _onBroadcastSent;
     private readonly Func<int>? _getPlayerIndexFunc;
     private readonly Dictionary<int, QuickChatMacro> _macros = new();
     private readonly object _lock = new();
-    private readonly object _floodLock = new();
-    private DateTime _lastExecutionTime = DateTime.MinValue;
 
     public event Action<int, string>? MacroExecuted;
     public event Action<bool>? StateChanged;
@@ -50,19 +49,21 @@ public class MacroService : IMacroService
         BabelConfig config,
         Func<bool>? isPausedFunc = null,
         Action<string>? onBroadcastSent = null,
-        Func<int>? getPlayerIndexFunc = null)
+        Func<int>? getPlayerIndexFunc = null,
+        IOutgoingMessageQueue? messageQueue = null)
     {
         _ipcServer = ipcServer ?? throw new ArgumentNullException(nameof(ipcServer));
         _config = config ?? throw new ArgumentNullException(nameof(config));
         _isPausedFunc = isPausedFunc;
         _onBroadcastSent = onBroadcastSent;
         _getPlayerIndexFunc = getPlayerIndexFunc;
+        _messageQueue = messageQueue;
 
         UpdateMacros(_config.QuickChatMacros ?? BabelConfig.CreateDefaultMacros());
     }
 
-    public MacroService(IIpcServer ipcServer, BabelConfig config, ITranslationEngine translationEngine)
-        : this(ipcServer, config, null, msg => translationEngine?.RegisterRecentBroadcast(msg), () => translationEngine?.LocalPlayerIndex ?? 1)
+    public MacroService(IIpcServer ipcServer, BabelConfig config, ITranslationEngine translationEngine, IOutgoingMessageQueue? messageQueue = null)
+        : this(ipcServer, config, null, msg => translationEngine?.RegisterRecentBroadcast(msg), () => translationEngine?.LocalPlayerIndex ?? 1, messageQueue)
     {
         _translationEngine = translationEngine;
     }
@@ -108,17 +109,6 @@ public class MacroService : IMacroService
             return;
         }
 
-        lock (_floodLock)
-        {
-            var now = DateTime.UtcNow;
-            if (now - _lastExecutionTime < TimeSpan.FromSeconds(1.0))
-            {
-                BabelLog.Info("MacroService", $"ExecuteMacroAsync: Slot {slotId} suppressed by anti-flood gate (< 1.0s limit).");
-                return;
-            }
-            _lastExecutionTime = now;
-        }
-
         QuickChatMacro? macro;
         lock (_lock)
         {
@@ -137,40 +127,116 @@ public class MacroService : IMacroService
             return;
         }
 
-        if (string.IsNullOrWhiteSpace(macro.MessageText))
+        var lines = SplitMessageLines(macro.MessageText);
+        if (lines.Count == 0)
         {
             BabelLog.Warn("MacroService", $"ExecuteMacroAsync: Slot {slotId} message text is empty.");
             return;
         }
 
-        BabelLog.Info("MacroService", $"Executing Macro Slot {slotId} [{macro.Keybinding}]: \"{macro.MessageText}\" (PipeConnected={_ipcServer.IsClientConnected})");
+        await SendBroadcastLinesAsync(slotId, lines, $"Executing Macro Slot {slotId} [{macro.Keybinding}]", macro.DoNotTranslate).ConfigureAwait(false);
+    }
 
+    public Task ExecuteChatMessageAsync(string messageText)
+    {
+        return ExecuteChatMessageAsync(messageText, false);
+    }
+
+    public async Task ExecuteChatMessageAsync(string messageText, bool doNotTranslate)
+    {
+        if (IsPaused)
+        {
+            BabelLog.Info("MacroService", "ExecuteChatMessageAsync ignored because Quick Chat or system is paused.");
+            return;
+        }
+
+        var lines = SplitMessageLines(messageText);
+        if (lines.Count == 0)
+        {
+            BabelLog.Warn("MacroService", "ExecuteChatMessageAsync: Message text is empty.");
+            return;
+        }
+
+        await SendBroadcastLinesAsync(0, lines, "Executing Chat Broadcast", doNotTranslate).ConfigureAwait(false);
+    }
+
+    private static List<string> SplitMessageLines(string? messageText)
+    {
+        if (string.IsNullOrWhiteSpace(messageText))
+        {
+            return new List<string>();
+        }
+
+        return messageText
+            .Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.None)
+            .Select(l => l.TrimEnd())
+            .Where(l => !string.IsNullOrWhiteSpace(l))
+            .ToList();
+    }
+
+    private async Task SendBroadcastLinesAsync(int slotId, IEnumerable<string> lines, string logPrefix, bool doNotTranslate = false)
+    {
         int playerIndex = _getPlayerIndexFunc?.Invoke() ?? _translationEngine?.LocalPlayerIndex ?? 1;
 
-        var broadcastPayload = new ExecuteBroadcastPayload
+        foreach (var rawLine in lines)
         {
-            PlayerIndex = playerIndex,
-            Message = macro.MessageText
-        };
+            string line = doNotTranslate
+                ? Utilities.IncomingTranslationHeuristics.DoNotTranslateWatermark + rawLine
+                : rawLine;
 
-        var packet = IpcPacket.Create(IpcPacketType.ExecuteChatBroadcast, broadcastPayload);
-        await _ipcServer.SendPacketAsync(packet).ConfigureAwait(false);
+            BabelLog.Info("MacroService", $"{logPrefix}: \"{line}\" (PipeConnected={_ipcServer.IsClientConnected}, Watermarked={doNotTranslate})");
 
-        if (_config.SoundAlertEnabled)
-        {
-            var soundPacket = new IpcPacket(IpcPacketType.PlaySound, "ui_radio_chat");
-            await _ipcServer.SendPacketAsync(soundPacket).ConfigureAwait(false);
+            var broadcastPayload = new ExecuteBroadcastPayload
+            {
+                PlayerIndex = playerIndex,
+                Message = line
+            };
+
+            if (_messageQueue != null)
+            {
+                string queuedLine = line;
+                bool queued = _messageQueue.Enqueue(
+                    broadcastPayload,
+                    playSound: _config.SoundAlertEnabled,
+                    onSent: () =>
+                    {
+                        if (_translationEngine != null)
+                        {
+                            _translationEngine.RegisterRecentBroadcast(queuedLine);
+                        }
+                        else
+                        {
+                            _onBroadcastSent?.Invoke(queuedLine);
+                        }
+                    });
+
+                if (queued)
+                {
+                    MacroExecuted?.Invoke(slotId, queuedLine);
+                }
+            }
+            else
+            {
+                var packet = IpcPacket.Create(IpcPacketType.ExecuteChatBroadcast, broadcastPayload);
+                await _ipcServer.SendPacketAsync(packet).ConfigureAwait(false);
+
+                if (_config.SoundAlertEnabled)
+                {
+                    var soundPacket = new IpcPacket(IpcPacketType.PlaySound, "ui_radio_chat");
+                    await _ipcServer.SendPacketAsync(soundPacket).ConfigureAwait(false);
+                }
+
+                if (_translationEngine != null)
+                {
+                    _translationEngine.RegisterRecentBroadcast(line);
+                }
+                else
+                {
+                    _onBroadcastSent?.Invoke(line);
+                }
+
+                MacroExecuted?.Invoke(slotId, line);
+            }
         }
-
-        if (_translationEngine != null)
-        {
-            _translationEngine.RegisterRecentBroadcast(macro.MessageText);
-        }
-        else
-        {
-            _onBroadcastSent?.Invoke(macro.MessageText);
-        }
-
-        MacroExecuted?.Invoke(slotId, macro.MessageText);
     }
 }

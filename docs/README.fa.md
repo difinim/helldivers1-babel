@@ -49,9 +49,15 @@
 ![Helldivers 1 Babel در عمل](screenshots/screenshot.png)
 
 - **گفتگوی سریع تاکتیکی (۱۰ جایگاه سفارشی):** ۱۰ جایگاه پیام تاکتیکی از پیش تعریف‌شده و قابل تنظیم که هر کدام به کلیدهای میانبر دلخواه شما (مانند Numpad 0-9 یا ترکیب‌های سفارشی) متصل می‌شوند تا فوراً دستورات و پیام‌های تاکتیکی را در چت بازی ارسال کنند.
-- **پیام خوش‌آمدگویی خودکار گفتگوی سریع:** هنگامی که میزبان بازی هستید و بازیکنی به اتاق شما ملحق می‌شود، پیامی دلخواه را به طور خودکار در چت بازی ارسال می‌کند.
 
 ![گفتگوی سریع](screenshots/quick-chat.png)
+
+- **پیام خوش‌آمدگویی خودکار گفتگوی سریع:** هنگامی که میزبان بازی هستید و بازیکنی به اتاق شما ملحق می‌شود، پیامی دلخواه را به طور خودکار در چت بازی ارسال می‌کند.
+
+![گفتگوی سریع - Radial Dialer](screenshots/dialer.png)
+
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
+
 
 - **لایه نمایش شناور گفتگوی سریع روی صفحه (Overlay):** با فشردن کلید `Numpad +` (یا کلید میانبر ضبط‌شده شما) یک پنجره راهنمای شناور و غیرمزاحم در سمت راست صفحه باز می‌شود تا تمام پیام‌های تاکتیکی فعال و کلیدهای آن‌ها را درون بازی مشاهده کنید. *(نیازمند اجرای Helldivers در حالت Borderless Fullscreen یا پنجره‌ای Windowed)*.
 

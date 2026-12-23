@@ -12,20 +12,26 @@ public class QuickChatMacro
     public string MessageText
     {
         get => _messageText;
-        set => _messageText = value != null && value.Length > MaxMessageLength
-            ? value[..MaxMessageLength]
-            : (value ?? string.Empty);
+        set
+        {
+            var sanitized = Utilities.QuickChatSanitizer.SanitizeInput(value);
+            _messageText = sanitized.Length > MaxMessageLength
+                ? sanitized[..MaxMessageLength]
+                : sanitized;
+        }
     }
 
     public bool IsEnabled { get; set; } = true;
+    public bool DoNotTranslate { get; set; } = false;
 
     public QuickChatMacro() { }
 
-    public QuickChatMacro(int slotId, string keybinding, string messageText, bool isEnabled = true)
+    public QuickChatMacro(int slotId, string keybinding, string messageText, bool isEnabled = true, bool doNotTranslate = false)
     {
         SlotId = slotId;
         Keybinding = keybinding;
         MessageText = messageText;
         IsEnabled = isEnabled;
+        DoNotTranslate = doNotTranslate;
     }
 }

@@ -13,13 +13,13 @@ public static class QuickChatFormatter
 
     /// <summary>
     /// Truncates a message to at most maxLength (default 30) characters.
-    /// Leading and trailing whitespaces are trimmed.
+    /// Trailing whitespaces are trimmed, while leading whitespaces are preserved.
     /// </summary>
     public static string TruncateMessage(string? message, int maxLength = MaxMessageLength)
     {
         if (string.IsNullOrEmpty(message)) return string.Empty;
 
-        var trimmed = message.Trim();
+        var trimmed = message.TrimEnd();
         if (maxLength <= 0) return string.Empty;
 
         return trimmed.Length <= maxLength ? trimmed : trimmed[..maxLength];

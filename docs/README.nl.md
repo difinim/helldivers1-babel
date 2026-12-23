@@ -49,9 +49,15 @@
 ![Helldivers 1 Babel in actie](screenshots/screenshot.png)
 
 - **Tactische Snelle Chat (10 aangepaste slots):** 10 aanpasbare, vooraf gedefinieerde tactische berichtenslots, elk gekoppeld aan configureerbare sneltoetsen (bijv. Numpad 0-9 of aangepaste combinaties) om direct tactische berichten naar de in-game multiplayer-chat te verzenden.
-- **Automatisch host-welkomstbericht:** Verzendt automatisch een aanpasbaar welkomstbericht in de in-game chat wanneer u een lobby host en een gastspeler meedoet.
 
 ![Snelle Chat](screenshots/quick-chat.png)
+
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
+
+![Snelle Chat - Radial Dialer](screenshots/dialer.png)
+
+- **Automatisch host-welkomstbericht:** Verzendt automatisch een aanpasbaar welkomstbericht in de in-game chat wanneer u een lobby host en een gastspeler meedoet.
+
 
 - **Tactische Snelle Chat-overlay op het scherm:** Schakel een niet-focusserende zwevende referentie-overlay aan de rechterkant van het scherm in/uit met `Numpad +` (of uw opgenomen sneltoets) om snel alle actieve tactische berichten en sneltoetsen in de game te bekijken. *(Vereist dat Helldivers draait in randloos venster of venstermodus).*
 

@@ -17,7 +17,9 @@ public class GlobalHotkeyService : IDisposable
     private const int ToggleQuickChatHotkeyId = 9004;
     private const int WH_KEYBOARD_LL = 13;
     private const int WM_KEYDOWN = 0x0100;
+    private const int WM_KEYUP = 0x0101;
     private const int WM_SYSKEYDOWN = 0x0104;
+    private const int WM_SYSKEYUP = 0x0105;
 
     private delegate IntPtr LowLevelKeyboardProc(int nCode, IntPtr wParam, IntPtr lParam);
 
@@ -87,6 +89,15 @@ public class GlobalHotkeyService : IDisposable
     public event Action? ToggleQuickChatHotkeyPressed;
     public event Action? QuickChatOverlayHotkeyPressed;
     public event Action<int>? MacroHotkeyPressed;
+
+    public event Action? RadialDialerHotkeyPressed;
+    public event Action<RadialSliceDirection>? RadialSliceTriggered;
+
+    public bool UseLayers { get; set; } = false;
+    private string _currentRadialDialerHotkey = "NumPad5";
+    private uint _radialDialerModifiers;
+    private uint _radialDialerVk = 0x65; // VK_NUMPAD5
+    private bool _dialerKeyPressed;
 
     private bool _isToggleTranslationRegistered;
     private string _currentToggleTranslationHotkey = "Ctrl+F11";
@@ -301,6 +312,25 @@ public class GlobalHotkeyService : IDisposable
         _toggleQuickChatVk = 0;
     }
 
+    public bool RegisterRadialDialerHotkey(string hotkeyString)
+    {
+        if (string.IsNullOrWhiteSpace(hotkeyString)) return false;
+
+        if (!ParseHotkey(hotkeyString, out var modifiers, out var vk))
+        {
+            BabelLog.Warn("GlobalHotkeyService", $"Failed to parse radial dialer hotkey '{hotkeyString}'");
+            return false;
+        }
+
+        _radialDialerModifiers = modifiers;
+        _radialDialerVk = vk;
+        _currentRadialDialerHotkey = hotkeyString;
+
+        EnsureLowLevelHookInstalled();
+        BabelLog.Info("GlobalHotkeyService", $"Radial dialer hotkey set: '{hotkeyString}' (VK: 0x{vk:X2})");
+        return true;
+    }
+
     public void RegisterMacroHotkeys(IEnumerable<QuickChatMacro> macros)
     {
         lock (_macroLock)
@@ -368,7 +398,10 @@ public class GlobalHotkeyService : IDisposable
 
     private IntPtr LowLevelKeyboardCallback(int nCode, IntPtr wParam, IntPtr lParam)
     {
-        if (nCode >= 0 && (wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN))
+        bool isKeyDown = wParam == (IntPtr)WM_KEYDOWN || wParam == (IntPtr)WM_SYSKEYDOWN;
+        bool isKeyUp = wParam == (IntPtr)WM_KEYUP || wParam == (IntPtr)WM_SYSKEYUP;
+
+        if (nCode >= 0 && (isKeyDown || isKeyUp))
         {
             var kb = Marshal.PtrToStructure<KBDLLHOOKSTRUCT>(lParam);
             uint vk = kb.vkCode;
@@ -394,47 +427,96 @@ public class GlobalHotkeyService : IDisposable
                 };
             }
 
-            if (IsHelldiversOrAppForeground())
+            uint activeModifiers = GetCurrentModifiers();
+
+            if (UseLayers)
             {
-                uint activeModifiers = GetCurrentModifiers();
-
-                if (!_isQuickChatOverlayRegistered && _quickChatOverlayVk != 0 && _quickChatOverlayVk == vk && (_quickChatOverlayModifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers)
+                // Check Radial Dialer master toggle / back / close hotkey (Numpad 5)
+                // Enabled globally so the dialer overlay can be opened and navigated even if the game isn't running
+                if (_radialDialerVk != 0 && _radialDialerVk == vk && (_radialDialerModifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers)
                 {
-                    BabelLog.Info("GlobalHotkeyService", "Quick chat overlay hotkey triggered via low-level hook.");
-                    Task.Run(() => QuickChatOverlayHotkeyPressed?.Invoke());
-                }
-
-                if (!_isToggleTranslationRegistered && _toggleTranslationVk != 0 && _toggleTranslationVk == vk && (_toggleTranslationModifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers)
-                {
-                    BabelLog.Info("GlobalHotkeyService", "Toggle translation hotkey triggered via low-level hook.");
-                    Task.Run(() => ToggleTranslationHotkeyPressed?.Invoke());
-                }
-
-                if (!_isToggleQuickChatRegistered && _toggleQuickChatVk != 0 && _toggleQuickChatVk == vk && (_toggleQuickChatModifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers)
-                {
-                    BabelLog.Info("GlobalHotkeyService", "Toggle quick chat hotkey triggered via low-level hook.");
-                    Task.Run(() => ToggleQuickChatHotkeyPressed?.Invoke());
-                }
-
-                int matchedSlot = -1;
-
-                lock (_macroLock)
-                {
-                    foreach (var binding in _macroBindings)
+                    if (isKeyDown)
                     {
-                        uint requiredMods = binding.Modifiers & ~(uint)ModifierKeys.NoRepeat;
-                        if (binding.VkCode == vk && requiredMods == activeModifiers)
+                        if (!_dialerKeyPressed)
                         {
-                            matchedSlot = binding.SlotId;
-                            break;
+                            _dialerKeyPressed = true;
+                            Task.Run(() => RadialDialerHotkeyPressed?.Invoke());
                         }
+                    }
+                    else if (isKeyUp)
+                    {
+                        _dialerKeyPressed = false;
                     }
                 }
 
-                if (matchedSlot > 0)
+                // Check directional slice hotkeys when dialer is open
+                if (isKeyDown && RadialDialerOverlayService.IsVisible)
                 {
-                    BabelLog.Info("GlobalHotkeyService", $"Pass-through Macro Slot {matchedSlot} triggered (VK: 0x{vk:X2}). Propagating key to game.");
-                    Task.Run(() => MacroHotkeyPressed?.Invoke(matchedSlot));
+                    RadialSliceDirection? dir = vk switch
+                    {
+                        0x68 => RadialSliceDirection.North,     // NumPad 8
+                        0x69 => RadialSliceDirection.NorthEast, // NumPad 9
+                        0x66 => RadialSliceDirection.East,      // NumPad 6
+                        0x63 => RadialSliceDirection.SouthEast, // NumPad 3
+                        0x62 => RadialSliceDirection.South,     // NumPad 2
+                        0x61 => RadialSliceDirection.SouthWest, // NumPad 1
+                        0x64 => RadialSliceDirection.West,      // NumPad 4
+                        0x67 => RadialSliceDirection.NorthWest, // NumPad 7
+                        _ => null
+                    };
+
+                    if (dir.HasValue)
+                    {
+                        Task.Run(() => RadialSliceTriggered?.Invoke(dir.Value));
+                    }
+                }
+            }
+
+            if (IsHelldiversOrAppForeground())
+            {
+                if (isKeyDown)
+                {
+                    if (!_isQuickChatOverlayRegistered && _quickChatOverlayVk != 0 && _quickChatOverlayVk == vk && (_quickChatOverlayModifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers)
+                    {
+                        BabelLog.Info("GlobalHotkeyService", "Quick chat overlay hotkey triggered via low-level hook.");
+                        Task.Run(() => QuickChatOverlayHotkeyPressed?.Invoke());
+                    }
+
+                    if (!_isToggleTranslationRegistered && _toggleTranslationVk != 0 && _toggleTranslationVk == vk && (_toggleTranslationModifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers)
+                    {
+                        BabelLog.Info("GlobalHotkeyService", "Toggle translation hotkey triggered via low-level hook.");
+                        Task.Run(() => ToggleTranslationHotkeyPressed?.Invoke());
+                    }
+
+                    if (!_isToggleQuickChatRegistered && _toggleQuickChatVk != 0 && _toggleQuickChatVk == vk && (_toggleQuickChatModifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers)
+                    {
+                        BabelLog.Info("GlobalHotkeyService", "Toggle quick chat hotkey triggered via low-level hook.");
+                        Task.Run(() => ToggleQuickChatHotkeyPressed?.Invoke());
+                    }
+
+                    if (!UseLayers)
+                    {
+                        int matchedSlot = -1;
+
+                        lock (_macroLock)
+                        {
+                            foreach (var binding in _macroBindings)
+                            {
+                                uint requiredMods = binding.Modifiers & ~(uint)ModifierKeys.NoRepeat;
+                                if (binding.VkCode == vk && requiredMods == activeModifiers)
+                                {
+                                    matchedSlot = binding.SlotId;
+                                    break;
+                                }
+                            }
+                        }
+
+                        if (matchedSlot > 0)
+                        {
+                            BabelLog.Info("GlobalHotkeyService", $"Pass-through Macro Slot {matchedSlot} triggered (VK: 0x{vk:X2}). Propagating key to game.");
+                            Task.Run(() => MacroHotkeyPressed?.Invoke(matchedSlot));
+                        }
+                    }
                 }
             }
         }

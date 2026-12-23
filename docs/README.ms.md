@@ -49,9 +49,15 @@
 ![Helldivers 1 Babel beraksi](screenshots/screenshot.png)
 
 - **Sembang Pantas Taktikal (10 Slot Tersuai):** 10 slot mesej taktikal pratakrif yang boleh disesuaikan, setiap satunya diikat pada kekunci pintas boleh dikonfigurasikan pengguna (cth. Numpad 0-9 atau kombinasi tersuai) untuk menghantar panggilan taktikal serta-merta ke dalam sembang berbilang pemain dalam permainan.
-- **Mesej Sembang Pantas Aluan Automatik:** Menyiarkan mesej aluan yang boleh disesuaikan secara automatik ke dalam sembang permainan apabila menghoskan lobi dan pemain tetamu menyertai.
 
 ![Sembang Pantas](screenshots/quick-chat.png)
+
+- **Mesej Sembang Pantas Aluan Automatik:** Menyiarkan mesej aluan yang boleh disesuaikan secara automatik ke dalam sembang permainan apabila menghoskan lobi dan pemain tetamu menyertai.
+
+![Sembang Pantas - Radial Dialer](screenshots/dialer.png)
+
+- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
+
 
 - **Tindanan Rujukan Sembang Pantas Atas Skrin:** Togol tindanan rujukan terapung yang tidak mengganggu di sebelah kanan skrin dengan `Numpad +` (atau pintasan yang anda rakam) untuk menyemak semua panggilan taktikal dan pintasan aktif dalam permainan dengan pantas. *(Memerlukan Helldivers dijalankan dalam mod Borderless Fullscreen atau Windowed).*
 

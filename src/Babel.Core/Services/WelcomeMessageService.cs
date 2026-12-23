@@ -19,6 +19,7 @@ public class WelcomeMessageService : IDisposable
 {
     private readonly IIpcServer _ipcServer;
     private readonly BabelConfig _config;
+    private readonly IOutgoingMessageQueue? _messageQueue;
     private readonly Func<bool>? _isPausedFunc;
     private readonly Action<string>? _onBroadcastSent;
     private readonly Func<DateTimeOffset> _utcNowFunc;
@@ -86,7 +87,8 @@ public class WelcomeMessageService : IDisposable
         Func<bool>? isPausedFunc = null,
         Action<string>? onBroadcastSent = null,
         Func<DateTimeOffset>? utcNowFunc = null,
-        Func<int>? getPlayerIndexFunc = null)
+        Func<int>? getPlayerIndexFunc = null,
+        IOutgoingMessageQueue? messageQueue = null)
     {
         _ipcServer = ipcServer ?? throw new ArgumentNullException(nameof(ipcServer));
         _config = config ?? throw new ArgumentNullException(nameof(config));
@@ -94,6 +96,7 @@ public class WelcomeMessageService : IDisposable
         _onBroadcastSent = onBroadcastSent;
         _utcNowFunc = utcNowFunc ?? (() => DateTimeOffset.UtcNow);
         _getPlayerIndexFunc = getPlayerIndexFunc;
+        _messageQueue = messageQueue;
 
         _ipcServer.PacketReceived += OnPacketReceived;
     }
@@ -103,8 +106,9 @@ public class WelcomeMessageService : IDisposable
         BabelConfig config,
         ITranslationEngine translationEngine,
         Func<bool>? isPausedFunc = null,
-        Func<DateTimeOffset>? utcNowFunc = null)
-        : this(ipcServer, config, isPausedFunc, msg => translationEngine?.RegisterRecentBroadcast(msg), utcNowFunc, () => translationEngine?.LocalPlayerIndex ?? 1)
+        Func<DateTimeOffset>? utcNowFunc = null,
+        IOutgoingMessageQueue? messageQueue = null)
+        : this(ipcServer, config, isPausedFunc, msg => translationEngine?.RegisterRecentBroadcast(msg), utcNowFunc, () => translationEngine?.LocalPlayerIndex ?? 1, messageQueue)
     {
     }
 
@@ -330,6 +334,19 @@ public class WelcomeMessageService : IDisposable
             PlayerIndex = playerIndex,
             Message = message
         };
+
+        if (_messageQueue != null)
+        {
+            bool queued = _messageQueue.Enqueue(
+                broadcastPayload,
+                playSound: _config.SoundAlertEnabled,
+                onSent: () =>
+                {
+                    _onBroadcastSent?.Invoke(message);
+                    WelcomeMessageSent?.Invoke(message);
+                });
+            return;
+        }
 
         var packet = IpcPacket.Create(IpcPacketType.ExecuteChatBroadcast, broadcastPayload);
         await _ipcServer.SendPacketAsync(packet, ct).ConfigureAwait(false);

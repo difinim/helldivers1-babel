@@ -108,39 +108,48 @@ public class MacroServiceTests
     }
 
     [Fact]
-    public async Task ExecuteMacroAsync_CalledTwiceRapidly_ExecutesFirstAndSuppressesSecond()
+    public async Task ExecuteMacroAsync_WithQueue_QueuesSuccessiveExecutions()
     {
         var mockIpc = new MockIpcServer();
         var config = new BabelConfig();
-        var service = new MacroService(mockIpc, config);
+        using var queue = new OutgoingMessageQueue(mockIpc, intervalMs: 50);
+        var service = new MacroService(mockIpc, config, messageQueue: queue);
 
         int executionCount = 0;
         service.MacroExecuted += (_, _) => executionCount++;
 
-        // Rapid successive calls (< 1.0s)
+        // Rapid successive calls get queued and flushed sequentially
         await service.ExecuteMacroAsync(1);
         await service.ExecuteMacroAsync(1);
 
-        Assert.Equal(1, executionCount);
-        Assert.Single(mockIpc.SentPackets, p => p.Type == IpcPacketType.ExecuteChatBroadcast);
+        Assert.Equal(2, executionCount);
+
+        await Task.Delay(200);
+        Assert.Equal(2, mockIpc.SentPackets.Count(p => p.Type == IpcPacketType.ExecuteChatBroadcast));
     }
 
     [Fact]
-    public async Task ExecuteMacroAsync_AfterOneSecondCooldown_AllowsSubsequentExecution()
+    public async Task ExecuteMacroAsync_WithQueueFull_DiscardsExcessMessages()
     {
         var mockIpc = new MockIpcServer();
         var config = new BabelConfig();
-        var service = new MacroService(mockIpc, config);
+        // 10s interval keeps items in queue
+        using var queue = new OutgoingMessageQueue(mockIpc, intervalMs: 10000);
+        var service = new MacroService(mockIpc, config, messageQueue: queue);
 
         int executionCount = 0;
         service.MacroExecuted += (_, _) => executionCount++;
 
-        await service.ExecuteMacroAsync(1);
-        await Task.Delay(1050);
-        await service.ExecuteMacroAsync(2);
+        for (int i = 0; i < OutgoingMessageQueue.MaxQueueSize; i++)
+        {
+            await service.ExecuteMacroAsync(1);
+        }
 
-        Assert.Equal(2, executionCount);
-        Assert.Equal(2, mockIpc.SentPackets.Count(p => p.Type == IpcPacketType.ExecuteChatBroadcast));
+        Assert.Equal(OutgoingMessageQueue.MaxQueueSize, executionCount);
+
+        // 6th execution exceeds MaxQueueSize and is discarded
+        await service.ExecuteMacroAsync(1);
+        Assert.Equal(OutgoingMessageQueue.MaxQueueSize, executionCount);
     }
 
     [Fact]
@@ -248,5 +257,165 @@ public class MacroServiceTests
         var broadcastPayload = broadcastPacket.DeserializePayload<ExecuteBroadcastPayload>();
         Assert.NotNull(broadcastPayload);
         Assert.Equal(3, broadcastPayload.PlayerIndex);
+    }
+
+    [Fact]
+    public async Task ExecuteChatMessageAsync_WithMultiLineMessage_EnqueuesEachLineSeparately()
+    {
+        var mockIpc = new MockIpcServer();
+        var config = new BabelConfig();
+        using var queue = new OutgoingMessageQueue(mockIpc, intervalMs: 10000);
+        var service = new MacroService(mockIpc, config, messageQueue: queue);
+
+        var executedLines = new List<string>();
+        service.MacroExecuted += (slot, text) =>
+        {
+            Assert.Equal(0, slot);
+            executedLines.Add(text);
+        };
+
+        string multiline = "Line 1\r\nLine 2\r\nLine 3";
+        await service.ExecuteChatMessageAsync(multiline);
+
+        Assert.Equal(3, executedLines.Count);
+        Assert.Equal(new[] { "Line 1", "Line 2", "Line 3" }, executedLines);
+        Assert.Equal(3, queue.Count);
+    }
+
+    [Fact]
+    public async Task ExecuteChatMessageAsync_WithEmptyAndWhitespaceLines_SkipsEmptyLines()
+    {
+        var mockIpc = new MockIpcServer();
+        var config = new BabelConfig();
+        using var queue = new OutgoingMessageQueue(mockIpc, intervalMs: 10000);
+        var service = new MacroService(mockIpc, config, messageQueue: queue);
+
+        var executedLines = new List<string>();
+        service.MacroExecuted += (_, text) => executedLines.Add(text);
+
+        string multiline = "  First callout  \r\n\r\n   \n  Second callout  \n";
+        await service.ExecuteChatMessageAsync(multiline);
+
+        Assert.Equal(2, executedLines.Count);
+        Assert.Equal("  First callout", executedLines[0]);
+        Assert.Equal("  Second callout", executedLines[1]);
+        Assert.Equal(2, queue.Count);
+    }
+
+    [Fact]
+    public async Task ExecuteChatMessageAsync_WithLeftPadSpaces_PreservesLeadingSpaces()
+    {
+        var mockIpc = new MockIpcServer();
+        var config = new BabelConfig();
+        using var queue = new OutgoingMessageQueue(mockIpc, intervalMs: 10000);
+        var service = new MacroService(mockIpc, config, messageQueue: queue);
+
+        var executedLines = new List<string>();
+        service.MacroExecuted += (_, text) => executedLines.Add(text);
+
+        await service.ExecuteChatMessageAsync("   Padded message with left spaces   ");
+
+        Assert.Single(executedLines);
+        Assert.Equal("   Padded message with left spaces", executedLines[0]);
+    }
+
+    [Fact]
+    public async Task ExecuteChatMessageAsync_WithoutQueue_SendsEachPacketSeparately()
+    {
+        var mockIpc = new MockIpcServer();
+        var config = new BabelConfig { SoundAlertEnabled = true };
+        var service = new MacroService(mockIpc, config);
+
+        var executedLines = new List<string>();
+        service.MacroExecuted += (_, text) => executedLines.Add(text);
+
+        await service.ExecuteChatMessageAsync("Objective A\nObjective B");
+
+        Assert.Equal(2, executedLines.Count);
+        var broadcastPackets = mockIpc.SentPackets.Where(p => p.Type == IpcPacketType.ExecuteChatBroadcast).ToList();
+        Assert.Equal(2, broadcastPackets.Count);
+        Assert.Equal("Objective A", broadcastPackets[0].DeserializePayload<ExecuteBroadcastPayload>()?.Message);
+        Assert.Equal("Objective B", broadcastPackets[1].DeserializePayload<ExecuteBroadcastPayload>()?.Message);
+
+        var soundPackets = mockIpc.SentPackets.Where(p => p.Type == IpcPacketType.PlaySound).ToList();
+        Assert.Equal(2, soundPackets.Count);
+    }
+
+    [Fact]
+    public async Task ExecuteChatMessageAsync_WhenPaused_DoesNotSend()
+    {
+        var mockIpc = new MockIpcServer();
+        var config = new BabelConfig();
+        var service = new MacroService(mockIpc, config, isPausedFunc: () => true);
+
+        bool executed = false;
+        service.MacroExecuted += (_, _) => executed = true;
+
+        await service.ExecuteChatMessageAsync("Line 1\nLine 2");
+
+        Assert.False(executed);
+        Assert.Empty(mockIpc.SentPackets);
+    }
+
+    [Fact]
+    public async Task ExecuteChatMessageAsync_WithEmptyString_DoesNothing()
+    {
+        var mockIpc = new MockIpcServer();
+        var config = new BabelConfig();
+        var service = new MacroService(mockIpc, config);
+
+        bool executed = false;
+        service.MacroExecuted += (_, _) => executed = true;
+
+        await service.ExecuteChatMessageAsync("   \r\n\n   ");
+
+        Assert.False(executed);
+        Assert.Empty(mockIpc.SentPackets);
+    }
+
+    [Fact]
+    public async Task ExecuteMacroAsync_WhenDoNotTranslateIsTrue_PrependsWatermarkToAllLines()
+    {
+        var mockIpc = new MockIpcServer();
+        var config = new BabelConfig
+        {
+            QuickChatMacros = new List<QuickChatMacro>
+            {
+                new(1, "NumPad1", "Line 1\nLine 2\nLine 3", isEnabled: true, doNotTranslate: true)
+            }
+        };
+        var service = new MacroService(mockIpc, config);
+
+        var executedLines = new List<string>();
+        service.MacroExecuted += (_, text) => executedLines.Add(text);
+
+        await service.ExecuteMacroAsync(1);
+
+        Assert.Equal(3, executedLines.Count);
+        Assert.All(executedLines, line => Assert.StartsWith(Utilities.IncomingTranslationHeuristics.DoNotTranslateWatermark, line));
+
+        var broadcastPackets = mockIpc.SentPackets.Where(p => p.Type == IpcPacketType.ExecuteChatBroadcast).ToList();
+        Assert.Equal(3, broadcastPackets.Count);
+        for (int i = 0; i < 3; i++)
+        {
+            var payload = broadcastPackets[i].DeserializePayload<ExecuteBroadcastPayload>();
+            Assert.NotNull(payload);
+            Assert.Equal($"{Utilities.IncomingTranslationHeuristics.DoNotTranslateWatermark}Line {i + 1}", payload.Message);
+        }
+    }
+
+    [Fact]
+    public async Task ExecuteChatMessageAsync_WhenDoNotTranslateIsTrue_PrependsWatermarkToAllLines()
+    {
+        var mockIpc = new MockIpcServer();
+        var config = new BabelConfig();
+        var service = new MacroService(mockIpc, config);
+
+        await service.ExecuteChatMessageAsync("Top\nBottom", doNotTranslate: true);
+
+        var broadcastPackets = mockIpc.SentPackets.Where(p => p.Type == IpcPacketType.ExecuteChatBroadcast).ToList();
+        Assert.Equal(2, broadcastPackets.Count);
+        Assert.Equal($"{Utilities.IncomingTranslationHeuristics.DoNotTranslateWatermark}Top", broadcastPackets[0].DeserializePayload<ExecuteBroadcastPayload>()?.Message);
+        Assert.Equal($"{Utilities.IncomingTranslationHeuristics.DoNotTranslateWatermark}Bottom", broadcastPackets[1].DeserializePayload<ExecuteBroadcastPayload>()?.Message);
     }
 }

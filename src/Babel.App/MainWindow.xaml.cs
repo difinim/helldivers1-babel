@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using Babel.App.Services;
 using Babel.App.ViewModels;
+using Babel.App.Views;
 using Babel.Core.Models;
 using Babel.Core.Services;
 using Babel.Core.Utilities;
@@ -120,6 +121,22 @@ public partial class MainWindow : Window
             });
         };
 
+        _hotkeyService.UseLayers = _viewModel.QuickChatUseLayers;
+        _hotkeyService.RegisterRadialDialerHotkey(_viewModel.RadialDialerShortcut);
+
+        _hotkeyService.RadialDialerHotkeyPressed += () =>
+        {
+            Dispatcher.Invoke(() => RadialDialerOverlayService.OpenOrNavigateBack(_viewModel.QuickChatLayers));
+        };
+
+        _hotkeyService.RadialSliceTriggered += dir =>
+        {
+            Dispatcher.Invoke(async () =>
+            {
+                await _viewModel.ExecuteRadialSliceAsync(dir);
+            });
+        };
+
         // Track column width changes dynamically
         foreach (var col in HistoryDataGrid.Columns)
         {
@@ -152,6 +169,8 @@ public partial class MainWindow : Window
             _viewModel.ProcessMonitor,
             TriggerSilentRestartAndExit);
         _updateCoordinator.Start();
+
+        Loaded += (_, _) => UpdateEditorLayerDisplay();
     }
 
     private void TriggerSilentRestartAndExit()
@@ -193,6 +212,7 @@ public partial class MainWindow : Window
 
         ToastNotificationService.CloseCurrent();
         QuickChatOverlayService.Hide();
+        RadialDialerOverlayService.Dismiss();
 
         _updateCoordinator?.Dispose();
         _viewModel.StopServices();
@@ -625,15 +645,221 @@ public partial class MainWindow : Window
     private void OnSaveMacrosClicked(object sender, RoutedEventArgs e)
     {
         _viewModel.SaveConfig();
-        _hotkeyService?.RegisterMacroHotkeys(_viewModel.Config.QuickChatMacros);
-        _hotkeyService?.RegisterQuickChatOverlayHotkey(_viewModel.QuickChatOverlayHotkey);
-        _hotkeyService?.RegisterToggleQuickChatHotkey(_viewModel.ToggleQuickChatHotkey);
+        if (_hotkeyService != null)
+        {
+            _hotkeyService.UseLayers = _viewModel.QuickChatUseLayers;
+            _hotkeyService.RegisterMacroHotkeys(_viewModel.Config.QuickChatMacros);
+            _hotkeyService.RegisterQuickChatOverlayHotkey(_viewModel.QuickChatOverlayHotkey);
+            _hotkeyService.RegisterToggleQuickChatHotkey(_viewModel.ToggleQuickChatHotkey);
+            _hotkeyService.RegisterRadialDialerHotkey(_viewModel.RadialDialerShortcut);
+        }
         MessageBox.Show(this, LocalizationService.Instance.GetString("Msg_QcSaved"), "Babel", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private void OnTestQuickChatOverlayClicked(object sender, RoutedEventArgs e)
     {
         _viewModel.ToggleQuickChatOverlay();
+    }
+
+    private void OnTestRadialDialerOverlayClicked(object sender, RoutedEventArgs e)
+    {
+        _viewModel.ToggleRadialDialerOverlay();
+    }
+
+    private readonly List<string> _editorNavStack = new();
+
+    private QuickChatLayer CurrentEditorLayer
+    {
+        get
+        {
+            if (_editorNavStack.Count == 0)
+            {
+                var root = _viewModel.QuickChatLayers.FirstOrDefault(l => l.IsRoot) ?? BabelConfig.EnsureRootLayerMigrated(_viewModel.QuickChatLayers.ToList());
+                _editorNavStack.Add(root.Id);
+                return root;
+            }
+            string currentId = _editorNavStack[^1];
+            return _viewModel.QuickChatLayers.FirstOrDefault(l => l.Id == currentId)
+                ?? _viewModel.QuickChatLayers.FirstOrDefault(l => l.IsRoot)
+                ?? _viewModel.QuickChatLayers.FirstOrDefault()
+                ?? QuickChatLayer.CreateRootLayer();
+        }
+    }
+
+    private void UpdateEditorLayerDisplay()
+    {
+        var current = CurrentEditorLayer;
+
+        if (EditorBackButton != null)
+        {
+            bool showBack = _editorNavStack.Count > 1 && !current.IsRoot;
+            EditorBackButton.Visibility = showBack ? Visibility.Visible : Visibility.Collapsed;
+            EditorBackButton.IsEnabled = showBack;
+        }
+
+        if (EditorBreadcrumbText != null)
+        {
+            var segments = new List<string>();
+            foreach (var id in _editorNavStack)
+            {
+                var layer = _viewModel.QuickChatLayers.FirstOrDefault(l => l.Id == id);
+                if (layer != null)
+                {
+                    segments.Add(layer.Name);
+                }
+            }
+            if (segments.Count == 0) segments.Add(current.Name);
+            EditorBreadcrumbText.Text = string.Join("  ›  ", segments);
+
+            try
+            {
+                if (ColorHelper.TryParseHex(current.Color, out byte r, out byte g, out byte b))
+                {
+                    EditorBreadcrumbText.Foreground = new SolidColorBrush(Color.FromRgb(r, g, b));
+                }
+            }
+            catch { }
+        }
+
+        if (MainRadialDialer != null)
+        {
+            MainRadialDialer.Layer = current;
+            MainRadialDialer.CenterTitleText = current.Name;
+            MainRadialDialer.CenterInstructionText = "Click slice to edit";
+            MainRadialDialer.LayerLookup = id => _viewModel.QuickChatLayers.FirstOrDefault(l => l.Id == id);
+            MainRadialDialer.Redraw();
+        }
+    }
+
+    private void OnEditorBackClicked(object sender, RoutedEventArgs e)
+    {
+        if (_editorNavStack.Count > 1)
+        {
+            _editorNavStack.RemoveAt(_editorNavStack.Count - 1);
+            UpdateEditorLayerDisplay();
+        }
+    }
+
+    private void OnManageLayersClicked(object sender, RoutedEventArgs e)
+    {
+        var dlg = new LayerManagementDialog(_viewModel.QuickChatLayers)
+        {
+            Owner = this
+        };
+        if (dlg.ShowDialog() == true)
+        {
+            var resultLayers = dlg.ResultLayers;
+
+            // Ensure root layer exists
+            BabelConfig.EnsureRootLayerMigrated(resultLayers);
+
+            var deletedLayerIds = _viewModel.QuickChatLayers
+                .Where(oldLayer => resultLayers.All(r => r.Id != oldLayer.Id))
+                .Select(oldLayer => oldLayer.Id)
+                .ToHashSet();
+
+            if (deletedLayerIds.Count > 0)
+            {
+                foreach (var layer in resultLayers)
+                {
+                    foreach (var slice in layer.Slices)
+                    {
+                        if (slice.SlotType == RadialSlotType.Layer && slice.TargetLayerId != null && deletedLayerIds.Contains(slice.TargetLayerId))
+                        {
+                            slice.Clear();
+                        }
+                    }
+                }
+            }
+
+            // Synchronize updated names/colors for all layer slices
+            var layerMap = resultLayers.ToDictionary(l => l.Id);
+            foreach (var layer in resultLayers)
+            {
+                foreach (var slice in layer.Slices)
+                {
+                    if (slice.SlotType == RadialSlotType.Layer && slice.TargetLayerId != null && layerMap.TryGetValue(slice.TargetLayerId, out var targetLayer))
+                    {
+                        slice.TargetLayerName = targetLayer.Name;
+                        slice.TargetLayerColor = targetLayer.Color;
+                    }
+                }
+            }
+
+            _viewModel.QuickChatLayers.Clear();
+            foreach (var layer in resultLayers)
+            {
+                _viewModel.QuickChatLayers.Add(layer);
+            }
+
+            _editorNavStack.RemoveAll(id => deletedLayerIds.Contains(id));
+            if (_editorNavStack.Count == 0 || !_viewModel.QuickChatLayers.Any(l => l.Id == _editorNavStack[0]))
+            {
+                _editorNavStack.Clear();
+                var root = _viewModel.QuickChatLayers.FirstOrDefault(l => l.IsRoot) ?? _viewModel.QuickChatLayers.FirstOrDefault();
+                if (root != null) _editorNavStack.Add(root.Id);
+            }
+
+            _viewModel.SaveConfig();
+            UpdateEditorLayerDisplay();
+        }
+    }
+
+    private void OnSliceClicked(RadialSlice slice)
+    {
+        var current = CurrentEditorLayer;
+        int depth = _editorNavStack.Count;
+        var ancestorIds = _editorNavStack.Take(_editorNavStack.Count - 1).ToList();
+
+        var dlg = new SliceEditDialog(slice, depth, current, _viewModel.QuickChatLayers, ancestorIds)
+        {
+            Owner = this
+        };
+        if (dlg.ShowDialog() == true)
+        {
+            if (dlg.NewlyCreatedLayer != null)
+            {
+                _viewModel.QuickChatLayers.Add(dlg.NewlyCreatedLayer);
+            }
+
+            if (dlg.ResultSlotType == RadialSlotType.Empty)
+            {
+                slice.Clear();
+            }
+            else if (dlg.ResultSlotType == RadialSlotType.Layer)
+            {
+                slice.SetLayer(dlg.TargetLayerId!, dlg.TargetLayerName!, dlg.TargetLayerColor);
+            }
+            else if (dlg.ResultSlotType == RadialSlotType.Message)
+            {
+                slice.SetMessage(dlg.MessageText, dlg.SliceName, dlg.DoNotTranslate);
+            }
+
+            _viewModel.SaveConfig();
+
+            if (dlg.RequestNavigateIntoLayer && !string.IsNullOrWhiteSpace(slice.TargetLayerId))
+            {
+                _editorNavStack.Add(slice.TargetLayerId);
+            }
+
+            UpdateEditorLayerDisplay();
+        }
+    }
+
+    private void OnQuickChatMessageTextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (sender is TextBox textBox)
+        {
+            string current = textBox.Text;
+            string sanitized = QuickChatSanitizer.SanitizeInput(current);
+            if (sanitized != current)
+            {
+                int caret = textBox.CaretIndex;
+                int diff = current.Length - sanitized.Length;
+                textBox.Text = sanitized;
+                textBox.CaretIndex = Math.Clamp(caret - diff, 0, sanitized.Length);
+            }
+        }
     }
 
     private void OnGeminiPasswordChanged(object sender, RoutedEventArgs e)

@@ -19,5 +19,6 @@
   <ItemGroup>
     <Resource Include="Assets\hb.ico" />
     <Resource Include="Assets\hb.png" />
+    <Resource Include="Fonts\NotoSans-Regular.ttf" />
   </ItemGroup>
 </Project>
