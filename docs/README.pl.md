@@ -132,6 +132,7 @@ Wiadomości przychodzące od członków drużyny są wykrywane i tłumaczone na 
 Poprzedzenie wiadomości prefiksem `>>` powoduje automatyczne przetłumaczenie Twojego tekstu na język ostatniej wiadomości odebranej od członka drużyny:
 - Wpisujesz na czacie: `>>sim, está calmo demais`
 - Sojusznik widzi: `yes, it is too quiet`
+Jeśli nie nadeszły jeszcze żadne wiadomości od członków drużyny, `>>wiadomość` korzysta z ustawionego **Domyślnego języka wychodzącego** w **Ustawienia → Ogólne** (domyślnie angielski).
 
 #### 3. Jawny / Dowolny wybór języka (`język docelowy>>wiadomość`)
 Skieruj swoją wiadomość do określonego języka w dowolnym momencie, poprzedzając ją nazwą języka i znakami `>>`:
@@ -145,11 +146,15 @@ Skieruj swoją wiadomość do określonego języka w dowolnym momencie, poprzedz
 | `german>>recuem para o ponto de extração` | Niemiecki | `Rückzug zum Extraktionspunkt` |
 | `french>>vamos defender aqui` | Francuski | `défendons cette position` |
 
-#### 4. Standardowe wiadomości wychodzące i brak samoczynnego tłumaczenia
+#### 4. Standardowe wiadomości wychodzące, lokalna wiadomość oryginalna i usprawnienia czatu w grze (QoL)
 Gdy wpisujesz zwykłą wiadomość na czacie w grze bez prefiksu `>>` (np. `need ammo`, `vamos lá`), Twoja wiadomość jest wysyłana bezpośrednio przez standardowy czat wieloosobowy. Przy włączonej opcji **„Nie tłumacz standardowych wychodzących”** (włączona domyślnie zarówno na pasku szybkiej kontroli, jak i w Ustawieniach), Babel zapobiega tłumaczeniu Twojej własnej wiadomości z powrotem do Ciebie. Po wyłączeniu tej opcji Babel przetwarza również standardowe wiadomości lokalne przez kanał tłumaczenia przychodzącego.
 
-Ponadto podczas wysyłania wiadomości z `>>` do przetłumaczenia opcja **"Pozostaw oryginalną wiadomość na czacie"** (domyślnie wyłączona na pasku szybkiej kontroli) pozwala pozostawić lokalną kopię oryginalnej wiadomości w oknie czatu gry, zachowując zapis wpisanego tekstu przed wysłaniem tłumaczenia.
+Ponadto podczas wysyłania wiadomości z `>>` do przetłumaczenia opcja **"Pozostaw oryginalną wiadomość na czacie"** (domyślnie wyłączona na pasku szybkiej kontroli) pozostawia lokalną kopię oryginalnej wiadomości w widgecie czatu tekstowego w grze — dokładnie w Twoim oryginalnym kolorze gracza zarówno w 5-sekundowym podglądzie po lewej stronie, jak i w oknie historii czatu `Enter` — bez wysyłania jej do innych graczy.
 
+Babel zawiera również wbudowane usprawnienia **Quality-of-Life dla czatu tekstowego w grze** (zawsze aktywne podczas pisania na czacie):
+- **Historia wiadomości pod strzałkami Góra / Dół:** Naciśnij `Góra` / `Dół` w polu wprowadzania czatu, aby przełączać się między ostatnimi 20 wpisanymi i przetłumaczonymi wiadomościami wychodzącymi (tylko w pamięci, zachowywane między stanami gry, z zachowaniem bieżącej wersji roboczej). Jednokrotne naciśnięcie `Góra` przywołuje przetłumaczoną wiadomość do szybkiej edycji; dwukrotne naciśnięcie `Góra` przywołuje oryginalną wiadomość z `>>` do ponownego przetłumaczenia (lub natychmiast po jednokrotnym naciśnięciu `Góra`, jeśli tłumaczenie się nie powiodło). Makra Szybkiego Czatu i wiadomości powitalne nie nadpisują wpisanej historii.
+- **Poziome przewijanie pola wprowadzania (`HOME` / `END` / `Lewo` / `Prawo`):** Długie wiadomości płynnie przewijają się w poziomie wewnątrz pola wprowadzania czatu, dzięki czemu kursor tekstowy pozostaje zawsze widoczny przy przeskakiwaniu klawiszami `HOME`/`END`, nawigacji strzałkami lub pisaniu za pomocą Windows IME.
+- **Ochrona przed awariami wielobajtowego UTF-8:** Zabezpiecza skracanie tekstu czatu w grze (`short_text`) przed awariami w przypadku długich wielobajtowych wiadomości UTF-8 (takich jak znaki CJK, cyrylica czy znaki diakrytyczne).
 
 #### 5. Skróty klawiszowe taktycznego Szybkiego Czatu
 Naciśnij dowolny skonfigurowany klawisz szybkiego czatu (np. `NumPad 1`–`NumPad 9`) podczas rozgrywki, aby natychmiast nadać zdefiniowany komunikat na czacie drużynowym bez otwierania okna wprowadzania tekstu. Wszystkie naciśnięcia klawiszy są bez zakłóceń przekazywane do gry, zapewniając pełną responsywność sterowania.

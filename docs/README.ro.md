@@ -127,6 +127,7 @@ Mesajele primite de la coechipieri sunt detectate și traduse în limba ta țint
 Adăugarea prefixului `>>` la începutul mesajului traduce automat textul tău în limba ultimului mesaj primit de la un coechipier:
 - Introducerea ta în chat: `>>da, este prea liniște`
 - Coechipierul vede: `yes, it is too quiet`
+Dacă nu au sosit încă mesaje de la coechipieri, `>>mesaj` folosește **Limba implicită la trimitere** configurată în **Setări → General** (implicit: Engleză).
 
 #### 3. Selectare explicită a unei limbi oarecare (`limba țintă>>mesaj`)
 Poți trimite un mesaj tradus într-o anumită limbă în orice moment prefixându-l cu numele limbii urmat de `>>`:
@@ -140,11 +141,15 @@ Poți trimite un mesaj tradus într-o anumită limbă în orice moment prefixân
 | `german>>retragere la punctul de extracție` | Germană | `Rückzug zum Extraktionspunkt` |
 | `french>>apărăm această poziție` | Franceză | `défendons cette position` |
 
-#### 4. Mesaje de ieșire standard și suprimarea auto-traducerii
+#### 4. Mesaje de ieșire standard, mesaj original local și îmbunătățiri QoL pentru chatul din joc
 Când tastezi un mesaj obișnuit în chat fără `>>` (de ex. `need ammo`, `haideți`), mesajul este trimis direct prin chat-ul standard din multiplayer. Când opțiunea **„Nu traduce mesajele de ieșire standard”** este activată (activă implicit atât în bara de control rapid, cât și în Setări), Babel suprimă retraducerea propriului mesaj către tine. Dacă dezactivezi această opțiune, Babel va procesa și mesajele locale trimise prin fluxul de traducere a mesajelor primite.
 
-În plus, la trimiterea mesajelor cu `>>` pentru traducere, comutatorul **"Păstrează mesajul original în chat"** (dezactivat implicit în bara de control rapid) permite păstrarea unei copii locale a mesajului original în fereastra de chat din joc, astfel încât să păstrați o evidență a ceea ce ați introdus înainte de difuzarea traducerii.
+În plus, la trimiterea mesajelor cu `>>` pentru traducere, comutatorul **"Păstrează mesajul original în chat"** (dezactivat implicit în bara de control rapid) lasă o copie locală a mesajului tău original în widgetul de chat text din joc — păstrând exact culoarea ta standard de jucător atât în fluxul din stânga de 5 secunde, cât și în caseta de istoric a chatului (`Enter`) — fără a-l transmite celorlalți jucători.
 
+Babel include, de asemenea, îmbunătățiri integrate de tip **Quality-of-Life pentru chatul text din joc** (mereu active în timp ce tastezi în chat):
+- **Istoric mesaje cu săgețile Sus / Jos:** Apasă `Sus` / `Jos` în caseta de introducere a chatului pentru a parcurge ultimele 20 de mesaje trimise, tastate și traduse (doar în memorie, păstrate între stările jocului, cu păstrarea ciornei). Apăsarea tastei `Sus` o dată readuce mesajul tradus pentru editări rapide; apăsarea de două ori readuce mesajul tău original cu `>>` pentru retraducere (sau imediat la o singură apăsare a tastei `Sus` dacă traducerea a eșuat). Macrocomenzile de Chat Rapid și mesajele de Bun venit nu suprascriu istoricul tău tastat.
+- **Derulare orizontală la tastare (`HOME` / `END` / `Stânga` / `Dreapta`):** Mesajele lungi derulează lin pe orizontală în caseta de introducere a chatului, astfel încât cursorul de text rămâne întotdeauna vizibil când sari cu `HOME`/`END`, navighezi cu tastele săgeți sau tastezi cu Windows IME.
+- **Protecție împotriva blocărilor UTF-8 multi-byte:** Întărește trunchierea textului din chatul jocului (`short_text`) împotriva blocărilor cauzate de mesaje UTF-8 multi-byte lungi (precum caractere CJK, chirilice sau cu diacritice).
 
 #### 5. Scurtături tactice pentru Chat Rapid
 Apasă orice tastă rapidă configurată pentru Chat Rapid (de ex. `NumPad 1`–`NumPad 9`) în timpul jocului pentru a trimite instant mesaje predefinite în chat-ul echipei, fără a deschide caseta de introducere a textului. Toate apăsările de taste sunt transmise direct către joc, asigurând comenzi fluide și responsive.

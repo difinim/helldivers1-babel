@@ -132,6 +132,7 @@ I messaggi in arrivo dai compagni di squadra vengono rilevati e tradotti all'ist
 Aggiungendo il prefisso `>>` al tuo messaggio in chat, il testo viene tradotto automaticamente nella lingua dell'ultimo messaggio ricevuto da un compagno:
 - Tuo messaggio digitato in chat: `>>sì, è troppo calmo`
 - Il compagno visualizza: `yes, it is too quiet`
+Se non sono ancora arrivati messaggi dai compagni di squadra, `>>messaggio` utilizza la **Lingua predefinita in uscita** configurata in **Impostazioni → Generale** (predefinita: Inglese).
 
 #### 3. Selezione Esplicita / Arbitraria della Lingua (`lingua di destinazione>>messaggio`)
 Invia un messaggio in una lingua specifica in qualsiasi momento anteponendo il nome della lingua seguito da `>>`:
@@ -145,11 +146,15 @@ Invia un messaggio in una lingua specifica in qualsiasi momento anteponendo il n
 | `german>>ritirata al punto di estrazione` | Tedesco | `Rückzug zum Extraktionspunkt` |
 | `french>>difendiamo questa posizione` | Francese | `défendons cette position` |
 
-#### 4. Messaggi Standard in Uscita e Soppressione dell'Auto-Traduzione
+#### 4. Messaggi Standard in Uscita, Messaggio Originale Locale e QoL della Chat di Gioco
 Quando digiti un normale messaggio di chat in gioco senza `>>` (es. `need ammo`, `andiamo`), il tuo messaggio viene inviato direttamente tramite la chat multiplayer originale. Con l'opzione **"Non tradurre messaggi in uscita standard"** abilitata (attiva per impostazione predefinita sia nella barra rapida che nelle Impostazioni), Babel evita di tradurre e reinviare a te stesso il tuo stesso messaggio. Se disattivata, Babel elaborerà anche i tuoi messaggi locali standard attraverso la pipeline di traduzione in entrata.
 
-Inoltre, quando si inviano messaggi con `>>` da tradurre, l'opzione **"Mantieni il messaggio originale nella chat"** (disattivata per impostazione predefinita nella barra dei controlli rapidi) consente di lasciare una copia locale del messaggio originale nel widget della chat di gioco per conservare una traccia di ciò che è stato digitato prima della trasmissione della traduzione.
+Inoltre, quando invii messaggi con `>>` da tradurre, l'opzione **"Mantieni il messaggio originale nella chat"** (disattivata per impostazione predefinita nella barra dei controlli rapidi) lascia una copia locale del messaggio originale nel widget della chat di testo in gioco—corrispondente esattamente al tuo colore giocatore originale sia nel feed laterale sinistro di 5 secondi sia nella casella della cronologia della chat con `Enter`—senza trasmetterlo agli altri giocatori.
 
+Babel include anche miglioramenti integrati di **Quality-of-Life per la Chat di Testo in Gioco** (sempre attivi mentre digiti in chat):
+- **Cronologia Messaggi con Frecce Su / Giù:** Premi `Su` / `Giù` all'interno della casella di input della chat per scorrere gli ultimi 20 messaggi in uscita digitati e tradotti (solo in memoria, mantenuti tra i vari stati di gioco, con conservazione della bozza). Premere `Su` una volta richiama il messaggio tradotto per modifiche rapide; premere `Su` due volte richiama il messaggio originale con `>>` per ritradurlo (o `Su` una sola volta immediatamente se una traduzione è fallita). Le macro della Chat Rapida e i messaggi di Benvenuto non sovrascrivono la cronologia digitata.
+- **Scorrimento Orizzontale dell'Input (`HOME` / `END` / `Sinistra` / `Destra`):** I messaggi lunghi scorrono fluidamente in orizzontale all'interno della casella di input della chat in modo che il cursore del testo rimanga sempre visibile quando si salta con `HOME`/`END`, ci si sposta con i tasti freccia o si digita con Windows IME.
+- **Protezione da Crash UTF-8 Multi-Byte:** Protegge il troncamento del testo della chat di gioco (`short_text`) dai crash su lunghi messaggi UTF-8 multi-byte (come caratteri CJK, cirillici o accentati).
 
 #### 5. Scorciatoie di Chat Rapida Tattica
 Premi qualsiasi tasto di scelta rapida configurato per la Chat Rapida (es. `NumPad 1`-`NumPad 9`) durante la partita per inviare istantaneamente avvisi tattici nella chat multiplayer senza aprire il prompt di testo. Tutti i tasti continuano a essere inoltrati al gioco, garantendo la massima reattività dei comandi.

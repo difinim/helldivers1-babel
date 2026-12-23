@@ -132,6 +132,7 @@ Inkommande meddelanden från lagkamrater upptäcks och översätts i farten till
 Om du inleder ditt chattmeddelande med `>>` översätts din text automatiskt till språket för det senast inkomna meddelandet från en lagkamrat:
 - Din inmatning i chatten: `>>sim, está calmo demais`
 - Lagkamrat ser: `yes, it is too quiet`
+Om inga inkommande meddelanden från lagkamrater har kommit ännu faller `>>meddelande` tillbaka på ditt inställda **Standard utgående språk** under **Inställningar → Allmänt** (standard: engelska).
 
 #### 3. Uttryckligt / Valfritt språkval (`målspråk>>meddelande`)
 Rikta ditt meddelande till ett specifikt språk när som helst genom att ange språkets namn följt av `>>`:
@@ -145,11 +146,15 @@ Rikta ditt meddelande till ett specifikt språk när som helst genom att ange sp
 | `german>>recuem para o ponto de extração` | Tyska | `Rückzug zum Extraktionspunkt` |
 | `french>>vamos defender aqui` | Franska | `défendons cette position` |
 
-#### 4. Vanliga utgående meddelanden & ignorering av egen översättning
+#### 4. Vanliga utgående meddelanden, lokalt ursprungsmeddelande & QoL för spelchatt
 När du skriver ett vanligt chattmeddelande i spelet utan `>>` (t.ex. `need ammo`, `vamos lá`), skickas ditt meddelande direkt via vanlig flerspelarchatt. Med alternativet **"Översätt inte vanliga utgående meddelanden"** aktiverat (PÅ som standard i både snabbkontrollfältet och Inställningar) förhindrar Babel att ditt eget meddelande översätts tillbaka till dig. Om det är avstängt behandlar Babel även vanliga lokala meddelanden genom den inkommande översättningspipelinen.
 
-Dessutom, när du skickar meddelanden med `>>` för översättning, kan reglaget **"Behåll ursprungligt meddelande i chatten"** (avstängt som standard i snabbkontrollfältet) lämna en lokal kopia av ditt ursprungliga meddelande i spelets chatt så att du behåller en historik över vad du skrev innan översättningen sänds.
+Dessutom, när du skickar meddelanden med `>>` för översättning, lämnar reglaget **"Behåll ursprungligt meddelande i chatten"** (avstängt som standard i snabbkontrollfältet) en lokal kopia av ditt ursprungliga meddelande i spelets textchattwidget — i exakt din vanliga spelarfärg både i 5-sekundersflödet till vänster och i `Enter`-chatthistorikrutan — utan att sända det till andra spelare.
 
+Babel innehåller även inbyggda **Quality-of-Life-förbättringar för textchatten i spelet** (alltid aktiva när du skriver i chatten):
+- **Meddelandehistorik med Upp- / Nedpil:** Tryck `Up` / `Down` i chattens inmatningsfält för att bläddra genom dina senaste 20 skrivna och översatta utgående meddelanden (endast i minnet, bevaras mellan spellägen och sparar påbörjat utkast). Ett tryck på `Up` hämtar det översatta meddelandet för snabb redigering; två tryck på `Up` hämtar ditt ursprungliga `>>`-meddelande för ny översättning (eller direkt vid ett tryck på `Up` om en översättning misslyckades). Snabbchatt-makron och välkomstmeddelanden skriver inte över din skrivna historik.
+- **Horisontell rullning i inmatningsfältet (`HOME` / `END` / `Left` / `Right`):** Långa meddelanden rullar mjukt i sidled i chattfältet så att textmarkören alltid förblir synlig när du hoppar med `HOME`/`END`, navigerar med piltangenterna eller skriver med Windows IME.
+- **Kraschskydd för flerbajts-UTF-8:** Härdar trunkeringen av chatttext i spelet (`short_text`) mot krascher på långa flerbajts-UTF-8-meddelanden (såsom CJK, kyrilliska eller accentuerade tecken).
 
 #### 5. Snabbtangenter för taktisk Snabbchatt
 Tryck på valfri konfigurerad snabbtangent för Snabbchatt (t.ex. `Numpad 1`–`Numpad 9`) medan du spelar för att omedelbart sända förinställda anrop till flerspelarchatten utan att öppna chattrutan. Alla tangenttryckningar skickas sömlöst vidare till spelet, vilket säkerställer att din spelkontroll förblir responsiv.

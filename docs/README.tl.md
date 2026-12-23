@@ -127,6 +127,7 @@ Ang mga papasok na mensahe mula sa mga kakampi ay natutukoy at isinasalin sa iyo
 Ang paglalagay ng `>>` sa unahan ng iyong mensahe sa chat ay awtomatikong magsasalin ng iyong teksto sa wika ng huling papasok na mensahe mula sa kakampi:
 - Iyong inilagay sa chat: `>>oo, masyadong tahimik dito`
 - Makikita ng kakampi: `yes, it is too quiet`
+Kung wala pang dumarating na mensahe mula sa mga kakampi, gagamitin ng `>>mensahe` ang iyong naka-set na **Default na Wika sa Pagpapadala** sa **Mga Setting → Pangkalahatan** (default: English).
 
 #### 3. Tahasang Pagpili ng Wika (`target na wika>>mensahe`)
 Direktang ipadala ang iyong mensahe sa isang partikular na wika anumang oras sa pamamagitan ng paglalagay ng pangalan ng wika na sinusundan ng `>>`:
@@ -140,11 +141,15 @@ Direktang ipadala ang iyong mensahe sa isang partikular na wika anumang oras sa 
 | `german>>umatras sa extraction point` | German | `Rückzug zum Extraktionspunkt` |
 | `french>>ipagtanggol natin dito` | French | `défendons cette position` |
 
-#### 4. Karaniwang Papalabas na Mensahe at Pagpigil sa Sariling Pagsasalin
+#### 4. Karaniwang Papalabas na Mensahe, Lokal na Orihinal na Mensahe at In-Game Chat QoL
 Kapag nagta-type ng karaniwang mensahe sa chat nang walang `>>` (hal. `need ammo`, `tara na`), ang iyong mensahe ay direktang ipinapadala sa karaniwang chat ng multiplayer. Kapag naka-on ang opsyon na **"Huwag isalin ang karaniwang papalabas na mensahe"** (ON bilang default sa quick controls bar at Settings), pinipigilan ng Babel na isalin ang sarili mong mensahe pabalik sa iyo. Kung naka-OFF, ipoproseso rin ng Babel ang mga karaniwang lokal na mensahe sa pipeline ng papasok na pagsasalin.
 
-Bukod dito, kapag nagpapadala ng mga mensaheng may `>>` upang isalin, ang toggle na **"Iwanan ang orihinal na mensahe sa chat"** (naka-OFF bilang default sa quick controls bar) ay nagbibigay-daan sa pag-iwan ng lokal na kopya ng iyong orihinal na mensahe sa in-game text chat widget upang mapanatili mo ang talaan ng iyong na-type bago i-broadcast ang salin.
+Bukod dito, kapag nagpapadala ng mga mensaheng may `>>` upang isalin, ang toggle na **"Iwanan ang orihinal na mensahe sa chat"** (naka-OFF bilang default sa quick controls bar) ay nag-iiwan ng lokal na kopya ng iyong orihinal na mensahe sa in-game text chat widget—na tumutugma sa iyong eksaktong vanilla player color sa parehong 5-segundong feed sa kaliwang bahagi at sa `Enter` chat history box—nang hindi ito ibino-broadcast sa ibang mga manlalaro.
 
+Kasama rin sa Babel ang built-in na mga pagpapabuting **In-Game Text Chat Quality-of-Life** (laging aktibo habang nagta-type sa chat):
+- **Kasaysayan ng Mensahe gamit ang Up / Down Arrow:** Pindutin ang `Up` / `Down` sa loob ng chat input box upang magpalipat-lipat sa iyong huling 20 na-type at naisaling papalabas na mensahe (sa memorya lamang, pinapanatili sa iba't ibang estado ng laro, na may pagpapanatili ng draft). Ang pagpindot sa `Up` nang isang beses ay nagbabalik ng naisaling mensahe para sa mabilisang pag-edit; ang pagpindot sa `Up` nang dalawang beses ay nagbabalik ng iyong orihinal na mensaheng may `>>` upang muling isalin (o isang beses na `Up` kaagad kung nabigo ang pagsasalin). Hindi sinasapawan ng mga macro ng Mabilisang Chat at mga mensahe ng pagbati ang iyong na-type na kasaysayan.
+- **Pahalang na Pag-scroll ng Input (`HOME` / `END` / `Left` / `Right`):** Ang mahahabang mensahe ay maayos na nag-i-scroll nang pahalang sa loob ng chat input box upang laging manatiling nakikita ang text cursor kapag tumatalon gamit ang `HOME`/`END`, nagna-navigate gamit ang mga arrow key, o nagta-type gamit ang Windows IME.
+- **Proteksyon Laban sa Crash para sa Multi-Byte UTF-8:** Pinatitibay ang pagputol ng teksto sa in-game chat (`short_text`) laban sa mga crash sa mahahabang multi-byte na UTF-8 na mensahe (tulad ng mga karakter na CJK, Cyrillic, o may tuldik).
 
 #### 5. Mga Shortcut ng Taktikal na Mabilisang Chat
 Pindutin ang anumang na-configure na hotkey ng mabilisang chat (hal. `NumPad 1`-`NumPad 9`) habang naglalaro upang agad na mai-broadcast ang mga preset na callout sa multiplayer chat nang hindi binubuksan ang prompt ng chat. Ang lahat ng pagpindot sa key ay maayos na ipinapasa sa laro, tinitiyak na ang iyong mga kontrol ay nananatiling mabilis tumugon.

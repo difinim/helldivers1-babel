@@ -132,6 +132,7 @@ Eingehende Nachrichten von Teammitgliedern werden in Echtzeit erkannt und in Ihr
 Wenn Sie Ihrer Chat-Nachricht ein `>>` voranstellen, wird Ihr Text automatisch in die Sprache der letzten eingehenden Nachricht eines Teammitglieds übersetzt:
 - Ihre Eingabe im Chat: `>>sim, está calmo demais`
 - Teammitglied sieht: `yes, it is too quiet`
+Wenn noch keine Nachrichten von Teammitgliedern eingegangen sind, greift `>>nachricht` auf Ihre unter **Einstellungen → Allgemein** konfigurierte **Standard-Ausgangssprache** zurück (Standard: Englisch).
 
 #### 3. Explizite / Beliebige Sprachauswahl (`zielsprache>>nachricht`)
 Richten Sie Ihre Nachricht jederzeit gezielt an eine bestimmte Sprache, indem Sie den Namen der Sprache gefolgt von `>>` voranstellen:
@@ -145,11 +146,15 @@ Richten Sie Ihre Nachricht jederzeit gezielt an eine bestimmte Sprache, indem Si
 | `german>>recuem para o ponto de extração` | Deutsch | `Rückzug zum Extraktionspunkt` |
 | `french>>vamos defender aqui` | Französisch | `défendons cette position` |
 
-#### 4. Standardmäßige ausgehende Nachrichten & Unterdrückung der Selbstübersetzung
+#### 4. Standardmäßige ausgehende Nachrichten, lokale Originalnachricht & In-Game-Chat-QoL
 Wenn Sie eine normale Spielchat-Nachricht ohne `>>` eingeben (z. B. `need ammo`, `vamos lá`), wird Ihre Nachricht unverändert über den normalen Mehrspieler-Chat gesendet. Wenn die Option **„Standardmäßige ausgehende Nachrichten nicht übersetzen“** aktiviert ist (standardmäßig AKTIV in der Schnellsteuerungsleiste und in den Einstellungen), unterdrückt Babel die Rückübersetzung Ihrer eigenen Nachricht an Sie selbst. Wenn sie deaktiviert ist, verarbeitet Babel auch normale lokale Nachrichten über die Pipeline für eingehende Übersetzungen.
 
-Wenn Sie Nachrichten mit `>>` zum Übersetzen senden, ermöglicht die Option **"Ursprüngliche Nachricht im Chat behalten"** (in der Schnellsteuerungsleiste standardmäßig deaktiviert), eine lokale Kopie Ihrer ursprünglichen Nachricht im Chatfenster des Spiels zu belassen, damit Sie nachvollziehen können, was Sie vor der Übertragung der Übersetzung getippt haben.
+Wenn Sie Nachrichten mit `>>` zum Übersetzen senden, belässt die Option **„Ursprüngliche Nachricht im Chat behalten“** (in der Schnellsteuerungsleiste standardmäßig deaktiviert) eine lokale Kopie Ihrer ursprünglichen Nachricht im Textchat-Widget des Spiels – exakt in Ihrer Vanilla-Spielerfarbe sowohl im 5-Sekunden-Feed links als auch im `Enter`-Chatverlaufsfeld –, ohne sie an andere Spieler zu senden.
 
+Babel enthält außerdem integrierte **Quality-of-Life-Verbesserungen für den Textchat im Spiel** (beim Tippen im Chat immer aktiv):
+- **Nachrichtenverlauf per Pfeiltaste Hoch / Runter:** Drücken Sie `Up` / `Down` im Chat-Eingabefeld, um durch Ihre letzten 20 getippten und übersetzten ausgehenden Nachrichten zu blättern (nur im Arbeitsspeicher, über Spielzustände hinweg erhalten, inklusive Entwurfssicherung). Einmaliges Drücken von `Up` ruft die übersetzte Nachricht für schnelle Korrekturen auf; zweimaliges Drücken von `Up` ruft Ihre ursprüngliche `>>`-Nachricht zum erneuten Übersetzen auf (oder sofort einmal `Up`, falls eine Übersetzung fehlgeschlagen ist). Schnell-Chat-Makros und Willkommensnachrichten überschreiben Ihren getippten Verlauf nicht.
+- **Horizontales Scrollen im Eingabefeld (`HOME` / `END` / `Left` / `Right`):** Lange Nachrichten scrollen im Chat-Eingabefeld flüssig horizontal mit, sodass der Textcursor beim Springen mit `HOME`/`END`, beim Navigieren mit den Pfeiltasten oder beim Tippen mit Windows IME immer sichtbar bleibt.
+- **Schutz vor Abstürzen bei mehrbytigem UTF-8:** Härtet die Textkürzung im Spielchat (`short_text`) gegen Abstürze bei langen mehrbytigen UTF-8-Nachrichten (wie CJK-, kyrillischen oder akzentuierten Zeichen) ab.
 
 #### 5. Taktische Schnell-Chat-Tastenkombinationen
 Drücken Sie während des Spielens eine beliebige konfigurierte Schnell-Chat-Taste (z. B. `Nummernblock 1`–`Nummernblock 9`), um vordefinierte Funksprüche sofort im Multiplayer-Chat zu senden, ohne das Chat-Eingabefeld zu öffnen. Alle Tastenanschläge werden nahtlos an das Spiel weitergeleitet, sodass Ihre Steuerung stets reaktionsschnell bleibt.

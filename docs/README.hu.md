@@ -132,6 +132,7 @@ A csapattársak bejövő üzeneteit a rendszer azonnal észleli és lefordítja 
 Ha az üzenetét `>>` előtaggal kezdi, a szöveg automatikusan a legutóbbi bejövő csapattárs-üzenet nyelvére fordítódik:
 - Az Ön bevitele a csevegésben: `>>igen, túlságosan csendes`
 - Amit a csapattárs lát: `yes, it is too quiet`
+Ha még nem érkezett üzenet csapattársaktól, a `>>üzenet` a **Beállítások → Általános** alatt beállított **Alapértelmezett kimenő nyelv** opciót használja (alapértelmezett: angol).
 
 #### 3. Kifejezett / Tetszőleges nyelvválasztás (`célnyelv>>üzenet`)
 Bármikor elküldheti üzenetét egy adott nyelvre, ha az üzenet elé a kívánt nyelv nevét és a `>>` jelet írja:
@@ -145,11 +146,15 @@ Bármikor elküldheti üzenetét egy adott nyelvre, ha az üzenet elé a kíván
 | `german>>vonuljatok vissza a kivonási ponthoz` | Német | `Rückzug zum Extraktionspunkt` |
 | `french>>védjük meg ezt a pozíciót` | Francia | `défendons cette position` |
 
-#### 4. Standard kimenő üzenetek és az önfordítás elnyomása
+#### 4. Standard kimenő üzenetek, helyi eredeti üzenet és játékbeli csevegési kényelmi funkciók
 Amikor standard játékbeli csevegőüzenetet ír be `>>` nélkül (pl. `need ammo`, `gyerünk`), az üzenet közvetlenül az eredeti többjátékos csevegésen keresztül kerül elküldésre. A **"Standard kimenő üzenetek kihagyása"** opció bekapcsolásával (alapértelmezetten BE van kapcsolva mind a gyorsvezérlő sávban, mind a Beállításokban) a Babel megakadályozza, hogy a saját üzenete visszakerüljön önhöz fordításként. Ha KIKAPCSOLJA, a Babel a standard helyi üzeneteket is átfuttatja a bejövő fordítási folyamaton.
 
-Ezenkívül, ha `>>` jellel ellátott üzenetet küld fordításra, a gyorsvezérlő sávban található **"Eredeti üzenet megtartása a csevegésben"** kapcsoló (alapértelmezés szerint kikapcsolva) lehetővé teszi, hogy az eredeti üzenet helyi másolata megmaradjon a játékbeli csevegőfelületen, így rögzítve marad, amit a fordítás közvetítése előtt beírt.
+Ezenkívül, ha `>>` jellel ellátott üzenetet küld fordításra, az **"Eredeti üzenet megtartása a csevegésben"** kapcsoló (alapértelmezés szerint kikapcsolva a gyorsvezérlő sávban) megőriz egy helyi másolatot az eredeti üzenetből a játékbeli szöveges csevegőfelületen — pontosan az eredeti játékosszínével mind az 5 másodperces bal oldali hírfolyamban, mind az `Enter` billentyűvel megnyitható csevegési előzményablakban — anélkül, hogy azt a többi játékosnak közvetítené.
 
+A Babel beépített **játékbeli szöveges csevegési kényelmi (QoL)** fejlesztéseket is tartalmaz (csevegés közben mindig aktívak):
+- **Fel / Le nyíl üzenetelőzmények:** Nyomja meg a `Fel` / `Le` billentyűt a csevegési beviteli mezőben az utolsó 20 beírt és lefordított kimenő üzenet közötti lépkedéshez (csak a memóriában tárolva, játékállapotok között megőrizve, piszkozatmentéssel). A `Fel` egyszeri megnyomása visszahívja a lefordított üzenetet gyors szerkesztéshez; a `Fel` kétszeri megnyomása visszahívja az eredeti `>>` üzenetet újrafordításhoz (vagy azonnal egyszeri `Fel` megnyomással, ha a fordítás sikertelen volt). A Gyorscsevegés makrók és az Üdvözlő üzenetek nem írják felül a beírt előzményeket.
+- **Vízszintes beviteli görgetés (`HOME` / `END` / `Balra` / `Jobbra`):** A hosszú üzenetek simán görgethetők vízszintesen a csevegési beviteli mezőben, így a szövegkurzor mindig látható marad a `HOME`/`END` billentyűkkel való ugráskor, a nyílbillentyűkkel történő navigáláskor vagy a Windows IME használatával történő gépeléskor.
+- **UTF-8 többbájtos összeomlás elleni védelem:** Megvédi a játékbeli csevegésszöveg csonkolását (`short_text`) az összeomlásoktól hosszú többbájtos UTF-8 üzenetek (például CJK, cirill vagy ékezetes karakterek) esetén.
 
 #### 5. Taktikai gyorscsevegési gyorsbillentyűk
 Nyomja meg a beállított gyorscsevegési gyorsbillentyűk egyikét (pl. `NumPad 1`-`NumPad 9`) játék közben, hogy a csevegőablak megnyitása nélkül azonnal közvetítse az előre beállított hívásokat a többjátékos csevegésbe. Minden billentyűleütés zökkenőmentesen továbbjut a játékba, így az irányítás teljesen gördülékeny marad.

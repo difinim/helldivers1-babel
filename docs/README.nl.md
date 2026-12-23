@@ -132,6 +132,7 @@ Inkomende berichten van teamgenoten worden direct gedetecteerd en vertaald naar 
 Door uw chatbericht te laten beginnen met `>>` wordt uw tekst automatisch vertaald naar de taal van het laatste inkomende bericht van een teamgenoot:
 - Uw invoer in de chat: `>>sim, está calmo demais`
 - Teamgenoot ziet: `yes, it is too quiet`
+Als er nog geen berichten van teamgenoten zijn binnengekomen, valt `>>bericht` terug op uw ingestelde **Standaard uitgaande taal** onder **Instellingen → Algemeen** (standaard: Engels).
 
 #### 3. Expliciete / Willekeurige taalkeuze (`doeltaal>>bericht`)
 Richt uw bericht op elk moment op een specifieke taal door de naam van de taal gevolgd door `>>` voor uw bericht te typen:
@@ -145,11 +146,15 @@ Richt uw bericht op elk moment op een specifieke taal door de naam van de taal g
 | `german>>recuem para o ponto de extração` | Duits | `Rückzug zum Extraktionspunkt` |
 | `french>>vamos defender aqui` | Frans | `défendons cette position` |
 
-#### 4. Standaard uitgaande berichten & onderdrukking van zelfvertaling
+#### 4. Standaard uitgaande berichten, lokaal origineel bericht & in-game chat-QoL
 Wanneer u een standaard in-game chatbericht zonder `>>` typt (bijv. `need ammo`, `vamos lá`), wordt uw bericht rechtstreeks via de standaard multiplayer-chat verzonden. Met de optie **„Standaard uitgaande berichten niet vertalen”** ingeschakeld (standaard AAN in zowel de snelle bedieningsbalk als in Instellingen), voorkomt Babel dat uw eigen bericht naar uzelf wordt terugvertaald. Indien uitgeschakeld verwerkt Babel ook standaard lokale berichten via de pijplijn voor inkomende vertalingen.
 
-Bovendien kunt u bij het verzenden van berichten met `>>` om te vertalen met de schakelaar **"Origineel bericht in chat behouden"** (standaard uitgeschakeld in de snelle bedieningsbalk) een lokale kopie van uw originele bericht in de in-game chatwidget achterlaten, zodat u weet wat u hebt getypt voordat de vertaling wordt uitgezonden.
+Bovendien laat de schakelaar **"Origineel bericht in chat behouden"** (standaard uitgeschakeld in de snelle bedieningsbalk) bij het verzenden van berichten met `>>` om te vertalen een lokale kopie van uw originele bericht achter in de in-game tekstchatwidget—in exact uw standaard spelerskleur in zowel de 5-secondenfeed links als het `Enter`-chatgeschiedenisvenster—zonder dit naar andere spelers uit te zenden.
 
+Babel bevat ook ingebouwde **Quality-of-Life-verbeteringen voor de in-game tekstchat** (altijd actief tijdens het typen in de chat):
+- **Berichtgeschiedenis met pijl-omhoog / pijl-omlaag:** Druk op `Omhoog` / `Omlaag` in het chatinvoerveld om door uw laatste 20 getypte en vertaalde uitgaande berichten te bladeren (alleen in het geheugen, behouden tussen spelstatussen, met behoud van concepttekst). Eén keer op `Omhoog` drukken roept het vertaalde bericht op voor snelle bewerkingen; twee keer op `Omhoog` drukken roept uw oorspronkelijke `>>`-bericht op om opnieuw te vertalen (of direct één keer op `Omhoog` als een vertaling is mislukt). Snelle Chat-macro's en welkomstberichten overschrijven uw getypte geschiedenis niet.
+- **Horizontaal scrollen bij invoer (`HOME` / `END` / `Links` / `Rechts`):** Lange berichten scrollen vloeiend horizontaal in het chatinvoerveld, zodat de tekstcursor altijd zichtbaar blijft bij het springen met `HOME`/`END`, navigeren met de pijltjestoetsen of typen met Windows IME.
+- **Bescherming tegen UTF-8 multi-byte crashes:** Beschermt het inkorten van in-game chattekst (`short_text`) tegen crashes bij lange multi-byte UTF-8-berichten (zoals CJK-, Cyrillische of geaccentueerde tekens).
 
 #### 5. Tactische Snelle Chat-sneltoetsen
 Druk tijdens het spelen op een geconfigureerde sneltoets voor Snelle Chat (bijv. `Numpad 1`–`Numpad 9`) om direct vooraf ingestelde berichten naar de multiplayer-chat te verzenden zonder het chatvenster te openen. Alle toetsaanslagen worden naadloos doorgegeven aan het spel, zodat uw besturing altijd responsief blijft.

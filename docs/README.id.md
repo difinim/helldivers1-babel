@@ -127,6 +127,7 @@ Pesan masuk dari rekan tim terdeteksi dan diterjemahkan ke bahasa target Anda se
 Awali pesan obrolan Anda dengan `>>` untuk menerjemahkan teks Anda secara otomatis ke bahasa pesan terakhir dari rekan tim:
 - Input Anda di obrolan: `>>ya, terlalu tenang di sini`
 - Rekan tim melihat: `yes, it is too quiet`
+Jika belum ada pesan masuk dari rekan satu tim, `>>pesan` akan menggunakan **Bahasa Keluar Default** yang dikonfigurasi di **Pengaturan → Umum** (default: Bahasa Inggris).
 
 #### 3. Pemilihan Bahasa Tertentu / Eksplisit (`bahasa sasaran>>pesan`)
 Tujukan pesan Anda ke bahasa tertentu kapan saja dengan mengawalinya dengan nama bahasa yang diikuti dengan `>>`:
@@ -140,11 +141,15 @@ Tujukan pesan Anda ke bahasa tertentu kapan saja dengan mengawalinya dengan nama
 | `german>>mundur ke titik ekstraksi` | German | `Rückzug zum Extraktionspunkt` |
 | `french>>mari bertahan di sini` | French | `défendons cette position` |
 
-#### 4. Pesan Keluar Standar & Penekanan Terjemahan Sendiri
+#### 4. Pesan Keluar Standar, Pesan Asli Lokal & QoL Obrolan Dalam Game
 Saat mengetik pesan obrolan standar tanpa `>>` (misalnya `need ammo`, `ayo maju`), pesan Anda dikirim langsung melalui obrolan biasa multipemain. Dengan opsi **"Jangan terjemahkan pesan keluar standar"** diaktifkan (AKTIF secara default di bilah kontrol cepat dan Pengaturan), Babel mencegah pesan Anda diterjemahkan kembali ke diri Anda sendiri. Jika dimatikan (OFF), Babel juga akan memproses pesan lokal standar melalui alur terjemahan masuk.
 
-Selain itu, saat mengirim pesan dengan `>>` untuk diterjemahkan, sakelar **"Tinggalkan pesan asli di obrolan"** (nonaktif secara default di bilah kontrol cepat) memungkinkan Anda meninggalkan salinan lokal pesan asli di obrolan game sehingga Anda menyimpan catatan apa yang Anda ketik sebelum terjemahan disiarkan.
+Selain itu, saat mengirim pesan dengan `>>` untuk diterjemahkan, sakelar **"Tinggalkan pesan asli di obrolan"** (nonaktif secara default di bilah kontrol cepat) meninggalkan salinan lokal pesan asli Anda di widget obrolan teks dalam game—sesuai dengan warna pemain vanilla asli Anda baik di umpan sisi kiri 5 detik maupun kotak riwayat obrolan `Enter`—tanpa menyiarkannya ke pemain lain.
 
+Babel juga menyertakan peningkatan **Quality-of-Life Obrolan Teks Dalam Game** bawaan (selalu aktif saat mengetik di obrolan):
+- **Riwayat Pesan Panah Atas / Bawah:** Tekan `Up` / `Down` di dalam kotak input obrolan untuk menelusuri 20 pesan keluar terakhir yang diketik dan diterjemahkan (hanya di memori, dipertahankan antar status game, dengan penyimpanan draf). Menekan `Up` sekali memanggil kembali pesan terjemahan untuk pengeditan cepat; menekan `Up` dua kali memanggil kembali pesan `>>` asli Anda untuk diterjemahkan ulang (atau langsung tekan `Up` sekali jika terjemahan gagal). Makro Obrolan Cepat dan pesan Sambutan tidak menimpa riwayat ketikan Anda.
+- **Pengguliran Input Horizontal (`HOME` / `END` / `Left` / `Right`):** Pesan panjang bergulir secara horizontal dengan mulus di dalam kotak input obrolan sehingga kursor teks selalu tetap terlihat saat melompat dengan `HOME`/`END`, bernavigasi dengan tombol panah, atau mengetik dengan Windows IME.
+- **Perlindungan Crash Multi-Byte UTF-8:** Memperkuat pemotongan teks obrolan dalam game (`short_text`) terhadap crash pada pesan UTF-8 multi-byte yang panjang (seperti karakter CJK, Kiril, atau beraksen).
 
 #### 5. Pintasan Obrolan Cepat Taktis
 Tekan tombol pintas obrolan cepat yang telah dikonfigurasi (misalnya `NumPad 1`-`NumPad 9`) saat bermain untuk langsung menyiarkan pesan taktis pratetap ke obrolan multipemain tanpa membuka kotak teks obrolan. Penekanan tombol diteruskan ke game secara mulus, menjaga kontrol Anda tetap responsif.

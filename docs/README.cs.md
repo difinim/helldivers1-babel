@@ -127,6 +127,7 @@ Příchozí zprávy od spoluhráčů jsou za běhu detekovány a překládány d
 Pokud před zprávu v chatu přidáte předponu `>>`, text se automaticky přeloží do jazyka poslední příchozí zprávy spoluhráče:
 - Vaše zadání v chatu: `>>ano, je tu až moc velký klid`
 - Spoluhráč uvidí: `yes, it is too quiet`
+Pokud ještě nepřišly žádné zprávy od spoluhráčů, `>>zpráva` použije váš nastavený **Výchozí jazyk odesílání** v **Nastavení → Obecné** (výchozí je angličtina).
 
 #### 3. Explicitní volba libovolného jazyka (`cílový jazyk>>zpráva`)
 Zprávu můžete kdykoli nasměrovat do konkrétního jazyka tak, že před ni napíšete název jazyka následovaný `>>`:
@@ -140,11 +141,15 @@ Zprávu můžete kdykoli nasměrovat do konkrétního jazyka tak, že před ni n
 | `german>>ústup k bodu evakuace` | Němčina | `Rückzug zum Extraktionspunkt` |
 | `french>>budeme bránit tuto pozici` | Francouzština | `défendons cette position` |
 
-#### 4. Standardní odchozí zprávy a potlačení překladu vlastních zpráv
+#### 4. Standardní odchozí zprávy, lokální původní zpráva a vylepšení herního chatu (QoL)
 Při psaní standardní zprávy do chatu bez `>>` (např. `need ammo`, `jdeme na to`) je zpráva odeslána přímo přes běžný multiplayerový chat. Je-li povolena možnost **„Nepřekládat standardní odchozí zprávy“** (ve výchozím stavu ZAPNUTO na liště rychlých voleb i v Nastavení), Babel potlačuje zpětný překlad vaší vlastní zprávy pro vás. Pokud volbu vypnete, Babel zpracuje i lokální odchozí zprávy přes kanál příchozího překladu.
 
-Navíc při odesílání zpráv s `>>` k překladu přepínač **"Ponechat původní zprávu v chatu"** (ve výchozím nastavení na panelu rychlého ovládání vypnutý) umožňuje ponechat místní kopii původní zprávy v herním okně chatu, abyste měli záznam toho, co jste napsali, ještě před odesláním překladu.
+Navíc při odesílání zpráv s `>>` k překladu přepínač **"Ponechat původní zprávu v chatu"** (ve výchozím nastavení na panelu rychlého ovládání vypnutý) ponechá místní kopii vaší původní zprávy v herním okně textového chatu — přesně v barvě vašeho hráče ze základní hry jak v 5sekundovém levém panelu, tak v historii chatu pod `Enter` — aniž by ji odeslal ostatním hráčům.
 
+Babel také obsahuje vestavěná vylepšení **pohodlí herního textového chatu (QoL)** (vždy aktivní při psaní v chatu):
+- **Historie zpráv šipkami Nahoru / Dolů:** Stisknutím `Up` / `Down` v textovém poli chatu můžete procházet svých posledních 20 napsaných a přeložených odchozích zpráv (pouze v paměti, zachováno napříč stavy hry, se zachováním rozepsaného textu). Jedno stisknutí `Up` vyvolá přeloženou zprávu pro rychlé úpravy; dvojité stisknutí `Up` vyvolá původní zprávu s `>>` pro opětovný překlad (nebo ihned jedno stisknutí `Up`, pokud překlad selhal). Makra Rychlého chatu a uvítací zprávy nepřepisují vaši historii psaných zpráv.
+- **Vodorovné posouvání vstupu (`HOME` / `END` / `Left` / `Right`):** Dlouhé zprávy se uvnitř vstupního pole chatu plynule vodorovně posouvají, takže textový kurzor zůstává vždy viditelný při skoku pomocí `HOME`/`END`, pohybu šipkami nebo psaní s Windows IME.
+- **Ochrana proti pádům u vícebajtového UTF-8:** Zabezpečuje zkracování textu herního chatu (`short_text`) proti pádům u dlouhých vícebajtových zpráv v UTF-8 (např. znaky CJK, cyrilice nebo znaky s diakritikou).
 
 #### 5. Zkratky taktického Rychlého chatu
 Stiskněte libovolnou nakonfigurovanou zkratku rychlého chatu (např. `NumPad 1`–`NumPad 9`) během hraní pro okamžité odeslání předvolených hlášek do týmového chatu bez otevírání textového pole. Všechna stisknutí kláves hladce procházejí do hry, což zajišťuje okamžitou odezvu ovládání.

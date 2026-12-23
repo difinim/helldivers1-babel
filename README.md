@@ -131,6 +131,7 @@ Incoming messages from teammates are detected and translated into your target la
 Prefixing your chat message with `>>` automatically translates your text into the language of the last incoming teammate message:
 - Your input in chat: `>>sim, está calmo demais`
 - Teammate sees: `yes, it is too quiet`
+If no incoming teammate messages have arrived yet, `>>message` falls back to your configured **Default Outgoing Language** in **Settings → General** (defaults to English).
 
 #### 3. Explicit / Arbitrary Language Selection (`target language>>message`)
 Direct your message to a specific language at any time by prefixing it with the language name followed by `>>`:
@@ -144,10 +145,15 @@ Direct your message to a specific language at any time by prefixing it with the 
 | `german>>recuem para o ponto de extração` | German | `Rückzug zum Extraktionspunkt` |
 | `french>>vamos defender aqui` | French | `défendons cette position` |
 
-#### 4. Standard Outgoing Messages & Local Original Message Option
+#### 4. Standard Outgoing Messages, Local Original Message & In-Game Chat QoL
 When typing a standard in-game chat message without `>>` (e.g. `need ammo`, `vamos lá`), your message is transmitted directly over vanilla multiplayer chat. With the **"Don't translate standard outgoing"** toggle enabled (ON by default in both the quick controls bar and Settings), Babel suppresses translating your own message back to you. If toggled OFF, Babel will process standard local messages through the incoming translation pipeline as well.
 
-Additionally, when sending messages with `>>` to be translated, the **"Leave original message in chat"** toggle (OFF by default in the quick controls bar) allows leaving a local copy of your original message in the in-game text chat widget so you retain a record of what you typed before the translation is broadcasted.
+Additionally, when sending messages with `>>` to be translated, the **"Leave original message in chat"** toggle (OFF by default in the quick controls bar) leaves a local copy of your original message in the in-game text chat widget—matching your exact vanilla player color in both the 5-second left-side feed and the `Enter` chat history box—without broadcasting it to other players.
+
+Babel also includes built-in **In-Game Text Chat Quality-of-Life** improvements (always active while typing in chat):
+- **Up / Down Arrow Message History:** Press `Up` / `Down` inside the chat input box to cycle through your last 20 typed and translated outgoing messages (in-memory only, preserved across game states, with draft preservation). Pressing `Up` once recalls the translated message for quick edits; pressing `Up` twice recalls your original `>>` message to re-translate (or `Up` once immediately if a translation failed). Quick Chat macros and Welcome messages do not overwrite your typed history.
+- **Horizontal Input Scrolling (`HOME` / `END` / `Left` / `Right`):** Long messages smoothly scroll horizontally inside the chat input box so the text cursor always remains visible when jumping with `HOME`/`END`, navigating with arrow keys, or typing with Windows IME.
+- **UTF-8 Multi-Byte Crash Protection:** Hardens in-game chat text truncation (`short_text`) against crashes on long multi-byte UTF-8 messages (such as CJK, Cyrillic, or accented characters).
 
 #### 5. Tactical Quick Chat Shortcuts
 Press any configured quick chat hotkey (e.g., `NumPad 1`-`NumPad 9`) while playing to instantly broadcast preset callouts into multiplayer chat without opening the chat prompt. All keypresses seamlessly pass through to the game, ensuring your controls remain responsive.

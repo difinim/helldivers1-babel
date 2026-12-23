@@ -132,6 +132,7 @@ Los mensajes entrantes de compañeros de equipo se detectan y traducen a tu idio
 Al anteponer `>>` a tu mensaje de chat, el texto se traduce automáticamente al idioma del último mensaje entrante recibido de un compañero:
 - Tu entrada en el chat: `>>sí, está demasiado tranquilo`
 - El compañero ve: `yes, it is too quiet`
+Si aún no han llegado mensajes de compañeros, `>>mensaje` utiliza el **Idioma de salida predeterminado** configurado en **Ajustes → General** (inglés por defecto).
 
 #### 3. Selección Explícita / Arbitraria de Idioma (`idioma de destino>>mensaje`)
 Dirige tu mensaje a un idioma específico en cualquier momento anteponiendo el nombre del idioma seguido de `>>`:
@@ -145,11 +146,15 @@ Dirige tu mensaje a un idioma específico en cualquier momento anteponiendo el n
 | `german>>retirada al punto de extracción` | Alemán | `Rückzug zum Extraktionspunkt` |
 | `french>>defendamos esta posición` | Francés | `défendons cette position` |
 
-#### 4. Mensajes Salientes Estándar y Supresión de Auto-Traducción
+#### 4. Mensajes Salientes Estándar, Mensaje Original Local y Mejoras de Chat en el Juego (QoL)
 Al escribir un mensaje de chat normal en el juego sin `>>` (p. ej. `need ammo`, `vamos`), tu mensaje se transmite directamente a través del chat multijugador original. Con la opción **"No traducir mensajes salientes estándar"** activada (activada por defecto tanto en la barra de control rápido como en Ajustes), Babel suprime la traducción de tu propio mensaje de vuelta hacia ti. Si se desactiva, Babel también procesará tus mensajes locales estándar mediante el canal de traducción entrante.
 
-Además, al enviar mensajes con `>>` para traducir, la opción **"Mantener mensaje original en el chat"** (desactivada por defecto en la barra de controles rápidos) permite dejar una copia local de su mensaje original en el chat del juego para conservar un registro de lo que escribió antes de transmitir la traducción.
+Además, al enviar mensajes con `>>` para traducir, la opción **"Mantener mensaje original en el chat"** (desactivada por defecto en la barra de controles rápidos) deja una copia local de tu mensaje original en el chat de texto del juego —con el color exacto de tu jugador original tanto en el historial lateral izquierdo de 5 segundos como en la caja de historial de chat de `Enter`— sin transmitirlo a los demás jugadores.
 
+Babel también incluye mejoras integradas de **Calidad de Vida (QoL) para el Chat de Texto en el Juego** (siempre activas al escribir en el chat):
+- **Historial de Mensajes con Flechas Arriba / Abajo:** Presiona `Up` / `Down` dentro del cuadro de entrada del chat para recorrer tus últimos 20 mensajes salientes escritos y traducidos (solo en memoria, conservados entre estados del juego y con preservación de borrador). Presionar `Up` una vez recupera el mensaje traducido para ediciones rápidas; presionar `Up` dos veces recupera tu mensaje original con `>>` para volver a traducirlo (o `Up` una vez de inmediato si falló la traducción). Las macros de Chat Rápido y los mensajes de bienvenida no sobrescriben tu historial escrito.
+- **Desplazamiento Horizontal de Entrada (`HOME` / `END` / `Left` / `Right`):** Los mensajes largos se desplazan suavemente en horizontal dentro del cuadro de entrada del chat para que el cursor de texto permanezca siempre visible al saltar con `HOME`/`END`, navegar con las teclas de flecha o escribir con Windows IME.
+- **Protección contra Bloqueos en UTF-8 Multibyte:** Protege el truncado de texto del chat del juego (`short_text`) contra cierres inesperados en mensajes largos UTF-8 multibyte (como caracteres CJK, cirílicos o acentuados).
 
 #### 5. Atajos de Chat Rápido Táctico
 Presiona cualquier tecla de acceso rápido configurada de chat rápido (p. ej. `NumPad 1`-`NumPad 9`) mientras juegas para transmitir de inmediato avisos tácticos al chat multijugador sin abrir la interfaz de texto. Todas las pulsaciones de teclas continúan pasando al juego con total normalidad, garantizando una respuesta fluida de tus controles.

@@ -132,6 +132,7 @@ Takım arkadaşlarınızdan gelen mesajlar anında tespit edilir ve hedef dilini
 Sohbet mesajınızın başına `>>` eklemek, metninizi otomatik olarak en son gelen takım arkadaşı mesajının diline çevirir:
 - Sohbetteki girişiniz: `>>evet, fazla sakin`
 - Takım arkadaşının gördüğü: `yes, it is too quiet`
+Henüz takım arkadaşlarından mesaj gelmediyse, `>>mesaj` **Ayarlar → Genel** altındaki yapılandırılmış **Varsayılan Giden Dil** seçeneğini kullanır (varsayılan: İngilizce).
 
 #### 3. Belirli / İsteğe Bağlı Dil Seçimi (`hedef dil>>mesaj`)
 Mesajınızın başına dil adını ve ardından `>>` ekleyerek mesajınızı istediğiniz zaman belirli bir dile yönlendirin:
@@ -145,11 +146,15 @@ Mesajınızın başına dil adını ve ardından `>>` ekleyerek mesajınızı is
 | `german>>tahliye noktasına geri çekilin` | Almanca | `Rückzug zum Extraktionspunkt` |
 | `french>>burayı savunalım` | Fransızca | `défendons cette position` |
 
-#### 4. Standart Giden Mesajlar ve Kendi Kendini Çevirmeyi Engelleme
+#### 4. Standart Giden Mesajlar, Yerel Orijinal Mesaj ve Oyun İçi Sohbet Kullanım Kolaylığı (QoL)
 `>>` olmadan standart bir oyun içi sohbet mesajı yazarken (ör. `need ammo`, `hadi gidelim`), mesajınız doğrudan orijinal çok oyunculu sohbet üzerinden iletilir. **"Standart giden mesajları çevirme"** seçeneği etkinken (hem hızlı denetim çubuğunda hem de Ayarlar'da varsayılan olarak AÇIKTIR), Babel kendi mesajınızı tekrar size çevirmeyi engeller. KAPALI konuma getirilirse, Babel standart yerel mesajları da gelen çeviri hattı üzerinden işler.
 
-Ayrıca, çevrilmek üzere `>>` ile mesaj gönderirken, hızlı kontrol çubuğundaki **"Orijinal mesajı sohbette bırak"** geçişi (varsayılan olarak kapalıdır), çeviri yayınlanmadan önce ne yazdığınızın kaydını tutabilmeniz için oyun içi sohbet widget'ında orijinal mesajınızın yerel bir kopyasını bırakmanıza olanak tanır.
+Ayrıca, çevrilmek üzere `>>` ile mesaj gönderirken, hızlı kontrol çubuğundaki **"Orijinal mesajı sohbette bırak"** geçişi (varsayılan olarak kapalıdır), orijinal mesajınızın yerel bir kopyasını diğer oyunculara yayınlamadan oyun içi metin sohbeti widget'ında bırakır—hem sol taraftaki 5 saniyelik akışta hem de `Enter` sohbet geçmişi kutusunda tam olarak orijinal oyuncu renginizle eşleşir.
 
+Babel ayrıca yerleşik **Oyun İçi Metin Sohbeti Kullanım Kolaylığı (Quality-of-Life)** iyileştirmeleri içerir (sohbette yazarken her zaman etkindir):
+- **Yukarı / Aşağı Ok ile Mesaj Geçmişi:** Yazdığınız ve çevrilmiş son 20 giden mesajınız arasında geçiş yapmak için sohbet giriş kutusunda `Up` / `Down` tuşlarına basın (yalnızca bellekte tutulur, oyun durumları arasında korunur ve taslak metni saklar). `Up` tuşuna bir kez basmak hızlı düzenleme için çevrilmiş mesajı geri çağırır; iki kez basmak yeniden çevirmek için orijinal `>>` mesajınızı geri çağırır (veya bir çeviri başarısız olduysa ilk `Up` basışında doğrudan geri çağırır). Hızlı Sohbet makroları ve Hoş Geldin mesajları yazdığınız geçmişin üzerine yazmaz.
+- **Yatay Giriş Kaydırma (`HOME` / `END` / `Left` / `Right`):** Uzun mesajlar sohbet giriş kutusu içinde yatay olarak akıcı biçimde kayar; böylece `HOME`/`END` ile atlarken, ok tuşlarıyla gezinirken veya Windows IME ile yazarken metin imleci her zaman görünür kalır.
+- **Çok Baytlı UTF-8 Çökme Koruması:** Oyun içi sohbet metni kısaltmasını (`short_text`), uzun çok baytlı UTF-8 mesajlarda (CJK, Kiril veya aksanlı karakterler gibi) oluşabilecek çökmelere karşı korur.
 
 #### 5. Taktiksel Hızlı Sohbet Kısayolları
 Sohbet satırını açmadan önceden ayarlanmış çağrıları çok oyunculu sohbete anında iletmek için oyun sırasında yapılandırılmış herhangi bir hızlı sohbet kısayol tuşuna (ör. `NumPad 1`-`NumPad 9`) basın. Kontrollerinizin yanıt vermeye devam etmesini sağlamak için tüm tuş basımları oyuna sorunsuz bir şekilde iletilir.

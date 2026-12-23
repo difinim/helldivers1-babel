@@ -127,6 +127,7 @@ Tin nhắn đến từ đồng đội sẽ được phát hiện và dịch sang
 Thêm tiền tố `>>` vào trước tin nhắn chat của bạn sẽ tự động dịch văn bản của bạn sang ngôn ngữ của tin nhắn gần nhất nhận được từ đồng đội:
 - Bạn gõ trong chat: `>>đúng vậy, bình yên trước cơn bão`
 - Đồng đội nhìn thấy: `yes, it is too quiet`
+Nếu chưa có tin nhắn nào từ đồng đội gửi tới, `>>tin_nhắn` sẽ dùng **Ngôn ngữ gửi mặc định** đã cấu hình trong **Cài đặt → Chung** (mặc định là tiếng Anh).
 
 #### 3. Chọn ngôn ngữ đích rõ ràng / tùy ý (`ngôn ngữ đích>>tin_nhắn`)
 Gửi tin nhắn của bạn đến một ngôn ngữ cụ thể bất kỳ lúc nào bằng cách thêm tiền tố tên ngôn ngữ theo sau là `>>`:
@@ -140,11 +141,15 @@ Gửi tin nhắn của bạn đến một ngôn ngữ cụ thể bất kỳ lúc
 | `german>>recuem para o ponto de extração` | Tiếng Đức | `Rückzug zum Extraktionspunkt` |
 | `french>>vamos defender aqui` | Tiếng Pháp | `défendons cette position` |
 
-#### 4. Tin nhắn đi thông thường & Triệt tiêu tự dịch
+#### 4. Tin nhắn đi thông thường, Tin nhắn gốc cục bộ & Cải tiến tiện ích (QoL) khung chat trong game
 Khi gõ tin nhắn trò chuyện thông thường trong game không có `>>` (ví dụ: `need ammo`, `vamos lá`), tin nhắn của bạn sẽ được gửi trực tiếp qua kênh chat nhiều người chơi nguyên bản. Khi tùy chọn **"Không dịch tin nhắn đi thông thường"** được bật (mặc định BẬT ở cả thanh điều khiển nhanh và Cài đặt), Babel sẽ triệt tiêu việc dịch ngược tin nhắn của chính bạn về cho bạn. Nếu tắt tùy chọn này, Babel cũng sẽ xử lý các tin nhắn thông thường cục bộ qua quy trình dịch tin nhắn đến.
 
-Ngoài ra, khi gửi tin nhắn có `>>` để dịch, nút chuyển đổi **"Giữ tin nhắn gốc trong trò chuyện"** (mặc định tắt trên thanh điều khiển nhanh) cho phép giữ lại một bản sao cục bộ của tin nhắn gốc trong khung trò chuyện trong trò chơi để bạn lưu lại nội dung đã nhập trước khi bản dịch được phát.
+Ngoài ra, khi gửi tin nhắn có `>>` để dịch, nút chuyển đổi **"Giữ tin nhắn gốc trong trò chuyện"** (mặc định tắt trên thanh điều khiển nhanh) sẽ giữ lại một bản sao cục bộ của tin nhắn gốc trong khung chat văn bản trong game — khớp chính xác với màu người chơi nguyên bản của bạn ở cả bảng tin 5 giây bên trái và hộp lịch sử trò chuyện khi nhấn `Enter` — mà không phát tới những người chơi khác.
 
+Babel cũng tích hợp sẵn các **cải tiến tiện ích (Quality-of-Life) cho khung chat văn bản trong game** (luôn hoạt động khi bạn gõ trong chat):
+- **Lịch sử tin nhắn bằng phím mũi tên Lên / Xuống:** Nhấn `Up` / `Down` trong ô nhập chat để chuyển qua lại giữa 20 tin nhắn đi đã gõ và đã dịch gần nhất của bạn (chỉ lưu trong bộ nhớ, được giữ nguyên qua các trạng thái game và bảo toàn bản nháp đang gõ). Nhấn `Up` một lần để gọi lại tin nhắn đã dịch nhằm chỉnh sửa nhanh; nhấn `Up` hai lần để gọi lại tin nhắn gốc có `>>` để dịch lại (hoặc nhấn `Up` một lần ngay lập tức nếu bản dịch bị lỗi). Các macro Chat nhanh và tin nhắn Chào mừng không ghi đè lên lịch sử bạn đã gõ.
+- **Cuộn ngang ô nhập liệu (`HOME` / `END` / `Left` / `Right`):** Các tin nhắn dài sẽ cuộn ngang mượt mà bên trong ô nhập chat để con trỏ văn bản luôn hiển thị khi nhảy bằng `HOME`/`END`, di chuyển bằng phím mũi tên hoặc gõ bằng Windows IME.
+- **Bảo vệ chống crash cho UTF-8 đa byte:** Gia cố thao tác cắt ngắn văn bản chat trong game (`short_text`) để tránh crash với các tin nhắn UTF-8 đa byte dài (như ký tự CJK, Cyrillic hoặc chữ có dấu).
 
 #### 5. Phím tắt Chat nhanh chiến thuật
 Nhấn bất kỳ phím tắt chat nhanh nào đã cấu hình (ví dụ: `NumPad 1`-`NumPad 9`) trong khi chơi để phát ngay lập tức các khẩu lệnh cài sẵn vào chat nhiều người chơi mà không cần mở hộp thoại chat. Tất cả các lần nhấn phím đều được chuyển tiếp liền mạch tới game, đảm bảo trải nghiệm điều khiển của bạn luôn phản hồi tức thì.

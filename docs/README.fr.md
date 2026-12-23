@@ -132,6 +132,7 @@ Les messages entrants de vos coéquipiers sont détectés et traduits à la vol�
 Préfixer votre message de chat avec `>>` traduit automatiquement votre texte dans la langue du dernier message reçu d'un coéquipier :
 - Votre saisie dans le chat : `>>oui, c'est trop calme`
 - Le coéquipier voit : `yes, it is too quiet`
+Si aucun message de coéquipier n'a encore été reçu, `>>message` utilise la **Langue d'envoi par défaut** configurée dans **Paramètres → Général** (anglais par défaut).
 
 #### 3. Sélection explicite / arbitraire de la langue (`langue cible>>message`)
 Dirigez votre message vers une langue spécifique à tout moment en le préfixant par le nom de la langue suivi de `>>` :
@@ -145,11 +146,15 @@ Dirigez votre message vers une langue spécifique à tout moment en le préfixan
 | `german>>repliez-vous vers le point d'extraction` | Allemand | `Rückzug zum Extraktionspunkt` |
 | `french>>défendons cette position` | Français | `défendons cette position` |
 
-#### 4. Messages sortants standard et suppression de l'auto-traduction
+#### 4. Messages sortants standard, message original local et améliorations du chat en jeu (QoL)
 Lorsque vous tapez un message normal dans le chat en jeu sans `>>` (par ex. `need ammo`, `en route`), votre message est diffusé directement sur le chat multijoueur d'origine. Avec l'option **« Ne pas traduire les messages sortants standard »** activée (activée par défaut dans la barre d'accès rapide et dans les Paramètres), Babel évite de traduire en retour votre propre message. Si vous la désactivez, Babel traitera également vos messages locaux standard via le pipeline de traduction entrante.
 
-De plus, lors de l'envoi de messages avec `>>` à traduire, l'option **"Conserver le message original dans le chat"** (désactivée par défaut dans la barre de commandes rapides) permet de laisser une copie locale de votre message d'origine dans le widget de chat du jeu pour garder une trace de ce que vous avez tapé avant la diffusion de la traduction.
+De plus, lors de l'envoi de messages avec `>>` à traduire, l'option **« Conserver le message original dans le chat »** (désactivée par défaut dans la barre de commandes rapides) laisse une copie locale de votre message d'origine dans le widget de chat textuel du jeu — avec la couleur exacte de votre joueur d'origine dans le flux latéral gauche de 5 secondes ainsi que dans la boîte d'historique du chat `Enter` — sans le diffuser aux autres joueurs.
 
+Babel intègre également des améliorations de **qualité de vie (QoL) pour le chat textuel en jeu** (toujours actives lorsque vous tapez dans le chat) :
+- **Historique des messages via les flèches Haut / Bas :** Appuyez sur `Up` / `Down` dans la zone de saisie du chat pour parcourir vos 20 derniers messages sortants tapés et traduits (en mémoire uniquement, conservés entre les états de jeu, avec préservation du brouillon). Appuyer une fois sur `Up` rappelle le message traduit pour des retouches rapides ; appuyer deux fois sur `Up` rappelle votre message original avec `>>` pour le retraduire (ou une seule fois immédiatement si une traduction a échoué). Les macros du Chat Rapide et les messages de bienvenue n'écrasent pas votre historique saisi.
+- **Défilement horizontal de la saisie (`HOME` / `END` / `Left` / `Right`) :** Les longs messages défilent horizontalement avec fluidité dans la zone de saisie du chat afin que le curseur de texte reste toujours visible lors d'un saut avec `HOME`/`END`, de la navigation avec les flèches ou de la saisie avec Windows IME.
+- **Protection contre les plantages UTF-8 multi-octets :** Renforce la troncature du texte du chat en jeu (`short_text`) contre les plantages sur les longs messages UTF-8 multi-octets (tels que les caractères CJK, cyrilliques ou accentués).
 
 #### 5. Raccourcis du Chat Rapide tactique
 Appuyez sur n'importe quel raccourci configuré du Chat Rapide (par ex. `NumPad 1`-`NumPad 9`) pendant la partie pour diffuser instantanément vos signaux tactiques prédéfinis dans le chat multijoueur sans avoir à ouvrir l'invite de chat. Toutes les frappes de touches continuent d'être transmises au jeu sans aucune interruption, garantissant une réactivité totale de vos commandes.
