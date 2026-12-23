@@ -56,9 +56,6 @@ Ang **Helldivers 1 Babel** ay isang open-source, non-invasive na katulong sa pag
 
 ![Mabilisang Chat - Radial Dialer](screenshots/dialer.png)
 
-> [!TIP]
-> Masaya naming inihahandog ang isang starter preset sa [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json) na puno ng mga nakategoryang layer (mga emoji, reaksyon, direksyon ng compass, utos, at higit pa) upang matulungan kang simulan ang pagsasaayos ng iyong radial dialer!
-
 - **Awtomatikong Pagbati na Mensahe sa Mabilisang Chat:** Awtomatikong nagbobrodkast ng napapasadyang mensahe ng pagbati sa chat ng laro kapag ikaw ang host ng pampublikong lobby at may sumaling bisitang manlalaro.
 
 

@@ -56,9 +56,6 @@
 
 ![Chat nhanh - Radial Dialer](screenshots/dialer.png)
 
-> [!TIP]
-> Chúng tôi rất vui được cung cấp một bộ cài đặt mẫu trong [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json) với các lớp phân loại (biểu tượng cảm xúc, phản hồi, hướng la bàn, khẩu lệnh, v.v.) để giúp bạn dễ dàng bắt đầu thiết lập trình quay số nhanh!
-
 - **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
 
 

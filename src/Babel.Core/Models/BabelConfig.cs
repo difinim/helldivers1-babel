@@ -1,4 +1,7 @@
+using System.IO;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Babel.Core.Services;
 
 namespace Babel.Core.Models;
 
@@ -226,10 +229,149 @@ public class BabelConfig
     /// </summary>
     public bool RadialDialerResetOnDismiss { get; set; } = true;
 
+    public BabelConfig()
+    {
+        var defaultPreset = QuickChatPresets.FirstOrDefault(p => p.IsDefault) ?? QuickChatPresets.FirstOrDefault();
+        if (defaultPreset != null)
+        {
+            DefaultPresetId = defaultPreset.Id;
+            SelectedPresetId = defaultPreset.Id;
+            ActiveDialerPresetId = defaultPreset.Id;
+        }
+    }
+
     /// <summary>
-    /// Configured quick chat layers.
+    /// Configured quick chat presets for radial dialer.
     /// </summary>
-    public List<QuickChatLayer> QuickChatLayers { get; set; } = CreateDefaultLayers();
+    public List<QuickChatPreset> QuickChatPresets { get; set; } = CreateDefaultPresets();
+
+    /// <summary>
+    /// Identifier of the currently selected preset in the desktop editor.
+    /// </summary>
+    public string SelectedPresetId { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Identifier of the preset currently in use by the real in-game radial dialer overlay.
+    /// Decoupled from SelectedPresetId (which tracks the preset displayed/edited in the editor).
+    /// </summary>
+    public string ActiveDialerPresetId { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Identifier of the default preset loaded when opening the application.
+    /// </summary>
+    public string DefaultPresetId { get; set; } = string.Empty;
+
+    public static List<QuickChatPreset> CreateDefaultPresets()
+    {
+        try
+        {
+            var assembly = typeof(BabelConfig).Assembly;
+            using var stream = assembly.GetManifestResourceStream("Babel.Core.Presets.default_presets.json");
+            if (stream != null)
+            {
+                using var reader = new StreamReader(stream);
+                var json = reader.ReadToEnd();
+                var presets = JsonSerializer.Deserialize<List<QuickChatPreset>>(json, new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                });
+
+                if (presets != null && presets.Count > 0)
+                {
+                    foreach (var preset in presets)
+                    {
+                        preset.Layers ??= CreateDefaultLayers();
+                        EnsureRootLayerMigrated(preset.Layers);
+                        foreach (var layer in preset.Layers)
+                        {
+                            layer.EnsureAllSlicesExist();
+                        }
+                    }
+                    return presets;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            BabelLog.Warn("BabelConfig", $"Failed to load embedded default presets: {ex.Message}");
+        }
+
+        return new List<QuickChatPreset>
+        {
+            new QuickChatPreset(QuickChatPreset.DefaultPresetName, CreateDefaultLayers()) { IsDefault = true }
+        };
+    }
+
+    public QuickChatPreset GetDefaultPreset()
+    {
+        QuickChatPresets ??= new();
+        if (QuickChatPresets.Count == 0)
+        {
+            QuickChatPresets = CreateDefaultPresets();
+        }
+
+        var match = QuickChatPresets.FirstOrDefault(p => string.Equals(p.Id, DefaultPresetId, StringComparison.OrdinalIgnoreCase))
+                    ?? QuickChatPresets.FirstOrDefault(p => p.IsDefault)
+                    ?? QuickChatPresets.FirstOrDefault(p => string.Equals(p.Name, QuickChatPreset.DefaultPresetName, StringComparison.OrdinalIgnoreCase))
+                    ?? QuickChatPresets[0];
+
+        DefaultPresetId = match.Id;
+        foreach (var p in QuickChatPresets)
+        {
+            p.IsDefault = (p == match);
+        }
+        return match;
+    }
+
+    public QuickChatPreset GetSelectedPreset()
+    {
+        QuickChatPresets ??= new();
+        if (QuickChatPresets.Count == 0)
+        {
+            QuickChatPresets = CreateDefaultPresets();
+        }
+
+        var selected = QuickChatPresets.FirstOrDefault(p => p.Id == SelectedPresetId);
+        if (selected == null)
+        {
+            selected = QuickChatPresets.FirstOrDefault(p => string.Equals(p.Id, DefaultPresetId, StringComparison.OrdinalIgnoreCase))
+                       ?? QuickChatPresets.FirstOrDefault(p => p.IsDefault)
+                       ?? QuickChatPresets.FirstOrDefault(p => string.Equals(p.Name, QuickChatPreset.DefaultPresetName, StringComparison.OrdinalIgnoreCase))
+                       ?? QuickChatPresets[0];
+            SelectedPresetId = selected.Id;
+        }
+        return selected;
+    }
+
+    public QuickChatPreset GetActiveDialerPreset()
+    {
+        QuickChatPresets ??= new();
+        if (QuickChatPresets.Count == 0)
+        {
+            QuickChatPresets = CreateDefaultPresets();
+        }
+
+        var active = QuickChatPresets.FirstOrDefault(p => string.Equals(p.Id, ActiveDialerPresetId, StringComparison.OrdinalIgnoreCase));
+        if (active == null)
+        {
+            active = QuickChatPresets.FirstOrDefault(p => string.Equals(p.Id, SelectedPresetId, StringComparison.OrdinalIgnoreCase))
+                     ?? QuickChatPresets.FirstOrDefault(p => string.Equals(p.Id, DefaultPresetId, StringComparison.OrdinalIgnoreCase))
+                     ?? QuickChatPresets.FirstOrDefault(p => p.IsDefault)
+                     ?? QuickChatPresets.FirstOrDefault(p => string.Equals(p.Name, QuickChatPreset.DefaultPresetName, StringComparison.OrdinalIgnoreCase))
+                     ?? QuickChatPresets[0];
+            ActiveDialerPresetId = active.Id;
+        }
+        return active;
+    }
+
+    /// <summary>
+    /// Configured quick chat layers for the active preset.
+    /// </summary>
+    public List<QuickChatLayer> QuickChatLayers
+    {
+        get => GetSelectedPreset().Layers;
+        set => GetSelectedPreset().Layers = value ?? CreateDefaultLayers();
+    }
 
     public static List<QuickChatLayer> CreateDefaultLayers()
     {

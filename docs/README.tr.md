@@ -56,9 +56,6 @@
 
 ![Hızlı Sohbet - Radial Dialer](screenshots/dialer.png)
 
-> [!TIP]
-> Dairesel arayıcı yapılandırmanızı kolayca başlatabilmeniz için kategorilere ayrılmış katmanlarla (emojiler, tepkiler, pusula yönleri, komutlar ve daha fazlası) dolu bir başlangıç şablonunu [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json) dosyasında sizlere sunmaktan mutluluk duyarız!
-
 - **Hızlı Sohbet Katmanları ve Dairesel Arayüz:** 10 mesaj sınırını aşmak için 8 dilimli dairesel arayüz içeren Katmanlar sistemini kullanın. Numpad 5 tuşuna basarak açın, katmanlar arasında geçiş yapmak için tekrar basın (ör. 1/5) veya kapatmak için basılı tutun. Mesaj göndermek için Numpad 1-9 (5 hariç) tuşlayın.
 
 

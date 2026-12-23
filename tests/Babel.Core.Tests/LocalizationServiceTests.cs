@@ -264,4 +264,35 @@ public class LocalizationServiceTests
         service.SetLanguage("Japanese");
         Assert.Equal("選択したログを出力", service.GetString("Menu_ExportSelectedLogs"));
     }
+
+    [Fact]
+    public void LocalizationService_PresetKeys_ExistAcrossAllLanguages()
+    {
+        var service = new LocalizationService();
+        var presetKeys = new[]
+        {
+            "QC_PresetLabel",
+            "QC_Btn_ManagePresets",
+            "QC_Btn_ManagePresets_Tooltip",
+            "PresetManagement_Title",
+            "PresetManagement_Create",
+            "PresetManagement_Clone",
+            "PresetManagement_Rename",
+            "PresetManagement_Delete",
+            "PresetName_Title_Create",
+            "PresetName_Title_Clone",
+            "PresetName_Title_Rename",
+            "PresetName_Label"
+        };
+
+        foreach (var lang in LocalizationService.SupportedLanguagesList)
+        {
+            service.SetLanguage(lang);
+            foreach (var key in presetKeys)
+            {
+                var val = service.GetString(key);
+                Assert.False(string.IsNullOrWhiteSpace(val), $"Language '{lang}' has missing or empty value for key '{key}'");
+            }
+        }
+    }
 }

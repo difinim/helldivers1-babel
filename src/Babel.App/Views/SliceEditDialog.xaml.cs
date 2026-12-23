@@ -13,7 +13,6 @@ namespace Babel.App.Views;
 public partial class SliceEditDialog : Window
 {
     private readonly RadialSlice _slice;
-    private readonly int _currentDepth;
     private readonly QuickChatLayer _currentLayer;
     private readonly List<QuickChatLayer> _availableLayers;
     private string _selectedColorHex;
@@ -38,7 +37,6 @@ public partial class SliceEditDialog : Window
         InitializeComponent();
 
         _slice = slice;
-        _currentDepth = currentDepth;
         _currentLayer = currentLayer;
 
         string dirCode = slice.Direction.GetDirectionCode();
@@ -51,12 +49,16 @@ public partial class SliceEditDialog : Window
         _selectedColorHex = QuickChatLayer.GetRandomPaletteColor(currentLayer.Color);
         HighlightSelectedPaletteButton(_selectedColorHex);
 
-        // Filter available layers: exclude Root, self, and any ancestor in branch
-        var ancestorSet = ancestorIds != null ? new HashSet<string>(ancestorIds) : new HashSet<string>();
+        // Filter available layers: exclude Root, self, and any ancestor or cyclic path
+        var ancestorSet = ancestorIds != null ? new HashSet<string>(ancestorIds, StringComparer.OrdinalIgnoreCase) : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         ancestorSet.Add(currentLayer.Id);
 
+        var layerMap = allLayers
+            .GroupBy(l => l.Id, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+
         _availableLayers = allLayers
-            .Where(l => !l.IsRoot && !ancestorSet.Contains(l.Id))
+            .Where(l => !l.IsRoot && !ancestorSet.Contains(l.Id) && !CanReachAnyAncestor(l, ancestorSet, layerMap))
             .ToList();
 
         ExistingLayerComboBox.ItemsSource = _availableLayers;
@@ -74,14 +76,7 @@ public partial class SliceEditDialog : Window
             SelectExistingRadio.IsChecked = true;
         }
 
-        // Depth restriction: Sublayers (depth 3) can only contain messages
-        if (_currentDepth >= 3)
-        {
-            LayerRadio.IsEnabled = false;
-            LayerRadio.ToolTip = "Sublayers can only contain messages (maximum 3 levels reached).";
-            MessageRadio.IsChecked = true;
-        }
-        else if (slice.SlotType == RadialSlotType.Layer)
+        if (slice.SlotType == RadialSlotType.Layer)
         {
             LayerRadio.IsChecked = true;
             if (!string.IsNullOrWhiteSpace(slice.TargetLayerId))
@@ -333,5 +328,33 @@ public partial class SliceEditDialog : Window
     {
         DialogResult = false;
         Close();
+    }
+
+    private static bool CanReachAnyAncestor(QuickChatLayer candidate, HashSet<string> ancestorSet, Dictionary<string, QuickChatLayer> layerMap)
+    {
+        var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { candidate.Id };
+        var queue = new Queue<QuickChatLayer>();
+        queue.Enqueue(candidate);
+
+        while (queue.Count > 0)
+        {
+            var curr = queue.Dequeue();
+            foreach (var s in curr.Slices)
+            {
+                if (s.SlotType == RadialSlotType.Layer && !string.IsNullOrWhiteSpace(s.TargetLayerId))
+                {
+                    if (ancestorSet.Contains(s.TargetLayerId))
+                    {
+                        return true;
+                    }
+                    if (visited.Add(s.TargetLayerId) && layerMap.TryGetValue(s.TargetLayerId, out var nextLayer))
+                    {
+                        queue.Enqueue(nextLayer);
+                    }
+                }
+            }
+        }
+
+        return false;
     }
 }

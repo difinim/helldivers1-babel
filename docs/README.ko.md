@@ -56,9 +56,6 @@
 
 ![퀵챗 - Radial Dialer](screenshots/dialer.png)
 
-> [!TIP]
-> 방사형 다이얼러 설정을 손쉽게 시작하실 수 있도록 분류된 레이어(이모지, 리액션, 나침반 방위, 명령 등)가 포함된 시작용 프리셋을 [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json)에 정성껏 준비해 두었습니다. 편하게 활용해 보세요!
-
 - **빠른 채팅 레이어 및 방사형 다이얼러 오버레이:** 레이어 시스템을 활성화하여 8방향 방사형 다이얼러로 10개 이상의 전술 메시지를 전송하세요. Numpad 5로 열고, 다시 눌러 레이어 전환(1/5), 길게 눌러 닫습니다. Numpad 1-9(5 제외)로 메시지를 전송하며 플레이어 색상, 슬라이스 이름 설정, 자동 닫힘 시간을 지원합니다.
 
 

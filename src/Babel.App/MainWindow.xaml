@@ -848,46 +848,72 @@
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
-                            <!-- Layers Management Bar (Hierarchical Breadcrumb Navigation) -->
-                            <Grid Grid.Row="0" Margin="0,0,0,12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
+                            <!-- Preset Selection Bar -->
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,12">
+                                <TextBlock Text="{DynamicResource QC_PresetLabel}" FontWeight="SemiBold" FontSize="13" Foreground="#FFFFFF" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="PresetsComboBox"
+                                          ItemsSource="{Binding QuickChatPresets}"
+                                          SelectedItem="{Binding SelectedPreset, Mode=TwoWay}"
+                                          DisplayMemberPath="Name"
+                                          Width="160" Height="28"
+                                          VerticalContentAlignment="Center"
+                                          Margin="0,0,8,0"/>
+                                <Button x:Name="ManagePresetsButton"
+                                        Content="{DynamicResource QC_Btn_ManagePresets}"
+                                        Click="OnManagePresetsClicked"
+                                        ToolTip="{DynamicResource QC_Btn_ManagePresets_Tooltip}"
+                                        Padding="10,5"/>
+                            </StackPanel>
 
-                                <!-- Breadcrumb Navigation & Back Button -->
-                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Button x:Name="EditorBackButton" Content="← Back" Click="OnEditorBackClicked" ToolTip="Go back one level" Padding="10,5" Margin="0,0,10,0" Visibility="Collapsed"/>
-                                    <Border Background="#121419" BorderBrush="#262B36" BorderThickness="1" CornerRadius="4" Padding="10,5">
-                                        <TextBlock x:Name="EditorBreadcrumbText" Text="Root layer" Foreground="#FFE600" FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
-                                    </Border>
-                                </StackPanel>
+                            <!-- Radial Dialer Preview & Editor Canvas -->
+                            <Border Grid.Row="1" Background="#121419" BorderBrush="#262B36" BorderThickness="1" CornerRadius="6" Padding="12">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
 
-                                <!-- Management Buttons -->
-                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Button x:Name="ManageLayersButton" Content="{DynamicResource QC_Btn_ManageLayers}" Click="OnManageLayersClicked" ToolTip="{DynamicResource QC_Btn_ManageLayers_Tooltip}" Padding="12,5"/>
-                                </StackPanel>
-                            </Grid>
+                                    <!-- Dialer Canvas Top Bar (Navigation & Layer Management) -->
+                                    <Grid Grid.Row="0" Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
 
-                            <!-- Radial Dialer Preview -->
-                            <Border Grid.Row="1" Background="#121419" BorderBrush="#262B36" BorderThickness="1" CornerRadius="6" Padding="10">
-                                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-                                    <controls:RadialDialerControl x:Name="MainRadialDialer"
-                                                                  Layer="{Binding SelectedLayer}"
-                                                                  IsInteractive="True"
-                                                                  AllowSlotDragDrop="True"
-                                                                  SliceClicked="OnSliceClicked"
-                                                                  SlicesSwapped="OnSlicesSwapped"
-                                                                  SlotModified="OnSlotModified"
-                                                                  HorizontalAlignment="Center"
-                                                                  VerticalAlignment="Center"
-                                                                  Width="380" Height="380">
-                                        <controls:RadialDialerControl.Effect>
-                                            <DropShadowEffect BlurRadius="24" Direction="270" ShadowDepth="4" Opacity="0.8" Color="#000000"/>
-                                        </controls:RadialDialerControl.Effect>
-                                    </controls:RadialDialerControl>
-                                </ScrollViewer>
+                                        <!-- Breadcrumb Navigation & Back Button -->
+                                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button x:Name="EditorBackButton" Content="← Back" Click="OnEditorBackClicked" ToolTip="Go back one level" Padding="10,5" Margin="0,0,10,0" Visibility="Collapsed"/>
+                                            <Border Background="#181B22" BorderBrush="#262B36" BorderThickness="1" CornerRadius="4" Padding="10,5">
+                                                <TextBlock x:Name="EditorBreadcrumbText" Text="Root layer" Foreground="#FFE600" FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </StackPanel>
+
+                                        <!-- Layer Management Button -->
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button x:Name="ManageLayersButton" Content="{DynamicResource QC_Btn_ManageLayers}" Click="OnManageLayersClicked" ToolTip="{DynamicResource QC_Btn_ManageLayers_Tooltip}" Padding="12,5"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- Radial Dialer Control -->
+                                    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                        <controls:RadialDialerControl x:Name="MainRadialDialer"
+                                                                      Layer="{Binding SelectedLayer}"
+                                                                      IsInteractive="True"
+                                                                      AllowSlotDragDrop="True"
+                                                                      SliceClicked="OnSliceClicked"
+                                                                      SlicesSwapped="OnSlicesSwapped"
+                                                                      SlotModified="OnSlotModified"
+                                                                      OpenLayerRequested="OnOpenLayerRequested"
+                                                                      HorizontalAlignment="Center"
+                                                                      VerticalAlignment="Center"
+                                                                      Width="380" Height="380">
+                                            <controls:RadialDialerControl.Effect>
+                                                <DropShadowEffect BlurRadius="24" Direction="270" ShadowDepth="4" Opacity="0.8" Color="#000000"/>
+                                            </controls:RadialDialerControl.Effect>
+                                        </controls:RadialDialerControl>
+                                    </ScrollViewer>
+                                </Grid>
                             </Border>
                         </Grid>
                     </Border>
@@ -1088,6 +1114,7 @@
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="230"/>
@@ -1191,6 +1218,19 @@
                                     </StackPanel>
                                     <StackPanel Grid.Row="7" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
                                         <CheckBox Content="{DynamicResource Settings_RadialDialerResetOnDismiss_Label}" IsChecked="{Binding RadialDialerResetOnDismiss, Mode=TwoWay}" VerticalAlignment="Center" Foreground="#E0E0E0" FontWeight="SemiBold"/>
+                                    </StackPanel>
+
+                                    <!-- Reset Dialer Presets Configuration -->
+                                    <StackPanel Grid.Row="8" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6">
+                                        <TextBlock Text="{DynamicResource Settings_ResetDialerPresets}" Style="{StaticResource SettingLabelStyle}"/>
+                                        <Border Style="{StaticResource InfoIconStyle}" ToolTip="{DynamicResource Settings_ResetDialerPresets_Tooltip}">
+                                            <TextBlock Style="{StaticResource InfoGlyphStyle}"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="8" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
+                                        <Button Content="{DynamicResource Settings_Btn_ResetDialerPresets}" Click="OnResetDialerPresetsClicked"
+                                                Background="#221C20" BorderBrush="#4A2A2E" Foreground="#FF9999"
+                                                Padding="12,5" ToolTip="{DynamicResource Settings_Btn_ResetDialerPresets_Tooltip}"/>
                                     </StackPanel>
                                 </Grid>
                             </StackPanel>

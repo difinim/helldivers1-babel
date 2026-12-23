@@ -56,9 +56,6 @@
 
 ![Chat Rápido - Radial Dialer](screenshots/dialer.png)
 
-> [!TIP]
-> Te ofrecemos amablemente una plantilla inicial en [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json) con capas categorizadas (emojis, reacciones, rumbos de brújula, comandos y más) para ayudarte a comenzar a configurar tu marcador radial fácilmente.
-
 - **Mensaje de Bienvenida Automático de Chat Rápido:** Transmite automáticamente un mensaje de bienvenida personalizable al chat del juego cuando eres anfitrión de una sala pública y se une un jugador invitado.
 
 

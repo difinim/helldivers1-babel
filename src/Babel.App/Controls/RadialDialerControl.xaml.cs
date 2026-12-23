@@ -96,6 +96,7 @@ public partial class RadialDialerControl : UserControl
     public event Action<RadialSlice>? SliceClicked;
     public event Action<RadialSlice, RadialSlice>? SlicesSwapped;
     public event Action? SlotModified;
+    public event Action<RadialSlice>? OpenLayerRequested;
 
     public Func<RadialSlice, QuickChatLayer, RadialSlice, bool>? ConfirmOverwriteHandler { get; set; }
 
@@ -700,6 +701,35 @@ public partial class RadialDialerControl : UserControl
 
         var itemStyle = TryFindResource("SlotMenuItemStyle") as Style;
         var sepStyle = TryFindResource("SlotSeparatorStyle") as Style;
+
+        // Open Layer (only for slots filled with a reference to open another layer)
+        if (capturedSlice.SlotType == RadialSlotType.Layer && !string.IsNullOrWhiteSpace(capturedSlice.TargetLayerId))
+        {
+            var openLayerItem = new MenuItem
+            {
+                Header = "Open Layer",
+                FontWeight = FontWeights.SemiBold,
+                Style = itemStyle
+            };
+            openLayerItem.Click += (_, _) => OpenLayerRequested?.Invoke(capturedSlice);
+            menu.Items.Add(openLayerItem);
+        }
+
+        // Edit
+        var editItem = new MenuItem
+        {
+            Header = "Edit",
+            Style = itemStyle
+        };
+        editItem.Click += (_, _) => SliceClicked?.Invoke(capturedSlice);
+        menu.Items.Add(editItem);
+
+        var topSeparator = new Separator();
+        if (sepStyle != null)
+        {
+            topSeparator.Style = sepStyle;
+        }
+        menu.Items.Add(topSeparator);
 
         // Copy
         var copyItem = new MenuItem

@@ -30,6 +30,7 @@ public partial class MainWindow : Window
         InitializeComponent();
 
         _viewModel = new MainViewModel();
+        _viewModel.PresetLoaded += OnViewModelPresetLoaded;
         DataContext = _viewModel;
 
         MainRadialDialer.AllLayersProvider = () => _viewModel.QuickChatLayers;
@@ -129,7 +130,22 @@ public partial class MainWindow : Window
 
         _hotkeyService.QuickChatOverlayHotkeyPressed += () =>
         {
-            Dispatcher.Invoke(() => _viewModel.ToggleQuickChatOverlay());
+            Dispatcher.Invoke(() =>
+            {
+                if (_viewModel.QuickChatUseLayers)
+                {
+                    _viewModel.CycleActiveDialerPreset();
+                }
+                else
+                {
+                    _viewModel.ToggleQuickChatOverlay();
+                }
+            });
+        };
+
+        _hotkeyService.CycleDialerPresetHotkeyPressed += () =>
+        {
+            Dispatcher.Invoke(() => _viewModel.CycleActiveDialerPreset());
         };
 
         _hotkeyService.MacroHotkeyPressed += slotId =>
@@ -145,7 +161,7 @@ public partial class MainWindow : Window
 
         _hotkeyService.RadialDialerHotkeyPressed += () =>
         {
-            Dispatcher.Invoke(() => RadialDialerOverlayService.OpenOrNavigateBack(_viewModel.QuickChatLayers));
+            Dispatcher.Invoke(() => RadialDialerOverlayService.OpenOrNavigateBack(_viewModel.GetActiveDialerLayers()));
         };
 
         _hotkeyService.RadialSliceTriggered += dir =>
@@ -746,6 +762,24 @@ public partial class MainWindow : Window
         }
     }
 
+    private void OnViewModelPresetLoaded(object? sender, EventArgs e)
+    {
+        _editorNavStack.Clear();
+        UpdateEditorLayerDisplay();
+    }
+
+    private void OnManagePresetsClicked(object sender, RoutedEventArgs e)
+    {
+        var dlg = new PresetManagementDialog(_viewModel.QuickChatPresets, _viewModel.SelectedPreset?.Id, _viewModel.DefaultPreset?.Id)
+        {
+            Owner = this
+        };
+        if (dlg.ShowDialog() == true)
+        {
+            _viewModel.ApplyPresets(dlg.ResultPresets, dlg.SelectedPresetId, dlg.DefaultPresetId);
+        }
+    }
+
     private void OnManageLayersClicked(object sender, RoutedEventArgs e)
     {
         var dlg = new LayerManagementDialog(_viewModel.QuickChatLayers)
@@ -845,7 +879,10 @@ public partial class MainWindow : Window
 
             if (dlg.RequestNavigateIntoLayer && !string.IsNullOrWhiteSpace(slice.TargetLayerId))
             {
-                _editorNavStack.Add(slice.TargetLayerId);
+                if (!_editorNavStack.Contains(slice.TargetLayerId, StringComparer.OrdinalIgnoreCase))
+                {
+                    _editorNavStack.Add(slice.TargetLayerId);
+                }
             }
 
             UpdateEditorLayerDisplay();
@@ -856,6 +893,19 @@ public partial class MainWindow : Window
     {
         _viewModel.SaveConfig();
         UpdateEditorLayerDisplay();
+    }
+
+    private void OnOpenLayerRequested(RadialSlice slice)
+    {
+        if (slice.SlotType == RadialSlotType.Layer && !string.IsNullOrWhiteSpace(slice.TargetLayerId))
+        {
+            var targetLayer = _viewModel.QuickChatLayers.FirstOrDefault(l => l.Id == slice.TargetLayerId);
+            if (targetLayer != null && !_editorNavStack.Contains(targetLayer.Id, StringComparer.OrdinalIgnoreCase))
+            {
+                _editorNavStack.Add(targetLayer.Id);
+                UpdateEditorLayerDisplay();
+            }
+        }
     }
 
     private void OnSlotModified()
@@ -953,6 +1003,25 @@ public partial class MainWindow : Window
     private void OnOverlaySliderMouseDown(object sender, MouseButtonEventArgs e)
     {
         _viewModel.TriggerOverlayPreview();
+    }
+
+    private void OnResetDialerPresetsClicked(object sender, RoutedEventArgs e)
+    {
+        var result = MessageBox.Show(
+            this,
+            LocalizationService.Instance.GetString("Msg_ResetDialerPresetsConfirm"),
+            LocalizationService.Instance.GetString("Msg_ResetDialerPresetsTitle"),
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Warning);
+
+        if (result == MessageBoxResult.Yes)
+        {
+            _viewModel.ResetDialerPresetsToDefaults();
+            ToastNotificationService.Show(
+                LocalizationService.Instance.GetString("Toast_DialerPresetsResetTitle"),
+                LocalizationService.Instance.GetString("Toast_DialerPresetsResetBody"),
+                ToastType.Info);
+        }
     }
 
     private void OnResetAllSettingsClicked(object sender, RoutedEventArgs e)

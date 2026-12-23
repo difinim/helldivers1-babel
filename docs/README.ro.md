@@ -56,9 +56,6 @@
 
 ![Chat Rapid - Radial Dialer](screenshots/dialer.png)
 
-> [!TIP]
-> Vă punem cu plăcere la dispoziție un șablon inițial în [`assets/QuickChat_Messages_suggestion.json`](../assets/QuickChat_Messages_suggestion.json) cu straturi clasificate (emoji-uri, reacții, direcții de busolă, comenzi și multe altele) pentru a vă ajuta să începeți cu ușurință configurarea selectorului radial!
-
 - **Mesaj de bun venit automat în Chat Rapid:** Transmite automat un mesaj de întâmpinare personalizat în chat-ul din joc atunci când găzduiești un lobby public și un jucător oaspete se alătură echipei.
 
 

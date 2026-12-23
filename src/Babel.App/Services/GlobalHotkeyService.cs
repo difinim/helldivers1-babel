@@ -92,12 +92,33 @@ public class GlobalHotkeyService : IDisposable
 
     public event Action? RadialDialerHotkeyPressed;
     public event Action<RadialSliceDirection>? RadialSliceTriggered;
+    public event Action? CycleDialerPresetHotkeyPressed;
 
-    public bool UseLayers { get; set; } = false;
+    private bool _useLayers;
+    public bool UseLayers
+    {
+        get => _useLayers;
+        set
+        {
+            if (_useLayers != value)
+            {
+                _useLayers = value;
+                if (value)
+                {
+                    UnregisterQuickChatOverlayHotkey();
+                }
+                else
+                {
+                    RegisterQuickChatOverlayHotkey(_currentQuickChatOverlayHotkey);
+                }
+            }
+        }
+    }
     private string _currentRadialDialerHotkey = "NumPad5";
     private uint _radialDialerModifiers;
     private uint _radialDialerVk = 0x65; // VK_NUMPAD5
     private bool _dialerKeyPressed;
+    private bool _presetCycleKeyPressed;
 
     private bool _isToggleTranslationRegistered;
     private string _currentToggleTranslationHotkey = "Ctrl+F11";
@@ -449,6 +470,23 @@ public class GlobalHotkeyService : IDisposable
                     }
                 }
 
+                // Check Numpad + (VK_ADD: 0x6B) to switch cyclic which dialer's preset is in use
+                if (vk == 0x6B && activeModifiers == 0)
+                {
+                    if (isKeyDown)
+                    {
+                        if (!_presetCycleKeyPressed)
+                        {
+                            _presetCycleKeyPressed = true;
+                            Task.Run(() => CycleDialerPresetHotkeyPressed?.Invoke());
+                        }
+                    }
+                    else if (isKeyUp)
+                    {
+                        _presetCycleKeyPressed = false;
+                    }
+                }
+
                 // Check directional slice hotkeys when dialer is open
                 if (isKeyDown && RadialDialerOverlayService.IsVisible)
                 {
@@ -476,7 +514,7 @@ public class GlobalHotkeyService : IDisposable
             {
                 if (isKeyDown)
                 {
-                    if (!_isQuickChatOverlayRegistered && _quickChatOverlayVk != 0 && _quickChatOverlayVk == vk && (_quickChatOverlayModifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers)
+                    if (!UseLayers && !_isQuickChatOverlayRegistered && _quickChatOverlayVk != 0 && _quickChatOverlayVk == vk && (_quickChatOverlayModifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers)
                     {
                         BabelLog.Info("GlobalHotkeyService", "Quick chat overlay hotkey triggered via low-level hook.");
                         Task.Run(() => QuickChatOverlayHotkeyPressed?.Invoke());

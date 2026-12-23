@@ -239,10 +239,12 @@ public static class RadialDialerOverlayService
         lock (_lock)
         {
             if (_layers.Count == 0) return;
-            if (_navStack.Count >= 3) return; // Max 3 levels (Root -> Layer -> Sublayer)
 
             var target = _layers.FirstOrDefault(l => l.Id == targetLayerId);
             if (target == null) return;
+
+            // Prevent cyclic navigation into a layer already in the active navigation path
+            if (_navStack.Contains(target.Id, StringComparer.OrdinalIgnoreCase)) return;
 
             CancelAutoDismissInternal();
 
