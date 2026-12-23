@@ -32,7 +32,8 @@ public partial class SliceEditDialog : Window
         int currentDepth,
         QuickChatLayer currentLayer,
         IEnumerable<QuickChatLayer> allLayers,
-        IEnumerable<string>? ancestorIds = null)
+        IEnumerable<string>? ancestorIds = null,
+        string? configuredShortcut = null)
     {
         InitializeComponent();
 
@@ -43,7 +44,8 @@ public partial class SliceEditDialog : Window
         Title = string.Format(LocalizationService.Instance.GetString("SliceEdit_Title"), dirCode);
 
         DirectionCodeBadge.Text = dirCode;
-        DirectionNameText.Text = $"{slice.Direction} — {slice.Shortcut}";
+        string displayShortcut = !string.IsNullOrWhiteSpace(configuredShortcut) ? configuredShortcut : slice.Shortcut;
+        DirectionNameText.Text = $"{slice.Direction} — {displayShortcut}";
 
         // Pick a default color from player's palette different from current layer
         _selectedColorHex = QuickChatLayer.GetRandomPaletteColor(currentLayer.Color);

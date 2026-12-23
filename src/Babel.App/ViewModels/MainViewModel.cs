@@ -359,6 +359,20 @@ public class MainViewModel : INotifyPropertyChanged
         }
     }
 
+    public string DefaultOutgoingLanguage
+    {
+        get => _config.DefaultOutgoingLanguage;
+        set
+        {
+            if (!string.IsNullOrWhiteSpace(value) && _config.DefaultOutgoingLanguage != value)
+            {
+                _config.DefaultOutgoingLanguage = value;
+                OnPropertyChanged();
+                SaveConfig();
+            }
+        }
+    }
+
     public void RefreshLocalizedProperties()
     {
         OnPropertyChanged(nameof(StatusBadgeText));
@@ -755,6 +769,67 @@ public class MainViewModel : INotifyPropertyChanged
             if (_config.RadialDialerShortcut != value)
             {
                 _config.RadialDialerShortcut = value;
+                RadialDialerOverlayService.OpenBackShortcut = value;
+                OnPropertyChanged();
+                SaveConfig();
+            }
+        }
+    }
+
+    public bool RadialDialerMouseEnabled
+    {
+        get => _config.RadialDialerMouseEnabled;
+        set
+        {
+            if (_config.RadialDialerMouseEnabled != value)
+            {
+                _config.RadialDialerMouseEnabled = value;
+                OnPropertyChanged();
+                SaveConfig();
+            }
+        }
+    }
+
+    public event Action? RadialDialerSliceShortcutsChanged;
+
+    public void SetRadialDialerSliceShortcuts(IReadOnlyDictionary<RadialSliceDirection, string> shortcuts)
+    {
+        var updated = new Dictionary<RadialSliceDirection, string>();
+        foreach (RadialSliceDirection dir in Enum.GetValues<RadialSliceDirection>())
+        {
+            updated[dir] = shortcuts.TryGetValue(dir, out var val) && !string.IsNullOrWhiteSpace(val)
+                ? val.Trim()
+                : dir.GetDefaultShortcut();
+        }
+
+        _config.RadialDialerSliceShortcuts = updated;
+        RadialDialerOverlayService.SliceShortcuts = _config.RadialDialerSliceShortcuts;
+        SaveConfig();
+        RadialDialerSliceShortcutsChanged?.Invoke();
+    }
+
+    public string RadialDialerSelectShortcut
+    {
+        get => _config.RadialDialerSelectShortcut;
+        set
+        {
+            if (_config.RadialDialerSelectShortcut != value)
+            {
+                _config.RadialDialerSelectShortcut = value;
+                OnPropertyChanged();
+                SaveConfig();
+            }
+        }
+    }
+
+    public bool RadialDialerSwallowInput
+    {
+        get => _config.RadialDialerSwallowInput;
+        set
+        {
+            if (_config.RadialDialerSwallowInput != value)
+            {
+                _config.RadialDialerSwallowInput = value;
                 OnPropertyChanged();
                 SaveConfig();
             }
@@ -806,6 +881,45 @@ public class MainViewModel : INotifyPropertyChanged
                 SaveConfig();
             }
         }
+    }
+
+    public bool RadialDialerControllerEnabled
+    {
+        get => _config.RadialDialerControllerEnabled;
+        set
+        {
+            if (_config.RadialDialerControllerEnabled != value)
+            {
+                _config.RadialDialerControllerEnabled = value;
+                OnPropertyChanged();
+                SaveConfig();
+            }
+        }
+    }
+
+    public ControllerTriggerCombo RadialDialerControllerCombo
+    {
+        get => _config.RadialDialerControllerCombo;
+        set
+        {
+            if (_config.RadialDialerControllerCombo != value)
+            {
+                _config.RadialDialerControllerCombo = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(SelectedControllerComboDisplay));
+                SaveConfig();
+            }
+        }
+    }
+
+    public string[] AvailableControllerCombos { get; } = new[] { "A + L3", "A + R3" };
+
+    public string SelectedControllerComboDisplay
+    {
+        get => RadialDialerControllerCombo == ControllerTriggerCombo.APlusR3 ? "A + R3" : "A + L3";
+        set => RadialDialerControllerCombo = string.Equals(value, "A + R3", StringComparison.OrdinalIgnoreCase)
+            ? ControllerTriggerCombo.APlusR3
+            : ControllerTriggerCombo.APlusL3;
     }
 
     public bool DebugLoggingEnabled
@@ -1124,6 +1238,8 @@ public class MainViewModel : INotifyPropertyChanged
         RadialDialerOverlayService.BackgroundOpacityPercent = _config.RadialDialerOpacityPercent;
         RadialDialerOverlayService.AutoDismissSeconds = _config.RadialDialerAutoDismissSeconds;
         RadialDialerOverlayService.ResetOnDismiss = _config.RadialDialerResetOnDismiss;
+        RadialDialerOverlayService.OpenBackShortcut = _config.RadialDialerShortcut;
+        RadialDialerOverlayService.SliceShortcuts = _config.RadialDialerSliceShortcuts;
         BabelLog.Info("MainViewModel", "Helldivers 1 Babel initializing...");
 
         Action<string> appLogger = msg =>
@@ -1210,7 +1326,7 @@ public class MainViewModel : INotifyPropertyChanged
         TranslationEngine.TranslationRequestFailed += OnTranslationRequestFailed;
         TranslationEngine.TranslationFailed += error =>
         {
-            Application.Current?.Dispatcher.Invoke(() =>
+            Application.Current?.Dispatcher.BeginInvoke(() =>
             {
                 ToastNotificationService.Show("Translation Error", error, ToastType.Error, durationMs: 3500);
             });
@@ -1220,7 +1336,7 @@ public class MainViewModel : INotifyPropertyChanged
 
         PipeServer.ClientConnected += () =>
         {
-            Application.Current?.Dispatcher.Invoke(() =>
+            Application.Current?.Dispatcher.BeginInvoke(() =>
             {
                 IsPipeConnected = true;
                 if (IsGameRunning)
@@ -1231,7 +1347,7 @@ public class MainViewModel : INotifyPropertyChanged
         };
         PipeServer.ClientDisconnected += () =>
         {
-            Application.Current?.Dispatcher.Invoke(() =>
+            Application.Current?.Dispatcher.BeginInvoke(() =>
             {
                 IsPipeConnected = false;
                 RadialDialerOverlayService.Dismiss();
@@ -1319,7 +1435,7 @@ public class MainViewModel : INotifyPropertyChanged
     private void OnGameTerminated()
     {
         _currentGameProcess = null;
-        Application.Current?.Dispatcher.Invoke(() =>
+        Application.Current?.Dispatcher.BeginInvoke(() =>
         {
             IsGameRunning = false;
             SetGameStatus("Status_GameWaiting");
@@ -1409,7 +1525,7 @@ public class MainViewModel : INotifyPropertyChanged
 
         if (Application.Current?.Dispatcher != null && !Application.Current.Dispatcher.CheckAccess())
         {
-            Application.Current.Dispatcher.Invoke(Insert);
+            Application.Current.Dispatcher.BeginInvoke(Insert);
         }
         else
         {
@@ -1785,6 +1901,8 @@ public class MainViewModel : INotifyPropertyChanged
         RadialDialerOverlayService.BackgroundOpacityPercent = _config.RadialDialerOpacityPercent;
         RadialDialerOverlayService.AutoDismissSeconds = _config.RadialDialerAutoDismissSeconds;
         RadialDialerOverlayService.ResetOnDismiss = _config.RadialDialerResetOnDismiss;
+        RadialDialerOverlayService.OpenBackShortcut = _config.RadialDialerShortcut;
+        RadialDialerOverlayService.SliceShortcuts = _config.RadialDialerSliceShortcuts;
     }
 
     public void SaveConfig()
@@ -1897,6 +2015,18 @@ public class MainViewModel : INotifyPropertyChanged
         RadialDialerOverlayService.OpenOrNavigateBack(GetActiveDialerLayers());
     }
 
+    public void SetControllerInputSuppression(bool suppressB, bool suppressRightStick)
+    {
+        if (PipeServer?.IsClientConnected != true) return;
+        _ = PipeServer.SendPacketAsync(IpcPacket.Create(
+            IpcPacketType.ControllerInputControl,
+            new ControllerInputControlPayload
+            {
+                SuppressB = suppressB,
+                SuppressRightStick = suppressRightStick
+            }));
+    }
+
     public async Task ExecuteRadialSliceAsync(RadialSliceDirection direction)
     {
         if (MacroService.IsPaused)
@@ -1941,6 +2071,7 @@ public class MainViewModel : INotifyPropertyChanged
         ChatHistoryLimitMb = defaults.ChatHistoryLimitMb;
         TimeoutSeconds = defaults.TimeoutSeconds;
         TranslationTone = defaults.TranslationTone;
+        DefaultOutgoingLanguage = defaults.DefaultOutgoingLanguage;
         DateFormat = defaults.DateFormat;
         TimeFormat = defaults.TimeFormat;
         DebugLoggingEnabled = defaults.DebugLoggingEnabled;
@@ -1951,6 +2082,12 @@ public class MainViewModel : INotifyPropertyChanged
         ToggleQuickChatHotkey = defaults.ToggleQuickChatHotkey;
         QuickChatOverlayHotkey = defaults.QuickChatOverlayHotkey;
         RadialDialerShortcut = defaults.RadialDialerShortcut;
+        RadialDialerMouseEnabled = defaults.RadialDialerMouseEnabled;
+        RadialDialerSelectShortcut = defaults.RadialDialerSelectShortcut;
+        RadialDialerSwallowInput = defaults.RadialDialerSwallowInput;
+        _config.RadialDialerSliceShortcuts = BabelConfig.CreateDefaultRadialSliceShortcuts();
+        RadialDialerOverlayService.SliceShortcuts = _config.RadialDialerSliceShortcuts;
+        RadialDialerSliceShortcutsChanged?.Invoke();
 
         // Settings > Display
         ShowToastOverlay = defaults.ShowToastOverlay;
@@ -1961,6 +2098,8 @@ public class MainViewModel : INotifyPropertyChanged
         RadialDialerOpacityPercent = defaults.RadialDialerOpacityPercent;
         RadialDialerAutoDismissSeconds = defaults.RadialDialerAutoDismissSeconds;
         RadialDialerResetOnDismiss = defaults.RadialDialerResetOnDismiss;
+        RadialDialerControllerEnabled = defaults.RadialDialerControllerEnabled;
+        RadialDialerControllerCombo = defaults.RadialDialerControllerCombo;
         QuickChatUseLayers = defaults.QuickChatUseLayers;
 
         // Settings > AI Provider

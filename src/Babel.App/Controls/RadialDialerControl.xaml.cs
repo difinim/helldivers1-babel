@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using Babel.Core.Models;
 using Babel.Core.Utilities;
@@ -92,6 +93,20 @@ public partial class RadialDialerControl : UserControl
 
     public Func<string, QuickChatLayer?>? LayerLookup { get; set; }
     public Func<IEnumerable<QuickChatLayer>>? AllLayersProvider { get; set; }
+    public Func<RadialSliceDirection, string>? ShortcutLookup { get; set; }
+
+    private string GetSliceFullShortcut(RadialSliceDirection direction)
+    {
+        var configured = ShortcutLookup?.Invoke(direction);
+        return !string.IsNullOrWhiteSpace(configured) ? configured : direction.GetDefaultShortcut();
+    }
+
+    private string GetSliceShortLabel(RadialSliceDirection direction)
+    {
+        var full = GetSliceFullShortcut(direction);
+        var defaultShort = direction.GetDefaultShortcut().Replace("NumPad", "");
+        return InputBindingHelper.FormatShortLabel(full, defaultShort);
+    }
 
     public event Action<RadialSlice>? SliceClicked;
     public event Action<RadialSlice, RadialSlice>? SlicesSwapped;
@@ -161,7 +176,7 @@ public partial class RadialDialerControl : UserControl
         }
 
         var owner = Window.GetWindow(this);
-        string shortcut = targetSlice.Direction.GetDefaultShortcut().Replace("NumPad", "");
+        string shortcut = GetSliceShortLabel(targetSlice.Direction);
         string preview = targetSlice.GetPreview(30);
         string prompt = $"The target slot [{shortcut}] {targetSlice.Direction} in '{targetLayer.Name}' is already filled with:\n\n" +
                         $"\"{preview}\"\n\n" +
@@ -179,6 +194,145 @@ public partial class RadialDialerControl : UserControl
     private Path? _potentialDragSourceElement;
     private bool _isDragging;
     private const string DataFormatSlice = "Babel.RadialSlice";
+
+    private const double SnapOutDistancePx = 7.0;
+
+    private sealed record SliceVisual(
+        Path Path,
+        UIElement LabelPanel,
+        TranslateTransform PathTransform,
+        TranslateTransform LabelTransform,
+        double UnitX,
+        double UnitY,
+        double IndicatorAngleDeg,
+        SolidColorBrush NormalFill,
+        SolidColorBrush NormalStroke,
+        SolidColorBrush HighlightFill,
+        SolidColorBrush HighlightStroke);
+
+    private readonly Dictionary<RadialSliceDirection, SliceVisual> _sliceVisuals = new();
+    private RadialSliceDirection? _highlightedDirection;
+    private Path? _snapIndicatorPath;
+    private RotateTransform? _snapIndicatorTransform;
+    private StackPanel? _centerPanel;
+    private TextBlock? _centerInstructionBlock;
+    private double _lastCx;
+    private double _lastCy;
+    private double _lastInnerRadius;
+
+    public RadialSliceDirection? HighlightedDirection => _highlightedDirection;
+
+    public void UpdateCenterInstructionText(string? text)
+    {
+        if (_centerInstructionBlock != null && _centerPanel != null)
+        {
+            _centerInstructionBlock.Text = text ?? string.Empty;
+            _centerPanel.Measure(new Size(_lastInnerRadius * 1.8, double.PositiveInfinity));
+            Canvas.SetLeft(_centerPanel, _lastCx - _centerPanel.DesiredSize.Width / 2.0);
+            Canvas.SetTop(_centerPanel, _lastCy - _centerPanel.DesiredSize.Height / 2.0);
+        }
+        else
+        {
+            CenterInstructionText = text;
+        }
+    }
+
+    public void SetHighlightedDirection(RadialSliceDirection? direction)
+    {
+        if (_highlightedDirection == direction) return;
+
+        var previousDirection = _highlightedDirection;
+        if (previousDirection.HasValue && _sliceVisuals.TryGetValue(previousDirection.Value, out var prev))
+        {
+            prev.Path.Fill = prev.NormalFill;
+            prev.Path.Stroke = prev.NormalStroke;
+            prev.Path.StrokeThickness = 1.2;
+            Canvas.SetZIndex(prev.Path, 0);
+            Canvas.SetZIndex(prev.LabelPanel, 1);
+            AnimateSliceOffset(prev, 0.0, 0.0, isSnappingOut: false);
+        }
+
+        _highlightedDirection = direction;
+
+        if (_highlightedDirection.HasValue && _sliceVisuals.TryGetValue(_highlightedDirection.Value, out var next))
+        {
+            next.Path.Fill = next.HighlightFill;
+            next.Path.Stroke = next.HighlightStroke;
+            next.Path.StrokeThickness = 2.5;
+            Canvas.SetZIndex(next.Path, 10);
+            Canvas.SetZIndex(next.LabelPanel, 11);
+            AnimateSliceOffset(next, next.UnitX * SnapOutDistancePx, next.UnitY * SnapOutDistancePx, isSnappingOut: true);
+            UpdateSnapIndicator(next.IndicatorAngleDeg, next.HighlightStroke, wasHidden: !previousDirection.HasValue);
+        }
+        else
+        {
+            HideSnapIndicator();
+        }
+    }
+
+    private static void AnimateSliceOffset(SliceVisual visual, double targetX, double targetY, bool isSnappingOut)
+    {
+        var duration = TimeSpan.FromMilliseconds(isSnappingOut ? 90 : 75);
+        IEasingFunction easing = isSnappingOut
+            ? new BackEase { Amplitude = 0.35, EasingMode = EasingMode.EaseOut }
+            : new CubicEase { EasingMode = EasingMode.EaseOut };
+
+        var animX = new DoubleAnimation(targetX, duration) { EasingFunction = easing };
+        var animY = new DoubleAnimation(targetY, duration) { EasingFunction = easing };
+
+        visual.PathTransform.BeginAnimation(TranslateTransform.XProperty, animX);
+        visual.PathTransform.BeginAnimation(TranslateTransform.YProperty, animY);
+        visual.LabelTransform.BeginAnimation(TranslateTransform.XProperty, animX);
+        visual.LabelTransform.BeginAnimation(TranslateTransform.YProperty, animY);
+    }
+
+    private void UpdateSnapIndicator(double targetAngleDeg, Brush accentBrush, bool wasHidden)
+    {
+        if (_snapIndicatorPath == null || _snapIndicatorTransform == null) return;
+
+        _snapIndicatorPath.Fill = accentBrush;
+
+        if (wasHidden)
+        {
+            _snapIndicatorTransform.BeginAnimation(RotateTransform.AngleProperty, null);
+            _snapIndicatorTransform.Angle = targetAngleDeg;
+
+            var fadeIn = new DoubleAnimation(1.0, TimeSpan.FromMilliseconds(60))
+            {
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+            _snapIndicatorPath.BeginAnimation(OpacityProperty, fadeIn);
+        }
+        else
+        {
+            double currentAngle = _snapIndicatorTransform.Angle;
+            double delta = ((targetAngleDeg - currentAngle + 540.0) % 360.0) - 180.0;
+            double destAngle = currentAngle + delta;
+
+            var rotateAnim = new DoubleAnimation(destAngle, TimeSpan.FromMilliseconds(80))
+            {
+                EasingFunction = new BackEase { Amplitude = 0.3, EasingMode = EasingMode.EaseOut }
+            };
+            _snapIndicatorTransform.BeginAnimation(RotateTransform.AngleProperty, rotateAnim);
+
+            if (_snapIndicatorPath.Opacity < 0.99)
+            {
+                var fadeIn = new DoubleAnimation(1.0, TimeSpan.FromMilliseconds(50));
+                _snapIndicatorPath.BeginAnimation(OpacityProperty, fadeIn);
+            }
+        }
+    }
+
+    private void HideSnapIndicator()
+    {
+        if (_snapIndicatorPath == null) return;
+
+        var fadeOut = new DoubleAnimation(0.0, TimeSpan.FromMilliseconds(70))
+        {
+            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+        };
+        _snapIndicatorPath.BeginAnimation(OpacityProperty, fadeOut);
+    }
 
     private static void OnLayerPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
@@ -281,6 +435,11 @@ public partial class RadialDialerControl : UserControl
     public void Redraw()
     {
         DialCanvas.Children.Clear();
+        _sliceVisuals.Clear();
+        _snapIndicatorPath = null;
+        _snapIndicatorTransform = null;
+        _centerPanel = null;
+        _centerInstructionBlock = null;
 
         if (Layer == null) return;
 
@@ -295,6 +454,9 @@ public partial class RadialDialerControl : UserControl
         double outerRadius = size * 0.46;
         double innerRadius = size * 0.18;
         double midRadius = (innerRadius + outerRadius) / 2.0;
+        _lastCx = cx;
+        _lastCy = cy;
+        _lastInnerRadius = innerRadius;
 
         Color layerColor = Color.FromRgb(255, 200, 0); // Gold
         try
@@ -365,31 +527,59 @@ public partial class RadialDialerControl : UserControl
                     MaxWidth = innerRadius * 1.8
                 };
                 centerPanel.Children.Add(instructionBlock);
+                _centerInstructionBlock = instructionBlock;
             }
 
+            _centerPanel = centerPanel;
             centerPanel.Measure(new Size(innerRadius * 1.8, double.PositiveInfinity));
             Canvas.SetLeft(centerPanel, cx - centerPanel.DesiredSize.Width / 2.0);
             Canvas.SetTop(centerPanel, cy - centerPanel.DesiredSize.Height / 2.0);
+            Canvas.SetZIndex(centerPanel, 15);
             DialCanvas.Children.Add(centerPanel);
         }
 
-        // 8 slices mapping (clockwise around numpad)
+        // Center-ring directional snap chevron (points North at Angle=0, rotates around wheel center)
+        var chevronGeom = new StreamGeometry();
+        using (var ctx = chevronGeom.Open())
+        {
+            ctx.BeginFigure(new Point(cx, cy - innerRadius - 8.5), isFilled: true, isClosed: true);
+            ctx.LineTo(new Point(cx + 6.0, cy - innerRadius + 0.5), isStroked: false, isSmoothJoin: false);
+            ctx.LineTo(new Point(cx, cy - innerRadius - 2.0), isStroked: false, isSmoothJoin: false);
+            ctx.LineTo(new Point(cx - 6.0, cy - innerRadius + 0.5), isStroked: false, isSmoothJoin: false);
+        }
+        chevronGeom.Freeze();
+
+        _snapIndicatorTransform = new RotateTransform(0, cx, cy);
+        _snapIndicatorPath = new Path
+        {
+            Data = chevronGeom,
+            Fill = new SolidColorBrush(layerColor),
+            Opacity = 0.0,
+            IsHitTestVisible = false,
+            RenderTransform = _snapIndicatorTransform
+        };
+        Canvas.SetZIndex(_snapIndicatorPath, 20);
+        DialCanvas.Children.Add(_snapIndicatorPath);
+
+        // 8 slices mapping (clockwise from North)
         var directions = new[]
         {
-            (RadialSliceDirection.North, -90.0, "8"),
-            (RadialSliceDirection.NorthEast, -45.0, "9"),
-            (RadialSliceDirection.East, 0.0, "6"),
-            (RadialSliceDirection.SouthEast, 45.0, "3"),
-            (RadialSliceDirection.South, 90.0, "2"),
-            (RadialSliceDirection.SouthWest, 135.0, "1"),
-            (RadialSliceDirection.West, 180.0, "4"),
-            (RadialSliceDirection.NorthWest, 225.0, "7")
+            (RadialSliceDirection.North, -90.0),
+            (RadialSliceDirection.NorthEast, -45.0),
+            (RadialSliceDirection.East, 0.0),
+            (RadialSliceDirection.SouthEast, 45.0),
+            (RadialSliceDirection.South, 90.0),
+            (RadialSliceDirection.SouthWest, 135.0),
+            (RadialSliceDirection.West, 180.0),
+            (RadialSliceDirection.NorthWest, 225.0)
         };
 
         const double halfAngleSpan = 21.0; // 42 degree slice with 3 degree gap
 
-        foreach (var (dir, centerAngle, shortcutKey) in directions)
+        foreach (var (dir, centerAngle) in directions)
         {
+            var shortcutKey = GetSliceShortLabel(dir);
+            var fullShortcut = GetSliceFullShortcut(dir);
             var slice = Layer.GetSlice(dir);
             double startAngle = centerAngle - halfAngleSpan;
             double endAngle = centerAngle + halfAngleSpan;
@@ -445,15 +635,37 @@ public partial class RadialDialerControl : UserControl
                 hoverBorder = new SolidColorBrush(sliceColor);
             }
 
+            double midRad = centerAngle * Math.PI / 180.0;
+            double unitX = Math.Cos(midRad);
+            double unitY = Math.Sin(midRad);
+            double indicatorAngleDeg = (centerAngle + 90.0 + 360.0) % 360.0;
+
+            bool isHighlighted = _highlightedDirection == dir;
+            var pathTransform = new TranslateTransform(
+                isHighlighted ? unitX * SnapOutDistancePx : 0.0,
+                isHighlighted ? unitY * SnapOutDistancePx : 0.0);
+            var labelTransform = new TranslateTransform(
+                isHighlighted ? unitX * SnapOutDistancePx : 0.0,
+                isHighlighted ? unitY * SnapOutDistancePx : 0.0);
+
             var pathElement = new Path
             {
                 Data = slicePath,
-                Fill = fillBrush,
-                Stroke = borderBrush,
-                StrokeThickness = 1.2,
+                Fill = isHighlighted ? hoverBrush : fillBrush,
+                Stroke = isHighlighted ? hoverBorder : borderBrush,
+                StrokeThickness = isHighlighted ? 2.5 : 1.2,
                 Cursor = IsInteractive ? Cursors.Hand : Cursors.Arrow,
+                RenderTransform = pathTransform,
                 Tag = slice
             };
+            Canvas.SetZIndex(pathElement, isHighlighted ? 10 : 0);
+
+            if (isHighlighted && _snapIndicatorPath != null && _snapIndicatorTransform != null)
+            {
+                _snapIndicatorTransform.Angle = indicatorAngleDeg;
+                _snapIndicatorPath.Fill = hoverBorder;
+                _snapIndicatorPath.Opacity = 1.0;
+            }
 
             if (IsInteractive)
             {
@@ -592,20 +804,20 @@ public partial class RadialDialerControl : UserControl
                 string dragHint = (AllowSlotDragDrop && slice.SlotType != RadialSlotType.Empty) ? "\n(Drag to swap, right-click for menu, click to edit)" : "\n(Right-click for menu, click to edit)";
                 if (slice.SlotType == RadialSlotType.Layer)
                 {
-                    tooltipText = $"{dir} [{capturedSlice.Shortcut}]\n" +
+                    tooltipText = $"{dir} [{fullShortcut}]\n" +
                                   $"Opens Layer: {(string.IsNullOrWhiteSpace(slice.TargetLayerName) ? "(Layer)" : slice.TargetLayerName)}" +
                                   dragHint;
                 }
                 else if (slice.SlotType == RadialSlotType.Message)
                 {
-                    tooltipText = $"{dir} [{capturedSlice.Shortcut}]\n" +
+                    tooltipText = $"{dir} [{fullShortcut}]\n" +
                                   $"Name: {(string.IsNullOrWhiteSpace(capturedSlice.SliceName) ? "(None)" : capturedSlice.SliceName)}\n" +
                                   $"Message: {(string.IsNullOrWhiteSpace(capturedSlice.MessageText) ? "(Empty)" : capturedSlice.MessageText)}" +
                                   dragHint;
                 }
                 else
                 {
-                    tooltipText = $"{dir} [{capturedSlice.Shortcut}]\n(Empty slot - click to configure)";
+                    tooltipText = $"{dir} [{fullShortcut}]\n(Empty slot - click to configure)";
                 }
 
                 pathElement.ToolTip = new ToolTip { Content = tooltipText };
@@ -614,9 +826,8 @@ public partial class RadialDialerControl : UserControl
             DialCanvas.Children.Add(pathElement);
 
             // Slice content: Shortcut badge and label
-            double midRad = centerAngle * Math.PI / 180.0;
-            double midX = cx + midRadius * Math.Cos(midRad);
-            double midY = cy + midRadius * Math.Sin(midRad);
+            double midX = cx + midRadius * unitX;
+            double midY = cy + midRadius * unitY;
 
             var labelPanel = new StackPanel
             {
@@ -624,8 +835,23 @@ public partial class RadialDialerControl : UserControl
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
                 IsHitTestVisible = false,
+                RenderTransform = labelTransform,
                 MaxWidth = size * 0.24
             };
+            Canvas.SetZIndex(labelPanel, isHighlighted ? 11 : 1);
+
+            _sliceVisuals[dir] = new SliceVisual(
+                pathElement,
+                labelPanel,
+                pathTransform,
+                labelTransform,
+                unitX,
+                unitY,
+                indicatorAngleDeg,
+                fillBrush,
+                borderBrush,
+                hoverBrush,
+                hoverBorder);
 
             // Shortcut badge
             var badgeText = new TextBlock
@@ -782,14 +1008,14 @@ public partial class RadialDialerControl : UserControl
         var allLayers = AllLayersProvider?.Invoke() ?? (Layer != null ? new[] { Layer } : Array.Empty<QuickChatLayer>());
         var directions = new[]
         {
-            (RadialSliceDirection.SouthWest, "1"),
-            (RadialSliceDirection.South, "2"),
-            (RadialSliceDirection.SouthEast, "3"),
-            (RadialSliceDirection.West, "4"),
-            (RadialSliceDirection.East, "6"),
-            (RadialSliceDirection.NorthWest, "7"),
-            (RadialSliceDirection.North, "8"),
-            (RadialSliceDirection.NorthEast, "9")
+            RadialSliceDirection.SouthWest,
+            RadialSliceDirection.South,
+            RadialSliceDirection.SouthEast,
+            RadialSliceDirection.West,
+            RadialSliceDirection.East,
+            RadialSliceDirection.NorthWest,
+            RadialSliceDirection.North,
+            RadialSliceDirection.NorthEast
         };
 
         foreach (var layer in allLayers)
@@ -832,15 +1058,16 @@ public partial class RadialDialerControl : UserControl
             }
             layerItem.Header = layerHeaderPanel;
 
-            foreach (var (dir, shortcutKey) in directions)
+            foreach (var dir in directions)
             {
                 var targetSlice = layer.GetSlice(dir);
+                string shortcutKey = GetSliceShortLabel(dir);
                 string preview = targetSlice.GetPreview(24);
                 bool isSameSlot = (Layer != null && layer.Id == Layer.Id && dir == capturedSlice.Direction);
 
                 var slotItem = new MenuItem
                 {
-                    Header = $"{shortcutKey}. {preview}",
+                    Header = $"[{shortcutKey}] {preview}",
                     IsEnabled = !isSameSlot,
                     Style = itemStyle
                 };

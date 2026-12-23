@@ -20,6 +20,7 @@ public partial class MainWindow : Window
     private readonly MainViewModel _viewModel;
     private readonly DispatcherTimer _layoutSaveDebounceTimer;
     private GlobalHotkeyService? _hotkeyService;
+    private ControllerInputService? _controllerInputService;
     private TrayIconService? _trayIconService;
     private UpdateRelaunchCoordinator? _updateCoordinator;
     private bool _isKeyVisible;
@@ -35,6 +36,7 @@ public partial class MainWindow : Window
 
         MainRadialDialer.AllLayersProvider = () => _viewModel.QuickChatLayers;
         MainRadialDialer.LayerLookup = id => _viewModel.QuickChatLayers.FirstOrDefault(l => l.Id == id);
+        MainRadialDialer.ShortcutLookup = dir => _viewModel.Config.GetRadialSliceShortcut(dir);
 
         _layoutSaveDebounceTimer = new DispatcherTimer
         {
@@ -82,6 +84,12 @@ public partial class MainWindow : Window
             _hotkeyService?.RegisterMacroHotkeys(_viewModel.Config.QuickChatMacros);
         };
 
+        _viewModel.RadialDialerSliceShortcutsChanged += () =>
+        {
+            _hotkeyService?.RegisterRadialDialerSliceShortcuts(_viewModel.Config.RadialDialerSliceShortcuts);
+            MainRadialDialer.Redraw();
+        };
+
         _viewModel.PropertyChanged += (s, args) =>
         {
             if (args.PropertyName == nameof(MainViewModel.PauseHotkey))
@@ -106,31 +114,67 @@ public partial class MainWindow : Window
                 {
                     _hotkeyService.UseLayers = _viewModel.QuickChatUseLayers;
                 }
+                if (_controllerInputService != null)
+                {
+                    _controllerInputService.UseLayers = _viewModel.QuickChatUseLayers;
+                }
             }
             else if (args.PropertyName == nameof(MainViewModel.RadialDialerShortcut))
             {
                 _hotkeyService?.RegisterRadialDialerHotkey(_viewModel.RadialDialerShortcut);
             }
+            else if (args.PropertyName == nameof(MainViewModel.RadialDialerMouseEnabled))
+            {
+                if (_hotkeyService != null)
+                {
+                    _hotkeyService.RadialDialerMouseEnabled = _viewModel.RadialDialerMouseEnabled;
+                }
+            }
+            else if (args.PropertyName == nameof(MainViewModel.RadialDialerSelectShortcut))
+            {
+                _hotkeyService?.RegisterRadialDialerSelectHotkey(_viewModel.RadialDialerSelectShortcut);
+            }
+            else if (args.PropertyName == nameof(MainViewModel.RadialDialerSwallowInput))
+            {
+                if (_hotkeyService != null)
+                {
+                    _hotkeyService.RadialDialerSwallowInput = _viewModel.RadialDialerSwallowInput;
+                }
+            }
+            else if (args.PropertyName == nameof(MainViewModel.RadialDialerControllerEnabled))
+            {
+                if (_controllerInputService != null)
+                {
+                    _controllerInputService.IsEnabled = _viewModel.RadialDialerControllerEnabled;
+                }
+            }
+            else if (args.PropertyName == nameof(MainViewModel.RadialDialerControllerCombo))
+            {
+                if (_controllerInputService != null)
+                {
+                    _controllerInputService.TriggerCombo = _viewModel.RadialDialerControllerCombo;
+                }
+            }
         };
 
         _hotkeyService.PauseHotkeyPressed += () =>
         {
-            Dispatcher.Invoke(() => _viewModel.TogglePause());
+            Dispatcher.BeginInvoke(() => _viewModel.TogglePause());
         };
 
         _hotkeyService.ToggleTranslationHotkeyPressed += () =>
         {
-            Dispatcher.Invoke(() => _viewModel.ToggleTranslation());
+            Dispatcher.BeginInvoke(() => _viewModel.ToggleTranslation());
         };
 
         _hotkeyService.ToggleQuickChatHotkeyPressed += () =>
         {
-            Dispatcher.Invoke(() => _viewModel.ToggleQuickChat());
+            Dispatcher.BeginInvoke(() => _viewModel.ToggleQuickChat());
         };
 
         _hotkeyService.QuickChatOverlayHotkeyPressed += () =>
         {
-            Dispatcher.Invoke(() =>
+            Dispatcher.BeginInvoke(() =>
             {
                 if (_viewModel.QuickChatUseLayers)
                 {
@@ -145,32 +189,90 @@ public partial class MainWindow : Window
 
         _hotkeyService.CycleDialerPresetHotkeyPressed += () =>
         {
-            Dispatcher.Invoke(() => _viewModel.CycleActiveDialerPreset());
+            Dispatcher.BeginInvoke(() => _viewModel.CycleActiveDialerPreset());
         };
 
         _hotkeyService.MacroHotkeyPressed += slotId =>
         {
-            Dispatcher.Invoke(async () =>
+            Dispatcher.BeginInvoke(async () =>
             {
                 await _viewModel.TestSendMacroAsync(slotId);
             });
         };
 
         _hotkeyService.UseLayers = _viewModel.QuickChatUseLayers;
+        _hotkeyService.RadialDialerMouseEnabled = _viewModel.RadialDialerMouseEnabled;
+        _hotkeyService.RadialDialerSwallowInput = _viewModel.RadialDialerSwallowInput;
         _hotkeyService.RegisterRadialDialerHotkey(_viewModel.RadialDialerShortcut);
+        _hotkeyService.RegisterRadialDialerSelectHotkey(_viewModel.RadialDialerSelectShortcut);
+        _hotkeyService.RegisterRadialDialerSliceShortcuts(_viewModel.Config.RadialDialerSliceShortcuts);
+
+        RadialDialerOverlayService.StateResetRequired += () =>
+        {
+            _hotkeyService?.ResetMouseNavigation();
+        };
+
+        RadialDialerOverlayService.ControllerInputSuppressionChanged += (suppressB, suppressRightStick) =>
+        {
+            _viewModel.SetControllerInputSuppression(suppressB, suppressRightStick);
+        };
 
         _hotkeyService.RadialDialerHotkeyPressed += () =>
         {
-            Dispatcher.Invoke(() => RadialDialerOverlayService.OpenOrNavigateBack(_viewModel.GetActiveDialerLayers()));
+            Dispatcher.BeginInvoke(() => RadialDialerOverlayService.OpenOrNavigateBack(_viewModel.GetActiveDialerLayers()));
         };
 
         _hotkeyService.RadialSliceTriggered += dir =>
         {
-            Dispatcher.Invoke(async () =>
+            Dispatcher.BeginInvoke(async () =>
             {
                 await _viewModel.ExecuteRadialSliceAsync(dir);
             });
         };
+
+        _hotkeyService.RadialSliceHighlightChanged += dir =>
+        {
+            RadialDialerOverlayService.SetHighlightedDirection(dir);
+        };
+
+        _hotkeyService.RadialMouseSliceSelected += dir =>
+        {
+            Dispatcher.BeginInvoke(async () =>
+            {
+                await _viewModel.ExecuteRadialSliceAsync(dir);
+            });
+        };
+
+        // Initialize XInput Controller support for Radial Dialer
+        _controllerInputService = new ControllerInputService
+        {
+            UseLayers = _viewModel.QuickChatUseLayers,
+            IsEnabled = _viewModel.RadialDialerControllerEnabled,
+            TriggerCombo = _viewModel.RadialDialerControllerCombo
+        };
+        _controllerInputService.RadialDialerToggleRequested += () =>
+        {
+            Dispatcher.BeginInvoke(() => RadialDialerOverlayService.OpenOrNavigateBack(
+                _viewModel.GetActiveDialerLayers(),
+                openedByController: true,
+                controllerCombo: _viewModel.RadialDialerControllerCombo));
+        };
+        _controllerInputService.RadialDialerInstantDismissRequested += () =>
+        {
+            Dispatcher.BeginInvoke(RadialDialerOverlayService.DismissInstant);
+        };
+        _controllerInputService.RadialSliceHighlightChanged += dir =>
+        {
+            RadialDialerOverlayService.SetHighlightedDirection(dir);
+        };
+        _controllerInputService.RadialSliceSelected += dir =>
+        {
+            Dispatcher.BeginInvoke(async () =>
+            {
+                await _viewModel.ExecuteRadialSliceAsync(dir);
+            });
+        };
+        _controllerInputService.Initialize(hwnd);
 
         // Track column width changes dynamically
         foreach (var col in HistoryDataGrid.Columns)
@@ -249,11 +351,13 @@ public partial class MainWindow : Window
         QuickChatOverlayService.Hide();
         RadialDialerOverlayService.Dismiss();
 
+        _controllerInputService?.Dispose();
+        _hotkeyService?.Dispose();
+
         _updateCoordinator?.Dispose();
         _viewModel.StopServices();
 
         _trayIconService?.Dispose();
-        _hotkeyService?.Dispose();
 
         Close();
         Application.Current?.Shutdown();
@@ -851,7 +955,13 @@ public partial class MainWindow : Window
         int depth = _editorNavStack.Count;
         var ancestorIds = _editorNavStack.Take(_editorNavStack.Count - 1).ToList();
 
-        var dlg = new SliceEditDialog(slice, depth, current, _viewModel.QuickChatLayers, ancestorIds)
+        var dlg = new SliceEditDialog(
+            slice,
+            depth,
+            current,
+            _viewModel.QuickChatLayers,
+            ancestorIds,
+            _viewModel.Config.GetRadialSliceShortcut(slice.Direction))
         {
             Owner = this
         };
@@ -966,6 +1076,19 @@ public partial class MainWindow : Window
     private void OnTestToastClicked(object sender, RoutedEventArgs e)
     {
         _viewModel.ShowTestToast();
+    }
+
+    private void OnConfigureSliceShortcutsClicked(object sender, RoutedEventArgs e)
+    {
+        var dlg = new DialerSliceShortcutsDialog(_viewModel.Config.RadialDialerSliceShortcuts, _viewModel.RadialDialerShortcut)
+        {
+            Owner = this
+        };
+
+        if (dlg.ShowDialog() == true)
+        {
+            _viewModel.SetRadialDialerSliceShortcuts(dlg.SliceShortcuts);
+        }
     }
 
     private void OnSelectToastPositionClicked(object sender, RoutedEventArgs e)

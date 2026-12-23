@@ -1,11 +1,21 @@
+using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using Babel.Core.Models;
 
 namespace Babel.App.Controls;
 
 public partial class ShortcutRecorder : UserControl
 {
+    private static int _activeRecorderCount;
+
+    /// <summary>
+    /// True while any <see cref="ShortcutRecorder"/> in the app is actively listening for input.
+    /// Used by global hooks to avoid triggering or swallowing keys/buttons while recording.
+    /// </summary>
+    public static bool IsAnyRecorderActive => Volatile.Read(ref _activeRecorderCount) > 0;
+
     public static readonly DependencyProperty HotkeyProperty =
         DependencyProperty.Register(
             nameof(Hotkey),
@@ -19,6 +29,13 @@ public partial class ShortcutRecorder : UserControl
             typeof(bool),
             typeof(ShortcutRecorder),
             new PropertyMetadata(false, OnIsRecordingChanged));
+
+    public static readonly DependencyProperty AllowMouseButtonsProperty =
+        DependencyProperty.Register(
+            nameof(AllowMouseButtons),
+            typeof(bool),
+            typeof(ShortcutRecorder),
+            new PropertyMetadata(false, OnAllowMouseButtonsChanged));
 
     public event EventHandler<string>? HotkeyChanged;
 
@@ -34,10 +51,37 @@ public partial class ShortcutRecorder : UserControl
         private set => SetValue(IsRecordingProperty, value);
     }
 
+    public bool AllowMouseButtons
+    {
+        get => (bool)GetValue(AllowMouseButtonsProperty);
+        set => SetValue(AllowMouseButtonsProperty, value);
+    }
+
     public ShortcutRecorder()
     {
         InitializeComponent();
         UpdateNormalText();
+        UpdateTooltip();
+        Unloaded += (_, _) => CancelRecording();
+    }
+
+    private static void OnAllowMouseButtonsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is ShortcutRecorder control)
+        {
+            control.UpdateTooltip();
+            if (control.IsRecording)
+            {
+                control.UpdateRecordingText();
+            }
+        }
+    }
+
+    private void UpdateTooltip()
+    {
+        RecordButton.ToolTip = AllowMouseButtons
+            ? "Click to record keyboard or mouse button shortcut (Escape to cancel)"
+            : "Click to record hotkey shortcut (Escape to cancel)";
     }
 
     private static void OnHotkeyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -67,7 +111,7 @@ public partial class ShortcutRecorder : UserControl
     {
         if (string.IsNullOrWhiteSpace(Hotkey))
         {
-            RecordButton.Content = "[ Press Key... ]";
+            RecordButton.Content = AllowMouseButtons ? "[ Press Key / Mouse... ]" : "[ Press Key... ]";
         }
         else
         {
@@ -88,7 +132,7 @@ public partial class ShortcutRecorder : UserControl
         var mods = GetActiveModifiers();
         if (mods.Count == 0)
         {
-            RecordButton.Content = "[ Press Keys... ]";
+            RecordButton.Content = AllowMouseButtons ? "[ Press Key / Mouse... ]" : "[ Press Keys... ]";
         }
         else
         {
@@ -109,15 +153,30 @@ public partial class ShortcutRecorder : UserControl
     }
 
     private Window? _hookedWindow;
+    private bool _countedAsActive;
+    private MouseButton? _suppressNextMouseUpButton;
 
     public void StartRecording()
     {
+        if (IsRecording) return;
+
         IsRecording = true;
+        if (!_countedAsActive)
+        {
+            Interlocked.Increment(ref _activeRecorderCount);
+            _countedAsActive = true;
+        }
+
         _hookedWindow = Window.GetWindow(this);
         if (_hookedWindow != null)
         {
             _hookedWindow.PreviewKeyDown += OnWindowPreviewKeyDown;
             _hookedWindow.PreviewKeyUp += OnWindowPreviewKeyUp;
+            if (AllowMouseButtons)
+            {
+                _hookedWindow.PreviewMouseDown += OnWindowPreviewMouseDown;
+                _hookedWindow.PreviewMouseUp += OnWindowPreviewMouseUp;
+            }
         }
 
         RecordButton.Focus();
@@ -127,7 +186,9 @@ public partial class ShortcutRecorder : UserControl
 
     public void CancelRecording()
     {
+        _suppressNextMouseUpButton = null;
         DetachWindowHooks();
+        ReleaseActiveCount();
         IsRecording = false;
         UpdateNormalText();
     }
@@ -135,8 +196,18 @@ public partial class ShortcutRecorder : UserControl
     private void StopRecording()
     {
         DetachWindowHooks();
+        ReleaseActiveCount();
         IsRecording = false;
         UpdateNormalText();
+    }
+
+    private void ReleaseActiveCount()
+    {
+        if (_countedAsActive)
+        {
+            Interlocked.Decrement(ref _activeRecorderCount);
+            _countedAsActive = false;
+        }
     }
 
     private void DetachWindowHooks()
@@ -145,7 +216,61 @@ public partial class ShortcutRecorder : UserControl
         {
             _hookedWindow.PreviewKeyDown -= OnWindowPreviewKeyDown;
             _hookedWindow.PreviewKeyUp -= OnWindowPreviewKeyUp;
-            _hookedWindow = null;
+            _hookedWindow.PreviewMouseDown -= OnWindowPreviewMouseDown;
+            if (_suppressNextMouseUpButton == null)
+            {
+                _hookedWindow.PreviewMouseUp -= OnWindowPreviewMouseUp;
+                _hookedWindow = null;
+            }
+        }
+    }
+
+    private void OnWindowPreviewMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (!IsRecording || !AllowMouseButtons) return;
+
+        MouseButtonCode buttonCode = e.ChangedButton switch
+        {
+            MouseButton.Left => MouseButtonCode.Left,
+            MouseButton.Right => MouseButtonCode.Right,
+            MouseButton.Middle => MouseButtonCode.Middle,
+            MouseButton.XButton1 => MouseButtonCode.XButton1,
+            MouseButton.XButton2 => MouseButtonCode.XButton2,
+            _ => MouseButtonCode.None
+        };
+
+        if (buttonCode == MouseButtonCode.None) return;
+
+        e.Handled = true;
+        _suppressNextMouseUpButton = e.ChangedButton;
+
+        string canonicalButton = InputBindingHelper.GetCanonicalMouseButtonName(buttonCode);
+        var mods = GetActiveModifiers();
+        string canonicalShortcut = mods.Count > 0
+            ? $"{string.Join("+", mods)}+{canonicalButton}"
+            : canonicalButton;
+
+        Hotkey = canonicalShortcut;
+        HotkeyChanged?.Invoke(this, canonicalShortcut);
+
+        StopRecording();
+    }
+
+    private void OnWindowPreviewMouseUp(object sender, MouseButtonEventArgs e)
+    {
+        if (_suppressNextMouseUpButton == e.ChangedButton)
+        {
+            e.Handled = true;
+            _suppressNextMouseUpButton = null;
+            if (!IsRecording && _hookedWindow != null)
+            {
+                _hookedWindow.PreviewMouseUp -= OnWindowPreviewMouseUp;
+                _hookedWindow = null;
+            }
+        }
+        else if (IsRecording && AllowMouseButtons)
+        {
+            e.Handled = true;
         }
     }
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Windows.Input;
 using System.Windows.Interop;
+using Babel.App.Controls;
 using Babel.Core.Models;
 using Babel.Core.Services;
 
@@ -16,12 +17,24 @@ public class GlobalHotkeyService : IDisposable
     private const int ToggleTranslationHotkeyId = 9003;
     private const int ToggleQuickChatHotkeyId = 9004;
     private const int WH_KEYBOARD_LL = 13;
+    private const int WH_MOUSE_LL = 14;
     private const int WM_KEYDOWN = 0x0100;
     private const int WM_KEYUP = 0x0101;
     private const int WM_SYSKEYDOWN = 0x0104;
     private const int WM_SYSKEYUP = 0x0105;
 
+    private const int WM_MOUSEMOVE = 0x0200;
+    private const int WM_LBUTTONDOWN = 0x0201;
+    private const int WM_LBUTTONUP = 0x0202;
+    private const int WM_RBUTTONDOWN = 0x0204;
+    private const int WM_RBUTTONUP = 0x0205;
+    private const int WM_MBUTTONDOWN = 0x0207;
+    private const int WM_MBUTTONUP = 0x0208;
+    private const int WM_XBUTTONDOWN = 0x020B;
+    private const int WM_XBUTTONUP = 0x020C;
+
     private delegate IntPtr LowLevelKeyboardProc(int nCode, IntPtr wParam, IntPtr lParam);
+    private delegate IntPtr LowLevelMouseProc(int nCode, IntPtr wParam, IntPtr lParam);
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool RegisterHotKey(IntPtr hWnd, int id, uint fsModifiers, uint vk);
@@ -31,6 +44,9 @@ public class GlobalHotkeyService : IDisposable
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern IntPtr SetWindowsHookEx(int idHook, LowLevelKeyboardProc lpfn, IntPtr hMod, uint dwThreadId);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern IntPtr SetWindowsHookEx(int idHook, LowLevelMouseProc lpfn, IntPtr hMod, uint dwThreadId);
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool UnhookWindowsHookEx(IntPtr hhk);
@@ -60,6 +76,23 @@ public class GlobalHotkeyService : IDisposable
         public UIntPtr dwExtraInfo;
     }
 
+    [StructLayout(LayoutKind.Sequential)]
+    private struct POINT
+    {
+        public int X;
+        public int Y;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MSLLHOOKSTRUCT
+    {
+        public POINT pt;
+        public uint mouseData;
+        public uint flags;
+        public uint time;
+        public UIntPtr dwExtraInfo;
+    }
+
     [Flags]
     public enum ModifierKeys : uint
     {
@@ -72,6 +105,7 @@ public class GlobalHotkeyService : IDisposable
     }
 
     private record MacroBinding(int SlotId, uint Modifiers, uint VkCode, string Keybinding);
+    private readonly record struct ParsedShortcut(InputBindingKind Kind, uint Modifiers, uint VkCode, MouseButtonCode MouseButton);
 
     private HwndSource? _hwndSource;
     private IntPtr _windowHandle;
@@ -82,6 +116,13 @@ public class GlobalHotkeyService : IDisposable
     private readonly object _macroLock = new();
     private LowLevelKeyboardProc? _llHookDelegate;
     private IntPtr _llHookHandle = IntPtr.Zero;
+    private LowLevelMouseProc? _llMouseHookDelegate;
+    private IntPtr _llMouseHookHandle = IntPtr.Zero;
+
+    private readonly RadialDialerMouseLogic _mouseLogic = new();
+    private readonly object _mouseLogicLock = new();
+    private readonly HashSet<uint> _swallowedKeys = new();
+    private readonly HashSet<MouseButtonCode> _swallowedMouseButtons = new();
 
     public event Action? PauseHotkeyPressed;
     public event Action? HotkeyPressed; // Backwards-compatible alias for PauseHotkeyPressed
@@ -92,6 +133,8 @@ public class GlobalHotkeyService : IDisposable
 
     public event Action? RadialDialerHotkeyPressed;
     public event Action<RadialSliceDirection>? RadialSliceTriggered;
+    public event Action<RadialSliceDirection?>? RadialSliceHighlightChanged;
+    public event Action<RadialSliceDirection>? RadialMouseSliceSelected;
     public event Action? CycleDialerPresetHotkeyPressed;
 
     private bool _useLayers;
@@ -111,14 +154,53 @@ public class GlobalHotkeyService : IDisposable
                 {
                     RegisterQuickChatOverlayHotkey(_currentQuickChatOverlayHotkey);
                 }
+                UpdateMouseHookState();
             }
         }
     }
+
+    private bool _radialDialerMouseEnabled = true;
+    public bool RadialDialerMouseEnabled
+    {
+        get => _radialDialerMouseEnabled;
+        set
+        {
+            if (_radialDialerMouseEnabled != value)
+            {
+                _radialDialerMouseEnabled = value;
+                if (!value)
+                {
+                    ResetMouseNavigation();
+                }
+                UpdateMouseHookState();
+            }
+        }
+    }
+
+    public bool RadialDialerSwallowInput { get; set; } = true;
+
     private string _currentRadialDialerHotkey = "NumPad5";
-    private uint _radialDialerModifiers;
-    private uint _radialDialerVk = 0x65; // VK_NUMPAD5
+    private ParsedShortcut _radialDialerBinding = new(InputBindingKind.Keyboard, 0, 0x65, MouseButtonCode.None); // VK_NUMPAD5
+    private string _currentRadialSelectHotkey = "MouseLeft";
+    private ParsedShortcut _radialSelectBinding = new(InputBindingKind.Mouse, 0, 0, MouseButtonCode.Left);
+    private readonly object _radialSliceLock = new();
+    private readonly Dictionary<RadialSliceDirection, ParsedShortcut> _radialSliceBindings = CreateDefaultRadialSliceBindings();
+    private readonly HashSet<RadialSliceDirection> _pressedSliceDirections = new();
     private bool _dialerKeyPressed;
+    private bool _selectKeyPressed;
     private bool _presetCycleKeyPressed;
+
+    private static Dictionary<RadialSliceDirection, ParsedShortcut> CreateDefaultRadialSliceBindings() => new()
+    {
+        [RadialSliceDirection.North] = new(InputBindingKind.Keyboard, 0, 0x68, MouseButtonCode.None),
+        [RadialSliceDirection.NorthEast] = new(InputBindingKind.Keyboard, 0, 0x69, MouseButtonCode.None),
+        [RadialSliceDirection.East] = new(InputBindingKind.Keyboard, 0, 0x66, MouseButtonCode.None),
+        [RadialSliceDirection.SouthEast] = new(InputBindingKind.Keyboard, 0, 0x63, MouseButtonCode.None),
+        [RadialSliceDirection.South] = new(InputBindingKind.Keyboard, 0, 0x62, MouseButtonCode.None),
+        [RadialSliceDirection.SouthWest] = new(InputBindingKind.Keyboard, 0, 0x61, MouseButtonCode.None),
+        [RadialSliceDirection.West] = new(InputBindingKind.Keyboard, 0, 0x64, MouseButtonCode.None),
+        [RadialSliceDirection.NorthWest] = new(InputBindingKind.Keyboard, 0, 0x67, MouseButtonCode.None)
+    };
 
     private bool _isToggleTranslationRegistered;
     private string _currentToggleTranslationHotkey = "Ctrl+F11";
@@ -337,19 +419,218 @@ public class GlobalHotkeyService : IDisposable
     {
         if (string.IsNullOrWhiteSpace(hotkeyString)) return false;
 
-        if (!ParseHotkey(hotkeyString, out var modifiers, out var vk))
+        if (!ParseShortcut(hotkeyString, out var parsed))
         {
             BabelLog.Warn("GlobalHotkeyService", $"Failed to parse radial dialer hotkey '{hotkeyString}'");
             return false;
         }
 
-        _radialDialerModifiers = modifiers;
-        _radialDialerVk = vk;
+        _radialDialerBinding = parsed;
         _currentRadialDialerHotkey = hotkeyString;
 
         EnsureLowLevelHookInstalled();
-        BabelLog.Info("GlobalHotkeyService", $"Radial dialer hotkey set: '{hotkeyString}' (VK: 0x{vk:X2})");
+        UpdateMouseHookState();
+        BabelLog.Info("GlobalHotkeyService", $"Radial dialer hotkey set: '{hotkeyString}' ({parsed.Kind})");
         return true;
+    }
+
+    public bool RegisterRadialDialerSelectHotkey(string hotkeyString)
+    {
+        if (string.IsNullOrWhiteSpace(hotkeyString))
+        {
+            _radialSelectBinding = new ParsedShortcut(InputBindingKind.None, 0, 0, MouseButtonCode.None);
+            _currentRadialSelectHotkey = string.Empty;
+            UpdateMouseHookState();
+            return true;
+        }
+
+        if (!ParseShortcut(hotkeyString, out var parsed))
+        {
+            BabelLog.Warn("GlobalHotkeyService", $"Failed to parse radial dialer select hotkey '{hotkeyString}'");
+            return false;
+        }
+
+        _radialSelectBinding = parsed;
+        _currentRadialSelectHotkey = hotkeyString;
+
+        EnsureLowLevelHookInstalled();
+        UpdateMouseHookState();
+        BabelLog.Info("GlobalHotkeyService", $"Radial dialer select hotkey set: '{hotkeyString}' ({parsed.Kind})");
+        return true;
+    }
+
+    public void RegisterRadialDialerSliceShortcuts(IReadOnlyDictionary<RadialSliceDirection, string>? shortcuts)
+    {
+        var defaults = CreateDefaultRadialSliceBindings();
+        lock (_radialSliceLock)
+        {
+            _radialSliceBindings.Clear();
+            _pressedSliceDirections.Clear();
+
+            foreach (RadialSliceDirection dir in Enum.GetValues<RadialSliceDirection>())
+            {
+                string? raw = null;
+                if (shortcuts != null && shortcuts.TryGetValue(dir, out var configured) && !string.IsNullOrWhiteSpace(configured))
+                {
+                    raw = configured;
+                }
+
+                if (!string.IsNullOrWhiteSpace(raw) && ParseShortcut(raw, out var parsed))
+                {
+                    _radialSliceBindings[dir] = parsed;
+                }
+                else
+                {
+                    _radialSliceBindings[dir] = defaults[dir];
+                }
+            }
+        }
+
+        EnsureLowLevelHookInstalled();
+        UpdateMouseHookState();
+        BabelLog.Info("GlobalHotkeyService", "Radial dialer slice shortcuts updated.");
+    }
+
+    private bool HasMouseSliceBinding()
+    {
+        lock (_radialSliceLock)
+        {
+            foreach (var binding in _radialSliceBindings.Values)
+            {
+                if (binding.Kind == InputBindingKind.Mouse)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
+    private bool TryMatchKeyboardSlice(uint vk, uint activeModifiers, out RadialSliceDirection matchedDirection)
+    {
+        lock (_radialSliceLock)
+        {
+            foreach (var (dir, binding) in _radialSliceBindings)
+            {
+                if (binding.Kind == InputBindingKind.Keyboard &&
+                    binding.VkCode == vk &&
+                    (binding.Modifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers)
+                {
+                    matchedDirection = dir;
+                    return true;
+                }
+            }
+        }
+
+        matchedDirection = default;
+        return false;
+    }
+
+    private bool TryMatchMouseSlice(MouseButtonCode button, uint activeModifiers, out RadialSliceDirection matchedDirection)
+    {
+        lock (_radialSliceLock)
+        {
+            foreach (var (dir, binding) in _radialSliceBindings)
+            {
+                if (binding.Kind == InputBindingKind.Mouse &&
+                    binding.MouseButton == button &&
+                    (binding.Modifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers)
+                {
+                    matchedDirection = dir;
+                    return true;
+                }
+            }
+        }
+
+        matchedDirection = default;
+        return false;
+    }
+
+    private void ClearPressedKeyboardSlices(uint vk)
+    {
+        lock (_radialSliceLock)
+        {
+            foreach (var (dir, binding) in _radialSliceBindings)
+            {
+                if (binding.Kind == InputBindingKind.Keyboard && binding.VkCode == vk)
+                {
+                    _pressedSliceDirections.Remove(dir);
+                }
+            }
+        }
+    }
+
+    private void ClearPressedMouseSlices(MouseButtonCode button)
+    {
+        lock (_radialSliceLock)
+        {
+            foreach (var (dir, binding) in _radialSliceBindings)
+            {
+                if (binding.Kind == InputBindingKind.Mouse && binding.MouseButton == button)
+                {
+                    _pressedSliceDirections.Remove(dir);
+                }
+            }
+        }
+    }
+
+    public void ResetMouseNavigation()
+    {
+        lock (_mouseLogicLock)
+        {
+            _mouseLogic.Reset();
+        }
+    }
+
+    private void UpdateMouseHookState()
+    {
+        bool needsMouseHook = UseLayers &&
+            (_radialDialerMouseEnabled ||
+             _radialDialerBinding.Kind == InputBindingKind.Mouse ||
+             _radialSelectBinding.Kind == InputBindingKind.Mouse ||
+             HasMouseSliceBinding());
+
+        if (needsMouseHook)
+        {
+            EnsureLowLevelMouseHookInstalled();
+        }
+        else
+        {
+            UninstallLowLevelMouseHook();
+        }
+    }
+
+    private void EnsureLowLevelMouseHookInstalled()
+    {
+        if (_llMouseHookHandle != IntPtr.Zero) return;
+
+        _llMouseHookDelegate = LowLevelMouseCallback;
+        using var curProcess = System.Diagnostics.Process.GetCurrentProcess();
+        using var curModule = curProcess.MainModule;
+        IntPtr hMod = GetModuleHandle(curModule?.ModuleName);
+        _llMouseHookHandle = SetWindowsHookEx(WH_MOUSE_LL, _llMouseHookDelegate, hMod, 0);
+
+        if (_llMouseHookHandle != IntPtr.Zero)
+        {
+            BabelLog.Info("GlobalHotkeyService", "Low-level mouse hook (WH_MOUSE_LL) installed.");
+        }
+        else
+        {
+            int err = Marshal.GetLastWin32Error();
+            BabelLog.Warn("GlobalHotkeyService", $"Failed to install WH_MOUSE_LL hook (Win32Error: {err})");
+        }
+    }
+
+    private void UninstallLowLevelMouseHook()
+    {
+        if (_llMouseHookHandle != IntPtr.Zero)
+        {
+            UnhookWindowsHookEx(_llMouseHookHandle);
+            _llMouseHookHandle = IntPtr.Zero;
+            _llMouseHookDelegate = null;
+            _swallowedMouseButtons.Clear();
+            BabelLog.Info("GlobalHotkeyService", "Low-level mouse hook uninstalled.");
+        }
     }
 
     public void RegisterMacroHotkeys(IEnumerable<QuickChatMacro> macros)
@@ -428,6 +709,21 @@ public class GlobalHotkeyService : IDisposable
             uint vk = kb.vkCode;
             bool isExtended = (kb.flags & 1) != 0;
 
+            // Always swallow matching key-up for a previously swallowed key-down
+            if (isKeyUp && _swallowedKeys.Remove(vk))
+            {
+                if (_radialDialerBinding.Kind == InputBindingKind.Keyboard && _radialDialerBinding.VkCode == vk)
+                {
+                    _dialerKeyPressed = false;
+                }
+                if (_radialSelectBinding.Kind == InputBindingKind.Keyboard && _radialSelectBinding.VkCode == vk)
+                {
+                    _selectKeyPressed = false;
+                }
+                ClearPressedKeyboardSlices(vk);
+                return (IntPtr)1;
+            }
+
             // When NumLock is OFF, map non-extended keypad navigation keys to their NumPad VK codes
             if (!isExtended)
             {
@@ -448,20 +744,93 @@ public class GlobalHotkeyService : IDisposable
                 };
             }
 
+            // Also check swallowed key-up after NumLock normalization
+            if (isKeyUp && _swallowedKeys.Remove(vk))
+            {
+                if (_radialDialerBinding.Kind == InputBindingKind.Keyboard && _radialDialerBinding.VkCode == vk)
+                {
+                    _dialerKeyPressed = false;
+                }
+                if (_radialSelectBinding.Kind == InputBindingKind.Keyboard && _radialSelectBinding.VkCode == vk)
+                {
+                    _selectKeyPressed = false;
+                }
+                ClearPressedKeyboardSlices(vk);
+                return (IntPtr)1;
+            }
+
             uint activeModifiers = GetCurrentModifiers();
 
-            if (UseLayers)
+            if (UseLayers && !ShortcutRecorder.IsAnyRecorderActive)
             {
-                // Check Radial Dialer master toggle / back / close hotkey (Numpad 5)
-                // Enabled globally so the dialer overlay can be opened and navigated even if the game isn't running
-                if (_radialDialerVk != 0 && _radialDialerVk == vk && (_radialDialerModifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers)
+                bool isDialerVisible = RadialDialerOverlayService.IsVisible;
+
+                // Check keyboard-bound Select Highlighted Slice shortcut while dialer is open
+                bool matchesSelect = _radialDialerMouseEnabled &&
+                                     isDialerVisible &&
+                                     _radialSelectBinding.Kind == InputBindingKind.Keyboard &&
+                                     _radialSelectBinding.VkCode == vk &&
+                                     (_radialSelectBinding.Modifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers;
+
+                bool matchesDialer = _radialDialerBinding.Kind == InputBindingKind.Keyboard &&
+                                     _radialDialerBinding.VkCode == vk &&
+                                     (_radialDialerBinding.Modifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers;
+
+                // If both shortcuts happen to be identical, prefer Select when a slice is highlighted
+                bool handledAsSelect = false;
+                if (matchesSelect)
+                {
+                    RadialSliceDirection? highlighted;
+                    lock (_mouseLogicLock)
+                    {
+                        highlighted = _mouseLogic.CurrentHighlightedDirection;
+                    }
+
+                    if (!matchesDialer || highlighted.HasValue)
+                    {
+                        handledAsSelect = true;
+                        if (isKeyDown)
+                        {
+                            if (!_selectKeyPressed)
+                            {
+                                _selectKeyPressed = true;
+                                if (highlighted.HasValue)
+                                {
+                                    var selectedDir = highlighted.Value;
+                                    ResetMouseNavigation();
+                                    Task.Run(() => RadialMouseSliceSelected?.Invoke(selectedDir));
+                                }
+                            }
+                            if (RadialDialerSwallowInput)
+                            {
+                                _swallowedKeys.Add(vk);
+                                return (IntPtr)1;
+                            }
+                        }
+                        else if (isKeyUp)
+                        {
+                            _selectKeyPressed = false;
+                        }
+                    }
+                }
+
+                // Check Radial Dialer master toggle / back / close hotkey
+                if (!handledAsSelect && matchesDialer)
                 {
                     if (isKeyDown)
                     {
-                        if (!_dialerKeyPressed)
+                        if (isDialerVisible || IsHelldiversForeground())
                         {
-                            _dialerKeyPressed = true;
-                            Task.Run(() => RadialDialerHotkeyPressed?.Invoke());
+                            if (!_dialerKeyPressed)
+                            {
+                                _dialerKeyPressed = true;
+                                Task.Run(() => RadialDialerHotkeyPressed?.Invoke());
+                            }
+                            if (RadialDialerSwallowInput)
+                            {
+                                _swallowedKeys.Add(vk);
+                                return (IntPtr)1;
+                            }
                         }
                     }
                     else if (isKeyUp)
@@ -488,24 +857,28 @@ public class GlobalHotkeyService : IDisposable
                 }
 
                 // Check directional slice hotkeys when dialer is open
-                if (isKeyDown && RadialDialerOverlayService.IsVisible)
+                if (isKeyUp)
                 {
-                    RadialSliceDirection? dir = vk switch
+                    ClearPressedKeyboardSlices(vk);
+                }
+                else if (isKeyDown && isDialerVisible && !handledAsSelect && !matchesDialer &&
+                         TryMatchKeyboardSlice(vk, activeModifiers, out var matchedDir))
+                {
+                    bool shouldFire;
+                    lock (_radialSliceLock)
                     {
-                        0x68 => RadialSliceDirection.North,     // NumPad 8
-                        0x69 => RadialSliceDirection.NorthEast, // NumPad 9
-                        0x66 => RadialSliceDirection.East,      // NumPad 6
-                        0x63 => RadialSliceDirection.SouthEast, // NumPad 3
-                        0x62 => RadialSliceDirection.South,     // NumPad 2
-                        0x61 => RadialSliceDirection.SouthWest, // NumPad 1
-                        0x64 => RadialSliceDirection.West,      // NumPad 4
-                        0x67 => RadialSliceDirection.NorthWest, // NumPad 7
-                        _ => null
-                    };
+                        shouldFire = _pressedSliceDirections.Add(matchedDir);
+                    }
 
-                    if (dir.HasValue)
+                    if (shouldFire)
                     {
-                        Task.Run(() => RadialSliceTriggered?.Invoke(dir.Value));
+                        Task.Run(() => RadialSliceTriggered?.Invoke(matchedDir));
+                    }
+
+                    if (RadialDialerSwallowInput)
+                    {
+                        _swallowedKeys.Add(vk);
+                        return (IntPtr)1;
                     }
                 }
             }
@@ -561,6 +934,206 @@ public class GlobalHotkeyService : IDisposable
 
         // ALWAYS pass through the keystroke so Helldivers and other software receive it unmodified!
         return CallNextHookEx(_llHookHandle, nCode, wParam, lParam);
+    }
+
+    private IntPtr LowLevelMouseCallback(int nCode, IntPtr wParam, IntPtr lParam)
+    {
+        if (nCode >= 0 && UseLayers)
+        {
+            int msg = wParam.ToInt32();
+            var ms = Marshal.PtrToStructure<MSLLHOOKSTRUCT>(lParam);
+
+            if (msg == WM_MOUSEMOVE)
+            {
+                if (_radialDialerMouseEnabled &&
+                    RadialDialerOverlayService.IsVisible &&
+                    !ShortcutRecorder.IsAnyRecorderActive)
+                {
+                    MouseDialerMoveResult result;
+                    lock (_mouseLogicLock)
+                    {
+                        result = _mouseLogic.ProcessMove(ms.pt.X, ms.pt.Y);
+                    }
+
+                    if (result.HighlightChanged)
+                    {
+                        var dir = result.HighlightedDirection;
+                        Task.Run(() => RadialSliceHighlightChanged?.Invoke(dir));
+                    }
+                }
+
+                return CallNextHookEx(_llMouseHookHandle, nCode, wParam, lParam);
+            }
+
+            if (TryMapMouseMessage(msg, ms.mouseData, out MouseButtonCode button, out bool isDown))
+            {
+                // Always swallow matching button-up for a previously swallowed button-down
+                if (!isDown && _swallowedMouseButtons.Remove(button))
+                {
+                    if (_radialDialerBinding.Kind == InputBindingKind.Mouse && _radialDialerBinding.MouseButton == button)
+                    {
+                        _dialerKeyPressed = false;
+                    }
+                    if (_radialSelectBinding.Kind == InputBindingKind.Mouse && _radialSelectBinding.MouseButton == button)
+                    {
+                        _selectKeyPressed = false;
+                    }
+                    ClearPressedMouseSlices(button);
+                    return (IntPtr)1;
+                }
+
+                if (!ShortcutRecorder.IsAnyRecorderActive)
+                {
+                    uint activeModifiers = GetCurrentModifiers();
+                    bool isDialerVisible = RadialDialerOverlayService.IsVisible;
+
+                    bool matchesSelect = _radialDialerMouseEnabled &&
+                                         isDialerVisible &&
+                                         _radialSelectBinding.Kind == InputBindingKind.Mouse &&
+                                         _radialSelectBinding.MouseButton == button &&
+                                         (_radialSelectBinding.Modifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers;
+
+                    bool matchesDialer = _radialDialerBinding.Kind == InputBindingKind.Mouse &&
+                                         _radialDialerBinding.MouseButton == button &&
+                                         (_radialDialerBinding.Modifiers & ~(uint)ModifierKeys.NoRepeat) == activeModifiers;
+
+                    bool handledAsSelect = false;
+                    if (matchesSelect)
+                    {
+                        RadialSliceDirection? highlighted;
+                        lock (_mouseLogicLock)
+                        {
+                            highlighted = _mouseLogic.CurrentHighlightedDirection;
+                        }
+
+                        if (!matchesDialer || highlighted.HasValue)
+                        {
+                            handledAsSelect = true;
+                            if (isDown)
+                            {
+                                if (!_selectKeyPressed)
+                                {
+                                    _selectKeyPressed = true;
+                                    if (highlighted.HasValue)
+                                    {
+                                        var selectedDir = highlighted.Value;
+                                        ResetMouseNavigation();
+                                        Task.Run(() => RadialMouseSliceSelected?.Invoke(selectedDir));
+                                    }
+                                }
+                                if (RadialDialerSwallowInput)
+                                {
+                                    _swallowedMouseButtons.Add(button);
+                                    return (IntPtr)1;
+                                }
+                            }
+                            else
+                            {
+                                _selectKeyPressed = false;
+                            }
+                        }
+                    }
+
+                    if (!handledAsSelect && matchesDialer)
+                    {
+                        if (isDown)
+                        {
+                            if (isDialerVisible || IsHelldiversForeground())
+                            {
+                                if (!_dialerKeyPressed)
+                                {
+                                    _dialerKeyPressed = true;
+                                    Task.Run(() => RadialDialerHotkeyPressed?.Invoke());
+                                }
+                                if (RadialDialerSwallowInput)
+                                {
+                                    _swallowedMouseButtons.Add(button);
+                                    return (IntPtr)1;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            _dialerKeyPressed = false;
+                        }
+                    }
+
+                    // Check mouse-bound directional slice hotkeys when dialer is open
+                    if (!isDown)
+                    {
+                        ClearPressedMouseSlices(button);
+                    }
+                    else if (isDialerVisible && !handledAsSelect && !matchesDialer &&
+                             TryMatchMouseSlice(button, activeModifiers, out var matchedMouseDir))
+                    {
+                        bool shouldFire;
+                        lock (_radialSliceLock)
+                        {
+                            shouldFire = _pressedSliceDirections.Add(matchedMouseDir);
+                        }
+
+                        if (shouldFire)
+                        {
+                            Task.Run(() => RadialSliceTriggered?.Invoke(matchedMouseDir));
+                        }
+
+                        if (RadialDialerSwallowInput)
+                        {
+                            _swallowedMouseButtons.Add(button);
+                            return (IntPtr)1;
+                        }
+                    }
+                }
+            }
+        }
+
+        return CallNextHookEx(_llMouseHookHandle, nCode, wParam, lParam);
+    }
+
+    private static bool TryMapMouseMessage(int msg, uint mouseData, out MouseButtonCode button, out bool isDown)
+    {
+        switch (msg)
+        {
+            case WM_LBUTTONDOWN: button = MouseButtonCode.Left; isDown = true; return true;
+            case WM_LBUTTONUP: button = MouseButtonCode.Left; isDown = false; return true;
+            case WM_RBUTTONDOWN: button = MouseButtonCode.Right; isDown = true; return true;
+            case WM_RBUTTONUP: button = MouseButtonCode.Right; isDown = false; return true;
+            case WM_MBUTTONDOWN: button = MouseButtonCode.Middle; isDown = true; return true;
+            case WM_MBUTTONUP: button = MouseButtonCode.Middle; isDown = false; return true;
+            case WM_XBUTTONDOWN:
+            case WM_XBUTTONUP:
+            {
+                uint xButton = (mouseData >> 16) & 0xFFFF;
+                isDown = msg == WM_XBUTTONDOWN;
+                if (xButton == 1) { button = MouseButtonCode.XButton1; return true; }
+                if (xButton == 2) { button = MouseButtonCode.XButton2; return true; }
+                button = MouseButtonCode.None;
+                return false;
+            }
+            default:
+                button = MouseButtonCode.None;
+                isDown = false;
+                return false;
+        }
+    }
+
+    private bool IsHelldiversForeground()
+    {
+        IntPtr fgHwnd = GetForegroundWindow();
+        if (fgHwnd == IntPtr.Zero) return false;
+
+        GetWindowThreadProcessId(fgHwnd, out uint pid);
+        if (pid == 0) return false;
+
+        try
+        {
+            using var proc = System.Diagnostics.Process.GetProcessById((int)pid);
+            return proc.ProcessName.Contains("helldivers", StringComparison.OrdinalIgnoreCase);
+        }
+        catch
+        {
+            return false;
+        }
     }
 
     private bool IsHelldiversOrAppForeground()
@@ -725,6 +1298,24 @@ public class GlobalHotkeyService : IDisposable
         return false;
     }
 
+    private static bool ParseShortcut(string hotkeyString, out ParsedShortcut parsed)
+    {
+        if (InputBindingHelper.TryParseMouseShortcut(hotkeyString, out var mouseMods, out var mouseButton))
+        {
+            parsed = new ParsedShortcut(InputBindingKind.Mouse, mouseMods, 0, mouseButton);
+            return true;
+        }
+
+        if (ParseHotkey(hotkeyString, out var keyMods, out var vk))
+        {
+            parsed = new ParsedShortcut(InputBindingKind.Keyboard, keyMods, vk, MouseButtonCode.None);
+            return true;
+        }
+
+        parsed = new ParsedShortcut(InputBindingKind.None, 0, 0, MouseButtonCode.None);
+        return false;
+    }
+
     public void Dispose()
     {
         UnregisterPauseHotkey();
@@ -732,6 +1323,7 @@ public class GlobalHotkeyService : IDisposable
         UnregisterToggleQuickChatHotkey();
         UnregisterQuickChatOverlayHotkey();
         UnregisterMacroHotkeys();
+        UninstallLowLevelMouseHook();
         if (_hwndSource != null)
         {
             _hwndSource.RemoveHook(WndProc);
