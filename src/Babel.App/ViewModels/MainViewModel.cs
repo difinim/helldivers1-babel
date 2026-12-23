@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Globalization;
 using System.IO;
@@ -28,7 +29,14 @@ public class MacroSlotViewModel : INotifyPropertyChanged
     public string Keybinding
     {
         get => _keybinding;
-        set { _keybinding = value; OnPropertyChanged(); }
+        set
+        {
+            if (_keybinding != value)
+            {
+                _keybinding = value;
+                OnPropertyChanged();
+            }
+        }
     }
 
     public bool DoNotTranslate
@@ -72,7 +80,14 @@ public class MacroSlotViewModel : INotifyPropertyChanged
     public bool IsEnabled
     {
         get => _isEnabled;
-        set { _isEnabled = value; OnPropertyChanged(); }
+        set
+        {
+            if (_isEnabled != value)
+            {
+                _isEnabled = value;
+                OnPropertyChanged();
+            }
+        }
     }
 
     public bool ShowBottomBorder
@@ -122,6 +137,7 @@ public class MainViewModel : INotifyPropertyChanged
     public ObservableCollection<TranslationLogEntry> History { get; } = new();
     public ICollectionView HistoryView { get; }
     public ObservableCollection<MacroSlotViewModel> Macros { get; } = new();
+    public event Action? MacroHotkeysChanged;
     public ObservableCollection<QuickChatLayer> QuickChatLayers { get; } = new();
 
     private QuickChatLayer? _selectedLayer;
@@ -1135,14 +1151,16 @@ public class MainViewModel : INotifyPropertyChanged
         // Populate macros
         foreach (var m in _config.QuickChatMacros)
         {
-            Macros.Add(new MacroSlotViewModel
+            var vm = new MacroSlotViewModel
             {
                 SlotId = m.SlotId,
                 Keybinding = m.Keybinding,
                 MessageText = m.MessageText,
                 IsEnabled = m.IsEnabled,
                 DoNotTranslate = m.DoNotTranslate
-            });
+            };
+            vm.PropertyChanged += OnMacroSlotPropertyChanged;
+            Macros.Add(vm);
         }
         UpdateMacroSeparators();
 
@@ -1154,8 +1172,10 @@ public class MainViewModel : INotifyPropertyChanged
         foreach (var layer in _config.QuickChatLayers)
         {
             layer.EnsureAllSlicesExist();
+            AttachLayerHandlers(layer);
             QuickChatLayers.Add(layer);
         }
+        QuickChatLayers.CollectionChanged += OnQuickChatLayersCollectionChanged;
         _selectedLayer = QuickChatLayers.FirstOrDefault();
         RadialDialerOverlayService.SetLayers(_config.QuickChatLayers);
 
@@ -1554,6 +1574,74 @@ public class MainViewModel : INotifyPropertyChanged
         {
             Macros[i].ShowBottomBorder = (i < Macros.Count - 1);
         }
+    }
+
+    private void OnMacroSlotPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(MacroSlotViewModel.MessageText)
+            or nameof(MacroSlotViewModel.Keybinding)
+            or nameof(MacroSlotViewModel.IsEnabled))
+        {
+            SaveConfig();
+
+            if (e.PropertyName is nameof(MacroSlotViewModel.Keybinding)
+                or nameof(MacroSlotViewModel.IsEnabled))
+            {
+                MacroHotkeysChanged?.Invoke();
+            }
+        }
+    }
+
+    private void AttachLayerHandlers(QuickChatLayer layer)
+    {
+        layer.PropertyChanged -= OnLayerPropertyChanged;
+        layer.PropertyChanged += OnLayerPropertyChanged;
+        foreach (var slice in layer.Slices)
+        {
+            slice.PropertyChanged -= OnSlicePropertyChanged;
+            slice.PropertyChanged += OnSlicePropertyChanged;
+        }
+    }
+
+    private void DetachLayerHandlers(QuickChatLayer layer)
+    {
+        layer.PropertyChanged -= OnLayerPropertyChanged;
+        foreach (var slice in layer.Slices)
+        {
+            slice.PropertyChanged -= OnSlicePropertyChanged;
+        }
+    }
+
+    private void OnQuickChatLayersCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        if (e.OldItems != null)
+        {
+            foreach (QuickChatLayer oldLayer in e.OldItems)
+            {
+                DetachLayerHandlers(oldLayer);
+            }
+        }
+
+        if (e.NewItems != null)
+        {
+            foreach (QuickChatLayer newLayer in e.NewItems)
+            {
+                newLayer.EnsureAllSlicesExist();
+                AttachLayerHandlers(newLayer);
+            }
+        }
+
+        SaveConfig();
+    }
+
+    private void OnLayerPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        SaveConfig();
+    }
+
+    private void OnSlicePropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        SaveConfig();
     }
 
     public void SyncMacrosToConfig()

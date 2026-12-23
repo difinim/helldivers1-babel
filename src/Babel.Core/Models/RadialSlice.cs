@@ -1,23 +1,61 @@
 using System;
+using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 
 namespace Babel.Core.Models;
 
-public class RadialSlice
+public class RadialSlice : INotifyPropertyChanged
 {
     public const int MaxMessageLength = 300;
     public const int MaxSliceNameLength = 30;
 
     private string _sliceName = string.Empty;
     private string _messageText = string.Empty;
+    private RadialSliceDirection _direction = RadialSliceDirection.North;
+    private string _shortcut = "NumPad8";
     private RadialSlotType _slotType = RadialSlotType.Empty;
+    private bool _doNotTranslate = false;
 
-    public RadialSliceDirection Direction { get; set; } = RadialSliceDirection.North;
+    public RadialSliceDirection Direction
+    {
+        get => _direction;
+        set
+        {
+            if (_direction != value)
+            {
+                _direction = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
-    public string Shortcut { get; set; } = "NumPad8";
+    public string Shortcut
+    {
+        get => _shortcut;
+        set
+        {
+            if (_shortcut != value)
+            {
+                _shortcut = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
-    public bool DoNotTranslate { get; set; } = false;
+    public bool DoNotTranslate
+    {
+        get => _doNotTranslate;
+        set
+        {
+            if (_doNotTranslate != value)
+            {
+                _doNotTranslate = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     public RadialSlotType SlotType
     {
@@ -36,7 +74,14 @@ public class RadialSlice
             }
             return _slotType;
         }
-        set => _slotType = value;
+        set
+        {
+            if (_slotType != value)
+            {
+                _slotType = value;
+                OnPropertyChanged();
+            }
+        }
     }
 
     public string? TargetLayerId { get; set; }
@@ -48,9 +93,19 @@ public class RadialSlice
     public string SliceName
     {
         get => _sliceName;
-        set => _sliceName = value != null && value.Length > MaxSliceNameLength
-            ? value[..MaxSliceNameLength]
-            : (value ?? string.Empty);
+        set
+        {
+            var clamped = value != null && value.Length > MaxSliceNameLength
+                ? value[..MaxSliceNameLength]
+                : (value ?? string.Empty);
+
+            if (_sliceName != clamped)
+            {
+                _sliceName = clamped;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(DisplayName));
+            }
+        }
     }
 
     public string MessageText
@@ -59,9 +114,16 @@ public class RadialSlice
         set
         {
             var sanitized = Utilities.QuickChatSanitizer.SanitizeInput(value);
-            _messageText = sanitized.Length > MaxMessageLength
+            var clamped = sanitized.Length > MaxMessageLength
                 ? sanitized[..MaxMessageLength]
                 : sanitized;
+
+            if (_messageText != clamped)
+            {
+                _messageText = clamped;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(DisplayName));
+            }
         }
     }
 
@@ -155,4 +217,8 @@ public class RadialSlice
             _slotType = RadialSlotType.Empty;
         }
     }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+    protected void OnPropertyChanged([CallerMemberName] string? name = null) =>
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }

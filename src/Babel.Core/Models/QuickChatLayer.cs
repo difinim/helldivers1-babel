@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace Babel.Core.Models;
 
-public class QuickChatLayer
+public class QuickChatLayer : INotifyPropertyChanged
 {
     public const string RootLayerName = "Root layer";
 
@@ -17,6 +19,7 @@ public class QuickChatLayer
     ];
 
     private string _name = RootLayerName;
+    private string _color = PlayerColorPalette[0];
     private bool _isRoot;
 
     public string Id { get; set; } = Guid.NewGuid().ToString("N");
@@ -24,25 +27,53 @@ public class QuickChatLayer
     public string Name
     {
         get => IsRoot ? RootLayerName : _name;
-        set => _name = IsRoot ? RootLayerName : (string.IsNullOrWhiteSpace(value) ? "Layer" : value);
+        set
+        {
+            var resolved = IsRoot ? RootLayerName : (string.IsNullOrWhiteSpace(value) ? "Layer" : value);
+            if (_name != resolved)
+            {
+                _name = resolved;
+                OnPropertyChanged();
+            }
+        }
     }
 
-    public string Color { get; set; } = PlayerColorPalette[0];
+    public string Color
+    {
+        get => _color;
+        set
+        {
+            if (_color != value)
+            {
+                _color = value;
+                OnPropertyChanged();
+            }
+        }
+    }
 
     public bool IsRoot
     {
         get => _isRoot;
         set
         {
-            _isRoot = value;
-            if (value)
+            if (_isRoot != value)
             {
-                _name = RootLayerName;
+                _isRoot = value;
+                if (value)
+                {
+                    _name = RootLayerName;
+                }
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(Name));
             }
         }
     }
 
     public List<RadialSlice> Slices { get; set; } = new();
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+    protected void OnPropertyChanged([CallerMemberName] string? name = null) =>
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 
     public QuickChatLayer()
     {

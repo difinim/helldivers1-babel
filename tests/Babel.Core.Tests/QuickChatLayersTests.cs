@@ -280,4 +280,50 @@ public class QuickChatLayersTests
             Assert.Equal(RadialSlotType.Empty, slice.SlotType);
         }
     }
+
+    [Fact]
+    public void RadialSlice_PropertyChanged_FiresWhenPropertiesChange()
+    {
+        var slice = new RadialSlice(RadialSliceDirection.North, "Initial", "Initial message");
+        var changedProperties = new List<string>();
+        slice.PropertyChanged += (s, e) =>
+        {
+            if (e.PropertyName != null) changedProperties.Add(e.PropertyName);
+        };
+
+        slice.MessageText = "Updated message";
+        Assert.Contains(nameof(RadialSlice.MessageText), changedProperties);
+        Assert.Contains(nameof(RadialSlice.DisplayName), changedProperties);
+
+        changedProperties.Clear();
+        slice.SliceName = "Updated Name";
+        Assert.Contains(nameof(RadialSlice.SliceName), changedProperties);
+        Assert.Contains(nameof(RadialSlice.DisplayName), changedProperties);
+
+        changedProperties.Clear();
+        slice.Direction = RadialSliceDirection.East;
+        Assert.Contains(nameof(RadialSlice.Direction), changedProperties);
+
+        changedProperties.Clear();
+        slice.Shortcut = "NumPad6";
+        Assert.Contains(nameof(RadialSlice.Shortcut), changedProperties);
+    }
+
+    [Fact]
+    public void QuickChatLayer_PropertyChanged_FiresWhenNameOrColorChanges()
+    {
+        var layer = new QuickChatLayer("Layer 1", "#FFC800");
+        var changedProperties = new List<string>();
+        layer.PropertyChanged += (s, e) =>
+        {
+            if (e.PropertyName != null) changedProperties.Add(e.PropertyName);
+        };
+
+        layer.Name = "Custom Tactical";
+        Assert.Contains(nameof(QuickChatLayer.Name), changedProperties);
+
+        changedProperties.Clear();
+        layer.Color = "#50A0FF";
+        Assert.Contains(nameof(QuickChatLayer.Color), changedProperties);
+    }
 }
