@@ -11,6 +11,19 @@ namespace Babel.Core.Tests;
 
 public class WelcomeMessageServiceTests
 {
+    private static Task<string> WaitForWelcomeMessageAsync(WelcomeMessageService service, TimeSpan? timeout = null)
+    {
+        var tcs = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+        void Handler(string message)
+        {
+            service.WelcomeMessageSent -= Handler;
+            tcs.TrySetResult(message);
+        }
+
+        service.WelcomeMessageSent += Handler;
+        return tcs.Task.WaitAsync(timeout ?? TimeSpan.FromSeconds(5));
+    }
+
     [Fact]
     public async Task HandlePlayerJoinedAsync_WhenNotHost_ShouldSuppressAndNotBroadcast()
     {
@@ -81,6 +94,7 @@ public class WelcomeMessageServiceTests
 
         string? broadcasted = null;
         service.WelcomeMessageSent += msg => broadcasted = msg;
+        var sentTask = WaitForWelcomeMessageAsync(service);
 
         var payload = new PlayerJoinedPayload
         {
@@ -91,7 +105,7 @@ public class WelcomeMessageServiceTests
         };
 
         await service.HandlePlayerJoinedAsync(payload);
-        await Task.Delay(100);
+        await sentTask;
 
         Assert.Equal("Welcome to Public Lobby!", broadcasted);
         var broadcast = mockIpc.SentPackets.FirstOrDefault(p => p.Type == IpcPacketType.ExecuteChatBroadcast);
@@ -196,11 +210,12 @@ public class WelcomeMessageServiceTests
         string? broadcastCallbackMsg = null;
         using var service = new WelcomeMessageService(mockIpc, config, onBroadcastSent: msg => broadcastCallbackMsg = msg)
         {
-            DebounceDelay = TimeSpan.FromMilliseconds(50)
+            DebounceDelay = TimeSpan.FromMilliseconds(200)
         };
 
         string? sentEventMsg = null;
         service.WelcomeMessageSent += msg => sentEventMsg = msg;
+        var sentTask = WaitForWelcomeMessageAsync(service);
 
         var payload = new PlayerJoinedPayload
         {
@@ -216,7 +231,7 @@ public class WelcomeMessageServiceTests
         Assert.True(service.IsDebounceActive);
 
         // Wait for debounce window to elapse
-        await Task.Delay(100);
+        await sentTask;
 
         Assert.False(service.IsDebounceActive);
         Assert.Equal("Welcome to Super Earth!", sentEventMsg);
@@ -248,24 +263,23 @@ public class WelcomeMessageServiceTests
         int sentCount = 0;
         using var service = new WelcomeMessageService(mockIpc, config)
         {
-            DebounceDelay = TimeSpan.FromMilliseconds(100)
+            DebounceDelay = TimeSpan.FromMilliseconds(250)
         };
         service.WelcomeMessageSent += _ => sentCount++;
+        var sentTask = WaitForWelcomeMessageAsync(service);
 
         // Player 2 joins at t=0
         await service.HandlePlayerJoinedAsync(new PlayerJoinedPayload { PeerId = "p2", PlayerName = "Player2", IsHost = true });
         Assert.True(service.IsDebounceActive);
 
-        // Player 3 joins at t=20ms (inside debounce window)
-        await Task.Delay(20);
+        // Player 3 joins inside debounce window
         await service.HandlePlayerJoinedAsync(new PlayerJoinedPayload { PeerId = "p3", PlayerName = "Player3", IsHost = true });
 
-        // Player 4 joins at t=40ms (inside debounce window)
-        await Task.Delay(20);
+        // Player 4 joins inside debounce window
         await service.HandlePlayerJoinedAsync(new PlayerJoinedPayload { PeerId = "p4", PlayerName = "Player4", IsHost = true });
 
-        // Wait for 100ms debounce to expire
-        await Task.Delay(120);
+        // Wait for debounce to expire
+        await sentTask;
 
         Assert.False(service.IsDebounceActive);
         Assert.Equal(1, sentCount);
@@ -293,15 +307,17 @@ public class WelcomeMessageServiceTests
         service.WelcomeMessageSent += _ => sentCount++;
 
         // First window: Player 2 joins
+        var firstSent = WaitForWelcomeMessageAsync(service);
         await service.HandlePlayerJoinedAsync(new PlayerJoinedPayload { PeerId = "p2", PlayerName = "Player2", IsHost = true });
-        await Task.Delay(90);
+        await firstSent;
 
         Assert.Equal(1, sentCount);
         Assert.False(service.IsDebounceActive);
 
         // Second window: Player 3 joins after first window ended
+        var secondSent = WaitForWelcomeMessageAsync(service);
         await service.HandlePlayerJoinedAsync(new PlayerJoinedPayload { PeerId = "p3", PlayerName = "Player3", IsHost = true });
-        await Task.Delay(90);
+        await secondSent;
 
         Assert.Equal(2, sentCount);
         var broadcastPackets = mockIpc.SentPackets.Where(p => p.Type == IpcPacketType.ExecuteChatBroadcast).ToList();
@@ -326,9 +342,10 @@ public class WelcomeMessageServiceTests
             DebounceDelay = TimeSpan.FromMilliseconds(40)
         };
         service.WelcomeMessageSent += msg => broadcasted = msg;
+        var sentTask = WaitForWelcomeMessageAsync(service);
 
         await service.HandlePlayerJoinedAsync(new PlayerJoinedPayload { PeerId = "p2", PlayerName = "Player2", IsHost = true });
-        await Task.Delay(80);
+        await sentTask;
 
         Assert.NotNull(broadcasted);
         Assert.Equal(300, broadcasted.Length);
@@ -353,8 +370,9 @@ public class WelcomeMessageServiceTests
 
         using var service = new WelcomeMessageService(mockIpc, config)
         {
-            DebounceDelay = TimeSpan.FromMilliseconds(50)
+            DebounceDelay = TimeSpan.FromMilliseconds(200)
         };
+        var sentTask = WaitForWelcomeMessageAsync(service);
 
         var joinPayload = new PlayerJoinedPayload
         {
@@ -368,7 +386,7 @@ public class WelcomeMessageServiceTests
 
         Assert.True(service.IsDebounceActive);
 
-        await Task.Delay(100);
+        await sentTask;
 
         Assert.False(service.IsDebounceActive);
         var broadcastPacket = mockIpc.SentPackets.FirstOrDefault(p => p.Type == IpcPacketType.ExecuteChatBroadcast);
@@ -414,7 +432,7 @@ public class WelcomeMessageServiceTests
 
         var service = new WelcomeMessageService(mockIpc, config)
         {
-            DebounceDelay = TimeSpan.FromMilliseconds(80)
+            DebounceDelay = TimeSpan.FromMilliseconds(200)
         };
 
         await service.HandlePlayerJoinedAsync(new PlayerJoinedPayload { PeerId = "p2", PlayerName = "Player2", IsHost = true });
@@ -423,7 +441,7 @@ public class WelcomeMessageServiceTests
         // Dispose service midway through debounce
         service.Dispose();
 
-        await Task.Delay(120);
+        await Task.Delay(250);
 
         Assert.False(service.IsDebounceActive);
         Assert.DoesNotContain(mockIpc.SentPackets, p => p.Type == IpcPacketType.ExecuteChatBroadcast);
@@ -437,8 +455,9 @@ public class WelcomeMessageServiceTests
         var currentTime = DateTimeOffset.UtcNow;
         using var service = new WelcomeMessageService(mockIpc, config, isPausedFunc: null, onBroadcastSent: null, () => currentTime)
         {
-            DebounceDelay = TimeSpan.FromMilliseconds(40)
+            DebounceDelay = TimeSpan.FromMilliseconds(200)
         };
+        var sentTask = WaitForWelcomeMessageAsync(service);
 
         var payload = new PlayerJoinedPayload { PeerId = "peer_unique_1", PlayerName = "Cadet1", IsHost = true };
 
@@ -448,7 +467,7 @@ public class WelcomeMessageServiceTests
         Assert.True(service.IsPlayerInMemory("peer_unique_1"));
         Assert.True(service.IsDebounceActive);
 
-        await Task.Delay(80);
+        await sentTask;
 
         Assert.Contains(mockIpc.SentPackets, p => p.Type == IpcPacketType.ExecuteChatBroadcast);
     }
@@ -469,8 +488,9 @@ public class WelcomeMessageServiceTests
         var payload = new PlayerJoinedPayload { PeerId = "peer_alpha", PlayerName = "AlphaDiver", IsHost = true };
 
         // 1st join at 12:00
+        var firstSent = WaitForWelcomeMessageAsync(service);
         await service.HandlePlayerJoinedAsync(payload);
-        await Task.Delay(60);
+        await firstSent;
 
         var broadcasts = mockIpc.SentPackets.Where(p => p.Type == IpcPacketType.ExecuteChatBroadcast).ToList();
         Assert.Single(broadcasts);
@@ -517,8 +537,9 @@ public class WelcomeMessageServiceTests
         var payload = new PlayerJoinedPayload { PeerId = "peer_beta", PlayerName = "BetaDiver", IsHost = true };
 
         // 1st join at 12:00
+        var firstSent = WaitForWelcomeMessageAsync(service);
         await service.HandlePlayerJoinedAsync(payload);
-        await Task.Delay(60);
+        await firstSent;
         Assert.Single(mockIpc.SentPackets, p => p.Type == IpcPacketType.ExecuteChatBroadcast);
 
         // Advance 2 hours and 5 minutes (14:05) - entry expired
@@ -526,8 +547,9 @@ public class WelcomeMessageServiceTests
         Assert.False(service.IsPlayerInMemory("peer_beta"));
 
         // 2nd join after expiration - treated as newcomer
+        var secondSent = WaitForWelcomeMessageAsync(service);
         await service.HandlePlayerJoinedAsync(payload);
-        await Task.Delay(60);
+        await secondSent;
 
         var broadcasts = mockIpc.SentPackets.Where(p => p.Type == IpcPacketType.ExecuteChatBroadcast).ToList();
         Assert.Equal(2, broadcasts.Count);
@@ -541,20 +563,20 @@ public class WelcomeMessageServiceTests
         var config = new BabelConfig { WelcomeMessageEnabled = true, WelcomeMessage = "Welcome all!" };
         using var service = new WelcomeMessageService(mockIpc, config)
         {
-            DebounceDelay = TimeSpan.FromMilliseconds(80)
+            DebounceDelay = TimeSpan.FromMilliseconds(250)
         };
+        var sentTask = WaitForWelcomeMessageAsync(service);
 
         var player2 = new PlayerJoinedPayload { PeerId = "p2", PlayerName = "P2", IsHost = true };
         var player3 = new PlayerJoinedPayload { PeerId = "p3", PlayerName = "P3", IsHost = true };
 
         await service.HandlePlayerJoinedAsync(player2);
-        await Task.Delay(20);
         await service.HandlePlayerJoinedAsync(player3);
 
         Assert.True(service.IsPlayerInMemory("p2"));
         Assert.True(service.IsPlayerInMemory("p3"));
 
-        await Task.Delay(120);
+        await sentTask;
 
         var broadcasts = mockIpc.SentPackets.Where(p => p.Type == IpcPacketType.ExecuteChatBroadcast).ToList();
         Assert.Single(broadcasts);
@@ -569,15 +591,16 @@ public class WelcomeMessageServiceTests
 
         using var service = new WelcomeMessageService(mockIpc, config, isPausedFunc: null, onBroadcastSent: null, () => currentTime)
         {
-            DebounceDelay = TimeSpan.FromMilliseconds(40)
+            DebounceDelay = TimeSpan.FromMilliseconds(200)
         };
 
         var veteran = new PlayerJoinedPayload { PeerId = "veteran_1", PlayerName = "Veteran", IsHost = true };
         var newcomer = new PlayerJoinedPayload { PeerId = "recruit_1", PlayerName = "Recruit", IsHost = true };
 
         // Veteran was greeted previously
+        var firstSent = WaitForWelcomeMessageAsync(service);
         await service.HandlePlayerJoinedAsync(veteran);
-        await Task.Delay(60);
+        await firstSent;
         Assert.Single(mockIpc.SentPackets, p => p.Type == IpcPacketType.ExecuteChatBroadcast);
 
         // Advance 30 mins
@@ -588,10 +611,11 @@ public class WelcomeMessageServiceTests
         Assert.False(service.IsDebounceActive); // Should NOT trigger debounce
 
         // Recruit joins
+        var secondSent = WaitForWelcomeMessageAsync(service);
         await service.HandlePlayerJoinedAsync(newcomer);
         Assert.True(service.IsDebounceActive); // Should trigger debounce for recruit
 
-        await Task.Delay(70);
+        await secondSent;
 
         // Total broadcasts should now be 2 (first veteran join + newcomer join)
         var broadcasts = mockIpc.SentPackets.Where(p => p.Type == IpcPacketType.ExecuteChatBroadcast).ToList();
@@ -610,8 +634,9 @@ public class WelcomeMessageServiceTests
 
         var player = new PlayerJoinedPayload { PeerId = "guest_reboot", PlayerName = "Guest", IsHost = true };
 
+        var firstSent = WaitForWelcomeMessageAsync(service);
         await service.HandlePlayerJoinedAsync(player);
-        await Task.Delay(70);
+        await firstSent;
         Assert.Single(mockIpc.SentPackets, p => p.Type == IpcPacketType.ExecuteChatBroadcast);
         Assert.True(service.IsPlayerInMemory("guest_reboot"));
 
@@ -620,8 +645,9 @@ public class WelcomeMessageServiceTests
         Assert.False(service.IsPlayerInMemory("guest_reboot"));
 
         // Player joins again
+        var secondSent = WaitForWelcomeMessageAsync(service);
         await service.HandlePlayerJoinedAsync(player);
-        await Task.Delay(70);
+        await secondSent;
 
         var broadcasts = mockIpc.SentPackets.Where(p => p.Type == IpcPacketType.ExecuteChatBroadcast).ToList();
         Assert.Equal(2, broadcasts.Count);
