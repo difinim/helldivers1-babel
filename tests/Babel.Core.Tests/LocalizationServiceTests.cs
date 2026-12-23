@@ -295,4 +295,80 @@ public class LocalizationServiceTests
             }
         }
     }
+
+    [Fact]
+    public void AllXamlAndCodeLocalizationKeys_ExistInEnglish()
+    {
+        var assembly = typeof(LocalizationService).Assembly;
+        using var enStream = assembly.GetManifestResourceStream("Babel.Core.i18n.English.json");
+        Assert.NotNull(enStream);
+        using var enReader = new StreamReader(enStream);
+        var enDict = JsonSerializer.Deserialize<System.Collections.Generic.Dictionary<string, string>>(enReader.ReadToEnd());
+        Assert.NotNull(enDict);
+
+        // Locate src/Babel.App relative to the test assembly directory
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        string? appDir = null;
+        while (dir != null)
+        {
+            var candidate = Path.Combine(dir.FullName, "src", "Babel.App");
+            if (Directory.Exists(candidate))
+            {
+                appDir = candidate;
+                break;
+            }
+            dir = dir.Parent;
+        }
+
+        Assert.NotNull(appDir);
+
+        var missingKeys = new System.Collections.Generic.List<string>();
+
+        // 1. Scan all XAML files for {DynamicResource ...}
+        var xamlRegex = new System.Text.RegularExpressions.Regex(@"\{DynamicResource\s+([^}\s,]+)");
+        foreach (var file in Directory.GetFiles(appDir!, "*.xaml", SearchOption.AllDirectories))
+        {
+            if (file.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}") ||
+                file.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}"))
+            {
+                continue;
+            }
+
+            var content = File.ReadAllText(file);
+            foreach (System.Text.RegularExpressions.Match match in xamlRegex.Matches(content))
+            {
+                var key = match.Groups[1].Value;
+                if (key == "App_FlowDirection") continue;
+                if (!enDict!.ContainsKey(key))
+                {
+                    missingKeys.Add($"{Path.GetFileName(file)}: {key}");
+                }
+            }
+        }
+
+        // 2. Scan all C# files for LocalizationService.Instance.GetString/Format("...")
+        var csRegex = new System.Text.RegularExpressions.Regex(@"LocalizationService\.Instance\.(?:GetString|Format)\(\s*""([^""]+)""");
+        foreach (var file in Directory.GetFiles(appDir!, "*.cs", SearchOption.AllDirectories))
+        {
+            if (file.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}") ||
+                file.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}"))
+            {
+                continue;
+            }
+
+            var content = File.ReadAllText(file);
+            foreach (System.Text.RegularExpressions.Match match in csRegex.Matches(content))
+            {
+                var key = match.Groups[1].Value;
+                if (!enDict!.ContainsKey(key))
+                {
+                    missingKeys.Add($"{Path.GetFileName(file)}: {key}");
+                }
+            }
+        }
+
+        Assert.True(
+            missingKeys.Count == 0,
+            "Missing localization keys in English.json:\n" + string.Join("\n", missingKeys.Distinct().OrderBy(k => k)));
+    }
 }
