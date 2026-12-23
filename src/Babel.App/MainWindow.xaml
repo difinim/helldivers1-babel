@@ -876,7 +876,9 @@
                                     <controls:RadialDialerControl x:Name="MainRadialDialer"
                                                                   Layer="{Binding SelectedLayer}"
                                                                   IsInteractive="True"
+                                                                  AllowSlotDragDrop="True"
                                                                   SliceClicked="OnSliceClicked"
+                                                                  SlicesSwapped="OnSlicesSwapped"
                                                                   HorizontalAlignment="Center"
                                                                   VerticalAlignment="Center"
                                                                   Width="380" Height="380">

@@ -47,6 +47,13 @@ public partial class RadialDialerControl : UserControl
             typeof(RadialDialerControl),
             new PropertyMetadata(null, OnRenderPropertyChanged));
 
+    public static readonly DependencyProperty AllowSlotDragDropProperty =
+        DependencyProperty.Register(
+            nameof(AllowSlotDragDrop),
+            typeof(bool),
+            typeof(RadialDialerControl),
+            new PropertyMetadata(false, OnRenderPropertyChanged));
+
     public QuickChatLayer? Layer
     {
         get => (QuickChatLayer?)GetValue(LayerProperty);
@@ -57,6 +64,12 @@ public partial class RadialDialerControl : UserControl
     {
         get => (bool)GetValue(IsInteractiveProperty);
         set => SetValue(IsInteractiveProperty, value);
+    }
+
+    public bool AllowSlotDragDrop
+    {
+        get => (bool)GetValue(AllowSlotDragDropProperty);
+        set => SetValue(AllowSlotDragDropProperty, value);
     }
 
     public double BackgroundOpacity
@@ -80,6 +93,13 @@ public partial class RadialDialerControl : UserControl
     public Func<string, QuickChatLayer?>? LayerLookup { get; set; }
 
     public event Action<RadialSlice>? SliceClicked;
+    public event Action<RadialSlice, RadialSlice>? SlicesSwapped;
+
+    private Point _dragStartPos;
+    private RadialSlice? _potentialDragSlice;
+    private Path? _potentialDragSourceElement;
+    private bool _isDragging;
+    private const string DataFormatSlice = "Babel.RadialSlice";
 
     private static void OnLayerPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
@@ -102,6 +122,81 @@ public partial class RadialDialerControl : UserControl
         InitializeComponent();
         Loaded += (_, _) => Redraw();
         SizeChanged += (_, _) => Redraw();
+
+        AllowDrop = true;
+        DragOver += (_, e) =>
+        {
+            if (!e.Handled)
+            {
+                e.Effects = DragDropEffects.None;
+                e.Handled = true;
+            }
+        };
+        Drop += (_, e) =>
+        {
+            if (!e.Handled)
+            {
+                e.Effects = DragDropEffects.None;
+                e.Handled = true;
+            }
+        };
+    }
+
+    protected override void OnPreviewMouseMove(MouseEventArgs e)
+    {
+        base.OnPreviewMouseMove(e);
+
+        if (!AllowSlotDragDrop || _isDragging || _potentialDragSourceElement == null || _potentialDragSlice == null)
+            return;
+
+        if (e.LeftButton != MouseButtonState.Pressed)
+        {
+            _potentialDragSlice = null;
+            _potentialDragSourceElement = null;
+            return;
+        }
+
+        var currentPos = e.GetPosition(this);
+        var diff = currentPos - _dragStartPos;
+
+        if (Math.Abs(diff.X) >= SystemParameters.MinimumHorizontalDragDistance ||
+            Math.Abs(diff.Y) >= SystemParameters.MinimumVerticalDragDistance)
+        {
+            var sliceToDrag = _potentialDragSlice;
+            var sourceElement = _potentialDragSourceElement;
+            _potentialDragSlice = null;
+            _potentialDragSourceElement = null;
+
+            StartSlotDrag(sourceElement, sliceToDrag);
+        }
+    }
+
+    protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
+    {
+        base.OnMouseLeftButtonUp(e);
+        _potentialDragSlice = null;
+        _potentialDragSourceElement = null;
+    }
+
+    private void StartSlotDrag(Path sourceElement, RadialSlice sliceToDrag)
+    {
+        _isDragging = true;
+        sourceElement.Opacity = 0.5;
+
+        try
+        {
+            var data = new DataObject(DataFormatSlice, sliceToDrag);
+            DragDrop.DoDragDrop(sourceElement, data, DragDropEffects.Move);
+        }
+        catch
+        {
+            // Ignore drag-drop cancellation or interop issues
+        }
+        finally
+        {
+            _isDragging = false;
+            sourceElement.Opacity = 1.0;
+        }
     }
 
     public void Redraw()
@@ -154,6 +249,7 @@ public partial class RadialDialerControl : UserControl
                 Orientation = Orientation.Vertical,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
+                IsHitTestVisible = false,
                 MaxWidth = innerRadius * 1.8
             };
 
@@ -286,6 +382,7 @@ public partial class RadialDialerControl : UserControl
 
                 pathElement.MouseEnter += (s, _) =>
                 {
+                    if (_isDragging) return;
                     pathElement.Fill = hoverBrush;
                     pathElement.Stroke = hoverBorder;
                     pathElement.StrokeThickness = 2.0;
@@ -293,27 +390,136 @@ public partial class RadialDialerControl : UserControl
 
                 pathElement.MouseLeave += (s, _) =>
                 {
+                    if (_isDragging) return;
                     pathElement.Fill = fillBrush;
                     pathElement.Stroke = borderBrush;
                     pathElement.StrokeThickness = 1.2;
                 };
 
-                pathElement.MouseLeftButtonUp += (s, _) =>
+                if (AllowSlotDragDrop)
                 {
-                    SliceClicked?.Invoke(capturedSlice);
-                };
+                    pathElement.MouseLeftButtonDown += (s, e) =>
+                    {
+                        if (capturedSlice.SlotType != RadialSlotType.Empty)
+                        {
+                            _potentialDragSlice = capturedSlice;
+                            _potentialDragSourceElement = pathElement;
+                            _dragStartPos = e.GetPosition(this);
+                        }
+                        else
+                        {
+                            _potentialDragSlice = capturedSlice;
+                            _potentialDragSourceElement = null;
+                        }
+                        e.Handled = true;
+                    };
+
+                    pathElement.MouseLeftButtonUp += (s, e) =>
+                    {
+                        if (_potentialDragSlice == capturedSlice)
+                        {
+                            _potentialDragSlice = null;
+                            _potentialDragSourceElement = null;
+                            SliceClicked?.Invoke(capturedSlice);
+                            e.Handled = true;
+                        }
+                    };
+
+                    pathElement.AllowDrop = true;
+
+                    var dropHighlightBrush = new SolidColorBrush(Color.FromArgb(220, 60, 55, 20));
+                    var dropHighlightBorder = new SolidColorBrush(Color.FromRgb(255, 230, 0)); // Helldivers yellow
+
+                    pathElement.DragEnter += (s, e) =>
+                    {
+                        if (e.Data.GetDataPresent(DataFormatSlice) &&
+                            e.Data.GetData(DataFormatSlice) is RadialSlice sourceSlice &&
+                            sourceSlice != capturedSlice)
+                        {
+                            e.Effects = DragDropEffects.Move;
+                            pathElement.Fill = dropHighlightBrush;
+                            pathElement.Stroke = dropHighlightBorder;
+                            pathElement.StrokeThickness = 2.5;
+                        }
+                        else
+                        {
+                            e.Effects = DragDropEffects.None;
+                        }
+                        e.Handled = true;
+                    };
+
+                    pathElement.DragOver += (s, e) =>
+                    {
+                        if (e.Data.GetDataPresent(DataFormatSlice) &&
+                            e.Data.GetData(DataFormatSlice) is RadialSlice sourceSlice &&
+                            sourceSlice != capturedSlice)
+                        {
+                            e.Effects = DragDropEffects.Move;
+                        }
+                        else
+                        {
+                            e.Effects = DragDropEffects.None;
+                        }
+                        e.Handled = true;
+                    };
+
+                    pathElement.DragLeave += (s, e) =>
+                    {
+                        pathElement.Fill = fillBrush;
+                        pathElement.Stroke = borderBrush;
+                        pathElement.StrokeThickness = 1.2;
+                        e.Handled = true;
+                    };
+
+                    pathElement.Drop += (s, e) =>
+                    {
+                        pathElement.Fill = fillBrush;
+                        pathElement.Stroke = borderBrush;
+                        pathElement.StrokeThickness = 1.2;
+
+                        if (e.Data.GetDataPresent(DataFormatSlice) &&
+                            e.Data.GetData(DataFormatSlice) is RadialSlice sourceSlice &&
+                            sourceSlice != capturedSlice)
+                        {
+                            e.Effects = DragDropEffects.Move;
+                            e.Handled = true;
+
+                            Dispatcher.BeginInvoke(() =>
+                            {
+                                sourceSlice.SwapContentWith(capturedSlice);
+                                Redraw();
+                                SlicesSwapped?.Invoke(sourceSlice, capturedSlice);
+                            });
+                        }
+                        else
+                        {
+                            e.Effects = DragDropEffects.None;
+                            e.Handled = true;
+                        }
+                    };
+                }
+                else
+                {
+                    pathElement.MouseLeftButtonUp += (s, _) =>
+                    {
+                        SliceClicked?.Invoke(capturedSlice);
+                    };
+                }
 
                 string tooltipText;
+                string dragHint = (AllowSlotDragDrop && slice.SlotType != RadialSlotType.Empty) ? "\n(Drag to swap, click to edit)" : "";
                 if (slice.SlotType == RadialSlotType.Layer)
                 {
                     tooltipText = $"{dir} [{capturedSlice.Shortcut}]\n" +
-                                  $"Opens Layer: {(string.IsNullOrWhiteSpace(slice.TargetLayerName) ? "(Layer)" : slice.TargetLayerName)}";
+                                  $"Opens Layer: {(string.IsNullOrWhiteSpace(slice.TargetLayerName) ? "(Layer)" : slice.TargetLayerName)}" +
+                                  dragHint;
                 }
                 else if (slice.SlotType == RadialSlotType.Message)
                 {
                     tooltipText = $"{dir} [{capturedSlice.Shortcut}]\n" +
                                   $"Name: {(string.IsNullOrWhiteSpace(capturedSlice.SliceName) ? "(None)" : capturedSlice.SliceName)}\n" +
-                                  $"Message: {(string.IsNullOrWhiteSpace(capturedSlice.MessageText) ? "(Empty)" : capturedSlice.MessageText)}";
+                                  $"Message: {(string.IsNullOrWhiteSpace(capturedSlice.MessageText) ? "(Empty)" : capturedSlice.MessageText)}" +
+                                  dragHint;
                 }
                 else
                 {

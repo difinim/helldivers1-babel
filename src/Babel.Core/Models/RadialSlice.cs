@@ -128,6 +128,12 @@ public class RadialSlice : INotifyPropertyChanged
     }
 
     [JsonIgnore]
+    public bool IsEmpty => SlotType == RadialSlotType.Empty;
+
+    [JsonIgnore]
+    public bool IsFilled => SlotType != RadialSlotType.Empty;
+
+    [JsonIgnore]
     public string DisplayName
     {
         get
@@ -175,6 +181,68 @@ public class RadialSlice : INotifyPropertyChanged
         _sliceName = string.Empty;
         _messageText = string.Empty;
         DoNotTranslate = false;
+        NotifyContentChanged();
+    }
+
+    public void CopyContentFrom(RadialSlice source)
+    {
+        if (source == null || ReferenceEquals(this, source)) return;
+
+        _slotType = source._slotType;
+        TargetLayerId = source.TargetLayerId;
+        TargetLayerName = source.TargetLayerName;
+        TargetLayerColor = source.TargetLayerColor;
+        _sliceName = source._sliceName;
+        _messageText = source._messageText;
+        _doNotTranslate = source._doNotTranslate;
+
+        NotifyContentChanged();
+    }
+
+    public void SwapContentWith(RadialSlice other)
+    {
+        if (other == null || ReferenceEquals(this, other)) return;
+
+        var tempSlotType = _slotType;
+        var tempTargetLayerId = TargetLayerId;
+        var tempTargetLayerName = TargetLayerName;
+        var tempTargetLayerColor = TargetLayerColor;
+        var tempSliceName = _sliceName;
+        var tempMessageText = _messageText;
+        var tempDoNotTranslate = _doNotTranslate;
+
+        _slotType = other._slotType;
+        TargetLayerId = other.TargetLayerId;
+        TargetLayerName = other.TargetLayerName;
+        TargetLayerColor = other.TargetLayerColor;
+        _sliceName = other._sliceName;
+        _messageText = other._messageText;
+        _doNotTranslate = other._doNotTranslate;
+
+        other._slotType = tempSlotType;
+        other.TargetLayerId = tempTargetLayerId;
+        other.TargetLayerName = tempTargetLayerName;
+        other.TargetLayerColor = tempTargetLayerColor;
+        other._sliceName = tempSliceName;
+        other._messageText = tempMessageText;
+        other._doNotTranslate = tempDoNotTranslate;
+
+        NotifyContentChanged();
+        other.NotifyContentChanged();
+    }
+
+    private void NotifyContentChanged()
+    {
+        OnPropertyChanged(nameof(SlotType));
+        OnPropertyChanged(nameof(TargetLayerId));
+        OnPropertyChanged(nameof(TargetLayerName));
+        OnPropertyChanged(nameof(TargetLayerColor));
+        OnPropertyChanged(nameof(SliceName));
+        OnPropertyChanged(nameof(MessageText));
+        OnPropertyChanged(nameof(DisplayName));
+        OnPropertyChanged(nameof(DoNotTranslate));
+        OnPropertyChanged(nameof(IsEmpty));
+        OnPropertyChanged(nameof(IsFilled));
     }
 
     public void SetLayer(string targetLayerId, string targetLayerName, string? targetLayerColor = null)
@@ -186,6 +254,7 @@ public class RadialSlice : INotifyPropertyChanged
         _sliceName = string.Empty;
         _messageText = string.Empty;
         DoNotTranslate = false;
+        NotifyContentChanged();
     }
 
     public void SetMessage(string messageText, string? sliceName = null, bool doNotTranslate = false)
@@ -194,9 +263,10 @@ public class RadialSlice : INotifyPropertyChanged
         TargetLayerId = null;
         TargetLayerName = null;
         TargetLayerColor = null;
-        SliceName = sliceName ?? string.Empty;
-        MessageText = messageText;
-        DoNotTranslate = doNotTranslate;
+        _sliceName = sliceName ?? string.Empty;
+        _messageText = messageText;
+        _doNotTranslate = doNotTranslate;
+        NotifyContentChanged();
     }
 
     public RadialSlice() { }
