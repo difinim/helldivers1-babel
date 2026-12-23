@@ -476,9 +476,38 @@ public class QuickChatPresetTests
         Assert.Contains("Logical path", names);
         Assert.Contains("RS", names);
 
+        var shortestPath = presets1.First(p => p.Name == "Shortest path");
+        Assert.False(shortestPath.IsDefault);
+        Assert.Equal(13, shortestPath.Layers.Count);
+
+        var logicalPath = presets1.First(p => p.Name == "Logical path");
+        Assert.False(logicalPath.IsDefault);
+        Assert.Equal(17, logicalPath.Layers.Count);
+
         var rs = presets1.First(p => p.Name == "RS");
         Assert.True(rs.IsDefault);
         Assert.Equal(14, rs.Layers.Count);
+
+        // Verify all embedded presets have valid root layers, 8 slices per layer, and valid layer links
+        foreach (var preset in presets1)
+        {
+            Assert.NotEmpty(preset.Layers);
+            Assert.True(preset.Layers[0].IsRoot);
+            var layerIds = preset.Layers.Select(l => l.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var layer in preset.Layers)
+            {
+                Assert.Equal(8, layer.Slices.Count);
+                foreach (var slice in layer.Slices)
+                {
+                    if (slice.SlotType == RadialSlotType.Layer)
+                    {
+                        Assert.False(string.IsNullOrWhiteSpace(slice.TargetLayerId));
+                        Assert.Contains(slice.TargetLayerId, layerIds);
+                    }
+                }
+            }
+        }
 
         // Verify independent instances
         presets1.Clear();

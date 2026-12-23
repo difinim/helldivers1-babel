@@ -419,13 +419,13 @@
                                           {
                                               "Direction":  "East",
                                               "Shortcut":  "NumPad6",
-                                              "DoNotTranslate":  true,
-                                              "SlotType":  "Message",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Empty",
                                               "TargetLayerId":  null,
                                               "TargetLayerName":  null,
                                               "TargetLayerColor":  null,
-                                              "SliceName":  "dick",
-                                              "MessageText":  "\u0026________  ︵\r\n  __ ______(   .)\r\n(‿₎‿)         ¯¯ა\r\n                       enjoy!"
+                                              "SliceName":  "",
+                                              "MessageText":  ""
                                           },
                                           {
                                               "Direction":  "SouthEast",
@@ -691,7 +691,7 @@
                                               "TargetLayerName":  null,
                                               "TargetLayerColor":  null,
                                               "SliceName":  "",
-                                              "MessageText":  "I\u0027m using HD1-Babel to translate incoming and outgoing in-game messages. Take a screenshot to save the link: github.com/difinim/helldivers1-babel (shre.ink/hd1-babel)"
+                                              "MessageText":  "I\u0027m using HD1-Babel to send quick messages and translate the in-game chat. Take a screenshot to save the link: github.com/difinim/helldivers1-babel (shre.ink/hd1-babel)"
                                           },
                                           {
                                               "Direction":  "NorthEast",
@@ -1409,12 +1409,12 @@
                                               "Direction":  "South",
                                               "Shortcut":  "NumPad2",
                                               "DoNotTranslate":  false,
-                                              "SlotType":  "Message",
-                                              "TargetLayerId":  null,
-                                              "TargetLayerName":  null,
-                                              "TargetLayerColor":  null,
+                                              "SlotType":  "Layer",
+                                              "TargetLayerId":  "8d820e7ef9ee460a9877e8ae1225bc2d",
+                                              "TargetLayerName":  "Compass",
+                                              "TargetLayerColor":  "#50FFDC",
                                               "SliceName":  "",
-                                              "MessageText":  "some cover the back|需要人掩护后方|Кто-нибудь, прикройте сзади|alguien cubra la retaguardia"
+                                              "MessageText":  ""
                                           },
                                           {
                                               "Direction":  "SouthWest",
@@ -1425,7 +1425,7 @@
                                               "TargetLayerName":  null,
                                               "TargetLayerColor":  null,
                                               "SliceName":  "",
-                                              "MessageText":  "reinforce us|支援我们！|Подкрепите нас!|¡pidan refuerzos!"
+                                              "MessageText":  "some cover the back|需要人掩护后方|Кто-нибудь, прикройте сзади|alguien cubra la retaguardia"
                                           },
                                           {
                                               "Direction":  "West",
@@ -1674,13 +1674,13 @@
                                           {
                                               "Direction":  "East",
                                               "Shortcut":  "NumPad6",
-                                              "DoNotTranslate":  true,
-                                              "SlotType":  "Message",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Empty",
                                               "TargetLayerId":  null,
                                               "TargetLayerName":  null,
                                               "TargetLayerColor":  null,
-                                              "SliceName":  "dick",
-                                              "MessageText":  "\u0026________  ︵\r\n  __ ______(   .)\r\n(‿₎‿)         ¯¯ა\r\n                       enjoy!"
+                                              "SliceName":  "",
+                                              "MessageText":  ""
                                           },
                                           {
                                               "Direction":  "SouthEast",
@@ -1845,12 +1845,12 @@
                                               "Direction":  "North",
                                               "Shortcut":  "NumPad8",
                                               "DoNotTranslate":  false,
-                                              "SlotType":  "Message",
-                                              "TargetLayerId":  null,
-                                              "TargetLayerName":  null,
-                                              "TargetLayerColor":  null,
+                                              "SlotType":  "Layer",
+                                              "TargetLayerId":  "6260add065c34d7ab6e5765ff5ed0a10",
+                                              "TargetLayerName":  "Warnings 2",
+                                              "TargetLayerColor":  "#76FF03",
                                               "SliceName":  "",
-                                              "MessageText":  "ammo"
+                                              "MessageText":  ""
                                           },
                                           {
                                               "Direction":  "NorthEast",
@@ -1872,7 +1872,7 @@
                                               "TargetLayerName":  null,
                                               "TargetLayerColor":  null,
                                               "SliceName":  "",
-                                              "MessageText":  "negative"
+                                              "MessageText":  "gear"
                                           },
                                           {
                                               "Direction":  "SouthEast",
@@ -1889,12 +1889,12 @@
                                               "Direction":  "South",
                                               "Shortcut":  "NumPad2",
                                               "DoNotTranslate":  false,
-                                              "SlotType":  "Message",
-                                              "TargetLayerId":  null,
-                                              "TargetLayerName":  null,
-                                              "TargetLayerColor":  null,
+                                              "SlotType":  "Layer",
+                                              "TargetLayerId":  "8d820e7ef9ee460a9877e8ae1225bc2d",
+                                              "TargetLayerName":  "Compass",
+                                              "TargetLayerColor":  "#50FFDC",
                                               "SliceName":  "",
-                                              "MessageText":  "gear"
+                                              "MessageText":  ""
                                           },
                                           {
                                               "Direction":  "SouthWest",
@@ -1916,7 +1916,7 @@
                                               "TargetLayerName":  null,
                                               "TargetLayerColor":  null,
                                               "SliceName":  "",
-                                              "MessageText":  "affirmative"
+                                              "MessageText":  "ammo"
                                           },
                                           {
                                               "Direction":  "NorthWest",
@@ -1946,7 +1946,7 @@
                                               "TargetLayerName":  null,
                                               "TargetLayerColor":  null,
                                               "SliceName":  "",
-                                              "MessageText":  "I\u0027m using HD1-Babel to translate incoming and outgoing in-game messages. Take a screenshot to save the link: github.com/difinim/helldivers1-babel (shre.ink/hd1-babel)"
+                                              "MessageText":  "I\u0027m using HD1-Babel to send quick messages and translate the in-game chat. Take a screenshot to save the link: github.com/difinim/helldivers1-babel (shre.ink/hd1-babel)"
                                           },
                                           {
                                               "Direction":  "NorthEast",
@@ -2256,7 +2256,7 @@
                                               "TargetLayerName":  null,
                                               "TargetLayerColor":  null,
                                               "SliceName":  "",
-                                              "MessageText":  "good job|干得漂亮！|Хорошая работа|¡buen trabajo!"
+                                              "MessageText":  "leave it there, we\u0027ll grab it on the way back|先放下，稍后再回来取|Оставь там, заберём по пути обратно|déjalo ahí, lo recogemos al volver"
                                           },
                                           {
                                               "Direction":  "SouthEast",
@@ -2273,12 +2273,12 @@
                                               "Direction":  "South",
                                               "Shortcut":  "NumPad2",
                                               "DoNotTranslate":  false,
-                                              "SlotType":  "Message",
-                                              "TargetLayerId":  null,
-                                              "TargetLayerName":  null,
-                                              "TargetLayerColor":  null,
+                                              "SlotType":  "Layer",
+                                              "TargetLayerId":  "8d820e7ef9ee460a9877e8ae1225bc2d",
+                                              "TargetLayerName":  "Compass",
+                                              "TargetLayerColor":  "#50FFDC",
                                               "SliceName":  "",
-                                              "MessageText":  "hit me until i go down, i\u0027ll bait them|把我打倒，我来吸引火力|Бейте меня, пока я не упаду, я их приманю|pégame hasta derribarme, seré el señuelo"
+                                              "MessageText":  ""
                                           },
                                           {
                                               "Direction":  "SouthWest",
@@ -2295,12 +2295,12 @@
                                               "Direction":  "West",
                                               "Shortcut":  "NumPad4",
                                               "DoNotTranslate":  false,
-                                              "SlotType":  "Message",
-                                              "TargetLayerId":  null,
-                                              "TargetLayerName":  null,
-                                              "TargetLayerColor":  null,
+                                              "SlotType":  "Layer",
+                                              "TargetLayerId":  "27cf1e48a8c14370bb400157e3346450",
+                                              "TargetLayerName":  "Commands 3",
+                                              "TargetLayerColor":  "#50A0FF",
                                               "SliceName":  "",
-                                              "MessageText":  "leave it there, we\u0027ll grab it on the way back|先放下，稍后再回来取|Оставь там, заберём по пути обратно|déjalo ahí, lo recogemos al volver"
+                                              "MessageText":  ""
                                           },
                                           {
                                               "Direction":  "NorthWest",
@@ -2683,6 +2683,198 @@
                                               "TargetLayerId":  "02b395b16f364325a63daf81410c052f",
                                               "TargetLayerName":  "Big Emojis",
                                               "TargetLayerColor":  "#FF4081",
+                                              "SliceName":  "",
+                                              "MessageText":  ""
+                                          },
+                                          {
+                                              "Direction":  "NorthWest",
+                                              "Shortcut":  "NumPad7",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Empty",
+                                              "TargetLayerId":  null,
+                                              "TargetLayerName":  null,
+                                              "TargetLayerColor":  null,
+                                              "SliceName":  "",
+                                              "MessageText":  ""
+                                          }
+                                      ]
+                       },
+                       {
+                           "Id":  "27cf1e48a8c14370bb400157e3346450",
+                           "Name":  "Commands 3",
+                           "Color":  "#50A0FF",
+                           "IsRoot":  false,
+                           "Slices":  [
+                                          {
+                                              "Direction":  "North",
+                                              "Shortcut":  "NumPad8",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Message",
+                                              "TargetLayerId":  null,
+                                              "TargetLayerName":  null,
+                                              "TargetLayerColor":  null,
+                                              "SliceName":  "",
+                                              "MessageText":  "hit me until i go down, i\u0027ll bait them|把我打倒，我来吸引火力|Бейте меня, пока я не упаду, я их приманю|pégame hasta derribarme, seré el señuelo"
+                                          },
+                                          {
+                                              "Direction":  "NorthEast",
+                                              "Shortcut":  "NumPad9",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Empty",
+                                              "TargetLayerId":  null,
+                                              "TargetLayerName":  null,
+                                              "TargetLayerColor":  null,
+                                              "SliceName":  "",
+                                              "MessageText":  ""
+                                          },
+                                          {
+                                              "Direction":  "East",
+                                              "Shortcut":  "NumPad6",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Message",
+                                              "TargetLayerId":  null,
+                                              "TargetLayerName":  null,
+                                              "TargetLayerColor":  null,
+                                              "SliceName":  "",
+                                              "MessageText":  "good job|干得漂亮！|Хорошая работа|¡buen trabajo!"
+                                          },
+                                          {
+                                              "Direction":  "SouthEast",
+                                              "Shortcut":  "NumPad3",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Empty",
+                                              "TargetLayerId":  null,
+                                              "TargetLayerName":  null,
+                                              "TargetLayerColor":  null,
+                                              "SliceName":  "",
+                                              "MessageText":  ""
+                                          },
+                                          {
+                                              "Direction":  "South",
+                                              "Shortcut":  "NumPad2",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Empty",
+                                              "TargetLayerId":  null,
+                                              "TargetLayerName":  null,
+                                              "TargetLayerColor":  null,
+                                              "SliceName":  "",
+                                              "MessageText":  ""
+                                          },
+                                          {
+                                              "Direction":  "SouthWest",
+                                              "Shortcut":  "NumPad1",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Empty",
+                                              "TargetLayerId":  null,
+                                              "TargetLayerName":  null,
+                                              "TargetLayerColor":  null,
+                                              "SliceName":  "",
+                                              "MessageText":  ""
+                                          },
+                                          {
+                                              "Direction":  "West",
+                                              "Shortcut":  "NumPad4",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Message",
+                                              "TargetLayerId":  null,
+                                              "TargetLayerName":  null,
+                                              "TargetLayerColor":  null,
+                                              "SliceName":  "",
+                                              "MessageText":  "reinforce us|支援我们！|Подкрепите нас!|¡pidan refuerzos!"
+                                          },
+                                          {
+                                              "Direction":  "NorthWest",
+                                              "Shortcut":  "NumPad7",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Empty",
+                                              "TargetLayerId":  null,
+                                              "TargetLayerName":  null,
+                                              "TargetLayerColor":  null,
+                                              "SliceName":  "",
+                                              "MessageText":  ""
+                                          }
+                                      ]
+                       },
+                       {
+                           "Id":  "6260add065c34d7ab6e5765ff5ed0a10",
+                           "Name":  "Warnings 2",
+                           "Color":  "#76FF03",
+                           "IsRoot":  false,
+                           "Slices":  [
+                                          {
+                                              "Direction":  "North",
+                                              "Shortcut":  "NumPad8",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Message",
+                                              "TargetLayerId":  null,
+                                              "TargetLayerName":  null,
+                                              "TargetLayerColor":  null,
+                                              "SliceName":  "",
+                                              "MessageText":  "negative"
+                                          },
+                                          {
+                                              "Direction":  "NorthEast",
+                                              "Shortcut":  "NumPad9",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Message",
+                                              "TargetLayerId":  null,
+                                              "TargetLayerName":  null,
+                                              "TargetLayerColor":  null,
+                                              "SliceName":  "",
+                                              "MessageText":  "affirmative"
+                                          },
+                                          {
+                                              "Direction":  "East",
+                                              "Shortcut":  "NumPad6",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Empty",
+                                              "TargetLayerId":  null,
+                                              "TargetLayerName":  null,
+                                              "TargetLayerColor":  null,
+                                              "SliceName":  "",
+                                              "MessageText":  ""
+                                          },
+                                          {
+                                              "Direction":  "SouthEast",
+                                              "Shortcut":  "NumPad3",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Empty",
+                                              "TargetLayerId":  null,
+                                              "TargetLayerName":  null,
+                                              "TargetLayerColor":  null,
+                                              "SliceName":  "",
+                                              "MessageText":  ""
+                                          },
+                                          {
+                                              "Direction":  "South",
+                                              "Shortcut":  "NumPad2",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Empty",
+                                              "TargetLayerId":  null,
+                                              "TargetLayerName":  null,
+                                              "TargetLayerColor":  null,
+                                              "SliceName":  "",
+                                              "MessageText":  ""
+                                          },
+                                          {
+                                              "Direction":  "SouthWest",
+                                              "Shortcut":  "NumPad1",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Empty",
+                                              "TargetLayerId":  null,
+                                              "TargetLayerName":  null,
+                                              "TargetLayerColor":  null,
+                                              "SliceName":  "",
+                                              "MessageText":  ""
+                                          },
+                                          {
+                                              "Direction":  "West",
+                                              "Shortcut":  "NumPad4",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Empty",
+                                              "TargetLayerId":  null,
+                                              "TargetLayerName":  null,
+                                              "TargetLayerColor":  null,
                                               "SliceName":  "",
                                               "MessageText":  ""
                                           },
@@ -3121,13 +3313,13 @@
                                           {
                                               "Direction":  "East",
                                               "Shortcut":  "NumPad6",
-                                              "DoNotTranslate":  true,
-                                              "SlotType":  "Message",
+                                              "DoNotTranslate":  false,
+                                              "SlotType":  "Empty",
                                               "TargetLayerId":  null,
                                               "TargetLayerName":  null,
                                               "TargetLayerColor":  null,
-                                              "SliceName":  "dick",
-                                              "MessageText":  "\u0026________  ︵\r\n  __ ______(   .)\r\n(‿₎‿)         ¯¯ა\r\n                       enjoy!"
+                                              "SliceName":  "",
+                                              "MessageText":  ""
                                           },
                                           {
                                               "Direction":  "SouthEast",
@@ -3393,7 +3585,7 @@
                                               "TargetLayerName":  null,
                                               "TargetLayerColor":  null,
                                               "SliceName":  "",
-                                              "MessageText":  "I\u0027m using HD1-Babel to translate incoming and outgoing in-game messages. Take a screenshot to save the link: github.com/difinim/helldivers1-babel (shre.ink/hd1-babel)"
+                                              "MessageText":  "I\u0027m using HD1-Babel to send quick messages and translate the in-game chat. Take a screenshot to save the link: github.com/difinim/helldivers1-babel (shre.ink/hd1-babel)"
                                           },
                                           {
                                               "Direction":  "NorthEast",
