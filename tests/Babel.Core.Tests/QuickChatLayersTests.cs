@@ -459,4 +459,73 @@ public class QuickChatLayersTests
         Assert.True(dest.DoNotTranslate);
         Assert.Equal(RadialSlotType.Message, dest.SlotType);
     }
+
+    [Fact]
+    public void RadialSlice_GetPreview_FormatsEmptyLayerAndMessagesAccurately()
+    {
+        var emptySlice = new RadialSlice(RadialSliceDirection.North);
+        Assert.Equal("<Empty>", emptySlice.GetPreview());
+
+        var layerSlice = new RadialSlice(RadialSliceDirection.East);
+        layerSlice.SetLayer("id-1", "Stratagems");
+        Assert.Equal("[+] Stratagems", layerSlice.GetPreview());
+
+        var namedMessageSlice = new RadialSlice(RadialSliceDirection.South, "Reinforce", "Calling in Reinforcements!");
+        Assert.Equal("Reinforce (Calling in...", namedMessageSlice.GetPreview(24));
+
+        var unnamedMessageSlice = new RadialSlice(RadialSliceDirection.West, "", "Moving to secondary objective now!");
+        Assert.Equal("Moving to secondary o...", unnamedMessageSlice.GetPreview(24));
+
+        var multilineSlice = new RadialSlice(RadialSliceDirection.NorthWest, "Danger", "Heavy armor\nInbound!");
+        Assert.Equal("Danger (Heavy armor Inb...", multilineSlice.GetPreview(26));
+    }
+
+    [Fact]
+    public void RadialSlice_MoveContentTo_MovesContentAndClearsSource()
+    {
+        var source = new RadialSlice(RadialSliceDirection.North, "Hold", "Hold this line!")
+        {
+            DoNotTranslate = true
+        };
+        var emptyTarget = new RadialSlice(RadialSliceDirection.South);
+
+        source.MoveContentTo(emptyTarget);
+
+        // Source must be empty
+        Assert.True(source.IsEmpty);
+        Assert.Equal(string.Empty, source.MessageText);
+        Assert.Equal(RadialSliceDirection.North, source.Direction);
+
+        // Target must hold source's content and keep target's direction
+        Assert.True(emptyTarget.IsFilled);
+        Assert.Equal("Hold", emptyTarget.SliceName);
+        Assert.Equal("Hold this line!", emptyTarget.MessageText);
+        Assert.True(emptyTarget.DoNotTranslate);
+        Assert.Equal(RadialSliceDirection.South, emptyTarget.Direction);
+    }
+
+    [Fact]
+    public void RadialSlice_MoveContentTo_OverwritesTargetAndClearsSource()
+    {
+        var source = new RadialSlice(RadialSliceDirection.East, "NewMsg", "New message text");
+        var filledTarget = new RadialSlice(RadialSliceDirection.West, "OldMsg", "Old text");
+
+        source.MoveContentTo(filledTarget);
+
+        Assert.True(source.IsEmpty);
+        Assert.Equal("NewMsg", filledTarget.SliceName);
+        Assert.Equal("New message text", filledTarget.MessageText);
+        Assert.Equal(RadialSliceDirection.West, filledTarget.Direction);
+    }
+
+    [Fact]
+    public void RadialSlice_MoveContentTo_SameSliceOrNull_DoesNothing()
+    {
+        var slice = new RadialSlice(RadialSliceDirection.North, "Attack", "Attack target");
+        slice.MoveContentTo(slice);
+        Assert.Equal("Attack", slice.SliceName);
+
+        slice.MoveContentTo(null!);
+        Assert.Equal("Attack", slice.SliceName);
+    }
 }

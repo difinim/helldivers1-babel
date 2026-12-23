@@ -91,9 +91,87 @@ public partial class RadialDialerControl : UserControl
     }
 
     public Func<string, QuickChatLayer?>? LayerLookup { get; set; }
+    public Func<IEnumerable<QuickChatLayer>>? AllLayersProvider { get; set; }
 
     public event Action<RadialSlice>? SliceClicked;
     public event Action<RadialSlice, RadialSlice>? SlicesSwapped;
+    public event Action? SlotModified;
+
+    public Func<RadialSlice, QuickChatLayer, RadialSlice, bool>? ConfirmOverwriteHandler { get; set; }
+
+    private static RadialSlice? _slotClipboard;
+    public static RadialSlice? ClipboardSlice => _slotClipboard;
+
+    public static void CopySliceToClipboard(RadialSlice slice)
+    {
+        if (slice == null || slice.IsEmpty) return;
+        _slotClipboard = new RadialSlice(slice.Direction);
+        _slotClipboard.CopyContentFrom(slice);
+    }
+
+    public static void ClearClipboard() => _slotClipboard = null;
+
+    public bool PasteSlot(RadialSlice targetSlice)
+    {
+        if (targetSlice == null || _slotClipboard == null) return false;
+        targetSlice.CopyContentFrom(_slotClipboard);
+        Redraw();
+        SlotModified?.Invoke();
+        return true;
+    }
+
+    public bool ResetSlot(RadialSlice slice)
+    {
+        if (slice == null || slice.IsEmpty) return false;
+        slice.Clear();
+        Redraw();
+        SlotModified?.Invoke();
+        return true;
+    }
+
+    public bool MoveSlot(RadialSlice sourceSlice, QuickChatLayer targetLayer, RadialSlice targetSlice)
+    {
+        if (sourceSlice == null || targetSlice == null || ReferenceEquals(sourceSlice, targetSlice))
+            return false;
+
+        if (sourceSlice.IsEmpty)
+            return false;
+
+        if (targetSlice.IsFilled)
+        {
+            if (!ConfirmOverwrite(sourceSlice, targetLayer, targetSlice))
+            {
+                return false;
+            }
+        }
+
+        sourceSlice.MoveContentTo(targetSlice);
+
+        Redraw();
+        SlotModified?.Invoke();
+        return true;
+    }
+
+    private bool ConfirmOverwrite(RadialSlice source, QuickChatLayer targetLayer, RadialSlice targetSlice)
+    {
+        if (ConfirmOverwriteHandler != null)
+        {
+            return ConfirmOverwriteHandler(source, targetLayer, targetSlice);
+        }
+
+        var owner = Window.GetWindow(this);
+        string shortcut = targetSlice.Direction.GetDefaultShortcut().Replace("NumPad", "");
+        string preview = targetSlice.GetPreview(30);
+        string prompt = $"The target slot [{shortcut}] {targetSlice.Direction} in '{targetLayer.Name}' is already filled with:\n\n" +
+                        $"\"{preview}\"\n\n" +
+                        "Do you want to overwrite it?";
+
+        var result = owner != null
+            ? MessageBox.Show(owner, prompt, "Confirm Overwrite", MessageBoxButton.YesNo, MessageBoxImage.Warning)
+            : MessageBox.Show(prompt, "Confirm Overwrite", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+
+        return result == MessageBoxResult.Yes;
+    }
 
     private Point _dragStartPos;
     private RadialSlice? _potentialDragSlice;
@@ -489,6 +567,7 @@ public partial class RadialDialerControl : UserControl
                                 sourceSlice.SwapContentWith(capturedSlice);
                                 Redraw();
                                 SlicesSwapped?.Invoke(sourceSlice, capturedSlice);
+                                SlotModified?.Invoke();
                             });
                         }
                         else
@@ -506,8 +585,10 @@ public partial class RadialDialerControl : UserControl
                     };
                 }
 
+                SetupSlotContextMenu(pathElement, capturedSlice);
+
                 string tooltipText;
-                string dragHint = (AllowSlotDragDrop && slice.SlotType != RadialSlotType.Empty) ? "\n(Drag to swap, click to edit)" : "";
+                string dragHint = (AllowSlotDragDrop && slice.SlotType != RadialSlotType.Empty) ? "\n(Drag to swap, right-click for menu, click to edit)" : "\n(Right-click for menu, click to edit)";
                 if (slice.SlotType == RadialSlotType.Layer)
                 {
                     tooltipText = $"{dir} [{capturedSlice.Shortcut}]\n" +
@@ -582,6 +663,166 @@ public partial class RadialDialerControl : UserControl
             Canvas.SetTop(labelPanel, midY - labelPanel.DesiredSize.Height / 2.0);
             DialCanvas.Children.Add(labelPanel);
         }
+    }
+
+    private void SetupSlotContextMenu(Path pathElement, RadialSlice slice)
+    {
+        var menu = new ContextMenu();
+        if (TryFindResource("SlotContextMenuStyle") is Style ctxStyle)
+        {
+            menu.Style = ctxStyle;
+        }
+        if (TryFindResource("SlotMenuItemStyle") is Style itemStyle)
+        {
+            menu.Resources[typeof(MenuItem)] = itemStyle;
+        }
+        if (TryFindResource("SlotSeparatorStyle") is Style sepStyle)
+        {
+            menu.Resources[typeof(Separator)] = sepStyle;
+        }
+
+        pathElement.ContextMenu = menu;
+        pathElement.ContextMenuOpening += (s, e) =>
+        {
+            if (!IsInteractive)
+            {
+                e.Handled = true;
+                return;
+            }
+
+            PopulateSlotContextMenu(menu, slice);
+        };
+    }
+
+    private void PopulateSlotContextMenu(ContextMenu menu, RadialSlice capturedSlice)
+    {
+        menu.Items.Clear();
+
+        var itemStyle = TryFindResource("SlotMenuItemStyle") as Style;
+        var sepStyle = TryFindResource("SlotSeparatorStyle") as Style;
+
+        // Copy
+        var copyItem = new MenuItem
+        {
+            Header = "Copy",
+            InputGestureText = "Ctrl+C",
+            IsEnabled = capturedSlice.IsFilled,
+            Style = itemStyle
+        };
+        copyItem.Click += (_, _) => CopySliceToClipboard(capturedSlice);
+        menu.Items.Add(copyItem);
+
+        // Paste
+        var pasteItem = new MenuItem
+        {
+            Header = "Paste",
+            InputGestureText = "Ctrl+V",
+            IsEnabled = ClipboardSlice != null,
+            Style = itemStyle
+        };
+        pasteItem.Click += (_, _) => PasteSlot(capturedSlice);
+        menu.Items.Add(pasteItem);
+
+        // Reset
+        var resetItem = new MenuItem
+        {
+            Header = "Reset",
+            InputGestureText = "Del",
+            IsEnabled = capturedSlice.IsFilled,
+            Style = itemStyle
+        };
+        resetItem.Click += (_, _) => ResetSlot(capturedSlice);
+        menu.Items.Add(resetItem);
+
+        var separator = new Separator();
+        if (sepStyle != null)
+        {
+            separator.Style = sepStyle;
+        }
+        menu.Items.Add(separator);
+
+        // Move
+        var moveItem = new MenuItem
+        {
+            Header = "Move",
+            IsEnabled = capturedSlice.IsFilled,
+            Style = itemStyle
+        };
+
+        var allLayers = AllLayersProvider?.Invoke() ?? (Layer != null ? new[] { Layer } : Array.Empty<QuickChatLayer>());
+        var directions = new[]
+        {
+            (RadialSliceDirection.SouthWest, "1"),
+            (RadialSliceDirection.South, "2"),
+            (RadialSliceDirection.SouthEast, "3"),
+            (RadialSliceDirection.West, "4"),
+            (RadialSliceDirection.East, "6"),
+            (RadialSliceDirection.NorthWest, "7"),
+            (RadialSliceDirection.North, "8"),
+            (RadialSliceDirection.NorthEast, "9")
+        };
+
+        foreach (var layer in allLayers)
+        {
+            var layerItem = new MenuItem { Style = itemStyle };
+            var layerHeaderPanel = new StackPanel { Orientation = Orientation.Horizontal };
+            if (ColorHelper.TryParseHex(layer.Color, out byte lr, out byte lg, out byte lb))
+            {
+                var colorSquare = new Rectangle
+                {
+                    Width = 10,
+                    Height = 10,
+                    RadiusX = 2,
+                    RadiusY = 2,
+                    Fill = new SolidColorBrush(Color.FromRgb(lr, lg, lb)),
+                    Margin = new Thickness(0, 0, 8, 0),
+                    VerticalAlignment = VerticalAlignment.Center
+                };
+                layerHeaderPanel.Children.Add(colorSquare);
+            }
+            layerHeaderPanel.Children.Add(new TextBlock { Text = layer.Name, VerticalAlignment = VerticalAlignment.Center });
+            if (layer.IsRoot)
+            {
+                var rootBadge = new Border
+                {
+                    Background = new SolidColorBrush(Color.FromRgb(0x2B, 0x32, 0x45)),
+                    CornerRadius = new CornerRadius(3),
+                    Padding = new Thickness(4, 1, 4, 1),
+                    Margin = new Thickness(6, 0, 0, 0),
+                    VerticalAlignment = VerticalAlignment.Center
+                };
+                rootBadge.Child = new TextBlock
+                {
+                    Text = "ROOT",
+                    FontSize = 9,
+                    FontWeight = FontWeights.Bold,
+                    Foreground = new SolidColorBrush(Color.FromRgb(0xFF, 0xE6, 0x00))
+                };
+                layerHeaderPanel.Children.Add(rootBadge);
+            }
+            layerItem.Header = layerHeaderPanel;
+
+            foreach (var (dir, shortcutKey) in directions)
+            {
+                var targetSlice = layer.GetSlice(dir);
+                string preview = targetSlice.GetPreview(24);
+                bool isSameSlot = (Layer != null && layer.Id == Layer.Id && dir == capturedSlice.Direction);
+
+                var slotItem = new MenuItem
+                {
+                    Header = $"{shortcutKey}. {preview}",
+                    IsEnabled = !isSameSlot,
+                    Style = itemStyle
+                };
+
+                slotItem.Click += (_, _) => MoveSlot(capturedSlice, layer, targetSlice);
+                layerItem.Items.Add(slotItem);
+            }
+
+            moveItem.Items.Add(layerItem);
+        }
+
+        menu.Items.Add(moveItem);
     }
 
     private static PathGeometry CreateAnnularSector(double cx, double cy, double rInner, double rOuter, double startDeg, double endDeg)
