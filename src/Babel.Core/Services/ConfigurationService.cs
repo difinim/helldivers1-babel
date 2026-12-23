@@ -181,6 +181,7 @@ public class ConfigurationService
         if (config.ChatHistoryLimitMb > 100) config.ChatHistoryLimitMb = 100;
         if (string.IsNullOrWhiteSpace(config.ActiveProvider)) config.ActiveProvider = "Gemini";
         if (string.IsNullOrWhiteSpace(config.TargetLanguage)) config.TargetLanguage = "English";
+        if (string.IsNullOrWhiteSpace(config.DefaultOutgoingLanguage)) config.DefaultOutgoingLanguage = "English";
         if (string.IsNullOrWhiteSpace(config.DateFormat)) config.DateFormat = "yyyy-MM-dd";
         if (string.IsNullOrWhiteSpace(config.TimeFormat)) config.TimeFormat = "HH:mm:ss";
         if (string.IsNullOrWhiteSpace(config.OutgoingPrefix)) config.OutgoingPrefix = ">>";
@@ -188,6 +189,15 @@ public class ConfigurationService
         if (string.IsNullOrWhiteSpace(config.ToggleTranslationHotkey)) config.ToggleTranslationHotkey = "Ctrl+F11";
         if (string.IsNullOrWhiteSpace(config.ToggleQuickChatHotkey)) config.ToggleQuickChatHotkey = "Ctrl+F12";
         if (string.IsNullOrWhiteSpace(config.QuickChatOverlayHotkey)) config.QuickChatOverlayHotkey = "Numpad +";
+
+        config.RadialDialerSliceShortcuts ??= BabelConfig.CreateDefaultRadialSliceShortcuts();
+        foreach (RadialSliceDirection dir in Enum.GetValues<RadialSliceDirection>())
+        {
+            if (!config.RadialDialerSliceShortcuts.TryGetValue(dir, out var existing) || string.IsNullOrWhiteSpace(existing))
+            {
+                config.RadialDialerSliceShortcuts[dir] = dir.GetDefaultShortcut();
+            }
+        }
 
         if (!config.WindowWidth.HasValue || config.WindowWidth < 400) config.WindowWidth = 1128;
         if (!config.WindowHeight.HasValue || config.WindowHeight < 300) config.WindowHeight = 851;
