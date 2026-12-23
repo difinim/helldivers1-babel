@@ -4,6 +4,8 @@
 #include "babel_bootstrap_bytecode.h"
 #include "MinHook.h"
 #include <windows.h>
+#include <atomic>
+#include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -56,6 +58,142 @@ static lua_State* g_L = nullptr;
 static bool g_hooks_installed = false;
 static bool g_lua_initialized = false;
 static int g_frame_counter = 0;
+
+// ============================================================================
+// XInput B-Button Suppression Hook (Auto-Dismiss Window)
+// ============================================================================
+
+struct BabelXInputGamepad {
+    WORD wButtons;
+    BYTE bLeftTrigger;
+    BYTE bRightTrigger;
+    SHORT sThumbLX;
+    SHORT sThumbLY;
+    SHORT sThumbRX;
+    SHORT sThumbRY;
+};
+
+struct BabelXInputState {
+    DWORD dwPacketNumber;
+    BabelXInputGamepad Gamepad;
+};
+
+typedef DWORD(WINAPI* XInputGetState_t)(DWORD dwUserIndex, BabelXInputState* pState);
+
+static constexpr WORD kXInputGamepadB = 0x2000;
+static constexpr int kRightThumbDeadzone = 7849; // XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE
+static constexpr int kMaxXInputHooks = 6;
+static XInputGetState_t o_XInputGetState[kMaxXInputHooks] = {};
+static void* g_xinput_targets[kMaxXInputHooks] = {};
+static int g_xinput_hook_count = 0;
+static std::atomic<bool> g_b_latched[4] = { false, false, false, false };
+static std::atomic<bool> g_rstick_latched[4] = { false, false, false, false };
+
+static void apply_controller_input_suppression(DWORD dwUserIndex, BabelXInputState* pState) {
+    if (!pState || dwUserIndex >= 4) return;
+
+    bool connected = ipc_client_is_connected();
+
+    // 1. B-button suppression during auto-dismiss window (latched until physically released)
+    bool b_down = (pState->Gamepad.wButtons & kXInputGamepadB) != 0;
+    bool suppress_b = connected && ipc_client_suppress_controller_b();
+
+    if (suppress_b) {
+        if (b_down) {
+            g_b_latched[dwUserIndex].store(true, std::memory_order_relaxed);
+            pState->Gamepad.wButtons &= static_cast<WORD>(~kXInputGamepadB);
+        } else {
+            g_b_latched[dwUserIndex].store(false, std::memory_order_relaxed);
+        }
+    } else if (g_b_latched[dwUserIndex].load(std::memory_order_relaxed)) {
+        if (b_down) {
+            // Keep suppressing until the player physically releases B
+            pState->Gamepad.wButtons &= static_cast<WORD>(~kXInputGamepadB);
+        } else {
+            g_b_latched[dwUserIndex].store(false, std::memory_order_relaxed);
+        }
+    }
+
+    // 2. Right-stick suppression while radial wheel is open (latched until stick returns to center)
+    int rx = static_cast<int>(pState->Gamepad.sThumbRX);
+    int ry = static_cast<int>(pState->Gamepad.sThumbRY);
+    bool rstick_deflected = (std::abs(rx) > kRightThumbDeadzone) || (std::abs(ry) > kRightThumbDeadzone);
+    bool suppress_rstick = connected && ipc_client_suppress_right_stick();
+
+    if (suppress_rstick) {
+        g_rstick_latched[dwUserIndex].store(rstick_deflected, std::memory_order_relaxed);
+        pState->Gamepad.sThumbRX = 0;
+        pState->Gamepad.sThumbRY = 0;
+    } else if (g_rstick_latched[dwUserIndex].load(std::memory_order_relaxed)) {
+        if (rstick_deflected) {
+            // Keep zeroing until the right stick returns to center so closing the wheel won't snap-aim
+            pState->Gamepad.sThumbRX = 0;
+            pState->Gamepad.sThumbRY = 0;
+        } else {
+            g_rstick_latched[dwUserIndex].store(false, std::memory_order_relaxed);
+        }
+    }
+}
+
+template <int Slot>
+static DWORD WINAPI hk_XInputGetState_Slot(DWORD dwUserIndex, BabelXInputState* pState) {
+    XInputGetState_t orig = o_XInputGetState[Slot];
+    DWORD res = orig ? orig(dwUserIndex, pState) : ERROR_DEVICE_NOT_CONNECTED;
+    if (res == ERROR_SUCCESS) {
+        apply_controller_input_suppression(dwUserIndex, pState);
+    }
+    return res;
+}
+
+static void* const kXInputDetours[kMaxXInputHooks] = {
+    (void*)&hk_XInputGetState_Slot<0>,
+    (void*)&hk_XInputGetState_Slot<1>,
+    (void*)&hk_XInputGetState_Slot<2>,
+    (void*)&hk_XInputGetState_Slot<3>,
+    (void*)&hk_XInputGetState_Slot<4>,
+    (void*)&hk_XInputGetState_Slot<5>
+};
+
+static bool is_xinput_target_hooked(void* target) {
+    for (int i = 0; i < g_xinput_hook_count; ++i) {
+        if (g_xinput_targets[i] == target) return true;
+    }
+    return false;
+}
+
+static void try_hook_xinput_proc(const char* dllName, const char* procDesc, void* target) {
+    if (!target || g_xinput_hook_count >= kMaxXInputHooks || is_xinput_target_hooked(target)) {
+        return;
+    }
+    int slot = g_xinput_hook_count;
+    MH_STATUS s1 = MH_CreateHook(target, kXInputDetours[slot], (void**)&o_XInputGetState[slot]);
+    MH_STATUS s2 = (s1 == MH_OK) ? MH_EnableHook(target) : s1;
+    if (s1 == MH_OK && s2 == MH_OK) {
+        g_xinput_targets[slot] = target;
+        g_xinput_hook_count++;
+        hook_log("try_install_xinput_hooks: Hooked %s!%s (%p) in slot %d", dllName, procDesc, target, slot);
+    } else {
+        hook_log("try_install_xinput_hooks: Failed to hook %s!%s (%p): create=%d, enable=%d",
+            dllName, procDesc, target, (int)s1, (int)s2);
+    }
+}
+
+static void try_install_xinput_hooks() {
+    static const char* kXInputDlls[] = { "xinput1_3.dll", "xinput1_4.dll", "xinput9_1_0.dll" };
+    for (const char* dllName : kXInputDlls) {
+        HMODULE hMod = GetModuleHandleA(dllName);
+        if (!hMod) continue;
+
+        void* pGetState = (void*)GetProcAddress(hMod, "XInputGetState");
+        try_hook_xinput_proc(dllName, "XInputGetState", pGetState);
+
+        // Also hook XInputGetStateEx (ordinal 100) on xinput1_3 / xinput1_4 if exported
+        if (strcmp(dllName, "xinput9_1_0.dll") != 0) {
+            void* pGetStateEx = (void*)GetProcAddress(hMod, MAKEINTRESOURCEA(100));
+            try_hook_xinput_proc(dllName, "XInputGetStateEx#100", pGetStateEx);
+        }
+    }
+}
 
 // Helper: Run precompiled LuaJIT bytecode safely with proper stack discipline and loader unlock
 static int run_lua_bytecode(lua_State* L, const unsigned char* bytecode, size_t size, const char* name) {
@@ -162,6 +300,12 @@ static int l_babel_on_outgoing(lua_State* L) {
     payload.player_name = name ? name : "Player";
     const char* msg = p_lua_tolstring(L, 3, nullptr);
     payload.message = msg ? msg : "";
+    if (p_lua_gettop && p_lua_gettop(L) >= 6) {
+        payload.r = (uint8_t)p_lua_tointeger(L, 4);
+        payload.g = (uint8_t)p_lua_tointeger(L, 5);
+        payload.b = (uint8_t)p_lua_tointeger(L, 6);
+        payload.has_color = true;
+    }
 
     hook_log("l_babel_on_outgoing: [P%d] %s: %s", payload.player_index, payload.player_name.c_str(), payload.message.c_str());
     ipc_send_outgoing_chat(payload);
@@ -267,7 +411,8 @@ static void process_incoming_game_thread_queues(lua_State* L) {
         if (t == 6) { // LUA_TFUNCTION == 6
             p_lua_pushnumber(L, (double)broadcast.player_index);
             p_lua_pushstring(L, broadcast.message.c_str());
-            int res = p_lua_pcall(L, 2, 0, 0);
+            p_lua_pushboolean(L, broadcast.record_in_history ? 1 : 0);
+            int res = p_lua_pcall(L, 3, 0, 0);
             if (res != 0) {
                 hook_log("process_incoming: __babel_broadcast_chat error %d", res);
                 if (p_lua_settop) p_lua_settop(L, -2);
@@ -311,6 +456,9 @@ static void hk_Engine_update(void* world, float dt) {
     // Periodically verify TextChat class is hooked (every ~60 frames)
     if (++g_frame_counter >= 60) {
         g_frame_counter = 0;
+        if (g_xinput_hook_count == 0) {
+            try_install_xinput_hooks();
+        }
         if (p_lua_getfield && p_lua_pcall && p_lua_settop) {
             p_lua_getfield(L, -10002, "__babel_check_hook");
             int t = p_lua_type ? p_lua_type(L, -1) : 6;
@@ -378,6 +526,8 @@ void hook_engine_install() {
     MH_STATUS s2 = MH_EnableHook(target_update);
     hook_log("hook_engine_install: Hook on Engine_update (0x%p): create=%d, enable=%d", target_update, (int)s1, (int)s2);
 
+    try_install_xinput_hooks();
+
     g_hooks_installed = true;
 }
 
@@ -389,5 +539,14 @@ void hook_engine_uninstall() {
     g_hooks_installed = false;
     g_lua_initialized = false;
     g_L = nullptr;
+    g_xinput_hook_count = 0;
+    for (int i = 0; i < kMaxXInputHooks; ++i) {
+        o_XInputGetState[i] = nullptr;
+        g_xinput_targets[i] = nullptr;
+    }
+    for (int i = 0; i < 4; ++i) {
+        g_b_latched[i].store(false, std::memory_order_relaxed);
+        g_rstick_latched[i].store(false, std::memory_order_relaxed);
+    }
     hook_log("hook_engine_uninstall: Hooks removed.");
 }

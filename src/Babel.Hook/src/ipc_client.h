@@ -15,7 +15,8 @@ enum class IpcPacketType {
     ExecuteChatBroadcast = 5,
     PlaySound = 6,
     StateUpdate = 7,
-    PlayerJoined = 8
+    PlayerJoined = 8,
+    ControllerInputControl = 9
 };
 
 struct PlayerJoinedPayload {
@@ -40,6 +41,10 @@ struct OutgoingChatPayload {
     int player_index = 1;
     std::string player_name = "Player";
     std::string message;
+    bool has_color = false;
+    uint8_t r = 255;
+    uint8_t g = 255;
+    uint8_t b = 255;
 };
 
 struct InjectChatPayload {
@@ -55,6 +60,7 @@ struct InjectChatPayload {
 struct ExecuteBroadcastPayload {
     int player_index = 1;
     std::string message;
+    bool record_in_history = false;
 };
 
 // Lifecycle
@@ -64,6 +70,8 @@ void ipc_client_stop();
 // Connection and pause state
 bool ipc_client_is_connected();
 bool ipc_client_is_paused();
+bool ipc_client_suppress_controller_b();
+bool ipc_client_suppress_right_stick();
 
 // Outbound queue (called from game thread or Lua callback - non-blocking)
 void ipc_send_incoming_chat(const IncomingChatPayload& payload);
