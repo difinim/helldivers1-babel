@@ -71,7 +71,12 @@ public partial class MainWindow : Window
         var hwnd = new WindowInteropHelper(this).Handle;
 
         // Initialize Global Hotkeys
-        _hotkeyService = new GlobalHotkeyService();
+        _hotkeyService = new GlobalHotkeyService
+        {
+            IsPipeConnected = () => _viewModel.PipeServer.IsClientConnected,
+            GetTargetGameProcessId = () => _viewModel.ProcessMonitor.TargetProcessId,
+            IsDialerPreviewOpen = () => RadialDialerOverlayService.IsPreviewOpen
+        };
         _hotkeyService.Initialize(hwnd);
         _hotkeyService.RegisterPauseHotkey(_viewModel.PauseHotkey);
         _hotkeyService.RegisterToggleTranslationHotkey(_viewModel.ToggleTranslationHotkey);
@@ -248,7 +253,10 @@ public partial class MainWindow : Window
         {
             UseLayers = _viewModel.QuickChatUseLayers,
             IsEnabled = _viewModel.RadialDialerControllerEnabled,
-            TriggerCombo = _viewModel.RadialDialerControllerCombo
+            TriggerCombo = _viewModel.RadialDialerControllerCombo,
+            IsPipeConnected = () => _viewModel.PipeServer.IsClientConnected,
+            GetTargetGameProcessId = () => _viewModel.ProcessMonitor.TargetProcessId,
+            IsDialerPreviewOpen = () => RadialDialerOverlayService.IsPreviewOpen
         };
         _controllerInputService.RadialDialerToggleRequested += () =>
         {

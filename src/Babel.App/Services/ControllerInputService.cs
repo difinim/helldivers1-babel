@@ -29,6 +29,9 @@ public class ControllerInputService : IDisposable
 
     public volatile bool UseLayers;
     public volatile bool IsEnabled = true;
+    public Func<bool>? IsPipeConnected { get; set; }
+    public Func<int?>? GetTargetGameProcessId { get; set; }
+    public Func<bool>? IsDialerPreviewOpen { get; set; }
 
     private volatile int _triggerCombo = (int)ControllerTriggerCombo.APlusL3;
     public ControllerTriggerCombo TriggerCombo
@@ -68,8 +71,8 @@ public class ControllerInputService : IDisposable
                     continue;
                 }
 
-                bool isForeground = IsHelldiversOrAppForeground();
-                if (!isForeground)
+                bool canIntercept = ShouldInterceptControllerInput();
+                if (!canIntercept)
                 {
                     if (_wasForeground)
                     {
@@ -195,15 +198,30 @@ public class ControllerInputService : IDisposable
         }
     }
 
-    private bool IsHelldiversOrAppForeground()
+    private bool ShouldInterceptControllerInput()
+    {
+        if (IsDialerPreviewOpen?.Invoke() == true) return true;
+        if (IsPipeConnected?.Invoke() != true) return false;
+        return ShortcutInterceptionGate.ShouldIntercept(
+            isPipeConnected: true,
+            isGameFocused: IsHelldiversForeground(),
+            isDialerPreviewOpen: false);
+    }
+
+    private bool IsHelldiversForeground()
     {
         IntPtr fgHwnd = GetForegroundWindow();
         if (fgHwnd == IntPtr.Zero) return false;
-        if (_windowHandle != IntPtr.Zero && fgHwnd == _windowHandle) return true;
 
         GetWindowThreadProcessId(fgHwnd, out uint pid);
-        if (pid == 0) return false;
+        return ShortcutInterceptionGate.IsForegroundProcessGame(
+            pid,
+            GetTargetGameProcessId?.Invoke(),
+            IsProcessNameHelldivers);
+    }
 
+    private static bool IsProcessNameHelldivers(uint pid)
+    {
         try
         {
             using var proc = Process.GetProcessById((int)pid);

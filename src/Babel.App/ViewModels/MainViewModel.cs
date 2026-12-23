@@ -2012,7 +2012,7 @@ public class MainViewModel : INotifyPropertyChanged
     public void ToggleRadialDialerOverlay()
     {
         SyncMacrosToConfig();
-        RadialDialerOverlayService.OpenOrNavigateBack(GetActiveDialerLayers());
+        RadialDialerOverlayService.OpenOrNavigateBack(GetActiveDialerLayers(), isPreview: true);
     }
 
     public void SetControllerInputSuppression(bool suppressB, bool suppressRightStick)

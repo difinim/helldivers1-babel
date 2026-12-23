@@ -19,6 +19,7 @@ public static class RadialDialerOverlayService
     private static DispatcherTimer? _idleTimeoutTimer;
     private static volatile bool _isShowing;
     private static volatile bool _isAutoDismissPending;
+    private static volatile bool _isPreviewMode;
     private static bool _suppressControllerBActive;
     private static bool _suppressRightStickActive;
     private static bool _openedByController;
@@ -40,6 +41,7 @@ public static class RadialDialerOverlayService
 
     public static bool IsVisible => _isShowing;
     public static bool IsAutoDismissPending => _isAutoDismissPending;
+    public static bool IsPreviewOpen => _isShowing && _isPreviewMode;
 
     public static int CurrentDepth
     {
@@ -102,18 +104,19 @@ public static class RadialDialerOverlayService
     public static void OpenOrNavigateBack(
         IEnumerable<QuickChatLayer> layers,
         bool openedByController = false,
-        ControllerTriggerCombo controllerCombo = ControllerTriggerCombo.APlusL3)
+        ControllerTriggerCombo controllerCombo = ControllerTriggerCombo.APlusL3,
+        bool isPreview = false)
     {
         var app = Application.Current;
         if (app == null) return;
 
         if (app.Dispatcher.CheckAccess())
         {
-            OpenOrNavigateBackInternal(layers, openedByController, controllerCombo);
+            OpenOrNavigateBackInternal(layers, openedByController, controllerCombo, isPreview);
         }
         else
         {
-            app.Dispatcher.BeginInvoke(() => OpenOrNavigateBackInternal(layers, openedByController, controllerCombo));
+            app.Dispatcher.BeginInvoke(() => OpenOrNavigateBackInternal(layers, openedByController, controllerCombo, isPreview));
         }
     }
 
@@ -225,7 +228,8 @@ public static class RadialDialerOverlayService
     private static void OpenOrNavigateBackInternal(
         IEnumerable<QuickChatLayer> layers,
         bool openedByController,
-        ControllerTriggerCombo controllerCombo)
+        ControllerTriggerCombo controllerCombo,
+        bool isPreview)
     {
         lock (_lock)
         {
@@ -243,7 +247,7 @@ public static class RadialDialerOverlayService
                 }
                 else
                 {
-                    // Pop stack one level
+                    // Pop stack one level (preserve _isPreviewMode while navigating within an open preview)
                     _navStack.RemoveAt(_navStack.Count - 1);
                     StateResetRequired?.Invoke();
                     RedrawCurrentLayerInternal();
@@ -253,6 +257,7 @@ public static class RadialDialerOverlayService
             else
             {
                 // Closed: Open at Root
+                _isPreviewMode = isPreview;
                 ShowRootInternal(layers);
             }
         }
@@ -435,6 +440,7 @@ public static class RadialDialerOverlayService
         lock (_lock)
         {
             _isShowing = false;
+            _isPreviewMode = false;
             CancelAutoDismissInternal();
             CancelIdleTimeoutTimer();
             _navStack.Clear();
