@@ -40,30 +40,33 @@
 
 ## 1. Gambaran Keseluruhan & Ciri-Ciri Utama
 
+![Demo Roda Komunikasi](screenshots/comm-wheel.gif)
+
+[![Roda Komunikasi beraksi](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Editor Roda Komunikasi](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Penyuntingan mesej hirisan](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Pemilih lapisan](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Roda Komunikasi (Pendail Jejari & Lapisan):** Hantar panggilan taktikal, ekspresi dan mesej tersuai di tengah pertempuran dengan tindanan jejari yang intuitif. Kawalnya dengan lancar menggunakan **gamepad, tetikus atau papan kekunci**—mengikut gaya permainan anda. Susun mesej tanpa had merentasi **lapisan hierarki**, ubah suai dan susun semula setiap hirisan secara fleksibel, serta gunakan **sokongan mesej berbilang baris** untuk menghantar **kaomoji** ekspresif dan panggilan berstruktur terus ke sembang dalam permainan.
+
+[![Helldivers 1 Babel beraksi](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Log Sembang](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Terjemahan Sembang Dwiarah Masa Nyata:**
   - **Mesej Masuk:** Mengesan bahasa rakan sepasukan secara automatik, menterjemah mesej ke bahasa sasaran pilihan anda (menyokong sehingga 28 bahasa sasaran, termasuk Portugis PT-BR, Bahasa Inggeris, Sepanyol, Rusia, Cina, Jepun, Perancis, Jerman, dan lain-lain), serta memaparkannya secara **setempat (locally)** ke dalam sembang permainan sambil **mengekalkan nama pemain dan kod warna asal rakan sepasukan dengan tepat** (P1 Emas, P2 Biru, P3 Ungu, P4 Sian).
   - **Mesej Keluar:** Taip `[bahasa_sasaran]>>mesej` atau taip `>>mesej` sahaja untuk membalas secara automatik dalam bahasa mesej terakhir yang diterima daripada rakan sepasukan. Teks yang diterjemahkan disiarkan melalui RPC berbilang pemain supaya rakan sepasukan antarabangsa dapat membacanya secara langsung.
+- **Penambahbaikan Kebolehgunaan Sembang Teks Dalam Permainan:** Mempertingkat kotak input sembang asal dengan **sejarah mesej anak panah Atas / Bawah** (20 mesej keluar terakhir dengan pengekalan draf), **tatal mendatar input** (penjejakan kursor `HOME` / `END` / `Left` / `Right` dan Windows IME pada mesej panjang), serta **perlindungan ranap UTF-8 berbilang bait** untuk teks bukan ASCII yang panjang.
 - **Log Sembang Berterusan & Eksport Fail:** Penjejakan sejarah sembang sesi penuh dengan cap masa, nama pemain, warna, bahasa sumber yang dikesan, dan kependaman terjemahan. Log kekal dalam jadual merentasi permulaan semula aplikasi melalui penulisan cakera kelompok tak segerak yang ringan (boleh dikonfigurasi), dengan eksport satu klik ke fail `.txt`.
 - **Log Sembang Boleh Dicari:** Sejarah sembang yang boleh dicari sepenuhnya dengan menapis mana-mana lajur.
 
-![Helldivers 1 Babel beraksi](screenshots/screenshot.png)
-
 - **Sembang Pantas Taktikal (10 Slot Tersuai):** 10 slot mesej taktikal pratakrif yang boleh disesuaikan, setiap satunya diikat pada kekunci pintas boleh dikonfigurasikan pengguna (cth. Numpad 0-9 atau kombinasi tersuai) untuk menghantar panggilan taktikal serta-merta ke dalam sembang berbilang pemain dalam permainan.
 
-![Sembang Pantas](screenshots/quick-chat.png)
+[![Sembang Pantas](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Tindanan Sembang Pantas](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Mesej Sembang Pantas Aluan Automatik:** Menyiarkan mesej aluan yang boleh disesuaikan secara automatik ke dalam sembang permainan apabila menghoskan lobi awam dan pemain tetamu menyertai.
 
-![Sembang Pantas - Radial Dialer](screenshots/dialer.png)
-
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
-
-
 - **Tindanan Rujukan Sembang Pantas Atas Skrin:** Togol tindanan rujukan terapung yang tidak mengganggu di sebelah kanan skrin dengan `Numpad +` (atau pintasan yang anda rakam) untuk menyemak semua panggilan taktikal dan pintasan aktif dalam permainan dengan pantas. *(Memerlukan Helldivers dijalankan dalam mod Borderless Fullscreen atau Windowed).*
 
-![Tindanan Sembang Pantas](screenshots/overlay.png)
-
 - **Sokongan UI Pelbagai Bahasa:** Menyokong 28 Bahasa.
+
+[![Tetapan - Umum](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Tetapan - Terjemahan](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Tetapan - Pintasan](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Tetapan - Lanjutan](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Seni Bina Penyesuai Penyedia:** Dibina dengan antara muka penyedia AI modular. Dilengkapi penyesuai sifar-pemikiran (zero-thinking) yang dioptimumkan untuk **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), dengan kontrak penyedia yang boleh diperluas untuk OpenAI, Claude, dan DeepSeek (akan datang).
 - **Tetapan Nada Terjemahan:** Kasual: slanga permainan tidak formal dan lingo taktikal pemain / Normal: nada perbualan semula jadi tanpa slanga permainan.
 - **Pintasan Global Jeda / Sambung:** Tekan `Ctrl + F10` (atau pintasan yang dikonfigurasikan) pada bila-bila masa untuk menogol pembantu antara status **Aktif** dan **Dijeda**. Menjeda akan menggantung kedua-dua pemintasan terjemahan sembang dalam permainan dan penyiaran mesej Sembang Pantas secara kemas.
@@ -71,11 +74,12 @@
   - **Togol Terjemahan Sahaja:** Tekan `Ctrl + F11` (atau pintasan yang direkodkan) untuk menjeda atau menyambung terjemahan sembang serta-merta tanpa menjejaskan Sembang Pantas (dengan maklum balas pemberitahuan toast pada skrin).
   - **Togol Sembang Pantas Sahaja:** Tekan `Ctrl + F12` (atau pintasan yang direkodkan) untuk menjeda atau menyambung panggilan Sembang Pantas serta-merta tanpa menjejaskan terjemahan (dengan maklum balas pemberitahuan toast pada skrin).
 
-![Tetapan](screenshots/settings.png)
-
 - **Penyimpanan Kredensial Selamat (DPAPI):** Keutamaan sensitif seperti token API penyedia AI disulitkan semasa disimpan menggunakan Windows Data Protection API (DPAPI, skop `CurrentUser`). Kredensial tidak pernah disimpan dalam teks biasa dalam fail konfigurasi dan hanya boleh dinyahsulit pada mesin tempatan anda oleh akaun Windows anda.
 - **Sifar Telemetri & Privasi Lengkap:** Alat ini tidak mengumpul, melog, atau menghantar sebarang data pengguna atau data telemetri. Semua permintaan terjemahan berkomunikasi secara langsung dan eksklusif dengan titik akhir penyedia AI yang dikonfigurasikan menggunakan kredensial API peribadi anda.
 - **100% Tidak Invasif (Sifar Pengubahsuaian Fail Permainan):** Tiada arkib permainan yang diekstrak atau diubah suai. Fail permainan anda kekal 100% tulen (vanilla) tanpa sebarang usikan.
+
+
+
 
 ## 2. Persediaan
 
@@ -127,6 +131,7 @@ Mesej masuk daripada rakan sepasukan dikesan dan diterjemahkan ke bahasa sasaran
 Meletakkan awalan `>>` pada mesej sembang anda secara automatik menterjemahkan teks anda ke bahasa mesej rakan sepasukan yang terakhir masuk:
 - Input anda dalam sembang: `>>ya, terlalu tenang di sini`
 - Rakan sepasukan melihat: `yes, it is too quiet`
+Jika belum ada mesej masuk daripada rakan sepasukan, `>>mesej` akan menggunakan **Bahasa Keluar Lalai** yang dikonfigurasikan dalam **Tetapan → Umum** (lalai: Bahasa Inggeris).
 
 #### 3. Pemilihan Bahasa Tertentu / Eksplisit (`bahasa sasaran>>mesej`)
 Tujukan mesej anda kepada bahasa tertentu pada bila-bila masa dengan meletakkan awalan nama bahasa diikuti dengan `>>`:
@@ -140,11 +145,15 @@ Tujukan mesej anda kepada bahasa tertentu pada bila-bila masa dengan meletakkan 
 | `german>>undur ke titik pengekstrakan` | German | `Rückzug zum Extraktionspunkt` |
 | `french>>mari bertahan di sini` | French | `défendons cette position` |
 
-#### 4. Mesej Keluar Biasa & Penindasan Terjemahan Sendiri
+#### 4. Mesej Keluar Biasa, Mesej Asal Setempat & QoL Sembang Dalam Permainan
 Apabila menaip mesej sembang standard tanpa `>>` (cth. `need ammo`, `jom pergi`), mesej anda dihantar terus melalui sembang biasa berbilang pemain. Dengan pilihan **"Jangan terjemah mesej keluar biasa"** diaktifkan (HIDUP secara lalai dalam bar kawalan pantas dan Tetapan), Babel menindas terjemahan mesej anda kembali kepada anda. Jika dimatikan, Babel akan memproses mesej tempatan biasa melalui saluran terjemahan masuk juga.
 
-Selain itu, apabila menghantar mesej dengan `>>` untuk diterjemahkan, togol **"Kekalkan mesej asal dalam sembang"** (mati secara lalai dalam bar kawalan pantas) membolehkan salinan setempat mesej asal ditinggalkan dalam widget sembang permainan supaya anda menyimpan rekod apa yang ditaip sebelum terjemahan disiarkan.
+Selain itu, apabila menghantar mesej dengan `>>` untuk diterjemahkan, togol **"Kekalkan mesej asal dalam sembang"** (mati secara lalai dalam bar kawalan pantas) meninggalkan salinan setempat mesej asal anda dalam widget sembang teks dalam permainan—sepadan dengan warna pemain vanilla sebenar anda dalam suapan sisi kiri 5 saat dan kotak sejarah sembang `Enter`—tanpa menyiarkannya kepada pemain lain.
 
+Babel juga menyertakan penambahbaikan **Quality-of-Life Sembang Teks Dalam Permainan** terbina dalam (sentiasa aktif semasa menaip dalam sembang):
+- **Sejarah Mesej Anak Panah Atas / Bawah:** Tekan `Up` / `Down` di dalam kotak input sembang untuk menatal 20 mesej keluar terakhir yang ditaip dan diterjemahkan (dalam memori sahaja, dikekalkan merentasi keadaan permainan, dengan pengekalan draf). Menekan `Up` sekali memanggil semula mesej terjemahan untuk suntingan pantas; menekan `Up` dua kali memanggil semula mesej `>>` asal anda untuk diterjemahkan semula (atau tekan `Up` sekali serta-merta jika terjemahan gagal). Makro Sembang Pantas dan mesej Aluan tidak menimpa sejarah taipan anda.
+- **Penatalan Input Mendatar (`HOME` / `END` / `Left` / `Right`):** Mesej panjang menatal secara mendatar dengan lancar di dalam kotak input sembang supaya kursor teks sentiasa kekal kelihatan apabila melompat dengan `HOME`/`END`, menavigasi dengan kekunci anak panah, atau menaip dengan Windows IME.
+- **Perlindungan Ranap Multi-Bait UTF-8:** Memperkukuh pemotongan teks sembang dalam permainan (`short_text`) daripada ranap pada mesej UTF-8 multi-bait yang panjang (seperti aksara CJK, Cyril, atau beraksen).
 
 #### 5. Pintasan Sembang Pantas Taktikal
 Tekan sebarang kekunci pintas sembang pantas yang dikonfigurasikan (cth. `NumPad 1`-`NumPad 9`) semasa bermain untuk menyiarkan panggilan pratetap serta-merta ke dalam sembang berbilang pemain tanpa membuka ruang input sembang. Semua penekanan kekunci diteruskan secara lancar ke permainan, memastikan kawalan anda kekal responsif.

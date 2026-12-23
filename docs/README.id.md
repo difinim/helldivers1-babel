@@ -40,30 +40,33 @@
 
 ## 1. Ikhtisar & Fitur Utama
 
+![Demo Roda Komunikasi](screenshots/comm-wheel.gif)
+
+[![Roda Komunikasi beraksi](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Editor Roda Komunikasi](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Pengeditan pesan segmen](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Pemilih lapisan](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Roda Komunikasi (Dialer Radial & Lapisan):** Kirim panggilan taktis, ekspresi, dan pesan kustom di tengah pertempuran dengan overlay radial yang intuitif. Kendalikan dengan mudah menggunakan **gamepad, mouse, atau keyboard**—sesuai gaya bermain Anda. Atur pesan tanpa batas dalam **lapisan hierarkis**, sesuaikan dan susun ulang setiap segmen secara fleksibel, serta manfaatkan **dukungan pesan multi-baris** untuk mengirim **kaomoji** ekspresif dan panggilan terstruktur langsung ke chat dalam game.
+
+[![Helldivers 1 Babel beraksi](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Log Obrolan](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Terjemahan Obrolan Dua Arah Waktu-Nyata (Real-Time):**
   - **Pesan Masuk:** Mendeteksi bahasa rekan tim secara otomatis, menerjemahkan pesan ke dalam bahasa target pilihan Anda (mendukung hingga 28 bahasa target, termasuk Portugis PT-BR, Inggris, Spanyol, Rusia, Mandarin, Jepang, Prancis, Jerman, dan lainnya), dan merendernya secara **lokal** ke dalam obrolan dalam game dengan **tetap mempertahankan nama pemain asli serta kode warna aslinya** (P1 Emas, P2 Biru, P3 Ungu, P4 Sian).
   - **Pesan Keluar:** Ketik `[bahasa_target]>>pesan` atau cukup ketik `>>pesan` untuk membalas otomatis dalam bahasa pesan terakhir dari rekan tim yang diterima. Teks yang diterjemahkan disiarkan melalui RPC multipemain sehingga rekan tim internasional membacanya dalam bahasa asli mereka.
+- **Peningkatan Kemudahan Penggunaan Obrolan Teks Dalam Game:** Meningkatkan kotak input obrolan bawaan dengan **riwayat pesan panah Atas / Bawah** (20 pesan keluar terakhir beserta penyimpanan draf), **gulir horizontal input** (pelacakan kursor `HOME` / `END` / `Left` / `Right` dan Windows IME pada pesan panjang), serta **perlindungan crash UTF-8 multi-byte** untuk teks non-ASCII yang panjang.
 - **Log Obrolan Persisten & Ekspor Berkas:** Pelacakan riwayat obrolan sesi lengkap dengan stempel waktu, nama pemain, warna, bahasa sumber yang terdeteksi, dan latensi terjemahan. Log tersimpan di tabel melintasi restart aplikasi melalui penulisan berkas disk secara batch asinkron yang ringan (dapat dikonfigurasi), dengan ekspor sekali klik ke berkas `.txt`.
 - **Log Obrolan yang Dapat Dicari:** Riwayat obrolan yang dapat dicari sepenuhnya dengan memfilter kolom apa pun.
 
-![Helldivers 1 Babel beraksi](screenshots/screenshot.png)
-
 - **Obrolan Cepat Taktis (10 Slot Kustom):** 10 slot pesan taktis pratetap yang dapat disesuaikan, masing-masing terikat ke tombol pintas yang dapat dikonfigurasi pengguna (misalnya Numpad 0-9 atau kombinasi kustom) untuk mengirimkan pesan taktis secara instan ke obrolan multipemain dalam game.
 
-![Obrolan Cepat](screenshots/quick-chat.png)
+[![Obrolan Cepat](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Overlay Obrolan Cepat](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Pesan Obrolan Cepat Sambutan Otomatis:** Secara otomatis menyiarkan pesan sambutan yang dapat disesuaikan ke obrolan dalam game saat Anda menjadi host lobi publik dan ada pemain tamu yang bergabung.
 
-![Obrolan Cepat - Radial Dialer](screenshots/dialer.png)
-
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
-
-
 - **Hamparan Referensi Obrolan Cepat di Layar:** Alihkan hamparan referensi mengambang non-intrusif di sisi kanan layar dengan `Numpad +` (atau pintasan yang Anda rekam) untuk memeriksa dengan cepat semua perintah taktis dan pintasan aktif saat bermain game. *(Memerlukan Helldivers berjalan dalam mode Borderless Fullscreen atau Windowed).*
 
-![Hamparan Obrolan Cepat](screenshots/overlay.png)
-
 - **Dukungan UI Multi-Bahasa:** Mendukung 28 Bahasa.
+
+[![Pengaturan - Umum](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Pengaturan - Terjemahan](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Pengaturan - Pintasan](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Pengaturan - Lanjutan](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Arsitektur Adaptor Penyedia:** Dibangun dengan antarmuka penyedia AI yang modular. Dilengkapi adaptor teroptimasi zero-thinking untuk **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), dengan kontrak penyedia yang dapat diperluas untuk OpenAI, Claude, dan DeepSeek (segera hadir).
 - **Pengaturan Nada Terjemahan:** Kasual: bahasa gaul game informal dan istilah taktis gamer / Normal: nada percakapan alami tanpa bahasa gaul game.
 - **Pintasan Global Jeda / Lanjutkan:** Tekan `Ctrl + F10` (atau pintasan yang Anda konfigurasi) kapan saja untuk beralih antara status **Aktif** dan **Dijeda**. Menjeda akan menangguhkan intersepsi terjemahan obrolan dalam game dan penyiaran pesan Obrolan Cepat secara bersih.
@@ -71,11 +74,12 @@
   - **Alihkan Terjemahan Saja:** Tekan `Ctrl + F11` (atau pintasan terekam Anda) untuk menjeda atau melanjutkan terjemahan obrolan secara instan tanpa memengaruhi Obrolan Cepat (dengan notifikasi layar toast).
   - **Alihkan Obrolan Cepat Saja:** Tekan `Ctrl + F12` (atau pintasan terekam Anda) untuk menjeda atau melanjutkan Obrolan Cepat secara instan tanpa memengaruhi terjemahan (dengan notifikasi layar toast).
 
-![Pengaturan](screenshots/settings.png)
-
 - **Penyimpanan Kredensial yang Aman (DPAPI):** Preferensi sensitif seperti token API penyedia AI dienkripsi saat disimpan menggunakan Windows Data Protection API (DPAPI, cakupan `CurrentUser`). Kredensial tidak pernah disimpan dalam bentuk teks biasa di berkas konfigurasi dan hanya dapat didekripsi di komputer lokal oleh akun Windows Anda.
 - **Nol Telemetri & Privasi Penuh:** Alat ini tidak mengumpulkan, mencatat, atau mengirim data pengguna atau data telemetri apa pun. Semua permintaan terjemahan berkomunikasi secara langsung dan eksklusif dengan endpoint penyedia AI yang Anda konfigurasi menggunakan kredensial API pribadi Anda.
 - **100% Non-Invasif (Nol Modifikasi Berkas Game):** Tidak ada arsip game yang diekstrak atau dimodifikasi. Berkas game Anda tetap 100% orisinal (vanilla) dan tidak tersentuh.
+
+
+
 
 ## 2. Pengaturan & Pemasangan
 
@@ -127,6 +131,7 @@ Pesan masuk dari rekan tim terdeteksi dan diterjemahkan ke bahasa target Anda se
 Awali pesan obrolan Anda dengan `>>` untuk menerjemahkan teks Anda secara otomatis ke bahasa pesan terakhir dari rekan tim:
 - Input Anda di obrolan: `>>ya, terlalu tenang di sini`
 - Rekan tim melihat: `yes, it is too quiet`
+Jika belum ada pesan masuk dari rekan satu tim, `>>pesan` akan menggunakan **Bahasa Keluar Default** yang dikonfigurasi di **Pengaturan → Umum** (default: Bahasa Inggris).
 
 #### 3. Pemilihan Bahasa Tertentu / Eksplisit (`bahasa sasaran>>pesan`)
 Tujukan pesan Anda ke bahasa tertentu kapan saja dengan mengawalinya dengan nama bahasa yang diikuti dengan `>>`:
@@ -140,11 +145,15 @@ Tujukan pesan Anda ke bahasa tertentu kapan saja dengan mengawalinya dengan nama
 | `german>>mundur ke titik ekstraksi` | German | `Rückzug zum Extraktionspunkt` |
 | `french>>mari bertahan di sini` | French | `défendons cette position` |
 
-#### 4. Pesan Keluar Standar & Penekanan Terjemahan Sendiri
+#### 4. Pesan Keluar Standar, Pesan Asli Lokal & QoL Obrolan Dalam Game
 Saat mengetik pesan obrolan standar tanpa `>>` (misalnya `need ammo`, `ayo maju`), pesan Anda dikirim langsung melalui obrolan biasa multipemain. Dengan opsi **"Jangan terjemahkan pesan keluar standar"** diaktifkan (AKTIF secara default di bilah kontrol cepat dan Pengaturan), Babel mencegah pesan Anda diterjemahkan kembali ke diri Anda sendiri. Jika dimatikan (OFF), Babel juga akan memproses pesan lokal standar melalui alur terjemahan masuk.
 
-Selain itu, saat mengirim pesan dengan `>>` untuk diterjemahkan, sakelar **"Tinggalkan pesan asli di obrolan"** (nonaktif secara default di bilah kontrol cepat) memungkinkan Anda meninggalkan salinan lokal pesan asli di obrolan game sehingga Anda menyimpan catatan apa yang Anda ketik sebelum terjemahan disiarkan.
+Selain itu, saat mengirim pesan dengan `>>` untuk diterjemahkan, sakelar **"Tinggalkan pesan asli di obrolan"** (nonaktif secara default di bilah kontrol cepat) meninggalkan salinan lokal pesan asli Anda di widget obrolan teks dalam game—sesuai dengan warna pemain vanilla asli Anda baik di umpan sisi kiri 5 detik maupun kotak riwayat obrolan `Enter`—tanpa menyiarkannya ke pemain lain.
 
+Babel juga menyertakan peningkatan **Quality-of-Life Obrolan Teks Dalam Game** bawaan (selalu aktif saat mengetik di obrolan):
+- **Riwayat Pesan Panah Atas / Bawah:** Tekan `Up` / `Down` di dalam kotak input obrolan untuk menelusuri 20 pesan keluar terakhir yang diketik dan diterjemahkan (hanya di memori, dipertahankan antar status game, dengan penyimpanan draf). Menekan `Up` sekali memanggil kembali pesan terjemahan untuk pengeditan cepat; menekan `Up` dua kali memanggil kembali pesan `>>` asli Anda untuk diterjemahkan ulang (atau langsung tekan `Up` sekali jika terjemahan gagal). Makro Obrolan Cepat dan pesan Sambutan tidak menimpa riwayat ketikan Anda.
+- **Pengguliran Input Horizontal (`HOME` / `END` / `Left` / `Right`):** Pesan panjang bergulir secara horizontal dengan mulus di dalam kotak input obrolan sehingga kursor teks selalu tetap terlihat saat melompat dengan `HOME`/`END`, bernavigasi dengan tombol panah, atau mengetik dengan Windows IME.
+- **Perlindungan Crash Multi-Byte UTF-8:** Memperkuat pemotongan teks obrolan dalam game (`short_text`) terhadap crash pada pesan UTF-8 multi-byte yang panjang (seperti karakter CJK, Kiril, atau beraksen).
 
 #### 5. Pintasan Obrolan Cepat Taktis
 Tekan tombol pintas obrolan cepat yang telah dikonfigurasi (misalnya `NumPad 1`-`NumPad 9`) saat bermain untuk langsung menyiarkan pesan taktis pratetap ke obrolan multipemain tanpa membuka kotak teks obrolan. Penekanan tombol diteruskan ke game secara mulus, menjaga kontrol Anda tetap responsif.

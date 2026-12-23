@@ -71,4 +71,47 @@ public class LanguageMatcherTests
     {
         Assert.False(LanguageMatcher.IsSameLanguage(lang1, lang2));
     }
+
+    [Theory]
+    [InlineData("chinese", "Simplified Chinese (中文)")]
+    [InlineData("chinês", "Simplified Chinese (中文)")]
+    [InlineData("mandarin", "Simplified Chinese (中文)")]
+    [InlineData("chinese simplified", "Simplified Chinese (中文)")]
+    [InlineData("zh-cn", "Simplified Chinese (中文)")]
+    [InlineData("cn", "Simplified Chinese (中文)")]
+    [InlineData("zh-tw", "Traditional Chinese (繁體中文)")]
+    [InlineData("traditional chinese", "Traditional Chinese (繁體中文)")]
+    [InlineData("es", "Spanish")]
+    [InlineData("espanhol", "Spanish")]
+    [InlineData("inglês", "English")]
+    [InlineData("russo", "Russian")]
+    [InlineData("japonês", "Japanese (日本語)")]
+    [InlineData("coreano", "Korean (한국어)")]
+    [InlineData("Klingon", "Klingon")]
+    public void ResolveOutgoingLanguage_NormalizesAliasesAndPreservesUnknown(string raw, string expected)
+    {
+        Assert.Equal(expected, LanguageMatcher.ResolveOutgoingLanguage(raw));
+    }
+
+    [Theory]
+    [InlineData("chinese", ExpectedScript.Cjk, false)]
+    [InlineData("chinês", ExpectedScript.Cjk, false)]
+    [InlineData("mandarin", ExpectedScript.Cjk, false)]
+    [InlineData("japanese", ExpectedScript.Japanese, false)]
+    [InlineData("korean", ExpectedScript.Korean, false)]
+    [InlineData("russian", ExpectedScript.Cyrillic, true)]
+    [InlineData("thai", ExpectedScript.Thai, false)]
+    [InlineData("arabic", ExpectedScript.Arabic, false)]
+    [InlineData("english", ExpectedScript.Latin, true)]
+    [InlineData("spanish", ExpectedScript.Latin, true)]
+    [InlineData("unknown_lang", ExpectedScript.None, true)]
+    public void GetExpectedScript_AndUsesCasedScript_ReturnsExpectedValues(
+        string language,
+        ExpectedScript expectedScript,
+        bool expectedCased)
+    {
+        var script = LanguageMatcher.GetExpectedScript(language);
+        Assert.Equal(expectedScript, script);
+        Assert.Equal(expectedCased, LanguageMatcher.UsesCasedScript(script));
+    }
 }

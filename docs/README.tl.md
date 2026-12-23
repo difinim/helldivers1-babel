@@ -40,30 +40,33 @@ Ang **Helldivers 1 Babel** ay isang open-source, non-invasive na katulong sa pag
 
 ## 1. Pangkalahatang-ideya at Pangunahing Tampok
 
+![Demo ng Communication Wheel](screenshots/comm-wheel.gif)
+
+[![Communication Wheel habang ginagamit](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Editor ng Communication Wheel](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Pag-edit ng mensahe ng slice](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Tagapili ng layer](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Communication Wheel (Radial Dialer at mga Layer):** Magpadala ng mga taktikal na callout, ekspresyon, at sariling mensahe sa gitna ng labanan gamit ang madaling gamiting radial overlay. Kontrolin ito nang maayos gamit ang **gamepad, mouse, o keyboard**—alinman ang bagay sa iyong playstyle. Isaayos ang walang limitasyong mga mensahe sa mga **hierarchical layer**, malayang i-customize at ayusin ang bawat slice, at gamitin ang **suporta sa multi-line na mensahe** para magpadala ng mga nakakaaliw na **kaomoji** at maayos na callout direkta sa in-game chat.
+
+[![Helldivers 1 Babel habang ginagamit](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Mga Log ng Chat](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Real-Time na Dalawahang Direksyon na Pagsasalin ng Chat:**
   - **Papasok na Salin:** Awtomatikong tinutukoy ang wika ng mga kakampi, isinasalin ang mga mensahe sa iyong piniling target na wika (sumusuporta sa hanggang 28 target na wika, kabilang ang Portuguese PT-BR, Ingles, Espanyol, Ruso, Tsino, Hapon, Pranses, Aleman, at marami pa), at ipinapakita ang mga ito nang **lokal** sa chat ng laro habang **tapat na pinapanatili ang orihinal na pangalan ng manlalaro at color code** (P1 Ginto, P2 Asul, P3 Lila, P4 Cyan).
   - **Papalabas na Salin:** I-type ang `[target_na_wika]>>mensahe` o i-type lamang ang `>>mensahe` upang awtomatikong sumagot sa wika ng huling papasok na mensahe mula sa kakampi. Ang isinaling teksto ay ibinobrodkast sa pamamagitan ng multiplayer RPC upang mabasa ito ng mga internasyonal na kakampi sa kanilang sariling wika.
+- **Mga Pagpapabuti sa Paggamit ng In-Game Text Chat:** Pinapahusay ang karaniwang chat input gamit ang **kasaysayan ng mensahe sa Up / Down arrow** (huling 20 papalabas na mensahe na may pag-iingat ng draft), **pahalang na pag-scroll ng input** (pagsubaybay sa cursor gamit ang `HOME` / `END` / `Left` / `Right` at Windows IME sa mahahabang mensahe), at **proteksyon laban sa crash ng UTF-8 multi-byte** para sa mahahabang tekstong hindi ASCII.
 - **Patuloy na Chat Log at Pag-export ng File:** Buong pagsubaybay sa kasaysayan ng chat sa session na may mga timestamp, pangalan ng manlalaro, kulay, natukoy na pinagmulang wika, at latency ng pagsasalin. Nananatili ang mga log sa talahanayan kahit na i-restart ang app sa pamamagitan ng magaan at asynchronous na batch disk writes (maaaring i-configure), na may one-click na pag-export sa isang `.txt` file.
 - **Naha-search na Mga Chat Log:** Ganap na naha-search na kasaysayan ng chat na nagfi-filter sa anumang column.
 
-![Helldivers 1 Babel habang ginagamit](screenshots/screenshot.png)
-
 - **Taktikal na Mabilisang Chat (10 Custom Slots):** 10 napapasadyang mga paunang tinukoy na slot ng mensaheng taktikal, bawat isa ay nakatali sa mga hotkey na maaaring i-configure ng user (hal. Numpad 0-9 o mga pasadyang kumbinasyon) upang agad na magpadala ng mga taktikal na callout sa chat ng multiplayer sa laro.
 
-![Mabilisang Chat](screenshots/quick-chat.png)
-
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
-
-![Mabilisang Chat - Radial Dialer](screenshots/dialer.png)
+[![Mabilisang Chat](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Overlay ng Mabilisang Chat](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Awtomatikong Pagbati na Mensahe sa Mabilisang Chat:** Awtomatikong nagbobrodkast ng napapasadyang mensahe ng pagbati sa chat ng laro kapag ikaw ang host ng pampublikong lobby at may sumaling bisitang manlalaro.
 
-
 - **On-Screen na Overlay ng Sanggunian ng Mabilisang Chat:** I-toggle ang isang lumulutang na overlay ng sanggunian sa kanang bahagi ng screen gamit ang `Numpad +` (o ang iyong naitalang shortcut) upang mabilis na masuri ang lahat ng aktibong tawag taktikal at shortcut sa laro. *(Kailangan tumakbo ang Helldivers sa Borderless Fullscreen o Windowed mode).*
 
-![Overlay ng Mabilisang Chat](screenshots/overlay.png)
-
 - **Suporta sa UI ng Maraming Wika:** Sumusuporta sa 28 Wika.
+
+[![Mga Setting - Pangkalahatan](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Mga Setting - Pagsasalin](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Mga Setting - Mga Shortcut](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Mga Setting - Advanced](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Arkitektura ng Provider Adapter:** Binuo gamit ang isang modular na interface ng AI provider. May kasamang na-optimize at walang pag-iisip (zero-thinking) na adapter para sa **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), na may napapalawak na mga kontrata ng provider para sa OpenAI, Claude, at DeepSeek (malapit na).
 - **Setting ng Tono ng Pagsasalin:** Kaswal: impormal na gaming slang at taktikal na salitang gamer / Normal: natural na tono ng pag-uusap nang walang gaming slang.
 - **Pangkalahatang Shortcut sa Pag-pause / Pagpapatuloy:** Pindutin ang `Ctrl + F10` (o ang iyong na-configure na shortcut) anumang oras upang i-toggle ang katulong sa pagitan ng **Aktibo** at **Naka-pause**. Ang pag-pause ay maayos na nagsususpinde sa parehong pagsasalin ng chat sa laro at mga pagbrodkast ng mensahe ng Mabilisang Chat.
@@ -71,11 +74,12 @@ Ang **Helldivers 1 Babel** ay isang open-source, non-invasive na katulong sa pag
   - **I-toggle ang Pagsasalin Lamang:** Pindutin ang `Ctrl + F11` (o ang iyong naitalang shortcut) upang agad na i-pause o ipagpatuloy ang pagsasalin ng chat nang hindi naaapektuhan ang Mabilisang Chat (may kasamang toast notification sa screen).
   - **I-toggle ang Mabilisang Chat Lamang:** Pindutin ang `Ctrl + F12` (o ang iyong naitalang shortcut) upang agad na i-pause o ipagpatuloy ang mga callout ng Mabilisang Chat nang hindi naaapektuhan ang pagsasalin (may kasamang toast notification sa screen).
 
-![Mga Setting](screenshots/settings.png)
-
 - **Ligtas na Imbakan ng Kredensyal (DPAPI):** Ang mga sensitibong kagustuhan tulad ng mga token ng AI provider API ay naka-encrypt habang nakaimbak gamit ang Windows Data Protection API (DPAPI, saklaw ng `CurrentUser`). Ang mga kredensyal ay hindi kailanman iniimbak sa plain text sa mga configuration file at maaari lamang i-decrypt sa iyong lokal na computer ng iyong Windows account.
 - **Walang Telemetry at Ganap na Privacy:** Ang tool na ito ay hindi nangongolekta, nagla-log, o nagpapadala ng anumang data ng user o data ng telemetry. Ang lahat ng mga kahilingan sa pagsasalin ay direktang nakikipag-ugnayan lamang sa iyong na-configure na endpoint ng provider ng AI gamit ang iyong personal na mga kredensyal sa API.
 - **100% Non-Invasive (Walang Pagbabago sa File ng Laro):** Walang archive ng laro ang binubuksan o binabago. Ang iyong mga file ng laro ay nananatiling 100% orihinal (vanilla) at hindi ginagalaw.
+
+
+
 
 ## 2. Pag-set up
 
@@ -127,6 +131,7 @@ Ang mga papasok na mensahe mula sa mga kakampi ay natutukoy at isinasalin sa iyo
 Ang paglalagay ng `>>` sa unahan ng iyong mensahe sa chat ay awtomatikong magsasalin ng iyong teksto sa wika ng huling papasok na mensahe mula sa kakampi:
 - Iyong inilagay sa chat: `>>oo, masyadong tahimik dito`
 - Makikita ng kakampi: `yes, it is too quiet`
+Kung wala pang dumarating na mensahe mula sa mga kakampi, gagamitin ng `>>mensahe` ang iyong naka-set na **Default na Wika sa Pagpapadala** sa **Mga Setting → Pangkalahatan** (default: English).
 
 #### 3. Tahasang Pagpili ng Wika (`target na wika>>mensahe`)
 Direktang ipadala ang iyong mensahe sa isang partikular na wika anumang oras sa pamamagitan ng paglalagay ng pangalan ng wika na sinusundan ng `>>`:
@@ -140,11 +145,15 @@ Direktang ipadala ang iyong mensahe sa isang partikular na wika anumang oras sa 
 | `german>>umatras sa extraction point` | German | `Rückzug zum Extraktionspunkt` |
 | `french>>ipagtanggol natin dito` | French | `défendons cette position` |
 
-#### 4. Karaniwang Papalabas na Mensahe at Pagpigil sa Sariling Pagsasalin
+#### 4. Karaniwang Papalabas na Mensahe, Lokal na Orihinal na Mensahe at In-Game Chat QoL
 Kapag nagta-type ng karaniwang mensahe sa chat nang walang `>>` (hal. `need ammo`, `tara na`), ang iyong mensahe ay direktang ipinapadala sa karaniwang chat ng multiplayer. Kapag naka-on ang opsyon na **"Huwag isalin ang karaniwang papalabas na mensahe"** (ON bilang default sa quick controls bar at Settings), pinipigilan ng Babel na isalin ang sarili mong mensahe pabalik sa iyo. Kung naka-OFF, ipoproseso rin ng Babel ang mga karaniwang lokal na mensahe sa pipeline ng papasok na pagsasalin.
 
-Bukod dito, kapag nagpapadala ng mga mensaheng may `>>` upang isalin, ang toggle na **"Iwanan ang orihinal na mensahe sa chat"** (naka-OFF bilang default sa quick controls bar) ay nagbibigay-daan sa pag-iwan ng lokal na kopya ng iyong orihinal na mensahe sa in-game text chat widget upang mapanatili mo ang talaan ng iyong na-type bago i-broadcast ang salin.
+Bukod dito, kapag nagpapadala ng mga mensaheng may `>>` upang isalin, ang toggle na **"Iwanan ang orihinal na mensahe sa chat"** (naka-OFF bilang default sa quick controls bar) ay nag-iiwan ng lokal na kopya ng iyong orihinal na mensahe sa in-game text chat widget—na tumutugma sa iyong eksaktong vanilla player color sa parehong 5-segundong feed sa kaliwang bahagi at sa `Enter` chat history box—nang hindi ito ibino-broadcast sa ibang mga manlalaro.
 
+Kasama rin sa Babel ang built-in na mga pagpapabuting **In-Game Text Chat Quality-of-Life** (laging aktibo habang nagta-type sa chat):
+- **Kasaysayan ng Mensahe gamit ang Up / Down Arrow:** Pindutin ang `Up` / `Down` sa loob ng chat input box upang magpalipat-lipat sa iyong huling 20 na-type at naisaling papalabas na mensahe (sa memorya lamang, pinapanatili sa iba't ibang estado ng laro, na may pagpapanatili ng draft). Ang pagpindot sa `Up` nang isang beses ay nagbabalik ng naisaling mensahe para sa mabilisang pag-edit; ang pagpindot sa `Up` nang dalawang beses ay nagbabalik ng iyong orihinal na mensaheng may `>>` upang muling isalin (o isang beses na `Up` kaagad kung nabigo ang pagsasalin). Hindi sinasapawan ng mga macro ng Mabilisang Chat at mga mensahe ng pagbati ang iyong na-type na kasaysayan.
+- **Pahalang na Pag-scroll ng Input (`HOME` / `END` / `Left` / `Right`):** Ang mahahabang mensahe ay maayos na nag-i-scroll nang pahalang sa loob ng chat input box upang laging manatiling nakikita ang text cursor kapag tumatalon gamit ang `HOME`/`END`, nagna-navigate gamit ang mga arrow key, o nagta-type gamit ang Windows IME.
+- **Proteksyon Laban sa Crash para sa Multi-Byte UTF-8:** Pinatitibay ang pagputol ng teksto sa in-game chat (`short_text`) laban sa mga crash sa mahahabang multi-byte na UTF-8 na mensahe (tulad ng mga karakter na CJK, Cyrillic, o may tuldik).
 
 #### 5. Mga Shortcut ng Taktikal na Mabilisang Chat
 Pindutin ang anumang na-configure na hotkey ng mabilisang chat (hal. `NumPad 1`-`NumPad 9`) habang naglalaro upang agad na mai-broadcast ang mga preset na callout sa multiplayer chat nang hindi binubuksan ang prompt ng chat. Ang lahat ng pagpindot sa key ay maayos na ipinapasa sa laro, tinitiyak na ang iyong mga kontrol ay nananatiling mabilis tumugon.

@@ -40,38 +40,39 @@
 
 ## 1. Overzicht & Belangrijkste Functies
 
+![Communicatiewiel demo](screenshots/comm-wheel.gif)
+
+[![Communicatiewiel in actie](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Communicatiewiel-editor](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Segmentbericht bewerken](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Laagkiezer](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Communicatiewiel (Radiale Kiezer & Lagen):** Verstuur tactische meldingen, uitdrukkingen en aangepaste berichten midden in het gevecht met een intuïtieve radiale overlay. Bedien het moeiteloos met **gamepad, muis of toetsenbord**—net wat bij jouw speelstijl past. Organiseer onbeperkt veel berichten in **hiërarchische lagen**, pas elk segment flexibel aan en herschik ze vrijuit, en gebruik **ondersteuning voor meerdere regels** om expressieve **kaomoji's** en gestructureerde meldingen direct in de in-game chat te sturen.
+
+[![Helldivers 1 Babel in actie](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Chatlogboeken](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Realtime bidirectionele chatvertaling:**
   - **Inkomende berichten:** Detecteert automatisch de taal van teamgenoten, vertaalt berichten naar uw gekozen doeltaal (ondersteunt tot 28 doeltalen, waaronder Portugees PT-BR, Engels, Spaans, Russisch, Chinees, Japans, Frans, Duits en meer) en geeft ze **lokaal** weer in de in-game chat met **behoud van de originele spelersnaam en kleurcode van de teamgenoot** (P1 Goud, P2 Blauw, P3 Paars, P4 Cyaan).
   - **Uitgaande berichten:** Typ `[doeltaal]>>bericht` of simpelweg `>>bericht` om automatisch te antwoorden in de taal van het laatste inkomende bericht van een teamgenoot. Vertaalde tekst wordt verzonden via multiplayer-RPC zodat internationale teamgenoten het direct in hun eigen taal lezen.
+- **Gebruiksvriendelijkheidsverbeteringen voor de In-Game Tekstchat:** Breidt het standaard chat-invoerveld uit met **berichtengeschiedenis via Pijl-omhoog / Pijl-omlaag** (laatste 20 verzonden berichten met conceptbehoud), **horizontaal scrollen bij invoer** (cursorvolging voor `HOME` / `END` / `Left` / `Right` en Windows IME bij lange berichten) en **UTF-8 multi-byte crashbeveiliging** voor lange niet-ASCII-teksten.
 - **Persistente chatlogboeken & bestandsexport:** Volledige registratie van chatsessies met tijdstempels, spelersnamen, kleuren, gedetecteerde brontalen en vertaallatentie. Logboeken blijven bewaard na het herstarten van de applicatie via lichtgewicht asynchrone batchgewijze schijfopslag (configureerbaar), met een 1-klik export naar een `.txt`-bestand.
 - **Doorzoekbare chatlogboeken:** Volledig doorzoekbare chatgeschiedenis met filtering op alle kolommen.
 
-![Helldivers 1 Babel in actie](screenshots/screenshot.png)
-
 - **Tactische Snelle Chat (10 aangepaste slots):** 10 aanpasbare, vooraf gedefinieerde tactische berichtenslots, elk gekoppeld aan configureerbare sneltoetsen (bijv. Numpad 0-9 of aangepaste combinaties) om direct tactische berichten naar de in-game multiplayer-chat te verzenden.
 
-![Snelle Chat](screenshots/quick-chat.png)
-
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
-
-![Snelle Chat - Radial Dialer](screenshots/dialer.png)
+[![Snelchat](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Snelchat-overlay](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Automatisch host-welkomstbericht:** Verzendt automatisch een aanpasbaar welkomstbericht in de in-game chat wanneer u een openbare lobby host en een gastspeler meedoet.
 
-
 - **Tactische Snelle Chat-overlay op het scherm:** Schakel een niet-focusserende zwevende referentie-overlay aan de rechterkant van het scherm in/uit met `Numpad +` (of uw opgenomen sneltoets) om snel alle actieve tactische berichten en sneltoetsen in de game te bekijken. *(Vereist dat Helldivers draait in randloos venster of venstermodus).*
 
-![Snelle Chat-overlay](screenshots/overlay.png)
-
 - **Meertalige interface:** Ondersteunt 28 talen.
+
+[![Instellingen - Algemeen](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Instellingen - Vertaling](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Instellingen - Sneltoetsen](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Instellingen - Geavanceerd](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Provider-adapterarchitectuur:** Gebouwd met een modulaire AI-providerinterface. Voorzien van een geoptimaliseerde, zero-thinking adapter voor **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), met uitbreidbare provider-interfaces voor OpenAI, Claude en DeepSeek (nog niet geïmplementeerd).
 - **Instelling van vertaaltoon:** Informeel: informeel gaming-jargon en tactische gaming-slang / Normaal: natuurlijke conversatietoon zonder gaming-slang.
 - **Globale Pauzeren / Hervatten-sneltoets:** Druk op elk gewenst moment op `Ctrl + F10` (of uw geconfigureerde sneltoets) om de assistent te schakelen tussen **Actief** en **Gepauzeerd**. Pauzeren onderbreekt zowel de in-game chatvertaling als het verzenden van Snelle Chat-berichten netjes.
 - **Toegewijde sneltoetsen voor functies:**
   - **Alleen Vertaling schakelen:** Druk op `Ctrl + F11` (of uw opgenomen sneltoets) om direct alleen chatvertaling te pauzeren of te hervatten zonder Snelle Chat te beïnvloeden (met schermmelding/toast-bevestiging).
   - **Alleen Snelle Chat schakelen:** Druk op `Ctrl + F12` (of uw opgenomen sneltoets) om direct alleen Snelle Chat-berichten te pauzeren of te hervatten zonder vertaling te beïnvloeden (met schermmelding/toast-bevestiging).
-
-![Instellingen](screenshots/settings.png)
 
 - **Beveiligde opslag van inloggegevens (DPAPI):** Gevoelige instellingen zoals API-tokens van AI-providers worden lokaal versleuteld opgeslagen met de Windows Data Protection API (DPAPI, `CurrentUser`-bereik). Inloggegevens worden nooit in platte tekst opgeslagen in configuratiebestanden en kunnen alleen worden ontsleuteld op uw lokale computer door uw Windows-account.
 - **Nul telemetrie & volledige privacy:** Deze tool verzamelt, registreert of verzendt geen enkele vorm van gebruikers- of telemetriedata. Alle vertaalverzoeken communiceren rechtstreeks en uitsluitend met het eindpunt van uw geconfigureerde AI-provider via uw persoonlijke API-inloggegevens.
@@ -132,6 +133,7 @@ Inkomende berichten van teamgenoten worden direct gedetecteerd en vertaald naar 
 Door uw chatbericht te laten beginnen met `>>` wordt uw tekst automatisch vertaald naar de taal van het laatste inkomende bericht van een teamgenoot:
 - Uw invoer in de chat: `>>sim, está calmo demais`
 - Teamgenoot ziet: `yes, it is too quiet`
+Als er nog geen berichten van teamgenoten zijn binnengekomen, valt `>>bericht` terug op uw ingestelde **Standaard uitgaande taal** onder **Instellingen → Algemeen** (standaard: Engels).
 
 #### 3. Expliciete / Willekeurige taalkeuze (`doeltaal>>bericht`)
 Richt uw bericht op elk moment op een specifieke taal door de naam van de taal gevolgd door `>>` voor uw bericht te typen:
@@ -145,11 +147,15 @@ Richt uw bericht op elk moment op een specifieke taal door de naam van de taal g
 | `german>>recuem para o ponto de extração` | Duits | `Rückzug zum Extraktionspunkt` |
 | `french>>vamos defender aqui` | Frans | `défendons cette position` |
 
-#### 4. Standaard uitgaande berichten & onderdrukking van zelfvertaling
+#### 4. Standaard uitgaande berichten, lokaal origineel bericht & in-game chat-QoL
 Wanneer u een standaard in-game chatbericht zonder `>>` typt (bijv. `need ammo`, `vamos lá`), wordt uw bericht rechtstreeks via de standaard multiplayer-chat verzonden. Met de optie **„Standaard uitgaande berichten niet vertalen”** ingeschakeld (standaard AAN in zowel de snelle bedieningsbalk als in Instellingen), voorkomt Babel dat uw eigen bericht naar uzelf wordt terugvertaald. Indien uitgeschakeld verwerkt Babel ook standaard lokale berichten via de pijplijn voor inkomende vertalingen.
 
-Bovendien kunt u bij het verzenden van berichten met `>>` om te vertalen met de schakelaar **"Origineel bericht in chat behouden"** (standaard uitgeschakeld in de snelle bedieningsbalk) een lokale kopie van uw originele bericht in de in-game chatwidget achterlaten, zodat u weet wat u hebt getypt voordat de vertaling wordt uitgezonden.
+Bovendien laat de schakelaar **"Origineel bericht in chat behouden"** (standaard uitgeschakeld in de snelle bedieningsbalk) bij het verzenden van berichten met `>>` om te vertalen een lokale kopie van uw originele bericht achter in de in-game tekstchatwidget—in exact uw standaard spelerskleur in zowel de 5-secondenfeed links als het `Enter`-chatgeschiedenisvenster—zonder dit naar andere spelers uit te zenden.
 
+Babel bevat ook ingebouwde **Quality-of-Life-verbeteringen voor de in-game tekstchat** (altijd actief tijdens het typen in de chat):
+- **Berichtgeschiedenis met pijl-omhoog / pijl-omlaag:** Druk op `Omhoog` / `Omlaag` in het chatinvoerveld om door uw laatste 20 getypte en vertaalde uitgaande berichten te bladeren (alleen in het geheugen, behouden tussen spelstatussen, met behoud van concepttekst). Eén keer op `Omhoog` drukken roept het vertaalde bericht op voor snelle bewerkingen; twee keer op `Omhoog` drukken roept uw oorspronkelijke `>>`-bericht op om opnieuw te vertalen (of direct één keer op `Omhoog` als een vertaling is mislukt). Snelle Chat-macro's en welkomstberichten overschrijven uw getypte geschiedenis niet.
+- **Horizontaal scrollen bij invoer (`HOME` / `END` / `Links` / `Rechts`):** Lange berichten scrollen vloeiend horizontaal in het chatinvoerveld, zodat de tekstcursor altijd zichtbaar blijft bij het springen met `HOME`/`END`, navigeren met de pijltjestoetsen of typen met Windows IME.
+- **Bescherming tegen UTF-8 multi-byte crashes:** Beschermt het inkorten van in-game chattekst (`short_text`) tegen crashes bij lange multi-byte UTF-8-berichten (zoals CJK-, Cyrillische of geaccentueerde tekens).
 
 #### 5. Tactische Snelle Chat-sneltoetsen
 Druk tijdens het spelen op een geconfigureerde sneltoets voor Snelle Chat (bijv. `Numpad 1`–`Numpad 9`) om direct vooraf ingestelde berichten naar de multiplayer-chat te verzenden zonder het chatvenster te openen. Alle toetsaanslagen worden naadloos doorgegeven aan het spel, zodat uw besturing altijd responsief blijft.

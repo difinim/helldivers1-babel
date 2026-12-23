@@ -40,30 +40,33 @@
 
 ## 1. Prezentare generală și caracteristici cheie
 
+![Demo Roata de Comunicare](screenshots/comm-wheel.gif)
+
+[![Roata de Comunicare în acțiune](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Editor Roata de Comunicare](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Editare mesaje sector](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Selector straturi](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Roata de Comunicare (Selector Radial și Straturi):** Trimite apeluri tactice, expresii și mesaje personalizate în mijlocul luptei cu un overlay radial intuitiv. Controleaz-o fără efort cu **gamepad, mouse sau tastatură** — după cum preferi. Organizează un număr nelimitat de mesaje în **straturi ierarhice**, personalizează și rearanjează flexibil fiecare sector și folosește **suportul pentru mesaje pe mai multe linii** pentru a trimite **kaomoji** expresive și mesaje structurate direct în chat-ul jocului.
+
+[![Helldivers 1 Babel în acțiune](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Jurnale chat](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Traducere bidirecțională a chat-ului în timp real:**
   - **Mesaje primite:** Detectează automat limba coechipierilor, traduce mesajele în limba țintă aleasă de tine (acceptă până la 28 de limbi țintă, inclusiv română, portugheză PT-BR, engleză, spaniolă, rusă, chineză, japoneză, franceză, germană și multe altele) și le afișează **local** în chat-ul din joc, **păstrând cu fidelitate numele original al jucătorului și codul de culoare** (P1 Auriu, P2 Albastru, P3 Mov, P4 Turcoaz).
   - **Mesaje trimise:** Tastează `[limba_țintă]>>mesaj` sau pur și simplu `>>mesaj` pentru a răspunde automat în limba ultimului mesaj primit de la un coechipier. Textul tradus este transmis prin RPC multiplayer, astfel încât coechipierii internaționali îl citesc direct în limba lor maternă.
+- **Îmbunătățiri de Utilizare pentru Chatul Text din Joc:** Îmbunătățește caseta originală de introducere a chatului cu **istoric de mesaje prin săgețile Sus / Jos** (ultimele 20 de mesaje trimise cu păstrarea ciornei), **derulare orizontală la tastare** (urmărirea cursorului cu `HOME` / `END` / `Left` / `Right` și Windows IME la mesajele lungi) și **protecție împotriva blocărilor UTF-8 multi-byte** pentru texte lungi non-ASCII.
 - **Jurnale de chat persistente și export în fișier:** Urmărirea completă a istoricului conversațiilor din sesiune cu marcaje temporale, nume de jucători, culori, limbi sursă detectate și latența traducerii. Jurnalele persistă în tabel între repornirile aplicației prin scrieri asincrone pe disc în loturi (configurabile), cu export printr-un singur clic într-un fișier `.txt`.
 - **Jurnale de chat căutabile:** Istoric complet căutabil cu filtrare pe oricare dintre coloane.
 
-![Helldivers 1 Babel în acțiune](screenshots/screenshot.png)
-
 - **Chat Rapid tactic (10 sloturi personalizabile):** 10 sloturi pentru mesaje tactice predefinite, asociate cu taste rapide configurabile de utilizator (de ex. Numpad 0–9 sau combinații personalizate) pentru a transmite instant comenzi tactice în chat-ul multiplayer din joc.
 
-![Chat Rapid](screenshots/quick-chat.png)
-
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
-
-![Chat Rapid - Radial Dialer](screenshots/dialer.png)
+[![Chat rapid](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Overlay chat rapid](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Mesaj de bun venit automat în Chat Rapid:** Transmite automat un mesaj de întâmpinare personalizat în chat-ul din joc atunci când găzduiești un lobby public și un jucător oaspete se alătură echipei.
 
-
 - **Overlay de referință pentru Chat Rapid pe ecran:** Comută un overlay plutitor neobstructiv în partea dreaptă a ecranului apăsând `Numpad +` (sau scurtătura configurată) pentru a consulta rapid toate comenzile tactice active și tastele rapide în timpul jocului. *(Necesită ca Helldivers să ruleze în mod Fereastră fără margini sau Fereastră).*
 
-![Overlay Chat Rapid](screenshots/overlay.png)
-
 - **Interfață disponibilă în 28 de limbi:** Localizare completă a interfeței grafice în 28 de limbi.
+
+[![Setări - General](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Setări - Traducere](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Setări - Scurtături](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Setări - Avansat](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Arhitectură modulară cu adaptoare pentru furnizori AI:** Construită pe o interfață modulară pentru furnizori AI. Vine cu un adaptor optimizat cu latență minimă pentru **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), precum și contracte extensibile pentru OpenAI, Claude și DeepSeek (în dezvoltare).
 - **Setare ton traducere:** Relaxat (jargon informal de gaming și expresii tactice) / Normal (ton conversațional natural fără jargon specific).
 - **Scurtătură globală Pauză / Reluare:** Apasă `Ctrl + F10` (sau scurtătura configurată) în orice moment pentru a comuta asistentul între stările **Activ** și **În pauză**. Pauza suspendă în mod curat atât traducerea chat-ului din joc, cât și transmiterea mesajelor de Chat Rapid.
@@ -71,11 +74,12 @@
   - **Comutare exclusivă traducere:** Apasă `Ctrl + F11` (sau scurtătura configurată) pentru a pune pe pauză sau a relua instantaneu traducerea chat-ului fără a afecta Chatul Rapid (cu notificare pe ecran).
   - **Comutare exclusivă Chat Rapid:** Apasă `Ctrl + F12` (sau scurtătura configurată) pentru a pune pe pauză sau a relua instantaneu mesajele de Chat Rapid fără a afecta traducerea (cu notificare pe ecran).
 
-![Setări](screenshots/settings.png)
-
 - **Stocare securizată a credențialelor (DPAPI):** Datele de configurare sensibile, cum ar fi cheile API pentru furnizorii AI, sunt criptate în repaus utilizând Windows Data Protection API (DPAPI, domeniu `CurrentUser`). Credențialele nu sunt niciodată stocate în text clar în fișierele de configurare și pot fi decriptate doar pe computerul local de către contul tău de utilizator Windows.
 - **Fără telemetrie și confidențialitate deplină:** Această aplicație nu colectează, nu stochează și nu trimite date despre utilizatori sau telemetrie. Toate solicitările de traducere comunică direct și exclusiv cu punctul final al furnizorului AI configurat, utilizând cheia API personală.
 - **100% non-invaziv (fără modificarea fișierelor jocului):** Nicio arhivă a jocului nu este extrasă sau modificată. Fișierele de instalare ale jocului rămân 100% nemodificate și curate.
+
+
+
 
 ## 2. Configurare
 
@@ -127,6 +131,7 @@ Mesajele primite de la coechipieri sunt detectate și traduse în limba ta țint
 Adăugarea prefixului `>>` la începutul mesajului traduce automat textul tău în limba ultimului mesaj primit de la un coechipier:
 - Introducerea ta în chat: `>>da, este prea liniște`
 - Coechipierul vede: `yes, it is too quiet`
+Dacă nu au sosit încă mesaje de la coechipieri, `>>mesaj` folosește **Limba implicită la trimitere** configurată în **Setări → General** (implicit: Engleză).
 
 #### 3. Selectare explicită a unei limbi oarecare (`limba țintă>>mesaj`)
 Poți trimite un mesaj tradus într-o anumită limbă în orice moment prefixându-l cu numele limbii urmat de `>>`:
@@ -140,11 +145,15 @@ Poți trimite un mesaj tradus într-o anumită limbă în orice moment prefixân
 | `german>>retragere la punctul de extracție` | Germană | `Rückzug zum Extraktionspunkt` |
 | `french>>apărăm această poziție` | Franceză | `défendons cette position` |
 
-#### 4. Mesaje de ieșire standard și suprimarea auto-traducerii
+#### 4. Mesaje de ieșire standard, mesaj original local și îmbunătățiri QoL pentru chatul din joc
 Când tastezi un mesaj obișnuit în chat fără `>>` (de ex. `need ammo`, `haideți`), mesajul este trimis direct prin chat-ul standard din multiplayer. Când opțiunea **„Nu traduce mesajele de ieșire standard”** este activată (activă implicit atât în bara de control rapid, cât și în Setări), Babel suprimă retraducerea propriului mesaj către tine. Dacă dezactivezi această opțiune, Babel va procesa și mesajele locale trimise prin fluxul de traducere a mesajelor primite.
 
-În plus, la trimiterea mesajelor cu `>>` pentru traducere, comutatorul **"Păstrează mesajul original în chat"** (dezactivat implicit în bara de control rapid) permite păstrarea unei copii locale a mesajului original în fereastra de chat din joc, astfel încât să păstrați o evidență a ceea ce ați introdus înainte de difuzarea traducerii.
+În plus, la trimiterea mesajelor cu `>>` pentru traducere, comutatorul **"Păstrează mesajul original în chat"** (dezactivat implicit în bara de control rapid) lasă o copie locală a mesajului tău original în widgetul de chat text din joc — păstrând exact culoarea ta standard de jucător atât în fluxul din stânga de 5 secunde, cât și în caseta de istoric a chatului (`Enter`) — fără a-l transmite celorlalți jucători.
 
+Babel include, de asemenea, îmbunătățiri integrate de tip **Quality-of-Life pentru chatul text din joc** (mereu active în timp ce tastezi în chat):
+- **Istoric mesaje cu săgețile Sus / Jos:** Apasă `Sus` / `Jos` în caseta de introducere a chatului pentru a parcurge ultimele 20 de mesaje trimise, tastate și traduse (doar în memorie, păstrate între stările jocului, cu păstrarea ciornei). Apăsarea tastei `Sus` o dată readuce mesajul tradus pentru editări rapide; apăsarea de două ori readuce mesajul tău original cu `>>` pentru retraducere (sau imediat la o singură apăsare a tastei `Sus` dacă traducerea a eșuat). Macrocomenzile de Chat Rapid și mesajele de Bun venit nu suprascriu istoricul tău tastat.
+- **Derulare orizontală la tastare (`HOME` / `END` / `Stânga` / `Dreapta`):** Mesajele lungi derulează lin pe orizontală în caseta de introducere a chatului, astfel încât cursorul de text rămâne întotdeauna vizibil când sari cu `HOME`/`END`, navighezi cu tastele săgeți sau tastezi cu Windows IME.
+- **Protecție împotriva blocărilor UTF-8 multi-byte:** Întărește trunchierea textului din chatul jocului (`short_text`) împotriva blocărilor cauzate de mesaje UTF-8 multi-byte lungi (precum caractere CJK, chirilice sau cu diacritice).
 
 #### 5. Scurtături tactice pentru Chat Rapid
 Apasă orice tastă rapidă configurată pentru Chat Rapid (de ex. `NumPad 1`–`NumPad 9`) în timpul jocului pentru a trimite instant mesaje predefinite în chat-ul echipei, fără a deschide caseta de introducere a textului. Toate apăsările de taste sunt transmise direct către joc, asigurând comenzi fluide și responsive.

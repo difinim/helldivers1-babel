@@ -357,7 +357,13 @@ public class TranslationEngine : ITranslationEngine, IDisposable
 
         BabelLog.Info("TranslationEngine", $"Outgoing raw message intercepted: \"{payload.Message}\"");
 
-        var (targetLang, textToTranslate) = ParseOutgoing(payload.Message, LastIncomingLanguage, "English", prefix);
+        string defaultOutgoingLanguage = string.IsNullOrWhiteSpace(_config.DefaultOutgoingLanguage)
+            ? "English"
+            : _config.DefaultOutgoingLanguage;
+        string effectiveLastIncoming = LanguageMatcher.IsSameLanguage(LastIncomingLanguage, _config.TargetLanguage)
+            ? string.Empty
+            : LastIncomingLanguage;
+        var (targetLang, textToTranslate) = ParseOutgoing(payload.Message, effectiveLastIncoming, defaultOutgoingLanguage, prefix);
         if (string.IsNullOrWhiteSpace(textToTranslate))
         {
             return;
@@ -368,15 +374,15 @@ public class TranslationEngine : ITranslationEngine, IDisposable
             string senderName = !string.IsNullOrWhiteSpace(payload.PlayerName)
                 ? payload.PlayerName
                 : (!string.IsNullOrWhiteSpace(LocalPlayerName) ? LocalPlayerName : "Player");
-            var playerColor = ColorDto.FromPlayerIndex(payload.PlayerIndex);
+            var fallbackColor = ColorDto.FromPlayerIndex(payload.PlayerIndex);
 
             var injectPayload = new InjectChatMessagePayload
             {
                 PlayerIndex = payload.PlayerIndex,
                 PlayerName = senderName,
-                R = playerColor.R,
-                G = playerColor.G,
-                B = playerColor.B,
+                R = payload.R ?? fallbackColor.R,
+                G = payload.G ?? fallbackColor.G,
+                B = payload.B ?? fallbackColor.B,
                 Message = payload.Message,
                 PlaySound = false
             };
@@ -402,14 +408,79 @@ public class TranslationEngine : ITranslationEngine, IDisposable
 
         try
         {
-            using var timeoutCts = new CancellationTokenSource(TimeSpan.FromSeconds(_config.TimeoutSeconds > 0 ? _config.TimeoutSeconds : 5.0));
-            using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(ct, timeoutCts.Token);
-
+            var timeout = TimeSpan.FromSeconds(_config.TimeoutSeconds > 0 ? _config.TimeoutSeconds : 5.0);
             var provider = GetCurrentProvider();
-            var result = await provider.TranslateAsync(request, _config, linkedCts.Token).ConfigureAwait(false);
+
+            TranslationResult result;
+            using (var timeoutCts = new CancellationTokenSource(timeout))
+            using (var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(ct, timeoutCts.Token))
+            {
+                result = await provider.TranslateAsync(request, _config, linkedCts.Token).ConfigureAwait(false);
+            }
 
             if (result.Success && !string.IsNullOrWhiteSpace(result.TranslatedText))
             {
+                var validation = OutgoingTranslationValidator.Validate(
+                    textToTranslate,
+                    result.TranslatedText,
+                    targetLang,
+                    _config.TargetLanguage);
+
+                if (!validation.IsValid)
+                {
+                    BabelLog.Warn("TranslationEngine", $"Outgoing translation failed validation ({validation.Reason}): \"{result.TranslatedText}\". Retrying with strict prompt...");
+
+                    var retryRequest = new TranslationRequest
+                    {
+                        Text = request.Text,
+                        SourceLanguage = request.SourceLanguage,
+                        TargetLanguage = request.TargetLanguage,
+                        PlayerIndex = request.PlayerIndex,
+                        PlayerName = request.PlayerName,
+                        PlayerColor = request.PlayerColor,
+                        IsOutgoing = true,
+                        StrictRetry = true
+                    };
+
+                    TranslationResult retryResult;
+                    using (var retryTimeoutCts = new CancellationTokenSource(timeout))
+                    using (var retryLinkedCts = CancellationTokenSource.CreateLinkedTokenSource(ct, retryTimeoutCts.Token))
+                    {
+                        retryResult = await provider.TranslateAsync(retryRequest, _config, retryLinkedCts.Token).ConfigureAwait(false);
+                    }
+
+                    if (retryResult.Success && !string.IsNullOrWhiteSpace(retryResult.TranslatedText))
+                    {
+                        retryResult.LatencyMs += result.LatencyMs;
+                        var retryValidation = OutgoingTranslationValidator.Validate(
+                            textToTranslate,
+                            retryResult.TranslatedText,
+                            targetLang,
+                            _config.TargetLanguage);
+
+                        if (retryValidation.IsValid || !retryValidation.IsHardFailure)
+                        {
+                            result = retryResult;
+                        }
+                        else
+                        {
+                            string error = $"Outgoing translation to {targetLang} failed validation after retry ({retryValidation.Reason}).";
+                            BabelLog.Warn("TranslationEngine", $"{error} Last output: \"{retryResult.TranslatedText}\"");
+                            TranslationFailed?.Invoke(error);
+                            TranslationRequestFailed?.Invoke(request, error);
+                            return;
+                        }
+                    }
+                    else if (validation.IsHardFailure)
+                    {
+                        string error = retryResult.ErrorMessage ?? $"Outgoing translation to {targetLang} failed validation ({validation.Reason}).";
+                        BabelLog.Warn("TranslationEngine", $"Outgoing translation retry failed: {error}");
+                        TranslationFailed?.Invoke(error);
+                        TranslationRequestFailed?.Invoke(request, error);
+                        return;
+                    }
+                }
+
                 BabelLog.Info("TranslationEngine", $"Outgoing translation successful ({result.LatencyMs}ms): \"{result.TranslatedText}\"");
 
                 RegisterRecentBroadcast(result.TranslatedText);
@@ -417,7 +488,8 @@ public class TranslationEngine : ITranslationEngine, IDisposable
                 var broadcastPayload = new ExecuteBroadcastPayload
                 {
                     PlayerIndex = payload.PlayerIndex,
-                    Message = result.TranslatedText
+                    Message = result.TranslatedText,
+                    RecordInHistory = true
                 };
 
                 if (_messageQueue != null)
@@ -517,7 +589,15 @@ public class TranslationEngine : ITranslationEngine, IDisposable
             return;
         }
 
-        LastIncomingLanguage = result.DetectedSourceLanguage.Trim();
+        string detected = result.DetectedSourceLanguage.Trim();
+        if (LanguageMatcher.IsSameLanguage(detected, _config.TargetLanguage))
+        {
+            // Do not overwrite LastIncomingLanguage with the user's own target language;
+            // otherwise >> auto-replies would translate into the user's native language.
+            return;
+        }
+
+        LastIncomingLanguage = detected;
     }
 
     private static string FormatIncomingTranslation(TranslationResult result)

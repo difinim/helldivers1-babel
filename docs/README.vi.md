@@ -40,30 +40,33 @@
 
 ## 1. Tổng quan & Các tính năng chính
 
+![Demo Vòng Xoay Giao Tiếp](screenshots/comm-wheel.gif)
+
+[![Vòng Xoay Giao Tiếp thực tế](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Trình chỉnh sửa Vòng Xoay Giao Tiếp](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Chỉnh sửa tin nhắn từng ô](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Bộ chọn lớp](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Vòng Xoay Giao Tiếp (Radial Dialer & Các Lớp):** Gửi nhanh các câu lệnh chiến thuật, biểu cảm và tin nhắn tùy chỉnh ngay giữa trận chiến với lớp phủ vòng xoay trực quan. Điều khiển mượt mà bằng **tay cầm (gamepad), chuột hoặc bàn phím**—tùy theo phong cách chơi của bạn. Tổ chức không giới hạn tin nhắn theo **các lớp phân cấp**, tự do tùy chỉnh và sắp xếp lại từng ô, đồng thời tận dụng **hỗ trợ tin nhắn nhiều dòng** để gửi **kaomoji** sinh động và lời gọi chiến thuật rõ ràng trực tiếp vào khung chat trong game.
+
+[![Helldivers 1 Babel thực tế](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Nhật ký trò chuyện](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Dịch thuật trò chuyện hai chiều theo thời gian thực:**
   - **Dịch tin nhắn đến:** Tự động phát hiện ngôn ngữ của đồng đội, dịch tin nhắn sang ngôn ngữ đích bạn đã chọn (hỗ trợ tới 28 ngôn ngữ, bao gồm Tiếng Việt, Tiếng Anh, Tiếng Bồ Đào Nha PT-BR, Tiếng Tây Ban Nha, Tiếng Nga, Tiếng Trung, Tiếng Nhật, Tiếng Pháp, Tiếng Đức,...), và kết xuất nội bộ vào khung chat trong trò chơi trong khi **giữ nguyên vẹn tên người chơi và mã màu gốc của đồng đội** (P1 Vàng, P2 Xanh lam, P3 Tím, P4 Xanh lơ).
   - **Dịch tin nhắn đi:** Gõ `[ngôn_ngữ_đích]>>tin_nhắn` hoặc đơn giản là `>>tin_nhắn` để tự động trả lời bằng ngôn ngữ của tin nhắn gần nhất từ đồng đội. Văn bản đã dịch sẽ được phát qua RPC nhiều người chơi để các đồng đội quốc tế đọc trực tiếp bằng ngôn ngữ của họ.
+- **Cải thiện Trải nghiệm Chat Văn bản Trong Game:** Nâng cấp ô nhập chat mặc định với **lịch sử tin nhắn bằng phím mũi tên Lên / Xuống** (20 tin nhắn gửi đi gần nhất có lưu bản nháp), **cuộn ngang ô nhập liệu** (theo dõi con trỏ với `HOME` / `END` / `Left` / `Right` và Windows IME cho tin nhắn dài), cùng **bảo vệ chống crash UTF-8 đa byte** cho các đoạn văn bản dài ngoài bảng mã ASCII.
 - **Nhật ký trò chuyện bền vững & Xuất tệp:** Theo dõi toàn bộ lịch sử chat trong phiên chơi với dấu thời gian, tên người chơi, màu sắc, ngôn ngữ nguồn được phát hiện và độ trễ dịch thuật. Nhật ký được duy trì trong bảng qua các lần khởi động lại ứng dụng nhờ cơ chế ghi đĩa theo lô bất đồng bộ nhẹ nhàng (có thể điều chỉnh dung lượng), cùng tính năng xuất ra tệp `.txt` chỉ với một cú nhấp chuột.
 - **Nhật ký trò chuyện có thể tìm kiếm:** Lịch sử chat có thể tìm kiếm đầy đủ và lọc theo bất kỳ cột nào.
 
-![Helldivers 1 Babel đang hoạt động](screenshots/screenshot.png)
-
 - **Chat nhanh chiến thuật (10 ô tùy chỉnh):** 10 ô tin nhắn chiến thuật được định sẵn và có thể tùy chỉnh, mỗi ô được gắn với một phím tắt do người dùng cấu hình (ví dụ: Numpad 0-9 hoặc các tổ hợp phím tùy ý) để truyền ngay các khẩu lệnh chiến thuật vào chat nhiều người chơi.
 
-![Chat nhanh](screenshots/quick-chat.png)
+[![Chat nhanh](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Lớp phủ Chat nhanh](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Tin nhắn Chat nhanh chào mừng tự động:** Tự động gửi một tin nhắn chào mừng tùy chỉnh vào chat trong game khi bạn làm chủ phòng công khai và có người chơi mới tham gia.
 
-![Chat nhanh - Radial Dialer](screenshots/dialer.png)
-
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
-
-
 - **Lớp phủ tham chiếu Chat nhanh trên màn hình:** Bật/tắt lớp phủ nổi không chiếm tiêu điểm ở bên phải màn hình bằng phím `Numpad +` (hoặc phím tắt đã lưu của bạn) để nhanh chóng xem lại tất cả các khẩu lệnh chiến thuật và phím tắt đang hoạt động khi đang chơi. *(Yêu cầu Helldivers chạy ở chế độ Không viền - Borderless Fullscreen hoặc Cửa sổ - Windowed)*.
 
-![Lớp phủ Chat nhanh](screenshots/overlay.png)
-
 - **Hỗ trợ giao diện đa ngôn ngữ:** Hỗ trợ 28 ngôn ngữ.
+
+[![Cài đặt - Chung](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Cài đặt - Dịch thuật](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Cài đặt - Phím tắt](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Cài đặt - Nâng cao](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Kiến trúc bộ điều hợp nhà cung cấp:** Được xây dựng với giao diện nhà cung cấp AI dạng mô-đun. Đi kèm với bộ điều hợp tối ưu hóa độ trễ suy nghĩ dành cho **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), cùng hợp đồng mở rộng sẵn sàng cho OpenAI, Claude và DeepSeek (sắp ra mắt).
 - **Cài đặt giọng điệu dịch thuật:** Thoải mái (tiếng lóng game thủ và thuật ngữ chiến thuật) / Thông thường (giọng điệu trò chuyện tự nhiên, không dùng tiếng lóng).
 - **Phím tắt Tạm dừng / Tiếp tục toàn cục:** Nhấn `Ctrl + F10` (hoặc phím tắt tùy chỉnh) bất cứ lúc nào để chuyển đổi trợ lý giữa trạng thái **Hoạt động** và **Tạm dừng**. Khi tạm dừng, cả việc dịch chat và gửi tin nhắn Chat nhanh đều được hoãn lại một cách an toàn.
@@ -71,11 +74,12 @@
   - **Bật/tắt riêng dịch thuật:** Nhấn `Ctrl + F11` (hoặc phím tắt đã lưu) để tạm dừng hoặc tiếp tục riêng tính năng dịch chat mà không ảnh hưởng đến Chat nhanh (có thông báo nổi trên màn hình).
   - **Bật/tắt riêng Chat nhanh:** Nhấn `Ctrl + F12` (hoặc phím tắt đã lưu) để tạm dừng hoặc tiếp tục riêng tính năng Chat nhanh mà không ảnh hưởng đến dịch thuật (có thông báo nổi trên màn hình).
 
-![Cài đặt](screenshots/settings.png)
-
 - **Lưu trữ thông tin xác thực an toàn (DPAPI):** Các tùy chọn nhạy cảm như token API AI được mã hóa an toàn trên đĩa bằng Windows Data Protection API (DPAPI, phạm vi `CurrentUser`). Thông tin xác thực không bao giờ được lưu dưới dạng văn bản thuần trong tệp cấu hình và chỉ có thể được giải mã trên máy tính của bạn bởi tài khoản Windows của bạn.
 - **Không thu thập dữ liệu đo từ xa & Hoàn toàn riêng tư:** Công cụ này không thu thập, ghi lại hoặc gửi bất kỳ dữ liệu người dùng hay dữ liệu đo từ xa nào. Mọi yêu cầu dịch thuật đều giao tiếp trực tiếp và duy nhất với điểm cuối nhà cung cấp AI mà bạn đã cấu hình bằng khóa API cá nhân của bạn.
 - **100% Không can thiệp sâu (Không sửa đổi tệp trò chơi):** Không có kho lưu trữ game nào bị giải nén hoặc sửa đổi. Các tệp trò chơi của bạn được giữ nguyên bản 100%.
+
+
+
 
 ## 2. Cài đặt & Thiết lập
 
@@ -127,6 +131,7 @@ Tin nhắn đến từ đồng đội sẽ được phát hiện và dịch sang
 Thêm tiền tố `>>` vào trước tin nhắn chat của bạn sẽ tự động dịch văn bản của bạn sang ngôn ngữ của tin nhắn gần nhất nhận được từ đồng đội:
 - Bạn gõ trong chat: `>>đúng vậy, bình yên trước cơn bão`
 - Đồng đội nhìn thấy: `yes, it is too quiet`
+Nếu chưa có tin nhắn nào từ đồng đội gửi tới, `>>tin_nhắn` sẽ dùng **Ngôn ngữ gửi mặc định** đã cấu hình trong **Cài đặt → Chung** (mặc định là tiếng Anh).
 
 #### 3. Chọn ngôn ngữ đích rõ ràng / tùy ý (`ngôn ngữ đích>>tin_nhắn`)
 Gửi tin nhắn của bạn đến một ngôn ngữ cụ thể bất kỳ lúc nào bằng cách thêm tiền tố tên ngôn ngữ theo sau là `>>`:
@@ -140,11 +145,15 @@ Gửi tin nhắn của bạn đến một ngôn ngữ cụ thể bất kỳ lúc
 | `german>>recuem para o ponto de extração` | Tiếng Đức | `Rückzug zum Extraktionspunkt` |
 | `french>>vamos defender aqui` | Tiếng Pháp | `défendons cette position` |
 
-#### 4. Tin nhắn đi thông thường & Triệt tiêu tự dịch
+#### 4. Tin nhắn đi thông thường, Tin nhắn gốc cục bộ & Cải tiến tiện ích (QoL) khung chat trong game
 Khi gõ tin nhắn trò chuyện thông thường trong game không có `>>` (ví dụ: `need ammo`, `vamos lá`), tin nhắn của bạn sẽ được gửi trực tiếp qua kênh chat nhiều người chơi nguyên bản. Khi tùy chọn **"Không dịch tin nhắn đi thông thường"** được bật (mặc định BẬT ở cả thanh điều khiển nhanh và Cài đặt), Babel sẽ triệt tiêu việc dịch ngược tin nhắn của chính bạn về cho bạn. Nếu tắt tùy chọn này, Babel cũng sẽ xử lý các tin nhắn thông thường cục bộ qua quy trình dịch tin nhắn đến.
 
-Ngoài ra, khi gửi tin nhắn có `>>` để dịch, nút chuyển đổi **"Giữ tin nhắn gốc trong trò chuyện"** (mặc định tắt trên thanh điều khiển nhanh) cho phép giữ lại một bản sao cục bộ của tin nhắn gốc trong khung trò chuyện trong trò chơi để bạn lưu lại nội dung đã nhập trước khi bản dịch được phát.
+Ngoài ra, khi gửi tin nhắn có `>>` để dịch, nút chuyển đổi **"Giữ tin nhắn gốc trong trò chuyện"** (mặc định tắt trên thanh điều khiển nhanh) sẽ giữ lại một bản sao cục bộ của tin nhắn gốc trong khung chat văn bản trong game — khớp chính xác với màu người chơi nguyên bản của bạn ở cả bảng tin 5 giây bên trái và hộp lịch sử trò chuyện khi nhấn `Enter` — mà không phát tới những người chơi khác.
 
+Babel cũng tích hợp sẵn các **cải tiến tiện ích (Quality-of-Life) cho khung chat văn bản trong game** (luôn hoạt động khi bạn gõ trong chat):
+- **Lịch sử tin nhắn bằng phím mũi tên Lên / Xuống:** Nhấn `Up` / `Down` trong ô nhập chat để chuyển qua lại giữa 20 tin nhắn đi đã gõ và đã dịch gần nhất của bạn (chỉ lưu trong bộ nhớ, được giữ nguyên qua các trạng thái game và bảo toàn bản nháp đang gõ). Nhấn `Up` một lần để gọi lại tin nhắn đã dịch nhằm chỉnh sửa nhanh; nhấn `Up` hai lần để gọi lại tin nhắn gốc có `>>` để dịch lại (hoặc nhấn `Up` một lần ngay lập tức nếu bản dịch bị lỗi). Các macro Chat nhanh và tin nhắn Chào mừng không ghi đè lên lịch sử bạn đã gõ.
+- **Cuộn ngang ô nhập liệu (`HOME` / `END` / `Left` / `Right`):** Các tin nhắn dài sẽ cuộn ngang mượt mà bên trong ô nhập chat để con trỏ văn bản luôn hiển thị khi nhảy bằng `HOME`/`END`, di chuyển bằng phím mũi tên hoặc gõ bằng Windows IME.
+- **Bảo vệ chống crash cho UTF-8 đa byte:** Gia cố thao tác cắt ngắn văn bản chat trong game (`short_text`) để tránh crash với các tin nhắn UTF-8 đa byte dài (như ký tự CJK, Cyrillic hoặc chữ có dấu).
 
 #### 5. Phím tắt Chat nhanh chiến thuật
 Nhấn bất kỳ phím tắt chat nhanh nào đã cấu hình (ví dụ: `NumPad 1`-`NumPad 9`) trong khi chơi để phát ngay lập tức các khẩu lệnh cài sẵn vào chat nhiều người chơi mà không cần mở hộp thoại chat. Tất cả các lần nhấn phím đều được chuyển tiếp liền mạch tới game, đảm bảo trải nghiệm điều khiển của bạn luôn phản hồi tức thì.

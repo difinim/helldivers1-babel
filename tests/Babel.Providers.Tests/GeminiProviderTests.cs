@@ -111,8 +111,11 @@ public class GeminiProviderTests
 
         // Verify prompt
         Assert.NotNull(mockHandler.LastRequestBody);
-        Assert.Contains("Target language: Russian. Message: vamos recuar agora", mockHandler.LastRequestBody);
-        Assert.Contains("Casual, lowercase, keep acronyms uppercase", mockHandler.LastRequestBody);
+        Assert.Contains("Translate the user's Helldivers in-game chat message into Russian", mockHandler.LastRequestBody);
+        Assert.Contains("Casual gamer tone, lowercase, keep acronyms uppercase", mockHandler.LastRequestBody);
+        Assert.Contains("\"text\":\"vamos recuar agora\"", mockHandler.LastRequestBody);
+        Assert.Contains("\"temperature\":0.1", mockHandler.LastRequestBody);
+        Assert.DoesNotContain("thinkingConfig", mockHandler.LastRequestBody);
     }
 
     [Fact]
@@ -540,7 +543,7 @@ public class GeminiProviderTests
 
         Assert.True(result.Success);
         Assert.NotNull(mockHandler.LastRequestBody);
-        Assert.Contains("Casual, lowercase, keep acronyms uppercase. Only return translation.", mockHandler.LastRequestBody);
+        Assert.Contains("Translate the user's Helldivers in-game chat message into Portuguese (PT-BR). Casual gamer tone, lowercase, keep acronyms uppercase.", mockHandler.LastRequestBody);
     }
 
     [Fact]
@@ -577,7 +580,7 @@ public class GeminiProviderTests
 
         Assert.True(result.Success);
         Assert.NotNull(mockHandler.LastRequestBody);
-        Assert.Contains("Standard, natural tone, keep acronyms uppercase. Only return translation.", mockHandler.LastRequestBody);
+        Assert.Contains("Translate the user's Helldivers in-game chat message into Portuguese (PT-BR). Standard, natural tone, keep acronyms uppercase.", mockHandler.LastRequestBody);
         Assert.DoesNotContain("proper capitalization", mockHandler.LastRequestBody, StringComparison.OrdinalIgnoreCase);
     }
 
@@ -655,5 +658,86 @@ public class GeminiProviderTests
         Assert.Equal("English", result.DetectedSourceLanguage);
         Assert.NotNull(mockHandler.LastRequestBody);
         Assert.Contains("Prefix with source language name: (<language name in English>): <translation>. Standard, natural tone. Only return translation.", mockHandler.LastRequestBody);
+    }
+
+    [Fact]
+    public async Task TranslateAsync_OutgoingChinese_OmitsLowercaseAndInstructsHanziWithLowTemperature()
+    {
+        const string responseJson = """
+        {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  { "text": "为什么我的翻译写中文总是这么烂" }
+                ]
+              }
+            }
+          ]
+        }
+        """;
+
+        var mockHandler = new MockHttpMessageHandler(HttpStatusCode.OK, responseJson);
+        using var httpClient = new HttpClient(mockHandler);
+        using var provider = new GeminiProvider(httpClient);
+
+        var config = CreateDefaultConfig();
+        config.TranslationTone = TranslationTone.Casual;
+        var request = new TranslationRequest
+        {
+            Text = "pq meu tradutor falha tanto em escrever chinês",
+            TargetLanguage = "chinês",
+            IsOutgoing = true
+        };
+
+        var result = await provider.TranslateAsync(request, config);
+
+        Assert.True(result.Success);
+        Assert.Equal("为什么我的翻译写中文总是这么烂", result.TranslatedText);
+        Assert.NotNull(mockHandler.LastRequestBody);
+        Assert.Contains("Simplified Chinese (中文)", mockHandler.LastRequestBody);
+        Assert.Contains("汉字", mockHandler.LastRequestBody);
+        Assert.DoesNotContain("lowercase", mockHandler.LastRequestBody, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("\"temperature\":0.1", mockHandler.LastRequestBody);
+        Assert.DoesNotContain("thinkingConfig", mockHandler.LastRequestBody);
+    }
+
+    [Fact]
+    public async Task TranslateAsync_OutgoingStrictRetry_UsesStrictPromptAndZeroTemperature()
+    {
+        const string responseJson = """
+        {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  { "text": "按跳就行了" }
+                ]
+              }
+            }
+          ]
+        }
+        """;
+
+        var mockHandler = new MockHttpMessageHandler(HttpStatusCode.OK, responseJson);
+        using var httpClient = new HttpClient(mockHandler);
+        using var provider = new GeminiProvider(httpClient);
+
+        var config = CreateDefaultConfig();
+        var request = new TranslationRequest
+        {
+            Text = "era só ter pulado",
+            TargetLanguage = "chinese",
+            IsOutgoing = true,
+            StrictRetry = true
+        };
+
+        var result = await provider.TranslateAsync(request, config);
+
+        Assert.True(result.Success);
+        Assert.NotNull(mockHandler.LastRequestBody);
+        Assert.Contains("strict translator", mockHandler.LastRequestBody, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Simplified Chinese (中文)", mockHandler.LastRequestBody);
+        Assert.Contains("\"temperature\":0", mockHandler.LastRequestBody);
     }
 }

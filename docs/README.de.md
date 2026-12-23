@@ -40,38 +40,39 @@
 
 ## 1. Übersicht & Hauptfunktionen
 
+![Kommunikationsrad-Demo](screenshots/comm-wheel.gif)
+
+[![Kommunikationsrad in Aktion](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Kommunikationsrad-Editor](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Segment-Nachrichten bearbeiten](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Ebenenauswahl](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Kommunikationsrad (Radiales Menü & Ebenen):** Sende taktische Ansagen, Ausdrücke und eigene Nachrichten mitten im Gefecht über ein intuitives radiales Overlay. Steuere es nahtlos mit **Gamepad, Maus oder Tastatur** – ganz nach deinem Spielstil. Organisiere unbegrenzt viele Nachrichten in **hierarchischen Ebenen**, passe jedes Segment flexibel an und ordne es frei an, und nutze die **mehrzeilige Nachrichtenunterstützung**, um ausdrucksstarke **Kaomojis** und strukturierte Ansagen direkt in den In-Game-Chat zu senden.
+
+[![Helldivers 1 Babel in Aktion](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Chat-Protokolle](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Echtzeit- und bidirektionale Chat-Übersetzung:**
   - **Eingehende Nachrichten:** Erkennt automatisch die Sprache der Teammitglieder, übersetzt Nachrichten in Ihre gewählte Zielsprache (unterstützt bis zu 28 Zielsprachen, darunter Portugiesisch PT-BR, Englisch, Spanisch, Russisch, Chinesisch, Japanisch, Französisch, Deutsch und mehr) und stellt sie **lokal** im Spielchat dar, wobei der **ursprüngliche Spielername und Farbcode der Teammitglieder originalgetreu beibehalten werden** (P1 Gold, P2 Blau, P3 Lila, P4 Cyan).
   - **Ausgehende Nachrichten:** Geben Sie `[zielsprache]>>nachricht` oder einfach `>>nachricht` ein, um automatisch in der Sprache der letzten eingehenden Teammitglied-Nachricht zu antworten. Der übersetzte Text wird über Multiplayer-RPC übertragen, sodass internationale Mitspieler ihn nativ lesen können.
+- **Benutzerfreundlichkeits-Verbesserungen für den In-Game-Textchat:** Erweitert das Standard-Chat-Eingabefeld um einen **Nachrichtenverlauf per Pfeiltasten Hoch / Runter** (die letzten 20 gesendeten Nachrichten mit Entwurfsspeicherung), **horizontales Scrollen im Eingabefeld** (Cursor-Nachführung für `HOME` / `END` / `Left` / `Right` und Windows IME bei langen Nachrichten) sowie **UTF-8-Multibyte-Absturzschutz** für lange Nicht-ASCII-Texte.
 - **Persistente Chat-Protokolle & Dateiexport:** Vollständige Nachverfolgung des Sitzungsverlaufs mit Zeitstempeln, Spielernamen, Farben, erkannten Quellsprachen und Übersetzungslatenz. Protokolle bleiben über Anwendungsneustarts hinweg durch leichtgewichtige asynchrone Festplattenspeicherungen in Batches erhalten (konfigurierbar), mit 1-Klick-Export in eine `.txt`-Datei.
 - **Durchsuchbare Chat-Protokolle:** Vollständig durchsuchbarer Chatverlauf mit Filterung über beliebige Spalten.
 
-![Helldivers 1 Babel in Aktion](screenshots/screenshot.png)
-
 - **Taktischer Schnell-Chat (10 benutzerdefinierte Slots):** 10 anpassbare, vordefinierte taktische Nachrichten-Slots, die jeweils an benutzerdefinierbare Hotkeys gebunden sind (z. B. Nummernblock 0–9 oder eigene Kombinationen), um taktische Funksprüche sofort im Multiplayer-Spielchat zu senden.
 
-![Schnell-Chat](screenshots/quick-chat.png)
-
-- **Schnellchat-Ebenen & Radiales Dialer-Overlay:** Aktivieren Sie das Ebenensystem, um weit über 10 Schnellchat-Nachrichten mit einem intuitiven 8-teiligen Richtungsrad zu nutzen. Drücken Sie Numpad 5 zum Öffnen, um eine Ebene zurückzugehen oder auf der Root-Ebene zu schließen. Wählen Sie Segmente mit Numpad 1-9 (außer 5) zum Navigieren oder Senden.
-
-![Schnell-Chat - Radial Dialer](screenshots/dialer.png)
+[![Schnellchat](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Schnellchat-Overlay](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Automatische Host-Begrüßung:** Sendet automatisch eine anpassbare Willkommensnachricht im Spielchat, wenn Sie eine öffentliche Lobby hosten und ein Gastspieler beitritt.
 
-
 - **Taktisches Schnell-Chat-Overlay auf dem Bildschirm:** Schalten Sie mit `Nummernblock +` (oder Ihrem aufgenommenen Tastenkürzel) ein schwebendes, nicht-fokussierendes Referenz-Overlay am rechten Bildschirmrand ein/aus, um alle aktiven taktischen Funksprüche und Tastenkombinationen im Spiel schnell einzusehen. *(Erfordert, dass Helldivers im randlosen Fenstermodus oder Fenstermodus läuft).*
 
-![Schnell-Chat-Overlay](screenshots/overlay.png)
-
 - **Mehrsprachige Benutzeroberfläche:** Unterstützt 28 Sprachen.
+
+[![Einstellungen – Allgemein](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Einstellungen – Übersetzung](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Einstellungen – Tastenkürzel](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Einstellungen – Erweitert](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Provider-Adapter-Architektur:** Entwickelt mit einer modularen KI-Provider-Schnittstelle. Ausgestattet mit einem optimierten Zero-Thinking-Adapter für **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), mit erweiterbaren Verträgen für OpenAI, Claude und DeepSeek (noch nicht implementiert).
 - **Einstellung des Übersetzungstons:** Lässig: informeller Gaming-Slang und taktischer Gamer-Jargon / Normal: natürlicher Konversationston ohne Gaming-Slang.
 - **Globaler Pause / Fortsetzen-Hotkey:** Drücken Sie jederzeit `Strg + F10` (oder Ihre konfigurierte Tastenkombination), um den Assistenten zwischen **Aktiv** und **Pausiert** umzuschalten. Das Pausieren setzt sowohl die Chat-Übersetzung im Spiel als auch das Senden von Schnell-Chat-Nachrichten sauber aus.
 - **Dedizierte Funktions-Hotkeys:**
   - **Nur Übersetzung umschalten:** Drücken Sie `Strg + F11` (oder Ihre aufgenommene Tastenkombination), um ausschließlich die Chat-Übersetzung sofort zu pausieren oder fortzusetzen, ohne den Schnell-Chat zu beeinflussen (mit Toast-Benachrichtigung auf dem Bildschirm).
   - **Nur Schnell-Chat umschalten:** Drücken Sie `Strg + F12` (oder Ihre aufgenommene Tastenkombination), um ausschließlich Schnell-Chat-Funksprüche sofort zu pausieren oder fortzusetzen, ohne die Übersetzung zu beeinflussen (mit Toast-Benachrichtigung auf dem Bildschirm).
-
-![Einstellungen](screenshots/settings.png)
 
 - **Sichere Speicherung von Anmeldedaten (DPAPI):** Sensible Einstellungen wie API-Tokens des KI-Providers werden im Ruhezustand mithilfe der Windows Data Protection API (DPAPI, `CurrentUser`-Bereich) verschlüsselt. Anmeldedaten werden niemals im Klartext in Konfigurationsdateien gespeichert und können nur auf Ihrem lokalen Computer von Ihrem Windows-Konto entschlüsselt werden.
 - **Keine Telemetrie & vollständige Privatsphäre:** Dieses Tool erfasst, protokolliert oder sendet keinerlei Benutzerdaten oder Telemetriedaten. Alle Übersetzungsanfragen kommunizieren direkt und ausschließlich mit dem Endpunkt Ihres konfigurierten KI-Providers unter Verwendung Ihrer persönlichen API-Anmeldedaten.
@@ -132,6 +133,7 @@ Eingehende Nachrichten von Teammitgliedern werden in Echtzeit erkannt und in Ihr
 Wenn Sie Ihrer Chat-Nachricht ein `>>` voranstellen, wird Ihr Text automatisch in die Sprache der letzten eingehenden Nachricht eines Teammitglieds übersetzt:
 - Ihre Eingabe im Chat: `>>sim, está calmo demais`
 - Teammitglied sieht: `yes, it is too quiet`
+Wenn noch keine Nachrichten von Teammitgliedern eingegangen sind, greift `>>nachricht` auf Ihre unter **Einstellungen → Allgemein** konfigurierte **Standard-Ausgangssprache** zurück (Standard: Englisch).
 
 #### 3. Explizite / Beliebige Sprachauswahl (`zielsprache>>nachricht`)
 Richten Sie Ihre Nachricht jederzeit gezielt an eine bestimmte Sprache, indem Sie den Namen der Sprache gefolgt von `>>` voranstellen:
@@ -145,11 +147,15 @@ Richten Sie Ihre Nachricht jederzeit gezielt an eine bestimmte Sprache, indem Si
 | `german>>recuem para o ponto de extração` | Deutsch | `Rückzug zum Extraktionspunkt` |
 | `french>>vamos defender aqui` | Französisch | `défendons cette position` |
 
-#### 4. Standardmäßige ausgehende Nachrichten & Unterdrückung der Selbstübersetzung
+#### 4. Standardmäßige ausgehende Nachrichten, lokale Originalnachricht & In-Game-Chat-QoL
 Wenn Sie eine normale Spielchat-Nachricht ohne `>>` eingeben (z. B. `need ammo`, `vamos lá`), wird Ihre Nachricht unverändert über den normalen Mehrspieler-Chat gesendet. Wenn die Option **„Standardmäßige ausgehende Nachrichten nicht übersetzen“** aktiviert ist (standardmäßig AKTIV in der Schnellsteuerungsleiste und in den Einstellungen), unterdrückt Babel die Rückübersetzung Ihrer eigenen Nachricht an Sie selbst. Wenn sie deaktiviert ist, verarbeitet Babel auch normale lokale Nachrichten über die Pipeline für eingehende Übersetzungen.
 
-Wenn Sie Nachrichten mit `>>` zum Übersetzen senden, ermöglicht die Option **"Ursprüngliche Nachricht im Chat behalten"** (in der Schnellsteuerungsleiste standardmäßig deaktiviert), eine lokale Kopie Ihrer ursprünglichen Nachricht im Chatfenster des Spiels zu belassen, damit Sie nachvollziehen können, was Sie vor der Übertragung der Übersetzung getippt haben.
+Wenn Sie Nachrichten mit `>>` zum Übersetzen senden, belässt die Option **„Ursprüngliche Nachricht im Chat behalten“** (in der Schnellsteuerungsleiste standardmäßig deaktiviert) eine lokale Kopie Ihrer ursprünglichen Nachricht im Textchat-Widget des Spiels – exakt in Ihrer Vanilla-Spielerfarbe sowohl im 5-Sekunden-Feed links als auch im `Enter`-Chatverlaufsfeld –, ohne sie an andere Spieler zu senden.
 
+Babel enthält außerdem integrierte **Quality-of-Life-Verbesserungen für den Textchat im Spiel** (beim Tippen im Chat immer aktiv):
+- **Nachrichtenverlauf per Pfeiltaste Hoch / Runter:** Drücken Sie `Up` / `Down` im Chat-Eingabefeld, um durch Ihre letzten 20 getippten und übersetzten ausgehenden Nachrichten zu blättern (nur im Arbeitsspeicher, über Spielzustände hinweg erhalten, inklusive Entwurfssicherung). Einmaliges Drücken von `Up` ruft die übersetzte Nachricht für schnelle Korrekturen auf; zweimaliges Drücken von `Up` ruft Ihre ursprüngliche `>>`-Nachricht zum erneuten Übersetzen auf (oder sofort einmal `Up`, falls eine Übersetzung fehlgeschlagen ist). Schnell-Chat-Makros und Willkommensnachrichten überschreiben Ihren getippten Verlauf nicht.
+- **Horizontales Scrollen im Eingabefeld (`HOME` / `END` / `Left` / `Right`):** Lange Nachrichten scrollen im Chat-Eingabefeld flüssig horizontal mit, sodass der Textcursor beim Springen mit `HOME`/`END`, beim Navigieren mit den Pfeiltasten oder beim Tippen mit Windows IME immer sichtbar bleibt.
+- **Schutz vor Abstürzen bei mehrbytigem UTF-8:** Härtet die Textkürzung im Spielchat (`short_text`) gegen Abstürze bei langen mehrbytigen UTF-8-Nachrichten (wie CJK-, kyrillischen oder akzentuierten Zeichen) ab.
 
 #### 5. Taktische Schnell-Chat-Tastenkombinationen
 Drücken Sie während des Spielens eine beliebige konfigurierte Schnell-Chat-Taste (z. B. `Nummernblock 1`–`Nummernblock 9`), um vordefinierte Funksprüche sofort im Multiplayer-Chat zu senden, ohne das Chat-Eingabefeld zu öffnen. Alle Tastenanschläge werden nahtlos an das Spiel weitergeleitet, sodass Ihre Steuerung stets reaktionsschnell bleibt.

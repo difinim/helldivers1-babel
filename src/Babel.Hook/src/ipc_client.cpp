@@ -15,6 +15,8 @@
 static std::atomic<bool> g_ipc_running{false};
 static std::atomic<bool> g_is_connected{false};
 static std::atomic<bool> g_is_paused{false};
+static std::atomic<bool> g_suppress_controller_b{false};
+static std::atomic<bool> g_suppress_right_stick{false};
 
 static HANDLE g_hPipe = INVALID_HANDLE_VALUE;
 static std::mutex g_pipe_mutex;
@@ -244,6 +246,11 @@ static std::string format_outgoing_chat_packet(const OutgoingChatPayload& p) {
     inner += "\"player_index\":" + std::to_string(p.player_index) + ",";
     inner += "\"player_name\":\"" + json_escape(p.player_name) + "\",";
     inner += "\"message\":\"" + json_escape(p.message) + "\"";
+    if (p.has_color) {
+        inner += ",\"r\":" + std::to_string(p.r) + ",";
+        inner += "\"g\":" + std::to_string(p.g) + ",";
+        inner += "\"b\":" + std::to_string(p.b);
+    }
     inner += "}";
 
     std::string outer = "{\"type\":\"ChatMessageOutgoing\",\"payload\":\"" + json_escape(inner) + "\"}\n";
@@ -313,8 +320,11 @@ static void handle_received_packet_line(const std::string& line) {
             try { p.player_index = std::stoi(inner["player_index"]); } catch (...) {}
         }
         if (inner.count("message")) p.message = inner["message"];
+        if (inner.count("record_in_history")) {
+            p.record_in_history = (inner["record_in_history"] == "true" || inner["record_in_history"] == "1");
+        }
 
-        hook_log("ipc_client: received ExecuteChatBroadcast for P%d: %s", p.player_index, p.message.c_str());
+        hook_log("ipc_client: received ExecuteChatBroadcast for P%d (record=%d): %s", p.player_index, p.record_in_history ? 1 : 0, p.message.c_str());
 
         std::lock_guard<std::mutex> lock(g_broadcast_mutex);
         if (g_broadcast_queue.size() < 100) {
@@ -326,6 +336,18 @@ static void handle_received_packet_line(const std::string& line) {
             bool paused = (inner["is_paused"] == "true" || inner["is_paused"] == "1");
             g_is_paused.store(paused);
             hook_log("ipc_client: StateUpdate is_paused=%d", paused ? 1 : 0);
+        }
+    } else if (type_str == "ControllerInputControl") {
+        auto inner = parse_json_object(payload_str);
+        if (inner.count("suppress_b")) {
+            bool suppress = (inner["suppress_b"] == "true" || inner["suppress_b"] == "1");
+            g_suppress_controller_b.store(suppress, std::memory_order_relaxed);
+            hook_log("ipc_client: ControllerInputControl suppress_b=%d", suppress ? 1 : 0);
+        }
+        if (inner.count("suppress_right_stick")) {
+            bool suppress_rs = (inner["suppress_right_stick"] == "true" || inner["suppress_right_stick"] == "1");
+            g_suppress_right_stick.store(suppress_rs, std::memory_order_relaxed);
+            hook_log("ipc_client: ControllerInputControl suppress_right_stick=%d", suppress_rs ? 1 : 0);
         }
     } else if (type_str == "Heartbeat") {
         // Heartbeat received, no action needed
@@ -467,6 +489,8 @@ static void ipc_worker_thread_proc() {
                 }
             }
             g_is_connected.store(false);
+            g_suppress_controller_b.store(false, std::memory_order_relaxed);
+            g_suppress_right_stick.store(false, std::memory_order_relaxed);
 
             // Discard stale outbound queue
             {
@@ -494,6 +518,8 @@ static void ipc_worker_thread_proc() {
         }
     }
     g_is_connected.store(false);
+    g_suppress_controller_b.store(false, std::memory_order_relaxed);
+    g_suppress_right_stick.store(false, std::memory_order_relaxed);
 }
 
 // ============================================================================
@@ -524,6 +550,8 @@ void ipc_client_stop() {
         g_worker_thread.join();
     }
     g_is_connected.store(false);
+    g_suppress_controller_b.store(false, std::memory_order_relaxed);
+    g_suppress_right_stick.store(false, std::memory_order_relaxed);
 }
 
 bool ipc_client_is_connected() {
@@ -532,6 +560,14 @@ bool ipc_client_is_connected() {
 
 bool ipc_client_is_paused() {
     return g_is_paused.load();
+}
+
+bool ipc_client_suppress_controller_b() {
+    return g_suppress_controller_b.load(std::memory_order_relaxed);
+}
+
+bool ipc_client_suppress_right_stick() {
+    return g_suppress_right_stick.load(std::memory_order_relaxed);
 }
 
 void ipc_send_incoming_chat(const IncomingChatPayload& payload) {

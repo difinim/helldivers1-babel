@@ -26,10 +26,18 @@ public enum TranslationTone
     Normal
 }
 
+[JsonConverter(typeof(JsonStringEnumConverter))]
+public enum ControllerTriggerCombo
+{
+    APlusL3,
+    APlusR3
+}
+
 public class BabelConfig
 {
     public string ActiveProvider { get; set; } = "Gemini";
     public string TargetLanguage { get; set; } = "English";
+    public string DefaultOutgoingLanguage { get; set; } = "English";
     public TranslationTone TranslationTone { get; set; } = TranslationTone.Casual;
     public string DateFormat { get; set; } = "yyyy-MM-dd";
     public string TimeFormat { get; set; } = "HH:mm:ss";
@@ -199,8 +207,51 @@ public class BabelConfig
 
     /// <summary>
     /// Master toggle/cycle/dismiss shortcut for the radial dialer overlay (default "NumPad5").
+    /// Supports both keyboard keys and mouse buttons.
     /// </summary>
     public string RadialDialerShortcut { get; set; } = "NumPad5";
+
+    /// <summary>
+    /// Whether mouse movement highlighting and select shortcut are enabled while the radial dialer is open. Default is true.
+    /// </summary>
+    public bool RadialDialerMouseEnabled { get; set; } = true;
+
+    /// <summary>
+    /// Shortcut (keyboard key or mouse button) used to select the currently highlighted slice while the radial dialer is open. Default is "MouseLeft".
+    /// </summary>
+    public string RadialDialerSelectShortcut { get; set; } = "MouseLeft";
+
+    /// <summary>
+    /// Custom shortcuts (keyboard keys or mouse buttons) mapped to each of the 8 radial dialer slices.
+    /// Defaults to NumPad1-NumPad4 and NumPad6-NumPad9.
+    /// </summary>
+    public Dictionary<RadialSliceDirection, string> RadialDialerSliceShortcuts { get; set; } = CreateDefaultRadialSliceShortcuts();
+
+    public static Dictionary<RadialSliceDirection, string> CreateDefaultRadialSliceShortcuts()
+    {
+        var map = new Dictionary<RadialSliceDirection, string>();
+        foreach (RadialSliceDirection dir in Enum.GetValues<RadialSliceDirection>())
+        {
+            map[dir] = dir.GetDefaultShortcut();
+        }
+        return map;
+    }
+
+    public string GetRadialSliceShortcut(RadialSliceDirection direction)
+    {
+        if (RadialDialerSliceShortcuts != null &&
+            RadialDialerSliceShortcuts.TryGetValue(direction, out var shortcut) &&
+            !string.IsNullOrWhiteSpace(shortcut))
+        {
+            return shortcut;
+        }
+        return direction.GetDefaultShortcut();
+    }
+
+    /// <summary>
+    /// Whether to swallow/consume wheel shortcuts (Select and Open/Back/Exit) while the radial dialer is open so they do not trigger in-game actions. Default is true.
+    /// </summary>
+    public bool RadialDialerSwallowInput { get; set; } = true;
 
     private int _radialDialerOpacityPercent = 30;
 
@@ -228,6 +279,17 @@ public class BabelConfig
     /// Whether to reset the active layer back to the first layer when the radial dialer overlay is dismissed. Default is true.
     /// </summary>
     public bool RadialDialerResetOnDismiss { get; set; } = true;
+
+    /// <summary>
+    /// Whether XInput controller navigation (A + L3 or A + R3 to toggle/back, Right Stick to highlight & release to select) is enabled for the radial dialer. Default is true.
+    /// </summary>
+    public bool RadialDialerControllerEnabled { get; set; } = true;
+
+    /// <summary>
+    /// Controller button combination used to open, navigate back, or close the radial dialer. Default is A + L3.
+    /// </summary>
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    public ControllerTriggerCombo RadialDialerControllerCombo { get; set; } = ControllerTriggerCombo.APlusL3;
 
     public BabelConfig()
     {

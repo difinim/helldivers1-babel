@@ -14,7 +14,8 @@ public enum IpcPacketType
     ExecuteChatBroadcast = 5,
     PlaySound = 6,
     StateUpdate = 7,
-    PlayerJoined = 8
+    PlayerJoined = 8,
+    ControllerInputControl = 9
 }
 
 public class IpcPacket
@@ -94,6 +95,15 @@ public class OutgoingChatMessagePayload
 
     [JsonPropertyName("message")]
     public string Message { get; set; } = string.Empty;
+
+    [JsonPropertyName("r")]
+    public byte? R { get; set; }
+
+    [JsonPropertyName("g")]
+    public byte? G { get; set; }
+
+    [JsonPropertyName("b")]
+    public byte? B { get; set; }
 }
 
 public class InjectChatMessagePayload
@@ -127,12 +137,24 @@ public class ExecuteBroadcastPayload
 
     [JsonPropertyName("message")]
     public string Message { get; set; } = string.Empty;
+
+    [JsonPropertyName("record_in_history")]
+    public bool RecordInHistory { get; set; } = false;
 }
 
 public class StateUpdatePayload
 {
     [JsonPropertyName("is_paused")]
     public bool IsPaused { get; set; }
+}
+
+public class ControllerInputControlPayload
+{
+    [JsonPropertyName("suppress_b")]
+    public bool SuppressB { get; set; }
+
+    [JsonPropertyName("suppress_right_stick")]
+    public bool SuppressRightStick { get; set; }
 }
 
 public class PlayerJoinedPayload

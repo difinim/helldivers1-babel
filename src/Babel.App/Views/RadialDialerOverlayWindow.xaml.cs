@@ -11,6 +11,7 @@ namespace Babel.App.Views;
 public partial class RadialDialerOverlayWindow : Window
 {
     private bool _isClosing;
+    private string? _baseCenterInstructionText;
 
     public bool IsShowing => IsVisible && !_isClosing;
     public OverlayPosition Position { get; set; } = OverlayPosition.MiddleRight;
@@ -56,28 +57,65 @@ public partial class RadialDialerOverlayWindow : Window
             exStyle | NativeWindowMethods.WS_EX_NOACTIVATE | NativeWindowMethods.WS_EX_TOOLWINDOW | NativeWindowMethods.WS_EX_TOPMOST);
     }
 
-    public void UpdateLayer(QuickChatLayer layer, int currentDepth, string? parentLayerName, int opacityPercent, Func<string, QuickChatLayer?>? layerLookup = null)
+    public void SetHighlightedDirection(RadialSliceDirection? direction)
+    {
+        DialerControl.SetHighlightedDirection(direction);
+    }
+
+    public void SetAutoDismissHint(bool active, bool openedByController)
+    {
+        if (active && openedByController)
+        {
+            DialerControl.UpdateCenterInstructionText("[B] Close");
+        }
+        else
+        {
+            DialerControl.UpdateCenterInstructionText(_baseCenterInstructionText);
+        }
+    }
+
+    public void UpdateLayer(
+        QuickChatLayer layer,
+        int currentDepth,
+        string? parentLayerName,
+        int opacityPercent,
+        Func<string, QuickChatLayer?>? layerLookup = null,
+        bool openedByController = false,
+        ControllerTriggerCombo controllerCombo = ControllerTriggerCombo.APlusL3,
+        string? openBackShortcut = null,
+        System.Collections.Generic.IReadOnlyDictionary<RadialSliceDirection, string>? sliceShortcuts = null)
     {
         DialerControl.LayerLookup = layerLookup;
+        DialerControl.ShortcutLookup = sliceShortcuts != null
+            ? dir => sliceShortcuts.TryGetValue(dir, out var s) && !string.IsNullOrWhiteSpace(s) ? s : dir.GetDefaultShortcut()
+            : null;
+        DialerControl.SetHighlightedDirection(null);
+
+        string triggerHint = openedByController
+            ? $"[{Babel.Core.Services.RadialDialerControllerLogic.GetComboLabel(controllerCombo)}]"
+            : $"[{InputBindingHelper.FormatShortLabel(openBackShortcut)}]";
 
         if (currentDepth <= 1)
         {
             HeaderTitleText.Text = $"Quick Chat  •  {layer.Name}";
             DialerControl.CenterTitleText = layer.Name;
-            DialerControl.CenterInstructionText = "[5] Close";
+            _baseCenterInstructionText = $"{triggerHint} Close";
+            DialerControl.CenterInstructionText = _baseCenterInstructionText;
         }
         else if (currentDepth == 2)
         {
             HeaderTitleText.Text = $"Quick Chat  •  {layer.Name}";
             DialerControl.CenterTitleText = layer.Name;
-            DialerControl.CenterInstructionText = $"[5] Back to {QuickChatLayer.RootLayerName}";
+            _baseCenterInstructionText = $"{triggerHint} Back to {QuickChatLayer.RootLayerName}";
+            DialerControl.CenterInstructionText = _baseCenterInstructionText;
         }
         else
         {
             string breadcrumb = string.IsNullOrWhiteSpace(parentLayerName) ? layer.Name : $"{parentLayerName} › {layer.Name}";
             HeaderTitleText.Text = $"Quick Chat  •  {breadcrumb}";
             DialerControl.CenterTitleText = layer.Name;
-            DialerControl.CenterInstructionText = "[5] Back";
+            _baseCenterInstructionText = $"{triggerHint} Back";
+            DialerControl.CenterInstructionText = _baseCenterInstructionText;
         }
 
         Color layerColor = Color.FromRgb(255, 200, 0);
@@ -171,10 +209,22 @@ public partial class RadialDialerOverlayWindow : Window
         }
     }
 
-    public void Dismiss(Action? onClosed = null)
+    public void Dismiss(bool instant = false, Action? onClosed = null)
     {
+        if (instant)
+        {
+            if (Resources["FadeInStoryboard"] is Storyboard fadeIn) fadeIn.Stop(this);
+            if (Resources["FadeOutStoryboard"] is Storyboard fadeOut) fadeOut.Stop(this);
+            DialerControl.SetHighlightedDirection(null);
+            Hide();
+            _isClosing = false;
+            onClosed?.Invoke();
+            return;
+        }
+
         if (_isClosing) return;
         _isClosing = true;
+        DialerControl.SetHighlightedDirection(null);
 
         if (Resources["FadeOutStoryboard"] is Storyboard sb)
         {

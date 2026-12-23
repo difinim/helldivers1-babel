@@ -17,6 +17,13 @@ public static class RadialDialerOverlayService
     private static readonly List<string> _navStack = new();
     private static DispatcherTimer? _autoDismissTimer;
     private static DispatcherTimer? _idleTimeoutTimer;
+    private static volatile bool _isShowing;
+    private static volatile bool _isAutoDismissPending;
+    private static volatile bool _isPreviewMode;
+    private static bool _suppressControllerBActive;
+    private static bool _suppressRightStickActive;
+    private static bool _openedByController;
+    private static ControllerTriggerCombo _controllerCombo = ControllerTriggerCombo.APlusL3;
     private const double InactivityTimeoutSeconds = 10.0;
 
     public static double ScaleFactor { get; set; } = 1.0;
@@ -25,18 +32,16 @@ public static class RadialDialerOverlayService
     public static int BackgroundOpacityPercent { get; set; } = 30;
     public static double AutoDismissSeconds { get; set; } = 1.5;
     public static bool ResetOnDismiss { get; set; } = true;
+    public static string OpenBackShortcut { get; set; } = "NumPad5";
+    public static IReadOnlyDictionary<RadialSliceDirection, string>? SliceShortcuts { get; set; }
     public static Func<IntPtr?>? GetGameWindowHandle { get; set; }
 
-    public static bool IsVisible
-    {
-        get
-        {
-            lock (_lock)
-            {
-                return _currentOverlay != null && _currentOverlay.IsShowing;
-            }
-        }
-    }
+    public static event Action? StateResetRequired;
+    public static event Action<bool, bool>? ControllerInputSuppressionChanged;
+
+    public static bool IsVisible => _isShowing;
+    public static bool IsAutoDismissPending => _isAutoDismissPending;
+    public static bool IsPreviewOpen => _isShowing && _isPreviewMode;
 
     public static int CurrentDepth
     {
@@ -96,18 +101,37 @@ public static class RadialDialerOverlayService
         }
     }
 
-    public static void OpenOrNavigateBack(IEnumerable<QuickChatLayer> layers)
+    public static void OpenOrNavigateBack(
+        IEnumerable<QuickChatLayer> layers,
+        bool openedByController = false,
+        ControllerTriggerCombo controllerCombo = ControllerTriggerCombo.APlusL3,
+        bool isPreview = false)
     {
         var app = Application.Current;
         if (app == null) return;
 
         if (app.Dispatcher.CheckAccess())
         {
-            OpenOrNavigateBackInternal(layers);
+            OpenOrNavigateBackInternal(layers, openedByController, controllerCombo, isPreview);
         }
         else
         {
-            app.Dispatcher.BeginInvoke(() => OpenOrNavigateBackInternal(layers));
+            app.Dispatcher.BeginInvoke(() => OpenOrNavigateBackInternal(layers, openedByController, controllerCombo, isPreview));
+        }
+    }
+
+    public static void SetHighlightedDirection(RadialSliceDirection? direction)
+    {
+        var app = Application.Current;
+        if (app == null) return;
+
+        if (app.Dispatcher.CheckAccess())
+        {
+            SetHighlightedDirectionInternal(direction);
+        }
+        else
+        {
+            app.Dispatcher.BeginInvoke(() => SetHighlightedDirectionInternal(direction));
         }
     }
 
@@ -148,11 +172,26 @@ public static class RadialDialerOverlayService
 
         if (app.Dispatcher.CheckAccess())
         {
-            DismissInternal();
+            DismissInternal(instant: false);
         }
         else
         {
-            app.Dispatcher.BeginInvoke(DismissInternal);
+            app.Dispatcher.BeginInvoke(() => DismissInternal(instant: false));
+        }
+    }
+
+    public static void DismissInstant()
+    {
+        var app = Application.Current;
+        if (app == null) return;
+
+        if (app.Dispatcher.CheckAccess())
+        {
+            DismissInternal(instant: true);
+        }
+        else
+        {
+            app.Dispatcher.BeginInvoke(() => DismissInternal(instant: true));
         }
     }
 
@@ -186,11 +225,17 @@ public static class RadialDialerOverlayService
         }
     }
 
-    private static void OpenOrNavigateBackInternal(IEnumerable<QuickChatLayer> layers)
+    private static void OpenOrNavigateBackInternal(
+        IEnumerable<QuickChatLayer> layers,
+        bool openedByController,
+        ControllerTriggerCombo controllerCombo,
+        bool isPreview)
     {
         lock (_lock)
         {
             SetLayers(layers);
+            _openedByController = openedByController;
+            _controllerCombo = controllerCombo;
 
             if (_currentOverlay != null && _currentOverlay.IsShowing)
             {
@@ -202,15 +247,33 @@ public static class RadialDialerOverlayService
                 }
                 else
                 {
-                    // Pop stack one level
+                    // Pop stack one level (preserve _isPreviewMode while navigating within an open preview)
                     _navStack.RemoveAt(_navStack.Count - 1);
+                    StateResetRequired?.Invoke();
                     RedrawCurrentLayerInternal();
+                    RestartIdleTimeoutTimer();
                 }
             }
             else
             {
                 // Closed: Open at Root
+                _isPreviewMode = isPreview;
                 ShowRootInternal(layers);
+            }
+        }
+    }
+
+    private static void SetHighlightedDirectionInternal(RadialSliceDirection? direction)
+    {
+        lock (_lock)
+        {
+            if (_currentOverlay == null || !_currentOverlay.IsShowing) return;
+
+            _currentOverlay.SetHighlightedDirection(direction);
+            if (direction.HasValue)
+            {
+                CancelAutoDismissInternal();
+                RestartIdleTimeoutTimer();
             }
         }
     }
@@ -228,6 +291,7 @@ public static class RadialDialerOverlayService
             _navStack.Clear();
             _navStack.Add(rootLayer.Id);
 
+            StateResetRequired?.Invoke();
             EnsureOverlayWindowCreated();
             RedrawCurrentLayerInternal();
             RestartIdleTimeoutTimer();
@@ -249,6 +313,7 @@ public static class RadialDialerOverlayService
             CancelAutoDismissInternal();
 
             _navStack.Add(target.Id);
+            StateResetRequired?.Invoke();
             RedrawCurrentLayerInternal();
             RestartIdleTimeoutTimer();
         }
@@ -282,8 +347,23 @@ public static class RadialDialerOverlayService
         int depth = _navStack.Count;
         string? parentName = ParentLayer?.Name;
 
-        _currentOverlay!.UpdateLayer(current, depth, parentName, BackgroundOpacityPercent, FindLayer);
+        _currentOverlay!.UpdateLayer(current, depth, parentName, BackgroundOpacityPercent, FindLayer, _openedByController, _controllerCombo, OpenBackShortcut, SliceShortcuts);
         _currentOverlay.Show();
+        _isShowing = true;
+        SyncControllerSuppression();
+    }
+
+    private static void SyncControllerSuppression()
+    {
+        bool suppressB = _isShowing && _isAutoDismissPending;
+        bool suppressRightStick = _isShowing;
+        if (_suppressControllerBActive == suppressB && _suppressRightStickActive == suppressRightStick)
+        {
+            return;
+        }
+        _suppressControllerBActive = suppressB;
+        _suppressRightStickActive = suppressRightStick;
+        ControllerInputSuppressionChanged?.Invoke(suppressB, suppressRightStick);
     }
 
     private static void StartAutoDismissInternal()
@@ -296,6 +376,10 @@ public static class RadialDialerOverlayService
             DismissInternal();
             return;
         }
+
+        _isAutoDismissPending = true;
+        SyncControllerSuppression();
+        _currentOverlay?.SetAutoDismissHint(true, _openedByController);
 
         _autoDismissTimer = new DispatcherTimer
         {
@@ -316,6 +400,14 @@ public static class RadialDialerOverlayService
             _autoDismissTimer.Stop();
             _autoDismissTimer = null;
         }
+
+        if (_isAutoDismissPending)
+        {
+            _isAutoDismissPending = false;
+            _currentOverlay?.SetAutoDismissHint(false, _openedByController);
+        }
+
+        SyncControllerSuppression();
     }
 
     private static void RestartIdleTimeoutTimer()
@@ -343,17 +435,20 @@ public static class RadialDialerOverlayService
         }
     }
 
-    private static void DismissInternal()
+    private static void DismissInternal(bool instant = false)
     {
         lock (_lock)
         {
+            _isShowing = false;
+            _isPreviewMode = false;
             CancelAutoDismissInternal();
             CancelIdleTimeoutTimer();
             _navStack.Clear();
+            StateResetRequired?.Invoke();
 
             if (_currentOverlay != null && _currentOverlay.IsShowing)
             {
-                _currentOverlay.Dismiss();
+                _currentOverlay.Dismiss(instant);
             }
         }
     }

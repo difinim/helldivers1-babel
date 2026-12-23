@@ -10,6 +10,17 @@ internal sealed class GeminiGenerateContentRequest
 
     [JsonPropertyName("contents")]
     public List<GeminiContent> Contents { get; set; } = [];
+
+    [JsonPropertyName("generationConfig")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GeminiGenerationConfig? GenerationConfig { get; set; }
+}
+
+internal sealed class GeminiGenerationConfig
+{
+    [JsonPropertyName("temperature")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? Temperature { get; set; }
 }
 
 internal sealed class GeminiContent

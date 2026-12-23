@@ -889,8 +889,9 @@
                                             </Border>
                                         </StackPanel>
 
-                                        <!-- Layer Management Button -->
+                                        <!-- Preview & Layer Management Buttons -->
                                         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button x:Name="PreviewDialerButton" Content="{DynamicResource QC_Btn_PreviewWheel}" Click="OnTestRadialDialerOverlayClicked" ToolTip="{DynamicResource QC_Btn_PreviewWheel_Tooltip}" Padding="12,5" Margin="0,0,8,0"/>
                                             <Button x:Name="ManageLayersButton" Content="{DynamicResource QC_Btn_ManageLayers}" Click="OnManageLayersClicked" ToolTip="{DynamicResource QC_Btn_ManageLayers_Tooltip}" Padding="12,5"/>
                                         </StackPanel>
                                     </Grid>
@@ -942,6 +943,9 @@
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="230"/>
@@ -984,36 +988,47 @@
                                         <ComboBox Width="180" ItemsSource="{Binding AvailableTranslationTones}" SelectedItem="{Binding TranslationTone, Mode=TwoWay}"/>
                                     </StackPanel>
 
-                                    <!-- Date Format -->
+                                    <!-- Default Outgoing Language -->
                                     <StackPanel Grid.Row="3" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6">
+                                        <TextBlock Text="{DynamicResource Settings_DefaultOutgoingLanguage}" Style="{StaticResource SettingLabelStyle}"/>
+                                        <Border Style="{StaticResource InfoIconStyle}" ToolTip="{DynamicResource Settings_DefaultOutgoingLanguage_Tooltip}">
+                                            <TextBlock Style="{StaticResource InfoGlyphStyle}"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
+                                        <ComboBox Width="180" ItemsSource="{Binding AvailableLanguages}" SelectedItem="{Binding DefaultOutgoingLanguage, Mode=TwoWay}"/>
+                                    </StackPanel>
+
+                                    <!-- Date Format -->
+                                    <StackPanel Grid.Row="4" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6">
                                         <TextBlock Text="{DynamicResource Settings_DateFormat}" Style="{StaticResource SettingLabelStyle}"/>
                                         <Border Style="{StaticResource InfoIconStyle}" ToolTip="{DynamicResource Settings_DateFormat_Tooltip}">
                                             <TextBlock Style="{StaticResource InfoGlyphStyle}"/>
                                         </Border>
                                     </StackPanel>
-                                    <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
+                                    <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
                                         <ComboBox Width="180" ItemsSource="{Binding AvailableDateFormats}" SelectedItem="{Binding DateFormat, Mode=TwoWay}"/>
                                     </StackPanel>
 
                                     <!-- Time Format -->
-                                    <StackPanel Grid.Row="4" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6">
+                                    <StackPanel Grid.Row="5" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6">
                                         <TextBlock Text="{DynamicResource Settings_TimeFormat}" Style="{StaticResource SettingLabelStyle}"/>
                                         <Border Style="{StaticResource InfoIconStyle}" ToolTip="{DynamicResource Settings_TimeFormat_Tooltip}">
                                             <TextBlock Style="{StaticResource InfoGlyphStyle}"/>
                                         </Border>
                                     </StackPanel>
-                                    <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
+                                    <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
                                         <ComboBox Width="180" ItemsSource="{Binding AvailableTimeFormats}" SelectedItem="{Binding TimeFormat, Mode=TwoWay}"/>
                                     </StackPanel>
 
                                     <!-- Diagnostic Logs -->
-                                    <StackPanel Grid.Row="5" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6">
+                                    <StackPanel Grid.Row="6" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6">
                                         <TextBlock Text="{DynamicResource Settings_DiagnosticLogs}" Style="{StaticResource SettingLabelStyle}"/>
                                         <Border Style="{StaticResource InfoIconStyle}" ToolTip="{DynamicResource Settings_DiagnosticLogs_Tooltip}">
                                             <TextBlock Style="{StaticResource InfoGlyphStyle}"/>
                                         </Border>
                                     </StackPanel>
-                                    <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
+                                    <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
                                         <CheckBox Content="{DynamicResource Settings_EnableFileLogging}" IsChecked="{Binding DebugLoggingEnabled}" VerticalAlignment="Center" Foreground="#E0E0E0"/>
                                         <Button Content="{DynamicResource Settings_Btn_OpenLogsFolder}" Click="OnOpenLogsClicked" Margin="16,0,0,0" Padding="10,4"/>
                                     </StackPanel>
@@ -1028,6 +1043,10 @@
 
                                 <Grid>
                                     <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
@@ -1092,8 +1111,60 @@
                                         </Border>
                                     </StackPanel>
                                     <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
-                                        <controls:ShortcutRecorder Hotkey="{Binding RadialDialerShortcut, Mode=TwoWay}" Width="160" FlowDirection="LeftToRight"/>
+                                        <controls:ShortcutRecorder Hotkey="{Binding RadialDialerShortcut, Mode=TwoWay}" AllowMouseButtons="True" Width="160" FlowDirection="LeftToRight"/>
                                         <Button Content="{DynamicResource Settings_Btn_TestRadialOverlay}" Click="OnTestRadialDialerOverlayClicked" Margin="12,0,0,0" Padding="10,4" ToolTip="{DynamicResource Settings_Btn_TestRadialOverlay_Tooltip}"/>
+                                    </StackPanel>
+
+                                    <!-- Radial Dialer Mouse Navigation -->
+                                    <StackPanel Grid.Row="5" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6">
+                                        <TextBlock Text="{DynamicResource Settings_RadialDialerMouse}" Style="{StaticResource SettingLabelStyle}"/>
+                                        <Border Style="{StaticResource InfoIconStyle}" ToolTip="{DynamicResource Settings_RadialDialerMouse_Tooltip}">
+                                            <TextBlock Style="{StaticResource InfoGlyphStyle}"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
+                                        <CheckBox Content="{DynamicResource Settings_RadialDialerMouse_Label}" IsChecked="{Binding RadialDialerMouseEnabled, Mode=TwoWay}" VerticalAlignment="Center" Foreground="#E0E0E0" FontWeight="SemiBold"/>
+                                        <CheckBox Content="{DynamicResource Settings_RadialDialerSwallow_Label}" IsChecked="{Binding RadialDialerSwallowInput, Mode=TwoWay}" ToolTip="{DynamicResource Settings_RadialDialerSwallow_Tooltip}" Margin="16,0,0,0" VerticalAlignment="Center" Foreground="#E0E0E0" FontWeight="SemiBold"/>
+                                    </StackPanel>
+
+                                    <!-- Radial Dialer Select Slice Shortcut -->
+                                    <StackPanel Grid.Row="6" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6">
+                                        <TextBlock Text="{DynamicResource Settings_RadialDialerSelectShortcut}" Style="{StaticResource SettingLabelStyle}"/>
+                                        <Border Style="{StaticResource InfoIconStyle}" ToolTip="{DynamicResource Settings_RadialDialerSelectShortcut_Tooltip}">
+                                            <TextBlock Style="{StaticResource InfoGlyphStyle}"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
+                                        <controls:ShortcutRecorder Hotkey="{Binding RadialDialerSelectShortcut, Mode=TwoWay}" AllowMouseButtons="True" IsEnabled="{Binding RadialDialerMouseEnabled}" Width="160" FlowDirection="LeftToRight"/>
+                                    </StackPanel>
+
+                                    <!-- Radial Dialer Slice Shortcuts -->
+                                    <StackPanel Grid.Row="7" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6">
+                                        <TextBlock Text="{DynamicResource Settings_RadialDialerSliceShortcuts}" Style="{StaticResource SettingLabelStyle}"/>
+                                        <Border Style="{StaticResource InfoIconStyle}" ToolTip="{DynamicResource Settings_RadialDialerSliceShortcuts_Tooltip}">
+                                            <TextBlock Style="{StaticResource InfoGlyphStyle}"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="7" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
+                                        <Button Content="{DynamicResource Settings_Btn_ConfigureSliceShortcuts}" Click="OnConfigureSliceShortcutsClicked" Padding="12,4" MinWidth="160" ToolTip="{DynamicResource Settings_RadialDialerSliceShortcuts_Tooltip}"/>
+                                    </StackPanel>
+
+                                    <!-- Radial Dialer Controller Support -->
+                                    <StackPanel Grid.Row="8" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,6">
+                                        <TextBlock Text="{DynamicResource Settings_RadialDialerController}" Style="{StaticResource SettingLabelStyle}"/>
+                                        <Border Style="{StaticResource InfoIconStyle}" ToolTip="{DynamicResource Settings_RadialDialerController_Tooltip}">
+                                            <TextBlock Style="{StaticResource InfoGlyphStyle}"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="8" Grid.Column="1" Orientation="Horizontal" Margin="0,6" VerticalAlignment="Center">
+                                        <CheckBox Content="{DynamicResource Settings_RadialDialerController_Label}" IsChecked="{Binding RadialDialerControllerEnabled, Mode=TwoWay}" VerticalAlignment="Center" Foreground="#E0E0E0" FontWeight="SemiBold"/>
+                                        <ComboBox ItemsSource="{Binding AvailableControllerCombos}"
+                                                  SelectedItem="{Binding SelectedControllerComboDisplay, Mode=TwoWay}"
+                                                  IsEnabled="{Binding RadialDialerControllerEnabled}"
+                                                  Width="96"
+                                                  Margin="14,0,0,0"
+                                                  VerticalAlignment="Center"
+                                                  FlowDirection="LeftToRight"/>
                                     </StackPanel>
                                 </Grid>
                             </StackPanel>

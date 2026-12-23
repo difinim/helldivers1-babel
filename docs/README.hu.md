@@ -40,38 +40,39 @@ A **Helldivers 1 Babel** egy nyílt forráskódú, a játékfájlokat nem módos
 
 ## 1. Áttekintés és főbb funkciók
 
+![Kommunikációs kerék demó](screenshots/comm-wheel.gif)
+
+[![Kommunikációs kerék működés közben](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Kommunikációs kerék szerkesztő](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Cikkely üzenet szerkesztése](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Rétegválasztó](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Kommunikációs kerék (Radiális tárcsa és rétegek):** Küldj taktikai jelzéseket, kifejezéseket és egyedi üzeneteket a csata hevében egy intuitív radiális átfedéssel. Irányítsd zökkenőmentesen **gamepaddel, egérrel vagy billentyűzettel** – ahogy neked kényelmesebb. Rendezz korlátlan számú üzenetet **hierarchikus rétegekbe**, szabd testre és rendezd át szabadon az egyes cikkelyeket, és használd a **többsoros üzenetek támogatását** kifejező **kaomojik** és tagolt jelzések közvetlen játékbeli elküldéséhez.
+
+[![Helldivers 1 Babel működés közben](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Chat naplók](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Valós idejű, kétirányú csevegésfordítás:**
   - **Bejövő üzenetek:** Automatikusan észleli a csapattársak nyelvét, lefordítja az üzeneteket a választott célnyelvre (akár 28 nyelvet támogat, köztük a brazíliai portugált, angolt, spanyolt, oroszt, kínait, japánt, franciát, németet és sok mást), majd **helyileg** jeleníti meg a játékbeli csevegésben úgy, hogy **hűen megőrzi a csapattárs eredeti nevét és színkódját** (P1 arany, P2 kék, P3 lila, P4 ciánkék).
   - **Kimenő üzenetek:** Írja be, hogy `[célnyelv]>>üzenet` vagy egyszerűen `>>üzenet`, ha automatikusan az utolsó bejövő üzenet nyelvén szeretne válaszolni. A lefordított szöveg hálózati többjátékos RPC-n keresztül kerül kiküldésre, így a külföldi csapattársak anyanyelvükön olvashatják.
+- **Játékbeli szöveges chat használhatósági fejlesztései:** Bővíti az alapértelmezett chatbeviteli mezőt **Fel / Le nyilas üzenetelőzményekkel** (az utolsó 20 elküldött üzenet piszkozatmegőrzéssel), **vízszintes beviteli görgetéssel** (kurzorkövetés `HOME` / `END` / `Left` / `Right` billentyűkkel és Windows IME-vel hosszú üzeneteknél), valamint **UTF-8 több bájtos összeomlás elleni védelemmel** hosszú, nem ASCII szövegekhez.
 - **Tartós csevegési naplók és fájlba exportálás:** Teljes játékmenet-csevegési előzmények rögzítése időbélyegekkel, játékosnevekkel, színekkel, észlelt forrásnyelvekkel és fordítási késleltetéssel. A naplók az alkalmazás újraindításakor is megmaradnak a táblázatban a pehelysúlyú, aszinkron lemezre írásoknak köszönhetően (konfigurálható), és egyetlen kattintással `.txt` fájlba exportálhatók.
 - **Kereshető csevegési naplók:** Teljesen kereshető csevegési előzmények bármely oszlop szűrésének támogatásával.
 
-![A Helldivers 1 Babel működés közben](screenshots/screenshot.png)
-
 - **Taktikai gyorscsevegés (10 egyéni hely):** 10 testreszabható, előre definiált taktikai üzenethely, amelyek mindegyike felhasználó által beállítható gyorsbillentyűkhöz van rendelve (pl. Numpad 0-9 vagy egyéni kombinációk), hogy azonnal taktikai parancsokat közvetíthessen a többjátékos csevegésbe.
 
-![Gyorscsevegés](screenshots/quick-chat.png)
+[![Gyors chat](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Gyors chat átfedés](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Automatikus üdvözlő üzenet:** Automatikusan kiküld egy testreszabható üdvözlő üzenetet a játékbeli csevegésbe, amikor nyilvános szobát hosztol, és egy vendégjátékos csatlakozik.
 
-![Gyorscsevegés - Radial Dialer](screenshots/dialer.png)
-
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
-
-
 - **Képernyőn megjelenő taktikai gyorscsevegési fedvény:** Kapcsolja be vagy ki az ablakfókuszt el nem vevő lebegő fedvényt a képernyő jobb oldalán a `Numpad +` billentyűvel (vagy az Ön által rögzített billentyűkombinációval), hogy játék közben gyorsan áttekinthesse az összes aktív taktikai hívást és billentyűparancsot. *(Ehhez a Helldiversnek keret nélküli teljes képernyős vagy ablakos módban kell futnia).*
 
-![Gyorscsevegés fedvény](screenshots/overlay.png)
-
 - **Többnyelvű felhasználói felület:** 28 nyelvet támogat.
+
+[![Beállítások - Általános](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Beállítások - Fordítás](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Beállítások - Gyorsbillentyűk](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Beállítások - Haladó](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Szolgáltatói adapter architektúra:** Moduláris MI-szolgáltatói felülettel készült. Tartalmaz egy optimalizált, gondolkodási késleltetés nélküli adaptert a **Google Gemini**-hez (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), valamint bővíthető szerződéseket az OpenAI, Claude és DeepSeek integrációkhoz (hamarosan).
 - **Fordítási stílus beállítása:** Laza: kötetlen játékszleng és taktikai gamer kifejezések / Normál: természetes társalgási stílus játékszleng nélkül.
 - **Globális Szünet / Folytatás gyorsbillentyű:** Nyomja meg a `Ctrl + F10` billentyűkombinációt (vagy az Ön által beállított parancsikont) bármikor az asszisztens **Aktív** és **Szüneteltetve** állapotok közötti váltásához. A szüneteltetés tisztán felfüggeszti a játékbeli fordítást és a Gyorscsevegés üzenetküldését is.
 - **Dedikált funkcióbillentyűk:**
   - **Csak a fordítás ki/be kapcsolása:** Nyomja meg a `Ctrl + F11` billentyűkombinációt (vagy a rögzített parancsikont) a csevegésfordítás azonnali szüneteltetéséhez vagy folytatásához a Gyorscsevegés befolyásolása nélkül (képernyőértesítési visszajelzéssel).
   - **Csak a Gyorscsevegés ki/be kapcsolása:** Nyomja meg a `Ctrl + F12` billentyűkombinációt (vagy a rögzített parancsikont) a Gyorscsevegési üzenetek azonnali szüneteltetéséhez vagy folytatásához a fordítás befolyásolása nélkül (képernyőértesítési visszajelzéssel).
-
-![Beállítások](screenshots/settings.png)
 
 - **Biztonságos hitelesítőadat-tárolás (DPAPI):** Az érzékeny beállítások, mint például az MI-szolgáltató API-kulcsa, a Windows Data Protection API (DPAPI, `CurrentUser` hatókör) használatával titkosítva tárolódnak a lemezen. A hitelesítő adatok soha nem jelennek meg egyszerű szövegként a konfigurációs fájlokban, és kizárólag a helyi gépen, az Ön Windows-fiókjával oldhatók fel.
 - **Zéró telemetria és teljes adatvédelem:** Ez az eszköz semmilyen felhasználói adatot vagy telemetriát nem gyűjt, nem naplóz és nem továbbít. Minden fordítási kérelem közvetlenül és kizárólag a konfigurált MI-szolgáltató végpontjával kommunikál a saját személyes API-kulcsával.
@@ -132,6 +133,7 @@ A csapattársak bejövő üzeneteit a rendszer azonnal észleli és lefordítja 
 Ha az üzenetét `>>` előtaggal kezdi, a szöveg automatikusan a legutóbbi bejövő csapattárs-üzenet nyelvére fordítódik:
 - Az Ön bevitele a csevegésben: `>>igen, túlságosan csendes`
 - Amit a csapattárs lát: `yes, it is too quiet`
+Ha még nem érkezett üzenet csapattársaktól, a `>>üzenet` a **Beállítások → Általános** alatt beállított **Alapértelmezett kimenő nyelv** opciót használja (alapértelmezett: angol).
 
 #### 3. Kifejezett / Tetszőleges nyelvválasztás (`célnyelv>>üzenet`)
 Bármikor elküldheti üzenetét egy adott nyelvre, ha az üzenet elé a kívánt nyelv nevét és a `>>` jelet írja:
@@ -145,11 +147,15 @@ Bármikor elküldheti üzenetét egy adott nyelvre, ha az üzenet elé a kíván
 | `german>>vonuljatok vissza a kivonási ponthoz` | Német | `Rückzug zum Extraktionspunkt` |
 | `french>>védjük meg ezt a pozíciót` | Francia | `défendons cette position` |
 
-#### 4. Standard kimenő üzenetek és az önfordítás elnyomása
+#### 4. Standard kimenő üzenetek, helyi eredeti üzenet és játékbeli csevegési kényelmi funkciók
 Amikor standard játékbeli csevegőüzenetet ír be `>>` nélkül (pl. `need ammo`, `gyerünk`), az üzenet közvetlenül az eredeti többjátékos csevegésen keresztül kerül elküldésre. A **"Standard kimenő üzenetek kihagyása"** opció bekapcsolásával (alapértelmezetten BE van kapcsolva mind a gyorsvezérlő sávban, mind a Beállításokban) a Babel megakadályozza, hogy a saját üzenete visszakerüljön önhöz fordításként. Ha KIKAPCSOLJA, a Babel a standard helyi üzeneteket is átfuttatja a bejövő fordítási folyamaton.
 
-Ezenkívül, ha `>>` jellel ellátott üzenetet küld fordításra, a gyorsvezérlő sávban található **"Eredeti üzenet megtartása a csevegésben"** kapcsoló (alapértelmezés szerint kikapcsolva) lehetővé teszi, hogy az eredeti üzenet helyi másolata megmaradjon a játékbeli csevegőfelületen, így rögzítve marad, amit a fordítás közvetítése előtt beírt.
+Ezenkívül, ha `>>` jellel ellátott üzenetet küld fordításra, az **"Eredeti üzenet megtartása a csevegésben"** kapcsoló (alapértelmezés szerint kikapcsolva a gyorsvezérlő sávban) megőriz egy helyi másolatot az eredeti üzenetből a játékbeli szöveges csevegőfelületen — pontosan az eredeti játékosszínével mind az 5 másodperces bal oldali hírfolyamban, mind az `Enter` billentyűvel megnyitható csevegési előzményablakban — anélkül, hogy azt a többi játékosnak közvetítené.
 
+A Babel beépített **játékbeli szöveges csevegési kényelmi (QoL)** fejlesztéseket is tartalmaz (csevegés közben mindig aktívak):
+- **Fel / Le nyíl üzenetelőzmények:** Nyomja meg a `Fel` / `Le` billentyűt a csevegési beviteli mezőben az utolsó 20 beírt és lefordított kimenő üzenet közötti lépkedéshez (csak a memóriában tárolva, játékállapotok között megőrizve, piszkozatmentéssel). A `Fel` egyszeri megnyomása visszahívja a lefordított üzenetet gyors szerkesztéshez; a `Fel` kétszeri megnyomása visszahívja az eredeti `>>` üzenetet újrafordításhoz (vagy azonnal egyszeri `Fel` megnyomással, ha a fordítás sikertelen volt). A Gyorscsevegés makrók és az Üdvözlő üzenetek nem írják felül a beírt előzményeket.
+- **Vízszintes beviteli görgetés (`HOME` / `END` / `Balra` / `Jobbra`):** A hosszú üzenetek simán görgethetők vízszintesen a csevegési beviteli mezőben, így a szövegkurzor mindig látható marad a `HOME`/`END` billentyűkkel való ugráskor, a nyílbillentyűkkel történő navigáláskor vagy a Windows IME használatával történő gépeléskor.
+- **UTF-8 többbájtos összeomlás elleni védelem:** Megvédi a játékbeli csevegésszöveg csonkolását (`short_text`) az összeomlásoktól hosszú többbájtos UTF-8 üzenetek (például CJK, cirill vagy ékezetes karakterek) esetén.
 
 #### 5. Taktikai gyorscsevegési gyorsbillentyűk
 Nyomja meg a beállított gyorscsevegési gyorsbillentyűk egyikét (pl. `NumPad 1`-`NumPad 9`) játék közben, hogy a csevegőablak megnyitása nélkül azonnal közvetítse az előre beállított hívásokat a többjátékos csevegésbe. Minden billentyűleütés zökkenőmentesen továbbjut a játékba, így az irányítás teljesen gördülékeny marad.

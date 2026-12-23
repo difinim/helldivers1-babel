@@ -12,6 +12,7 @@ public class ConfigTests
 
         Assert.Equal("Gemini", config.ActiveProvider);
         Assert.Equal("English", config.TargetLanguage);
+        Assert.Equal("English", config.DefaultOutgoingLanguage);
         Assert.True(config.IncomingTranslationEnabled);
         Assert.True(config.OutgoingTranslationEnabled);
         Assert.True(config.DontTranslateStandardOutgoing);
@@ -58,6 +59,7 @@ public class ConfigTests
             var original = new BabelConfig
             {
                 TargetLanguage = "Spanish",
+                DefaultOutgoingLanguage = "Japanese",
                 TimeoutSeconds = 8.5,
                 GlobalPauseHotkey = "Ctrl+Shift+F9",
                 ToggleTranslationHotkey = "Ctrl+Shift+T",
@@ -84,6 +86,10 @@ public class ConfigTests
             original.WelcomeMessage = "Custom Welcome Message!";
             original.DateFormat = "dd/MM/yyyy";
             original.TimeFormat = "hh:mm tt";
+            original.RadialDialerShortcut = "Mouse4";
+            original.RadialDialerMouseEnabled = false;
+            original.RadialDialerSelectShortcut = "MouseRight";
+            original.RadialDialerSwallowInput = false;
 
             service.Save(original);
 
@@ -91,6 +97,7 @@ public class ConfigTests
 
             var loaded = service.Load();
             Assert.Equal("Spanish", loaded.TargetLanguage);
+            Assert.Equal("Japanese", loaded.DefaultOutgoingLanguage);
             Assert.Equal(8.5, loaded.TimeoutSeconds);
             Assert.Equal("Ctrl+Shift+F9", loaded.GlobalPauseHotkey);
             Assert.Equal("Ctrl+Shift+T", loaded.ToggleTranslationHotkey);
@@ -113,6 +120,10 @@ public class ConfigTests
             Assert.Equal(OverlayPosition.BottomLeft, loaded.ToastPosition);
             Assert.Equal(OverlayPosition.TopCenter, loaded.QuickChatOverlayPosition);
             Assert.False(loaded.DontTranslateIncomingInTargetLanguage);
+            Assert.Equal("Mouse4", loaded.RadialDialerShortcut);
+            Assert.False(loaded.RadialDialerMouseEnabled);
+            Assert.Equal("MouseRight", loaded.RadialDialerSelectShortcut);
+            Assert.False(loaded.RadialDialerSwallowInput);
             Assert.False(loaded.WelcomeMessageEnabled);
             Assert.Equal("Custom Welcome Message!", loaded.WelcomeMessage);
             Assert.Equal("dd/MM/yyyy", loaded.DateFormat);
@@ -155,6 +166,19 @@ public class ConfigTests
         {
             if (File.Exists(tempFile)) File.Delete(tempFile);
         }
+    }
+
+    [Fact]
+    public void ConfigurationService_ValidateAndNormalize_NormalizesEmptyDefaultOutgoingLanguage()
+    {
+        var config = new BabelConfig
+        {
+            DefaultOutgoingLanguage = "   "
+        };
+
+        ConfigurationService.ValidateAndNormalize(config);
+
+        Assert.Equal("English", config.DefaultOutgoingLanguage);
     }
 
     [Fact]
@@ -377,5 +401,89 @@ public class ConfigTests
 
         Assert.Equal("yyyy-MM-dd", config.DateFormat);
         Assert.Equal("HH:mm:ss", config.TimeFormat);
+    }
+
+    [Fact]
+    public void DefaultConfig_HasAllEightDefaultRadialSliceShortcuts()
+    {
+        var config = new BabelConfig();
+
+        Assert.NotNull(config.RadialDialerSliceShortcuts);
+        Assert.Equal(8, config.RadialDialerSliceShortcuts.Count);
+        Assert.Equal("NumPad8", config.GetRadialSliceShortcut(RadialSliceDirection.North));
+        Assert.Equal("NumPad9", config.GetRadialSliceShortcut(RadialSliceDirection.NorthEast));
+        Assert.Equal("NumPad6", config.GetRadialSliceShortcut(RadialSliceDirection.East));
+        Assert.Equal("NumPad3", config.GetRadialSliceShortcut(RadialSliceDirection.SouthEast));
+        Assert.Equal("NumPad2", config.GetRadialSliceShortcut(RadialSliceDirection.South));
+        Assert.Equal("NumPad1", config.GetRadialSliceShortcut(RadialSliceDirection.SouthWest));
+        Assert.Equal("NumPad4", config.GetRadialSliceShortcut(RadialSliceDirection.West));
+        Assert.Equal("NumPad7", config.GetRadialSliceShortcut(RadialSliceDirection.NorthWest));
+    }
+
+    [Fact]
+    public void ConfigurationService_SaveAndLoad_RoundTripsCustomRadialSliceShortcuts()
+    {
+        var tempFile = Path.Combine(Path.GetTempPath(), $"babel_test_slices_{Guid.NewGuid():N}.json");
+        try
+        {
+            var service = new ConfigurationService(tempFile);
+            var original = new BabelConfig();
+            original.RadialDialerSliceShortcuts[RadialSliceDirection.North] = "W";
+            original.RadialDialerSliceShortcuts[RadialSliceDirection.NorthEast] = "E";
+            original.RadialDialerSliceShortcuts[RadialSliceDirection.East] = "D";
+            original.RadialDialerSliceShortcuts[RadialSliceDirection.SouthEast] = "C";
+            original.RadialDialerSliceShortcuts[RadialSliceDirection.South] = "X";
+            original.RadialDialerSliceShortcuts[RadialSliceDirection.SouthWest] = "Z";
+            original.RadialDialerSliceShortcuts[RadialSliceDirection.West] = "A";
+            original.RadialDialerSliceShortcuts[RadialSliceDirection.NorthWest] = "Ctrl+Mouse4";
+
+            service.Save(original);
+            var loaded = service.Load();
+
+            Assert.Equal("W", loaded.GetRadialSliceShortcut(RadialSliceDirection.North));
+            Assert.Equal("E", loaded.GetRadialSliceShortcut(RadialSliceDirection.NorthEast));
+            Assert.Equal("D", loaded.GetRadialSliceShortcut(RadialSliceDirection.East));
+            Assert.Equal("C", loaded.GetRadialSliceShortcut(RadialSliceDirection.SouthEast));
+            Assert.Equal("X", loaded.GetRadialSliceShortcut(RadialSliceDirection.South));
+            Assert.Equal("Z", loaded.GetRadialSliceShortcut(RadialSliceDirection.SouthWest));
+            Assert.Equal("A", loaded.GetRadialSliceShortcut(RadialSliceDirection.West));
+            Assert.Equal("Ctrl+Mouse4", loaded.GetRadialSliceShortcut(RadialSliceDirection.NorthWest));
+        }
+        finally
+        {
+            if (File.Exists(tempFile)) File.Delete(tempFile);
+        }
+    }
+
+    [Fact]
+    public void ConfigurationService_ValidateAndNormalize_BackfillsMissingRadialSliceShortcuts()
+    {
+        var config = new BabelConfig
+        {
+            RadialDialerSliceShortcuts = new Dictionary<RadialSliceDirection, string>
+            {
+                [RadialSliceDirection.North] = "1",
+                [RadialSliceDirection.South] = "   "
+            }
+        };
+
+        ConfigurationService.ValidateAndNormalize(config);
+
+        Assert.Equal(8, config.RadialDialerSliceShortcuts.Count);
+        Assert.Equal("1", config.RadialDialerSliceShortcuts[RadialSliceDirection.North]);
+        Assert.Equal("NumPad2", config.RadialDialerSliceShortcuts[RadialSliceDirection.South]);
+        Assert.Equal("NumPad7", config.RadialDialerSliceShortcuts[RadialSliceDirection.NorthWest]);
+    }
+
+    [Theory]
+    [InlineData("NumPad8", "8", "8")]
+    [InlineData("W", "8", "W")]
+    [InlineData("Mouse4", "7", "M4")]
+    [InlineData("Ctrl+MouseRight", "9", "Ctrl+RMB")]
+    [InlineData("", "4", "4")]
+    [InlineData(null, "6", "6")]
+    public void InputBindingHelper_FormatShortLabel_FormatsSliceShortcutsWithFallback(string? shortcut, string fallback, string expected)
+    {
+        Assert.Equal(expected, InputBindingHelper.FormatShortLabel(shortcut, fallback));
     }
 }

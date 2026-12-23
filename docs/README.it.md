@@ -40,38 +40,39 @@
 
 ## 1. Panoramica e Funzionalità Principali
 
+![Demo Ruota di Comunicazione](screenshots/comm-wheel.gif)
+
+[![Ruota di Comunicazione in azione](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Editor Ruota di Comunicazione](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Modifica messaggi degli spicchi](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Selettore livelli](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Ruota di Comunicazione (Dialer Radiale e Livelli):** Invia avvisi tattici, espressioni e messaggi personalizzati nel pieno della battaglia con un intuitivo overlay radiale. Controllala liberamente con **gamepad, mouse o tastiera**, in base al tuo stile di gioco. Organizza messaggi illimitati in **livelli gerarchici**, personalizza e riordina flessibilmente ogni spicchio e sfrutta il **supporto ai messaggi multilinea** per inviare **kaomoji** espressivi e comunicazioni strutturate direttamente nella chat di gioco.
+
+[![Helldivers 1 Babel in azione](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Log della chat](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Traduzione Bidirezionale della Chat in Tempo Reale:**
   - **Messaggi in Entrata:** Rileva automaticamente la lingua dei compagni di squadra, traduce i messaggi nella lingua di destinazione scelta (supporta fino a 28 lingue, tra cui italiano, inglese, spagnolo, portoghese PT-BR, russo, cinese, giapponese, francese, tedesco e altre) e li mostra **localmente** nella chat di gioco **preservando fedelmente il nome del giocatore e il relativo codice colore** (G1 Oro, G2 Blu, G3 Viola, G4 Ciano).
   - **Messaggi in Uscita:** Digita `[lingua_destinazione]>>messaggio` o semplicemente `>>messaggio` per rispondere automaticamente nella lingua dell'ultimo messaggio ricevuto da un compagno. Il testo tradotto viene trasmesso tramite RPC multiplayer in modo che i compagni internazionali possano leggerlo nella loro lingua nativa.
+- **Miglioramenti all'Usabilità della Chat di Testo in Gioco:** Potenzia la casella di input della chat originale con **cronologia dei messaggi tramite frecce Su / Giù** (ultimi 20 messaggi inviati con salvataggio della bozza), **scorrimento orizzontale dell'input** (tracciamento del cursore con `HOME` / `END` / `Left` / `Right` e Windows IME sui messaggi lunghi) e **protezione dai crash UTF-8 multi-byte** per testi lunghi non ASCII.
 - **Registri Chat Persistenti ed Esportazione su File:** Cronologia completa della chat di sessione con timestamp, nomi dei giocatori, colori, lingue sorgente rilevate e latenza di traduzione. I registri persistono nella tabella tra i riavvii dell'applicazione tramite scritture asincrone su disco in batch (configurabili), con esportazione in file `.txt` con un solo clic.
 - **Registri Chat con Ricerca:** Cronologia chat completamente ricercabile con filtri su qualsiasi colonna.
 
-![Helldivers 1 Babel in azione](screenshots/screenshot.png)
-
 - **Chat Rapida Tattica (10 Slot Personalizzabili):** 10 slot di messaggi tattici predefiniti e configurabili, ciascuno associato a tasti di scelta rapida (es. tastierino numerico 0-9 o combinazioni personalizzate) per trasmettere istantaneamente avvisi tattici nella chat multiplayer di gioco.
 
-![Chat Rapida](screenshots/quick-chat.png)
-
-- **Livelli di Chat Rapida e Dialer Radiale:** Attiva il sistema a Livelli per superare i 10 messaggi con un menu radiale a 8 settori. Premi Numpad 5 per aprire, premi di nuovo per passare al livello successivo (es. 1/5), o tieni premuto Numpad 5 per chiudere. Seleziona qualsiasi settore con Numpad 1-9 (tranne il 5) per inviare messaggi.
-
-![Chat Rapida - Radial Dialer](screenshots/dialer.png)
+[![Chat rapida](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Overlay chat rapida](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Messaggio di Benvenuto Automatico di Chat Rapida:** Trasmette automaticamente un messaggio di benvenuto personalizzabile nella chat di gioco quando ospiti una lobby pubblica e un giocatore invitato entra nella partita.
 
-
 - **Overlay di Riferimento di Chat Rapida su Schermo:** Mostra o nascondi un overlay mobile di riferimento che non sottrae il focus sul lato destro dello schermo con `Numpad +` (o la scorciatoia registrata) per consultare rapidamente tutti i comandi rapidi e gli avvisi tattici attivi in partita. *(Richiede che Helldivers sia impostato su Finestra senza bordi o Finestra).*
 
-![Overlay di Chat Rapida](screenshots/overlay.png)
-
 - **Interfaccia Multilingue:** Supporto completo per 28 lingue.
+
+[![Impostazioni - Generali](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Impostazioni - Traduzione](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Impostazioni - Scorciatoie](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Impostazioni - Avanzate](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Architettura Provider con Adapter:** Progettato con un'interfaccia modulare per i provider di IA. Include un adapter ottimizzato a latenza minima (zero-thinking) per **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`), con contratti estensibili per OpenAI, Claude e DeepSeek (non ancora implementati).
 - **Regolazione del Tono di Traduzione:** Informale: slang tipico dei videogiochi e gergo tattico da gamer / Normale: tono conversazionale naturale senza gergo videoludico.
 - **Scorciatoia Globale Pausa / Riprendi:** Premi `Ctrl + F10` (o la scorciatoia configurata) in qualsiasi momento per alternare l'assistente tra **Attivo** e **In pausa**. La messa in pausa sospende in modo pulito sia l'intercettazione della chat che l'invio dei messaggi di Chat Rapida.
 - **Scorciatoie Dedicate per Funzionalità:**
   - **Attiva/Disattiva Solo Traduzione:** Premi `Ctrl + F11` (o la scorciatoia registrata) per mettere in pausa o riprendere istantaneamente la traduzione della chat senza influire sulla Chat Rapida (con notifica toast su schermo).
   - **Attiva/Disattiva Solo Chat Rapida:** Premi `Ctrl + F12` (o la scorciatoia registrata) per mettere in pausa o riprendere istantaneamente i messaggi di Chat Rapida senza influire sulla traduzione (con notifica toast su schermo).
-
-![Impostazioni](screenshots/settings.png)
 
 - **Archiviazione Sicura delle Credenziali (DPAPI):** Le preferenze sensibili, come i token API dei provider di IA, sono crittografate a riposo tramite la Data Protection API di Windows (DPAPI, ambito `CurrentUser`). Le credenziali non vengono mai memorizzate in testo non crittografato nei file di configurazione e possono essere decifrate solo sul tuo computer locale dal tuo account Windows.
 - **Zero Telemetria e Massima Privacy:** Questo strumento non raccoglie, non registra e non invia alcun dato utente o di telemetria. Tutte le richieste di traduzione comunicano direttamente ed esclusivamente con l'endpoint del provider di IA configurato utilizzando le tue credenziali API personali.
@@ -132,6 +133,7 @@ I messaggi in arrivo dai compagni di squadra vengono rilevati e tradotti all'ist
 Aggiungendo il prefisso `>>` al tuo messaggio in chat, il testo viene tradotto automaticamente nella lingua dell'ultimo messaggio ricevuto da un compagno:
 - Tuo messaggio digitato in chat: `>>sì, è troppo calmo`
 - Il compagno visualizza: `yes, it is too quiet`
+Se non sono ancora arrivati messaggi dai compagni di squadra, `>>messaggio` utilizza la **Lingua predefinita in uscita** configurata in **Impostazioni → Generale** (predefinita: Inglese).
 
 #### 3. Selezione Esplicita / Arbitraria della Lingua (`lingua di destinazione>>messaggio`)
 Invia un messaggio in una lingua specifica in qualsiasi momento anteponendo il nome della lingua seguito da `>>`:
@@ -145,11 +147,15 @@ Invia un messaggio in una lingua specifica in qualsiasi momento anteponendo il n
 | `german>>ritirata al punto di estrazione` | Tedesco | `Rückzug zum Extraktionspunkt` |
 | `french>>difendiamo questa posizione` | Francese | `défendons cette position` |
 
-#### 4. Messaggi Standard in Uscita e Soppressione dell'Auto-Traduzione
+#### 4. Messaggi Standard in Uscita, Messaggio Originale Locale e QoL della Chat di Gioco
 Quando digiti un normale messaggio di chat in gioco senza `>>` (es. `need ammo`, `andiamo`), il tuo messaggio viene inviato direttamente tramite la chat multiplayer originale. Con l'opzione **"Non tradurre messaggi in uscita standard"** abilitata (attiva per impostazione predefinita sia nella barra rapida che nelle Impostazioni), Babel evita di tradurre e reinviare a te stesso il tuo stesso messaggio. Se disattivata, Babel elaborerà anche i tuoi messaggi locali standard attraverso la pipeline di traduzione in entrata.
 
-Inoltre, quando si inviano messaggi con `>>` da tradurre, l'opzione **"Mantieni il messaggio originale nella chat"** (disattivata per impostazione predefinita nella barra dei controlli rapidi) consente di lasciare una copia locale del messaggio originale nel widget della chat di gioco per conservare una traccia di ciò che è stato digitato prima della trasmissione della traduzione.
+Inoltre, quando invii messaggi con `>>` da tradurre, l'opzione **"Mantieni il messaggio originale nella chat"** (disattivata per impostazione predefinita nella barra dei controlli rapidi) lascia una copia locale del messaggio originale nel widget della chat di testo in gioco—corrispondente esattamente al tuo colore giocatore originale sia nel feed laterale sinistro di 5 secondi sia nella casella della cronologia della chat con `Enter`—senza trasmetterlo agli altri giocatori.
 
+Babel include anche miglioramenti integrati di **Quality-of-Life per la Chat di Testo in Gioco** (sempre attivi mentre digiti in chat):
+- **Cronologia Messaggi con Frecce Su / Giù:** Premi `Su` / `Giù` all'interno della casella di input della chat per scorrere gli ultimi 20 messaggi in uscita digitati e tradotti (solo in memoria, mantenuti tra i vari stati di gioco, con conservazione della bozza). Premere `Su` una volta richiama il messaggio tradotto per modifiche rapide; premere `Su` due volte richiama il messaggio originale con `>>` per ritradurlo (o `Su` una sola volta immediatamente se una traduzione è fallita). Le macro della Chat Rapida e i messaggi di Benvenuto non sovrascrivono la cronologia digitata.
+- **Scorrimento Orizzontale dell'Input (`HOME` / `END` / `Sinistra` / `Destra`):** I messaggi lunghi scorrono fluidamente in orizzontale all'interno della casella di input della chat in modo che il cursore del testo rimanga sempre visibile quando si salta con `HOME`/`END`, ci si sposta con i tasti freccia o si digita con Windows IME.
+- **Protezione da Crash UTF-8 Multi-Byte:** Protegge il troncamento del testo della chat di gioco (`short_text`) dai crash su lunghi messaggi UTF-8 multi-byte (come caratteri CJK, cirillici o accentati).
 
 #### 5. Scorciatoie di Chat Rapida Tattica
 Premi qualsiasi tasto di scelta rapida configurato per la Chat Rapida (es. `NumPad 1`-`NumPad 9`) durante la partita per inviare istantaneamente avvisi tattici nella chat multiplayer senza aprire il prompt di testo. Tutti i tasti continuano a essere inoltrati al gioco, garantendo la massima reattività dei comandi.

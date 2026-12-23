@@ -55,4 +55,38 @@ public class NamedPipeServerTests
         server.Dispose();
         Assert.False(server.IsClientConnected);
     }
+
+    [Fact]
+    public async Task Dispose_WhenClientDisconnectedHandlerBlocks_DoesNotDeadlock()
+    {
+        var pipeName = $"babel_deadlock_test_{Guid.NewGuid():N}";
+        var server = new NamedPipeServer(pipeName);
+        using var connectedEvent = new ManualResetEventSlim(false);
+        using var releaseHandlerEvent = new ManualResetEventSlim(false);
+
+        server.ClientConnected += () => connectedEvent.Set();
+        server.ClientDisconnected += () =>
+        {
+            // Simulate a subscriber blocked on a synchronous UI Dispatcher.Invoke
+            // while the UI thread is blocked inside server.Dispose().
+            releaseHandlerEvent.Wait(TimeSpan.FromSeconds(10));
+        };
+
+        await server.StartAsync();
+
+        using var client = new NamedPipeClientStream(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous);
+        await client.ConnectAsync(2000);
+        Assert.True(connectedEvent.Wait(2000));
+        Assert.True(server.IsClientConnected);
+
+        var disposeTask = Task.Run(() => server.Dispose());
+        var completed = await Task.WhenAny(disposeTask, Task.Delay(4000));
+
+        // Unblock the handler so no background thread lingers after the test
+        releaseHandlerEvent.Set();
+
+        Assert.Same(disposeTask, completed);
+        await disposeTask;
+        Assert.False(server.IsClientConnected);
+    }
 }

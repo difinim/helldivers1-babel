@@ -9,4 +9,10 @@ public class TranslationRequest
     public string PlayerName { get; set; } = string.Empty;
     public ColorDto PlayerColor { get; set; } = ColorDto.White;
     public bool IsOutgoing { get; set; }
+
+    /// <summary>
+    /// When true, signals the provider that a previous outgoing attempt failed validation
+    /// and this retry should use a stricter, zero-temperature prompt.
+    /// </summary>
+    public bool StrictRetry { get; set; }
 }

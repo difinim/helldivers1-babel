@@ -40,30 +40,33 @@
 
 ## 1. Přehled a klíčové funkce
 
+![Ukázka komunikačního kola](screenshots/comm-wheel.gif)
+
+[![Komunikační kolo v akci](screenshots/dialer_thumb.png)](screenshots/dialer.png) [![Editor komunikačního kola](screenshots/dialer-wheel-editor_thumb.png)](screenshots/dialer-wheel-editor.png) [![Úprava zpráv výsečí](screenshots/slice-message-editing_thumb.png)](screenshots/slice-message-editing.png) [![Výběr vrstev](screenshots/layer-selector_thumb.png)](screenshots/layer-selector.png)
+
+- **Komunikační kolo (Radiální volič a vrstvy):** Posílejte taktická hlášení, výrazy a vlastní zprávy v zápalu boje pomocí intuitivního radiálního překryvu. Ovládejte jej plynule **gamepadem, myší nebo klávesnicí** – podle toho, co vám vyhovuje. Organizujte neomezené množství zpráv do **hierarchických vrstev**, libovolně upravujte a přeskládávejte každou výseč a využijte **podporu víceřádkových zpráv** pro posílání **kaomoji** a strukturovaných hlášení přímo do herního chatu.
+
+[![Helldivers 1 Babel v akci](screenshots/screenshot_thumb.png)](screenshots/screenshot.png) [![Záznamy chatu](screenshots/logs_thumb.png)](screenshots/logs.png)
+
 - **Obousměrný překlad chatu v reálném čase:**
   - **Příchozí zprávy:** Automaticky detekuje jazyk spoluhráčů, překládá zprávy do zvoleného cílového jazyka (podporuje až 28 cílových jazyků, včetně češtiny, portugalštiny PT-BR, angličtiny, španělštiny, ruštiny, čínštiny, japonštiny, francouzštiny, němčiny a dalších) a vykresluje je **lokálně** přímo do herního chatu při **věrném zachování původního jména hráče a barevného kódu** (P1 zlatá, P2 modrá, P3 fialová, P4 azurová).
   - **Odchozí zprávy:** Napište `[cílový_jazyk]>>zpráva` nebo jednoduše `>>zpráva` pro automatickou odpověď v jazyce poslední příchozí zprávy spoluhráče. Přeložený text je vysílán přes multiplayerový RPC, takže jej mezinárodní spoluhráči čtou ve svém rodném jazyce.
+- **Vylepšení použitelnosti herního textového chatu:** Rozšiřuje základní chatovací pole o **historii zpráv pomocí šipek Nahoru / Dolů** (posledních 20 odeslaných zpráv se zachováním konceptu), **vodorovné posouvání vstupu** (sledování kurzoru při použití `HOME` / `END` / `Left` / `Right` a Windows IME u dlouhých zpráv) a **ochranu proti pádům u vícebajtových znaků UTF-8** u dlouhého textu mimo ASCII.
 - **Trvalé protokoly chatu a export do souboru:** Kompletní sledování historie chatu relace s časovými razítky, jmény hráčů, barvami, rozpoznaným zdrojovým jazykem a odezvou překladu. Protokoly se v tabulce uchovávají i po restartu aplikace díky lehkému asynchronnímu dávkovému zápisu na disk (nastavitelné), s možností exportu do souboru `.txt` jedním kliknutím.
 - **Prohledávatelné protokoly chatu:** Plně prohledávatelná historie chatu s filtrováním ve všech sloupcích.
 
-![Helldivers 1 Babel v akci](screenshots/screenshot.png)
-
 - **Taktický Rychlý chat (10 vlastních slotů):** 10 přizpůsobitelných slotů pro předem definované taktické zprávy, přiřazených k uživatelsky konfigurovatelným klávesovým zkratkám (např. Numpad 0–9 nebo vlastní kombinace) pro okamžité vysílání taktických hlášek do multiplayerového herního chatu.
 
-![Rychlý chat](screenshots/quick-chat.png)
+[![Rychlý chat](screenshots/quick-chat_thumb.png)](screenshots/quick-chat.png) [![Překryv rychlého chatu](screenshots/overlay_thumb.png)](screenshots/overlay.png)
 
 - **Automatické uvítání v Rychlém chatu:** Automaticky vysílá přizpůsobitelnou uvítací zprávu do herního chatu, když hostujete veřejnou lobby a připojí se k vám cizí hráč.
 
-![Rychlý chat - Radial Dialer](screenshots/dialer.png)
-
-- **Quick Chat Layers & Radial Dialer Overlay:** Opt-in to the Layers system to expand beyond 10 quick chat messages with an intuitive 8-slice directional dialer overlay. Tap Numpad 5 to open the dialer, go back one level, or close it when on the root layer. Dial any slice with Numpad 1-9 (excluding 5) to navigate categories/sublayers or broadcast messages.
-
-
 - **Informační překrytí Rychlého chatu na obrazovce:** Zobrazení neaktivujícího plovoucího překrytí na pravé straně obrazovky stisknutím klávesy `Numpad +` (nebo vaší zaznamenané zkratky) pro rychlou kontrolu všech aktivních taktických hlášek a zkratek přímo během hraní. *(Vyžaduje běh hry Helldivers v režimu bezokrajového okna nebo v okně).*
 
-![Překrytí Rychlého chatu](screenshots/overlay.png)
-
 - **Podpora 28 jazyků rozhraní:** Kompletní lokalizace uživatelského rozhraní do 28 jazyků.
+
+[![Nastavení – Obecné](screenshots/settings-01_thumb.png)](screenshots/settings-01.png) [![Nastavení – Překlad](screenshots/settings-02_thumb.png)](screenshots/settings-02.png) [![Nastavení – Zkratky](screenshots/settings-03_thumb.png)](screenshots/settings-03.png) [![Nastavení – Pokročilé](screenshots/settings-04_thumb.png)](screenshots/settings-04.png)
+
 - **Modulární architektura adaptérů poskytovatelů:** Postaveno na modulárním rozhraní pro poskytovatele AI. Zahrnuje optimalizovaný adaptér bez zbytečného přemýšlení pro **Google Gemini** (`gemini-flash-lite-latest` / `gemini-2.0-flash-lite`) a rozšiřitelná rozhraní pro OpenAI, Claude a DeepSeek (připravuje se).
 - **Nastavení tónu překladu:** Neformální (neformální herní slang a taktické výrazy) / Normální (přirozený konverzační tón bez herního slangu).
 - **Globální zkratka Pozastavit / Pokračovat:** Stisknutím `Ctrl + F10` (nebo vaší nastavené zkratky) můžete asistenta kdykoli přepnout mezi stavy **Aktivní** a **Pozastaveno**. Pozastavení čistě pozastaví překlad herního chatu i odesílání zpráv Rychlého chatu.
@@ -71,11 +74,12 @@
   - **Přepnutí pouze překladu:** Stiskněte `Ctrl + F11` (nebo vaši zkratku) pro okamžité pozastavení nebo obnovení překladu chatu bez ovlivnění Rychlého chatu (s upozorněním na obrazovce).
   - **Přepnutí pouze Rychlého chatu:** Stiskněte `Ctrl + F12` (nebo vaši zkratku) pro okamžité pozastavení nebo obnovení taktických hlášek bez ovlivnění překladu (s upozorněním na obrazovce).
 
-![Nastavení](screenshots/settings.png)
-
 - **Bezpečné ukládání přihlašovacích údajů (DPAPI):** Citlivá nastavení, jako jsou API klíče AI poskytovatelů, jsou šifrována v klidovém stavu pomocí rozhraní Windows Data Protection API (DPAPI, rozsah `CurrentUser`). Přihlašovací údaje se nikdy neukládají v čistém textu v konfiguračních souborech a lze je dešifrovat pouze na vašem místním počítači pod vaším uživatelským účtem Windows.
 - **Žádná telemetrie a naprosté soukromí:** Tento nástroj neshromažďuje, nezaznamenává ani neodesílá žádná uživatelská data ani telemetrii. Všechny požadavky na překlad komunikují přímo a výhradně s koncovým bodem vašeho nakonfigurovaného AI poskytovatele pomocí vašeho osobního API klíče.
 - **100% neinvazivní (žádná úprava herních souborů):** Žádné archivy hry se nerozbalují ani neupravují. Vaše herní soubory zůstávají 100% původní a nedotčené.
+
+
+
 
 ## 2. Instalace a nastavení
 
@@ -127,6 +131,7 @@ Příchozí zprávy od spoluhráčů jsou za běhu detekovány a překládány d
 Pokud před zprávu v chatu přidáte předponu `>>`, text se automaticky přeloží do jazyka poslední příchozí zprávy spoluhráče:
 - Vaše zadání v chatu: `>>ano, je tu až moc velký klid`
 - Spoluhráč uvidí: `yes, it is too quiet`
+Pokud ještě nepřišly žádné zprávy od spoluhráčů, `>>zpráva` použije váš nastavený **Výchozí jazyk odesílání** v **Nastavení → Obecné** (výchozí je angličtina).
 
 #### 3. Explicitní volba libovolného jazyka (`cílový jazyk>>zpráva`)
 Zprávu můžete kdykoli nasměrovat do konkrétního jazyka tak, že před ni napíšete název jazyka následovaný `>>`:
@@ -140,11 +145,15 @@ Zprávu můžete kdykoli nasměrovat do konkrétního jazyka tak, že před ni n
 | `german>>ústup k bodu evakuace` | Němčina | `Rückzug zum Extraktionspunkt` |
 | `french>>budeme bránit tuto pozici` | Francouzština | `défendons cette position` |
 
-#### 4. Standardní odchozí zprávy a potlačení překladu vlastních zpráv
+#### 4. Standardní odchozí zprávy, lokální původní zpráva a vylepšení herního chatu (QoL)
 Při psaní standardní zprávy do chatu bez `>>` (např. `need ammo`, `jdeme na to`) je zpráva odeslána přímo přes běžný multiplayerový chat. Je-li povolena možnost **„Nepřekládat standardní odchozí zprávy“** (ve výchozím stavu ZAPNUTO na liště rychlých voleb i v Nastavení), Babel potlačuje zpětný překlad vaší vlastní zprávy pro vás. Pokud volbu vypnete, Babel zpracuje i lokální odchozí zprávy přes kanál příchozího překladu.
 
-Navíc při odesílání zpráv s `>>` k překladu přepínač **"Ponechat původní zprávu v chatu"** (ve výchozím nastavení na panelu rychlého ovládání vypnutý) umožňuje ponechat místní kopii původní zprávy v herním okně chatu, abyste měli záznam toho, co jste napsali, ještě před odesláním překladu.
+Navíc při odesílání zpráv s `>>` k překladu přepínač **"Ponechat původní zprávu v chatu"** (ve výchozím nastavení na panelu rychlého ovládání vypnutý) ponechá místní kopii vaší původní zprávy v herním okně textového chatu — přesně v barvě vašeho hráče ze základní hry jak v 5sekundovém levém panelu, tak v historii chatu pod `Enter` — aniž by ji odeslal ostatním hráčům.
 
+Babel také obsahuje vestavěná vylepšení **pohodlí herního textového chatu (QoL)** (vždy aktivní při psaní v chatu):
+- **Historie zpráv šipkami Nahoru / Dolů:** Stisknutím `Up` / `Down` v textovém poli chatu můžete procházet svých posledních 20 napsaných a přeložených odchozích zpráv (pouze v paměti, zachováno napříč stavy hry, se zachováním rozepsaného textu). Jedno stisknutí `Up` vyvolá přeloženou zprávu pro rychlé úpravy; dvojité stisknutí `Up` vyvolá původní zprávu s `>>` pro opětovný překlad (nebo ihned jedno stisknutí `Up`, pokud překlad selhal). Makra Rychlého chatu a uvítací zprávy nepřepisují vaši historii psaných zpráv.
+- **Vodorovné posouvání vstupu (`HOME` / `END` / `Left` / `Right`):** Dlouhé zprávy se uvnitř vstupního pole chatu plynule vodorovně posouvají, takže textový kurzor zůstává vždy viditelný při skoku pomocí `HOME`/`END`, pohybu šipkami nebo psaní s Windows IME.
+- **Ochrana proti pádům u vícebajtového UTF-8:** Zabezpečuje zkracování textu herního chatu (`short_text`) proti pádům u dlouhých vícebajtových zpráv v UTF-8 (např. znaky CJK, cyrilice nebo znaky s diakritikou).
 
 #### 5. Zkratky taktického Rychlého chatu
 Stiskněte libovolnou nakonfigurovanou zkratku rychlého chatu (např. `NumPad 1`–`NumPad 9`) během hraní pro okamžité odeslání předvolených hlášek do týmového chatu bez otevírání textového pole. Všechna stisknutí kláves hladce procházejí do hry, což zajišťuje okamžitou odezvu ovládání.

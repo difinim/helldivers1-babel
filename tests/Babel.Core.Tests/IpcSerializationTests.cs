@@ -111,4 +111,19 @@ public class IpcSerializationTests
         Assert.NotNull(payloadPrivate);
         Assert.False(payloadPrivate.IsPublic);
     }
+
+    [Fact]
+    public void ControllerInputControl_SerializesAndDeserializes()
+    {
+        var control = new ControllerInputControlPayload { SuppressB = true, SuppressRightStick = true };
+        var packet = IpcPacket.Create(IpcPacketType.ControllerInputControl, control);
+        var restored = IpcPacket.FromJsonLine(packet.ToJsonLine());
+
+        Assert.NotNull(restored);
+        Assert.Equal(IpcPacketType.ControllerInputControl, restored.Type);
+        var payload = restored.DeserializePayload<ControllerInputControlPayload>();
+        Assert.NotNull(payload);
+        Assert.True(payload.SuppressB);
+        Assert.True(payload.SuppressRightStick);
+    }
 }
