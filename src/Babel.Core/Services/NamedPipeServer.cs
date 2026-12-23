@@ -74,7 +74,7 @@ public class NamedPipeServer : IIpcServer, IAsyncDisposable, IDisposable
         {
             try
             {
-                await _listenerTask.ConfigureAwait(false);
+                await Task.WhenAny(_listenerTask, Task.Delay(1500)).ConfigureAwait(false);
             }
             catch { }
             _listenerTask = null;
